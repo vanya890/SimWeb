@@ -32,3 +32,6 @@ yarn-error.log*
 
 # Rust
 src-tauri/Cargo.lock
+
+# Temporary build directory (used for Z: drive workaround)
+scripts/
