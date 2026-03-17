@@ -1,0 +1,187 @@
+// ==========================================
+// EduRoboSim — Code Editor Component
+// ==========================================
+
+import React, { useCallback, useRef } from "react";
+import Editor, { type OnMount } from "@monaco-editor/react";
+import { useGameStore } from "../store/gameStore";
+import { logger } from "../utils/logger";
+
+// EduScript language definition for Monaco
+const EDUSCRIPT_LANGUAGE_ID = "eduscript";
+
+function registerEduScriptLanguage(monaco: typeof import("monaco-editor")) {
+  // Check if already registered
+  const languages = monaco.languages.getLanguages();
+  if (languages.some((l) => l.id === EDUSCRIPT_LANGUAGE_ID)) return;
+
+  monaco.languages.register({ id: EDUSCRIPT_LANGUAGE_ID });
+
+  monaco.languages.setMonarchTokensProvider(EDUSCRIPT_LANGUAGE_ID, {
+    tokenizer: {
+      root: [
+        // Keywords
+        [/\b(motor|sensor|wait|if|else|while|end|repeat|function|return|print|and|or|not|true|false)\b/, "keyword"],
+
+        // Numbers
+        [/\b\d+(\.\d+)?\b/, "number"],
+        [/-\d+(\.\d+)?\b/, "number"],
+
+        // Strings
+        [/"([^"\\]|\\.)*"/, "string"],
+        [/'([^'\\]|\\.)*'/, "string"],
+
+        // Comments
+        [/#.*$/, "comment"],
+
+        // Identifiers
+        [/[a-zA-Z_]\w*/, "identifier"],
+
+        // Operators
+        [/[+\-*/]/, "operator"],
+        [/==|!=|<=|>=|<|>/, "operator"],
+        [/=/, "operator"],
+
+        // Delimiters
+        [/[()]/, "delimiter"],
+        [/,/, "delimiter"],
+      ],
+    },
+  });
+
+  monaco.languages.setLanguageConfiguration(EDUSCRIPT_LANGUAGE_ID, {
+    comments: { lineComment: "#" },
+    brackets: [["(", ")"]],
+    autoClosingPairs: [
+      { open: "(", close: ")" },
+      { open: '"', close: '"' },
+      { open: "'", close: "'" },
+    ],
+  });
+
+  // Completion provider
+  monaco.languages.registerCompletionItemProvider(EDUSCRIPT_LANGUAGE_ID, {
+    provideCompletionItems: (model, position) => {
+      const word = model.getWordUntilPosition(position);
+      const range = {
+        startLineNumber: position.lineNumber,
+        endLineNumber: position.lineNumber,
+        startColumn: word.startColumn,
+        endColumn: word.endColumn,
+      };
+
+      const suggestions = [
+        {
+          label: "motor",
+          kind: monaco.languages.CompletionItemKind.Function,
+          insertText: "motor(${1:both}, ${2:0.5})",
+          insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: "Управление мотором: motor(motor_name, speed)",
+          range,
+        },
+        {
+          label: "wait",
+          kind: monaco.languages.CompletionItemKind.Function,
+          insertText: "wait(${1:1})",
+          insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: "Ожидание в секундах: wait(seconds)",
+          range,
+        },
+        {
+          label: "sensor",
+          kind: monaco.languages.CompletionItemKind.Function,
+          insertText: 'sensor("${1|distance,encoder,gyro|}")',
+          insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: "Чтение сенсора: sensor(sensor_name)",
+          range,
+        },
+        {
+          label: "print",
+          kind: monaco.languages.CompletionItemKind.Function,
+          insertText: 'print(${1:"text"})',
+          insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: "Вывод в консоль: print(value)",
+          range,
+        },
+        {
+          label: "if",
+          kind: monaco.languages.CompletionItemKind.Keyword,
+          insertText: "if ${1:condition}\n\t${2}\nend",
+          insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: "Условный оператор",
+          range,
+        },
+        {
+          label: "while",
+          kind: monaco.languages.CompletionItemKind.Keyword,
+          insertText: "while ${1:condition}\n\t${2}\nend",
+          insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: "Цикл while",
+          range,
+        },
+        {
+          label: "repeat",
+          kind: monaco.languages.CompletionItemKind.Keyword,
+          insertText: "repeat ${1:5}\n\t${2}\nend",
+          insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: "Цикл repeat N раз",
+          range,
+        },
+        {
+          label: "function",
+          kind: monaco.languages.CompletionItemKind.Keyword,
+          insertText: "function ${1:name}(${2:params})\n\t${3}\nend",
+          insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: "Определение функции",
+          range,
+        },
+      ];
+
+      return { suggestions };
+    },
+  });
+}
+
+export function CodeEditor() {
+  const { editorCode, setEditorCode } = useGameStore();
+  const editorRef = useRef<import("monaco-editor").editor.IStandaloneCodeEditor | null>(null);
+
+  const handleMount: OnMount = useCallback((editor, monaco) => {
+    editorRef.current = editor;
+    registerEduScriptLanguage(monaco);
+    editor.updateOptions({
+      fontSize: 14,
+      minimap: { enabled: false },
+      lineNumbers: "on",
+      scrollBeyondLastLine: false,
+      automaticLayout: true,
+    });
+    logger.info("CodeEditor", "Editor mounted with EduScript support");
+  }, []);
+
+  const handleChange = useCallback(
+    (value: string | undefined) => {
+      if (value !== undefined) {
+        setEditorCode(value);
+      }
+    },
+    [setEditorCode]
+  );
+
+  return (
+    <div style={{ width: "100%", height: "100%", border: "1px solid #333" }}>
+      <Editor
+        height="100%"
+        language={EDUSCRIPT_LANGUAGE_ID}
+        theme="vs-dark"
+        value={editorCode}
+        onChange={handleChange}
+        onMount={handleMount}
+        options={{
+          wordWrap: "on",
+          tabSize: 2,
+        }}
+      />
+    </div>
+  );
+}

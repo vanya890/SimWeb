@@ -1,0 +1,147 @@
+// ==========================================
+// EduRoboSim — Game State Store (Zustand)
+// ==========================================
+
+import { create } from "zustand";
+import type { Level, SensorData, Vec3 } from "../types";
+import { logger } from "../utils/logger";
+
+interface GameStore {
+  // Level state
+  currentLevel: Level | null;
+  levels: Level[];
+
+  // Simulation state
+  isRunning: boolean;
+  isPaused: boolean;
+  isCompleted: boolean;
+
+  // Robot state
+  robotPosition: Vec3;
+  robotRotation: number;
+  sensorData: SensorData;
+  motorSpeeds: { left: number; right: number };
+
+  // Editor state
+  editorCode: string;
+  consoleOutput: string[];
+
+  // UI state
+  activeView: "menu" | "simulator" | "editor" | "instructions";
+  showInstructions: boolean;
+  instructionsContent: string;
+
+  // Actions
+  setLevel: (level: Level) => void;
+  setLevels: (levels: Level[]) => void;
+  startSimulation: () => void;
+  stopSimulation: () => void;
+  pauseSimulation: () => void;
+  resumeSimulation: () => void;
+  completeLevel: () => void;
+  resetSimulation: () => void;
+
+  updateRobotPosition: (pos: Vec3) => void;
+  updateRobotRotation: (rot: number) => void;
+  updateSensorData: (data: Partial<SensorData>) => void;
+  setMotorSpeeds: (left: number, right: number) => void;
+
+  setEditorCode: (code: string) => void;
+  appendConsoleOutput: (line: string) => void;
+  clearConsoleOutput: () => void;
+
+  setActiveView: (view: "menu" | "simulator" | "editor" | "instructions") => void;
+  setShowInstructions: (show: boolean) => void;
+  setInstructionsContent: (content: string) => void;
+}
+
+export const useGameStore = create<GameStore>((set) => ({
+  // Initial state
+  currentLevel: null,
+  levels: [],
+  isRunning: false,
+  isPaused: false,
+  isCompleted: false,
+  robotPosition: { x: 0, y: 0.5, z: 0 },
+  robotRotation: 0,
+  sensorData: { distance: 0, encoder: 0, gyro: 0 },
+  motorSpeeds: { left: 0, right: 0 },
+  editorCode: `# EduScript — напишите код для робота\n\n# Пример: двигаться вперёд 2 секунды\nmotor(both, 0.5)\nwait(2)\nmotor(both, 0)\nprint("Готово!")\n`,
+  consoleOutput: [],
+  activeView: "menu",
+  showInstructions: false,
+  instructionsContent: "",
+
+  // Actions
+  setLevel: (level) => {
+    logger.info("Store", `Level set: ${level.name}`, { id: level.id });
+    set({
+      currentLevel: level,
+      robotPosition: level.robot.position,
+      robotRotation: level.robot.rotation,
+      isCompleted: false,
+      consoleOutput: [],
+    });
+  },
+
+  setLevels: (levels) => set({ levels }),
+
+  startSimulation: () => {
+    logger.info("Store", "Simulation started");
+    set({ isRunning: true, isPaused: false, isCompleted: false, consoleOutput: [] });
+  },
+
+  stopSimulation: () => {
+    logger.info("Store", "Simulation stopped");
+    set({ isRunning: false, isPaused: false });
+  },
+
+  pauseSimulation: () => {
+    logger.info("Store", "Simulation paused");
+    set({ isPaused: true });
+  },
+
+  resumeSimulation: () => {
+    logger.info("Store", "Simulation resumed");
+    set({ isPaused: false });
+  },
+
+  completeLevel: () => {
+    logger.info("Store", "Level completed!");
+    set({ isCompleted: true, isRunning: false });
+  },
+
+  resetSimulation: () => {
+    const state = useGameStore.getState();
+    const level = state.currentLevel;
+    logger.info("Store", "Simulation reset");
+    set({
+      isRunning: false,
+      isPaused: false,
+      isCompleted: false,
+      robotPosition: level?.robot.position ?? { x: 0, y: 0.5, z: 0 },
+      robotRotation: level?.robot.rotation ?? 0,
+      sensorData: { distance: 0, encoder: 0, gyro: 0 },
+      motorSpeeds: { left: 0, right: 0 },
+      consoleOutput: [],
+    });
+  },
+
+  updateRobotPosition: (pos) => set({ robotPosition: pos }),
+  updateRobotRotation: (rot) => set({ robotRotation: rot }),
+  updateSensorData: (data) =>
+    set((state) => ({ sensorData: { ...state.sensorData, ...data } })),
+  setMotorSpeeds: (left, right) => set({ motorSpeeds: { left, right } }),
+
+  setEditorCode: (code) => set({ editorCode: code }),
+  appendConsoleOutput: (line) =>
+    set((state) => ({ consoleOutput: [...state.consoleOutput, line] })),
+  clearConsoleOutput: () => set({ consoleOutput: [] }),
+
+  setActiveView: (view) => {
+    logger.info("Store", `View changed: ${view}`);
+    set({ activeView: view });
+  },
+  setShowInstructions: (show) => set({ showInstructions: show }),
+  setInstructionsContent: (content) => set({ instructionsContent: content }),
+}));

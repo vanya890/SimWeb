@@ -1,0 +1,111 @@
+id: level_01_basics
+name: "Основы движения"
+description: "Научитесь управлять моторами робота"
+instructionFile: "level_01_basics.md"
+robot:
+  position:
+    x: 0
+    y: 0.5
+    z: 5
+  rotation: 0
+objects:
+  - id: floor_main
+    type: floor
+    position:
+      x: 0
+      y: 0
+      z: 0
+    size:
+      width: 20
+      height: 0.1
+      depth: 20
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#808080"
+
+  - id: wall_north
+    type: wall
+    position:
+      x: 0
+      y: 0
+      z: -10
+    size:
+      width: 20
+      height: 2
+      depth: 0.5
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#2c3e50"
+
+  - id: wall_south
+    type: wall
+    position:
+      x: 0
+      y: 0
+      z: 10
+    size:
+      width: 20
+      height: 2
+      depth: 0.5
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#2c3e50"
+
+  - id: wall_west
+    type: wall
+    position:
+      x: -10
+      y: 0
+      z: 0
+    size:
+      width: 0.5
+      height: 2
+      depth: 20
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#2c3e50"
+
+  - id: wall_east
+    type: wall
+    position:
+      x: 10
+      y: 0
+      z: 0
+    size:
+      width: 0.5
+      height: 2
+      depth: 20
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#2c3e50"
+
+  - id: goal
+    type: trigger
+    position:
+      x: 0
+      y: 0.1
+      z: -5
+    size:
+      width: 2
+      height: 0.1
+      depth: 2
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#27ae60"
+    triggerAction: complete
+
+winCondition:
+  type: reach_trigger
+  triggerId: goal

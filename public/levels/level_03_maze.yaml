@@ -1,0 +1,195 @@
+id: level_03_maze
+name: "Лабиринт"
+description: "Пройдите лабиринт, используя датчики и логику"
+instructionFile: "level_03_maze.md"
+robot:
+  position:
+    x: -7
+    y: 0.5
+    z: 7
+  rotation: 0
+objects:
+  - id: floor_main
+    type: floor
+    position:
+      x: 0
+      y: 0
+      z: 0
+    size:
+      width: 24
+      height: 0.1
+      depth: 24
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#808080"
+
+  # Outer walls
+  - id: wall_north
+    type: wall
+    position:
+      x: 0
+      y: 0
+      z: -12
+    size:
+      width: 24
+      height: 2
+      depth: 0.5
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#2c3e50"
+
+  - id: wall_south
+    type: wall
+    position:
+      x: 0
+      y: 0
+      z: 12
+    size:
+      width: 24
+      height: 2
+      depth: 0.5
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#2c3e50"
+
+  - id: wall_west
+    type: wall
+    position:
+      x: -12
+      y: 0
+      z: 0
+    size:
+      width: 0.5
+      height: 2
+      depth: 24
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#2c3e50"
+
+  - id: wall_east
+    type: wall
+    position:
+      x: 12
+      y: 0
+      z: 0
+    size:
+      width: 0.5
+      height: 2
+      depth: 24
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#2c3e50"
+
+  # Maze internal walls
+  - id: maze_h1
+    type: wall
+    position:
+      x: -4
+      y: 0
+      z: 4
+    size:
+      width: 8
+      height: 1.5
+      depth: 0.4
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#34495e"
+
+  - id: maze_v1
+    type: wall
+    position:
+      x: 0
+      y: 0
+      z: 0
+    size:
+      width: 0.4
+      height: 1.5
+      depth: 8
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#34495e"
+
+  - id: maze_h2
+    type: wall
+    position:
+      x: 4
+      y: 0
+      z: -4
+    size:
+      width: 8
+      height: 1.5
+      depth: 0.4
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#34495e"
+
+  - id: maze_v2
+    type: wall
+    position:
+      x: 6
+      y: 0
+      z: 2
+    size:
+      width: 0.4
+      height: 1.5
+      depth: 8
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#34495e"
+
+  # Ramps
+  - id: ramp_1
+    type: ramp
+    position:
+      x: -6
+      y: 0
+      z: -6
+    size:
+      width: 3
+      height: 1
+      depth: 2
+    rotation:
+      x: 0
+      y: 0.3
+      z: 0
+    color: "#e67e22"
+
+  # Goal
+  - id: goal
+    type: trigger
+    position:
+      x: 8
+      y: 0.1
+      z: -8
+    size:
+      width: 2
+      height: 0.1
+      depth: 2
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#27ae60"
+    triggerAction: complete
+
+winCondition:
+  type: reach_trigger
+  triggerId: goal

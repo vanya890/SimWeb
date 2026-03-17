@@ -1,0 +1,293 @@
+// ==========================================
+// EduRoboSim — Main 3D Scene Component
+// ==========================================
+
+import React, { useRef, useEffect, useCallback } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { OrbitControls, Grid, Sky } from "@react-three/drei";
+import * as THREE from "three";
+import type { Level, LevelObject, Vec3 } from "../types";
+import { ObjectType } from "../types";
+import { useGameStore } from "../store/gameStore";
+import { logger } from "../utils/logger";
+
+// ==========================================
+// Scene Objects
+// ==========================================
+
+function FloorObject({ obj }: { obj: LevelObject }) {
+  return (
+    <mesh position={[obj.position.x, obj.position.y, obj.position.z]}>
+      <boxGeometry args={[obj.size.width, obj.size.height, obj.size.depth]} />
+      <meshStandardMaterial color={obj.color ?? "#808080"} />
+    </mesh>
+  );
+}
+
+function WallObject({ obj }: { obj: LevelObject }) {
+  return (
+    <mesh
+      position={[obj.position.x, obj.position.y + obj.size.height / 2, obj.position.z]}
+      rotation={[obj.rotation.x, obj.rotation.y, obj.rotation.z]}
+    >
+      <boxGeometry args={[obj.size.width, obj.size.height, obj.size.depth]} />
+      <meshStandardMaterial color={obj.color ?? "#2c3e50"} />
+    </mesh>
+  );
+}
+
+function RampObject({ obj }: { obj: LevelObject }) {
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0);
+  shape.lineTo(obj.size.width, 0);
+  shape.lineTo(obj.size.width, obj.size.height);
+  shape.closePath();
+
+  const extrudeSettings = { depth: obj.size.depth, bevelEnabled: false };
+  const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+  geometry.center();
+
+  return (
+    <mesh
+      position={[obj.position.x, obj.position.y + obj.size.height / 2, obj.position.z]}
+      rotation={[obj.rotation.x, obj.rotation.y, obj.rotation.z]}
+      geometry={geometry}
+    >
+      <meshStandardMaterial color={obj.color ?? "#e67e22"} />
+    </mesh>
+  );
+}
+
+function TriggerObject({ obj }: { obj: LevelObject }) {
+  const ref = useRef<THREE.Mesh>(null);
+
+  useFrame((_, delta) => {
+    if (ref.current) {
+      ref.current.rotation.y += delta * 0.5;
+    }
+  });
+
+  return (
+    <mesh
+      ref={ref}
+      position={[obj.position.x, obj.position.y + 0.01, obj.position.z]}
+    >
+      <cylinderGeometry args={[obj.size.width / 2, obj.size.width / 2, 0.05, 32]} />
+      <meshStandardMaterial
+        color={obj.color ?? "#27ae60"}
+        transparent
+        opacity={0.6}
+      />
+    </mesh>
+  );
+}
+
+function BumpObject({ obj }: { obj: LevelObject }) {
+  return (
+    <mesh position={[obj.position.x, obj.position.y + obj.size.height / 2, obj.position.z]}>
+      <boxGeometry args={[obj.size.width, obj.size.height, obj.size.depth]} />
+      <meshStandardMaterial color={obj.color ?? "#95a5a6"} />
+    </mesh>
+  );
+}
+
+function LevelObjectRenderer({ obj }: { obj: LevelObject }) {
+  switch (obj.type) {
+    case ObjectType.Floor:
+      return <FloorObject obj={obj} />;
+    case ObjectType.Wall:
+      return <WallObject obj={obj} />;
+    case ObjectType.Ramp:
+      return <RampObject obj={obj} />;
+    case ObjectType.Trigger:
+      return <TriggerObject obj={obj} />;
+    case ObjectType.Bump:
+      return <BumpObject obj={obj} />;
+    case ObjectType.Start:
+      return null; // Start marker is implicit in robot position
+    default:
+      logger.warn("Scene3D", `Unknown object type: ${obj.type}`);
+      return null;
+  }
+}
+
+// ==========================================
+// Robot
+// ==========================================
+
+function Robot() {
+  const groupRef = useRef<THREE.Group>(null);
+  const { robotPosition, robotRotation, motorSpeeds, isRunning } = useGameStore();
+  const positionRef = useRef(new THREE.Vector3(robotPosition.x, robotPosition.y, robotPosition.z));
+  const rotationRef = useRef(robotRotation);
+  const encoderRef = useRef(0);
+
+  useFrame((_, delta) => {
+    if (!groupRef.current || !isRunning) return;
+
+    const leftSpeed = motorSpeeds.left;
+    const rightSpeed = motorSpeeds.right;
+
+    // Differential drive kinematics
+    const linearVel = (leftSpeed + rightSpeed) / 2 * 3; // m/s
+    const angularVel = (rightSpeed - leftSpeed) / 0.5 * 2; // wheel base 0.5m
+
+    rotationRef.current += angularVel * delta;
+    positionRef.current.x += Math.sin(rotationRef.current) * linearVel * delta;
+    positionRef.current.z += Math.cos(rotationRef.current) * linearVel * delta;
+
+    groupRef.current.position.copy(positionRef.current);
+    groupRef.current.rotation.y = rotationRef.current;
+
+    // Update encoder
+    encoderRef.current += Math.abs(linearVel) * delta;
+    useGameStore.getState().updateSensorData({
+      encoder: encoderRef.current,
+      gyro: (rotationRef.current * 180) / Math.PI,
+    });
+
+    useGameStore.getState().updateRobotPosition({
+      x: positionRef.current.x,
+      y: positionRef.current.y,
+      z: positionRef.current.z,
+    });
+  });
+
+  // Reset on level change
+  useEffect(() => {
+    positionRef.current.set(robotPosition.x, robotPosition.y, robotPosition.z);
+    rotationRef.current = robotRotation;
+    encoderRef.current = 0;
+  }, [robotPosition, robotRotation]);
+
+  return (
+    <group ref={groupRef} position={[robotPosition.x, robotPosition.y, robotPosition.z]}>
+      {/* Body */}
+      <mesh position={[0, 0.15, 0]}>
+        <boxGeometry args={[0.6, 0.3, 0.8]} />
+        <meshStandardMaterial color="#f1c40f" />
+      </mesh>
+      {/* Wheels - Left */}
+      <mesh position={[-0.35, 0.1, 0.25]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
+        <meshStandardMaterial color="#333333" />
+      </mesh>
+      <mesh position={[-0.35, 0.1, -0.25]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
+        <meshStandardMaterial color="#333333" />
+      </mesh>
+      {/* Wheels - Right */}
+      <mesh position={[0.35, 0.1, 0.25]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
+        <meshStandardMaterial color="#333333" />
+      </mesh>
+      <mesh position={[0.35, 0.1, -0.25]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
+        <meshStandardMaterial color="#333333" />
+      </mesh>
+      {/* Sensor (ultrasonic) */}
+      <mesh position={[0, 0.35, -0.45]}>
+        <boxGeometry args={[0.15, 0.08, 0.1]} />
+        <meshStandardMaterial color="#e74c3c" />
+      </mesh>
+      {/* Direction indicator */}
+      <mesh position={[0, 0.32, -0.5]}>
+        <coneGeometry args={[0.05, 0.1, 8]} />
+        <meshStandardMaterial color="#e74c3c" />
+      </mesh>
+    </group>
+  );
+}
+
+// ==========================================
+// Lighting & Environment
+// ==========================================
+
+function SceneLighting() {
+  return (
+    <>
+      <ambientLight intensity={0.5} />
+      <directionalLight
+        position={[10, 15, 10]}
+        intensity={1.2}
+        castShadow
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
+      />
+      <pointLight position={[-5, 5, -5]} intensity={0.3} />
+    </>
+  );
+}
+
+function SceneEnvironment() {
+  return (
+    <>
+      <Grid
+        args={[50, 50]}
+        cellSize={1}
+        cellThickness={0.5}
+        cellColor="#444444"
+        sectionSize={5}
+        sectionThickness={1}
+        sectionColor="#666666"
+        fadeDistance={30}
+        fadeStrength={1}
+        followCamera={false}
+        infiniteGrid
+      />
+      <Sky sunPosition={[100, 50, 100]} />
+    </>
+  );
+}
+
+// ==========================================
+// Camera Controller
+// ==========================================
+
+function CameraController() {
+  const { camera } = useThree();
+
+  useEffect(() => {
+    camera.position.set(5, 8, 10);
+    camera.lookAt(0, 0, 0);
+  }, [camera]);
+
+  return (
+    <OrbitControls
+      enablePan
+      enableZoom
+      enableRotate
+      maxPolarAngle={Math.PI / 2.1}
+      minDistance={2}
+      maxDistance={50}
+    />
+  );
+}
+
+// ==========================================
+// Main Scene Component
+// ==========================================
+
+export function Scene3D() {
+  const { currentLevel } = useGameStore();
+
+  return (
+    <div style={{ width: "100%", height: "100%", background: "#1a1a2e" }}>
+      <Canvas
+        camera={{ fov: 60, near: 0.1, far: 1000 }}
+        shadows
+        gl={{ antialias: true }}
+      >
+        <SceneLighting />
+        <SceneEnvironment />
+        <CameraController />
+
+        {currentLevel?.objects.map((obj) => (
+          <LevelObjectRenderer key={obj.id} obj={obj} />
+        ))}
+
+        <Robot />
+      </Canvas>
+    </div>
+  );
+}

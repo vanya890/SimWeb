@@ -1,0 +1,143 @@
+id: level_02_sensors
+name: "Работа с датчиками"
+description: "Используйте датчики для обхода препятствий"
+instructionFile: "level_02_sensors.md"
+robot:
+  position:
+    x: 0
+    y: 0.5
+    z: 7
+  rotation: 0
+objects:
+  - id: floor_main
+    type: floor
+    position:
+      x: 0
+      y: 0
+      z: 0
+    size:
+      width: 20
+      height: 0.1
+      depth: 20
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#808080"
+
+  - id: wall_north
+    type: wall
+    position:
+      x: 0
+      y: 0
+      z: -10
+    size:
+      width: 20
+      height: 2
+      depth: 0.5
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#2c3e50"
+
+  - id: wall_south
+    type: wall
+    position:
+      x: 0
+      y: 0
+      z: 10
+    size:
+      width: 20
+      height: 2
+      depth: 0.5
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#2c3e50"
+
+  - id: wall_west
+    type: wall
+    position:
+      x: -10
+      y: 0
+      z: 0
+    size:
+      width: 0.5
+      height: 2
+      depth: 20
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#2c3e50"
+
+  - id: wall_east
+    type: wall
+    position:
+      x: 10
+      y: 0
+      z: 0
+    size:
+      width: 0.5
+      height: 2
+      depth: 20
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#2c3e50"
+
+  - id: obstacle_1
+    type: wall
+    position:
+      x: -3
+      y: 0
+      z: 2
+    size:
+      width: 4
+      height: 1.5
+      depth: 0.5
+    rotation:
+      x: 0
+      y: 0.5
+      z: 0
+    color: "#e74c3c"
+
+  - id: obstacle_2
+    type: wall
+    position:
+      x: 3
+      y: 0
+      z: -2
+    size:
+      width: 4
+      height: 1.5
+      depth: 0.5
+    rotation:
+      x: 0
+      y: -0.3
+      z: 0
+    color: "#e74c3c"
+
+  - id: goal
+    type: trigger
+    position:
+      x: 0
+      y: 0.1
+      z: -7
+    size:
+      width: 2
+      height: 0.1
+      depth: 2
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#27ae60"
+    triggerAction: complete
+
+winCondition:
+  type: reach_trigger
+  triggerId: goal
