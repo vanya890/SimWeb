@@ -125,9 +125,10 @@ function LevelObjectRenderer({ obj }: { obj: LevelObject }) {
 
 function useRobotPhysics() {
   const groupRef = useRef<THREE.Group>(null);
-  const { robotPosition, robotRotation, currentLevel } = useGameStore();
-  const positionRef = useRef(new THREE.Vector3(robotPosition.x, robotPosition.y, robotPosition.z));
-  const rotationRef = useRef(robotRotation);
+  const currentLevel = useGameStore((s) => s.currentLevel);
+  const initialState = useGameStore.getState();
+  const positionRef = useRef(new THREE.Vector3(initialState.robotPosition.x, initialState.robotPosition.y, initialState.robotPosition.z));
+  const rotationRef = useRef(initialState.robotRotation);
   const encoderRef = useRef(0);
   const obstaclesRef = useRef<CollisionObstacle[]>([]);
   const triggersRef = useRef<TriggerZone[]>([]);
@@ -222,14 +223,16 @@ function useRobotPhysics() {
     }
   });
 
-  // Reset on level change
+  // Reset on level change only (not on every position update)
   useEffect(() => {
-    positionRef.current.set(robotPosition.x, robotPosition.y, robotPosition.z);
-    rotationRef.current = robotRotation;
-    encoderRef.current = 0;
-  }, [robotPosition, robotRotation]);
+    if (currentLevel) {
+      positionRef.current.set(currentLevel.robot.position.x, currentLevel.robot.position.y, currentLevel.robot.position.z);
+      rotationRef.current = currentLevel.robot.rotation;
+      encoderRef.current = 0;
+    }
+  }, [currentLevel]);
 
-  return { groupRef, robotPosition };
+  return { groupRef, positionRef };
 }
 
 // ==========================================
@@ -237,10 +240,11 @@ function useRobotPhysics() {
 // ==========================================
 
 function SquareRobot() {
-  const { groupRef, robotPosition } = useRobotPhysics();
+  const { groupRef, positionRef } = useRobotPhysics();
+  const pos = positionRef.current;
 
   return (
-    <group ref={groupRef} position={[robotPosition.x, robotPosition.y, robotPosition.z]}>
+    <group ref={groupRef} position={[pos.x, pos.y, pos.z]}>
       {/* Body */}
       <mesh position={[0, 0.15, 0]}>
         <boxGeometry args={[0.6, 0.3, 0.8]} />
@@ -283,10 +287,11 @@ function SquareRobot() {
 // ==========================================
 
 function RoundRobot() {
-  const { groupRef, robotPosition } = useRobotPhysics();
+  const { groupRef, positionRef } = useRobotPhysics();
+  const pos = positionRef.current;
 
   return (
-    <group ref={groupRef} position={[robotPosition.x, robotPosition.y, robotPosition.z]}>
+    <group ref={groupRef} position={[pos.x, pos.y, pos.z]}>
       {/* Body — circular disc */}
       <mesh position={[0, 0.12, 0]}>
         <cylinderGeometry args={[0.35, 0.35, 0.2, 32]} />
