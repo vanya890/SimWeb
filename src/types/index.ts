@@ -61,7 +61,7 @@ export interface WinCondition {
 }
 
 /** Sensor ring direction labels (code names, CW from forward(-Z): 0°,45°,90°,135°,180°,225°,270°,315°) */
-export const SENSOR_LABELS = ["front", "front_right", "right", "back_right", "back", "back_left", "left", "front_left"] as const;
+export const SENSOR_LABELS = ["front", "front_left", "left", "back_left", "back", "back_right", "right", "front_right"] as const;
 
 /** Sensor ray start/end points for visualization */
 export interface SensorRayData {

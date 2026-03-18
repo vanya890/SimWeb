@@ -65,22 +65,22 @@ export class RobotController implements RobotAPI {
         return data.rightEncoder;
       case "gyro":
         return data.gyro;
-      // 8 sensor ring directions
+      // 8 sensor ring directions (mirrored names to match physics)
       case "front":
         return data.sensorDistances?.[0] ?? 0;
-      case "front_right":
+      case "front_left":
         return data.sensorDistances?.[1] ?? 0;
-      case "right":
+      case "left":
         return data.sensorDistances?.[2] ?? 0;
-      case "back_right":
+      case "back_left":
         return data.sensorDistances?.[3] ?? 0;
       case "back":
         return data.sensorDistances?.[4] ?? 0;
-      case "back_left":
+      case "back_right":
         return data.sensorDistances?.[5] ?? 0;
-      case "left":
+      case "right":
         return data.sensorDistances?.[6] ?? 0;
-      case "front_left":
+      case "front_right":
         return data.sensorDistances?.[7] ?? 0;
       default:
         logger.warn("RobotController", `Unknown sensor: ${sensor}`);
