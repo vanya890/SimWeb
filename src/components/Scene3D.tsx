@@ -354,10 +354,11 @@ function SquareRobot() {
 
   // Wheel radius = 0.12 → wheel center at floorTop(0.05) + 0.12 = 0.17
   // Group y = 0.17 → wheel mesh y = 0 (0.17 + 0 = 0.17)
-  // Body bottom at wheel top (0.29), body height=0.3 → body center at 0.44
-  // Group y = 0.17 → body mesh y = 0.27
+  // Body overlaps top half of wheels: body bottom at wheel center (0.17)
+  // Body height=0.3 → body center at 0.17 + 0.15 = 0.32
+  // Group y = 0.17 → body mesh y = 0.15
   const WHEEL_Y = 0.0;
-  const BODY_Y = 0.27;
+  const BODY_Y = 0.15;
 
   return (
     <>
@@ -414,13 +415,13 @@ function RoundRobot() {
   // Wheel radius = 0.10 → wheel center at floorTop(0.05) + 0.10 = 0.15
   // Group y = 0.17 → wheel mesh y = -0.02
   // Castor ball radius = 0.06 → center at 0.05 + 0.06 = 0.11 → mesh y = -0.06
-  // Disc body bottom at wheel top (0.25), disc half-height = 0.1 → center at 0.35
-  // Group y = 0.17 → disc mesh y = 0.18
-  // Dome sits on disc top (0.45) → mesh y = 0.28
+  // Disc overlaps top half of wheels: disc bottom at wheel center (0.15)
+  // Disc half-height = 0.1 → center at 0.25 → mesh y = 0.25 - 0.17 = 0.08
+  // Dome sits on disc top (0.35) → mesh y = 0.35 - 0.17 = 0.18
   const WHEEL_Y = -0.02;
   const CASTOR_Y = -0.06;
-  const DISC_Y = 0.18;
-  const DOME_Y = 0.28;
+  const DISC_Y = 0.08;
+  const DOME_Y = 0.18;
 
   return (
     <>
