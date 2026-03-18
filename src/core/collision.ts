@@ -251,7 +251,7 @@ export function computeSensorRays(
     const now = Date.now();
     if (now - (computeSensorRays as { _lastLog?: number })._lastLog! > 1000) {
       (computeSensorRays as { _lastLog?: number })._lastLog = now;
-      const SENSOR_NAMES = ["front", "front_right", "right", "back_right", "back", "back_left", "left", "front_left"];
+      const SENSOR_NAMES = ["front", "front_left", "left", "back_left", "back", "back_right", "right", "front_right"];
       const rotDeg = ((robotRotation * 180) / Math.PI).toFixed(1);
       console.group(`[Sensor Debug] robot=(${robotX.toFixed(3)}, ${robotZ.toFixed(3)}) rot=${rotDeg}°`);
       for (let i = 0; i < rays.length; i++) {
