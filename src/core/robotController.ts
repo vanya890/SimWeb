@@ -5,6 +5,7 @@
 
 import type { RobotAPI, SensorData, Vec3 } from "../types";
 import { logger } from "../utils/logger";
+import { useGameStore } from "../store/gameStore";
 
 export class RobotController implements RobotAPI {
   private motorSpeeds: { left: number; right: number } = { left: 0, right: 0 };
@@ -44,36 +45,39 @@ export class RobotController implements RobotAPI {
   }
 
   getSensor(sensor: string): number {
+    // Read fresh data from the store (updated every frame by physics loop)
+    const data = useGameStore.getState().sensorData;
+
     // Support numeric sensor IDs (0-7) matching CW order
     const numericId = Number(sensor);
     if (!isNaN(numericId) && Number.isInteger(numericId) && numericId >= 0 && numericId <= 7) {
-      return this.sensorData.sensorDistances?.[numericId] ?? 0;
+      return data.sensorDistances?.[numericId] ?? 0;
     }
 
     switch (sensor.toLowerCase()) {
       case "distance":
-        return this.sensorData.distance;
+        return data.distance;
       case "encoder":
-        return this.sensorData.encoder;
+        return data.encoder;
       case "gyro":
-        return this.sensorData.gyro;
+        return data.gyro;
       // 8 sensor ring directions
       case "front":
-        return this.sensorData.sensorDistances?.[0] ?? 0;
+        return data.sensorDistances?.[0] ?? 0;
       case "front_right":
-        return this.sensorData.sensorDistances?.[1] ?? 0;
+        return data.sensorDistances?.[1] ?? 0;
       case "right":
-        return this.sensorData.sensorDistances?.[2] ?? 0;
+        return data.sensorDistances?.[2] ?? 0;
       case "back_right":
-        return this.sensorData.sensorDistances?.[3] ?? 0;
+        return data.sensorDistances?.[3] ?? 0;
       case "back":
-        return this.sensorData.sensorDistances?.[4] ?? 0;
+        return data.sensorDistances?.[4] ?? 0;
       case "back_left":
-        return this.sensorData.sensorDistances?.[5] ?? 0;
+        return data.sensorDistances?.[5] ?? 0;
       case "left":
-        return this.sensorData.sensorDistances?.[6] ?? 0;
+        return data.sensorDistances?.[6] ?? 0;
       case "front_left":
-        return this.sensorData.sensorDistances?.[7] ?? 0;
+        return data.sensorDistances?.[7] ?? 0;
       default:
         logger.warn("RobotController", `Unknown sensor: ${sensor}`);
         return 0;
