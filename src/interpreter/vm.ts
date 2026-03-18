@@ -13,6 +13,7 @@ import {
   type IfStatementNode,
   type WhileLoopNode,
   type RepeatLoopNode,
+  type ForLoopNode,
   type FunctionDefNode,
   type FunctionCallNode,
   type ReturnStatementNode,
@@ -124,6 +125,8 @@ export class VM {
         return this.executeWhileLoop(node as WhileLoopNode);
       case NodeType.RepeatLoop:
         return this.executeRepeatLoop(node as RepeatLoopNode);
+      case NodeType.ForLoop:
+        return this.executeForLoop(node as ForLoopNode);
       case NodeType.FunctionCall:
         return this.executeFunctionCall(node as FunctionCallNode);
       case NodeType.ReturnStatement:
@@ -204,6 +207,22 @@ export class VM {
       for (const stmt of node.body) {
         await this.executeNode(stmt);
       }
+    }
+  }
+
+  private async executeForLoop(node: ForLoopNode): Promise<void> {
+    this.executeAssignment(node.init as AssignmentNode);
+    let iterations = 0;
+
+    while (this.evaluateExpression(node.condition)) {
+      iterations++;
+      if (iterations > MAX_ITERATIONS) {
+        throw new Error(`For loop exceeded maximum iterations (${MAX_ITERATIONS})`);
+      }
+      for (const stmt of node.body) {
+        await this.executeNode(stmt);
+      }
+      this.executeAssignment(node.increment as AssignmentNode);
     }
   }
 

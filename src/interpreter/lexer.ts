@@ -12,7 +12,7 @@ const KEYWORDS: Record<string, TokenType> = {
   if: TokenType.If,
   else: TokenType.Else,
   while: TokenType.While,
-  end: TokenType.End,
+  for: TokenType.For,
   repeat: TokenType.Repeat,
   function: TokenType.Function,
   return: TokenType.Return,
@@ -157,6 +157,18 @@ export class Lexer {
           break;
         case ",":
           this.emitToken(TokenType.Comma, ",");
+          this.advance(1);
+          break;
+        case "{":
+          this.emitToken(TokenType.LBrace, "{");
+          this.advance(1);
+          break;
+        case "}":
+          this.emitToken(TokenType.RBrace, "}");
+          this.advance(1);
+          break;
+        case ";":
+          this.emitToken(TokenType.Semicolon, ";");
           this.advance(1);
           break;
         default:

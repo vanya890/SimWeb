@@ -55,6 +55,11 @@ function createMockRobot(): MockRobot {
       this.motorCalls.push({ motor, speed });
     },
     getSensor(sensor: string): number {
+      const numericId = Number(sensor);
+      if (!isNaN(numericId) && Number.isInteger(numericId) && numericId >= 0 && numericId <= 7) {
+        const distArr = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0];
+        return distArr[numericId] ?? 0;
+      }
       return this.sensorValues[sensor] ?? 0;
     },
     async wait(_ms: number): Promise<void> {
@@ -109,12 +114,12 @@ async function runLexerTests() {
 
   // Test 4: Keywords
   {
-    const lexer = new Lexer("if while end function return print true false");
+    const lexer = new Lexer("if while for function return print true false");
     const tokens = lexer.tokenize();
     const types = new Set(tokens.map((t) => t.type));
     assert(types.has(TokenType.If), "if keyword");
     assert(types.has(TokenType.While), "while keyword");
-    assert(types.has(TokenType.End), "end keyword");
+    assert(types.has(TokenType.For), "for keyword");
     assert(types.has(TokenType.Function), "function keyword");
     assert(types.has(TokenType.Return), "return keyword");
     assert(types.has(TokenType.Print), "print keyword");
@@ -122,7 +127,16 @@ async function runLexerTests() {
     assert(types.has(TokenType.False), "false keyword");
   }
 
-  // Test 5: Operators
+  // Test 5: Braces and semicolons
+  {
+    const lexer = new Lexer("{ } ;");
+    const tokens = lexer.tokenize();
+    assertEqual(tokens[0].type, TokenType.LBrace, "left brace");
+    assertEqual(tokens[1].type, TokenType.RBrace, "right brace");
+    assertEqual(tokens[2].type, TokenType.Semicolon, "semicolon");
+  }
+
+  // Test 6: Operators
   {
     const lexer = new Lexer("== != <= >= + - * /");
     const tokens = lexer.tokenize();
@@ -133,7 +147,7 @@ async function runLexerTests() {
     assert(types.includes(TokenType.GreaterEqual), ">= operator");
   }
 
-  // Test 6: Negative numbers
+  // Test 7: Negative numbers
   {
     const lexer = new Lexer("-5");
     const tokens = lexer.tokenize();
@@ -141,7 +155,7 @@ async function runLexerTests() {
     assertEqual(tokens[0].value, "-5", "negative number value");
   }
 
-  // Test 7: Newlines
+  // Test 8: Newlines
   {
     const lexer = new Lexer("a\nb\nc");
     const tokens = lexer.tokenize();
@@ -167,67 +181,105 @@ async function runParserTests() {
     assertEqual(ast.body[0].type, NodeType.MotorCall, "motor call type");
   }
 
-  // Test 2: If statement
+  // Test 2: If statement with braces
   {
-    const ast = parseSource("if 1 == 1\nmotor(both, 1)\nend");
+    const ast = parseSource("if 1 == 1 {\nmotor(both, 1)\n}");
     assertEqual(ast.body[0].type, NodeType.IfStatement, "if statement type");
     const ifNode = ast.body[0] as any;
     assertEqual(ifNode.condition.type, NodeType.BinaryExpression, "binary condition");
     assertEqual(ifNode.consequent.length, 1, "one consequent stmt");
   }
 
-  // Test 3: If-else
+  // Test 3: If-else with braces
   {
-    const ast = parseSource("if true\nprint(1)\nelse\nprint(2)\nend");
+    const ast = parseSource("if true {\nprint(1)\n} else {\nprint(2)\n}");
     const ifNode = ast.body[0] as any;
     assert(ifNode.alternate !== undefined, "has alternate branch");
     assertEqual(ifNode.alternate.length, 1, "one alternate stmt");
   }
 
-  // Test 4: While loop
+  // Test 4: Else-if chaining
   {
-    const ast = parseSource("while true\nmotor(both, 1)\nend");
+    const ast = parseSource("if x == 1 {\nprint(1)\n} else if x == 2 {\nprint(2)\n} else {\nprint(3)\n}");
+    const ifNode = ast.body[0] as any;
+    assertEqual(ifNode.type, NodeType.IfStatement, "if statement type");
+    assert(ifNode.alternate !== undefined, "has alternate");
+    assertEqual(ifNode.alternate.length, 1, "one alternate stmt");
+    assertEqual(ifNode.alternate[0].type, NodeType.IfStatement, "nested if in else");
+    const innerIf = ifNode.alternate[0] as any;
+    assert(innerIf.alternate !== undefined, "inner else block");
+  }
+
+  // Test 5: While loop
+  {
+    const ast = parseSource("while true {\nmotor(both, 1)\n}");
     assertEqual(ast.body[0].type, NodeType.WhileLoop, "while loop type");
   }
 
-  // Test 5: Repeat loop
+  // Test 6: Repeat loop
   {
-    const ast = parseSource("repeat 5\nmotor(both, 1)\nend");
+    const ast = parseSource("repeat 5 {\nmotor(both, 1)\n}");
     assertEqual(ast.body[0].type, NodeType.RepeatLoop, "repeat loop type");
   }
 
-  // Test 6: Function definition
+  // Test 7: For loop
   {
-    const ast = parseSource("function test(a, b)\nreturn a + b\nend");
+    const ast = parseSource("for (i = 0; i < 10; i = i + 1) {\nprint(i)\n}");
+    assertEqual(ast.body[0].type, NodeType.ForLoop, "for loop type");
+    const forNode = ast.body[0] as any;
+    assertEqual(forNode.init.type, NodeType.Assignment, "init is assignment");
+    assertEqual(forNode.condition.type, NodeType.BinaryExpression, "condition is binary");
+    assertEqual(forNode.increment.type, NodeType.Assignment, "increment is assignment");
+    assertEqual(forNode.body.length, 1, "one body stmt");
+  }
+
+  // Test 8: Function definition
+  {
+    const ast = parseSource("function test(a, b) {\nreturn a + b\n}");
     assertEqual(ast.body[0].type, NodeType.FunctionDef, "function def type");
     const fnNode = ast.body[0] as any;
     assertEqual(fnNode.name, "test", "function name");
     assertEqual(fnNode.params, ["a", "b"], "function params");
   }
 
-  // Test 7: Assignment
+  // Test 9: Assignment
   {
     const ast = parseSource("x = 10");
     assertEqual(ast.body[0].type, NodeType.Assignment, "assignment type");
   }
 
-  // Test 8: Sensor read
+  // Test 10: Sensor read with string
   {
     const ast = parseSource('sensor("distance")');
     assertEqual(ast.body[0].type, NodeType.SensorRead, "sensor read type");
   }
 
-  // Test 9: Print with complex expression
+  // Test 11: Sensor read with numeric ID
+  {
+    const ast = parseSource("sensor(0)");
+    assertEqual(ast.body[0].type, NodeType.SensorRead, "sensor read type");
+    const sensorNode = ast.body[0] as any;
+    assertEqual(sensorNode.sensor, "0", "numeric sensor ID");
+  }
+
+  // Test 12: Print with complex expression
   {
     const ast = parseSource("print(1 + 2 * 3 - 4)");
     assertEqual(ast.body[0].type, NodeType.PrintCall, "print call type");
   }
 
-  // Test 10: Motor with duration
+  // Test 13: Motor with duration
   {
     const ast = parseSource("motor(both, 0.5, 2)");
     const motorNode = ast.body[0] as any;
     assert(motorNode.duration !== undefined, "has duration");
+  }
+
+  // Test 14: Multi-line brace block
+  {
+    const ast = parseSource("if true {\nmotor(both, 0.5)\nwait(1)\nmotor(both, 0)\n}");
+    const ifNode = ast.body[0] as any;
+    assertEqual(ifNode.consequent.length, 3, "three stmts in block");
   }
 }
 
@@ -266,38 +318,58 @@ async function runVMTests() {
     assert(result.output.includes("3.14"), "sensor value output");
   }
 
-  // Test 4: If true branch
+  // Test 4: Sensor read by numeric ID
   {
     const robot = createMockRobot();
     const vm = new VM(robot);
-    const ast = new Parser(new Lexer("if 1 == 1\nprint(true)\nelse\nprint(false)\nend").tokenize()).parse();
+    const ast = new Parser(new Lexer("print(sensor(0))").tokenize()).parse();
+    const result = await vm.execute(ast);
+    assert(result.success, "numeric sensor read success");
+    assert(result.output.includes("1"), "sensor(0) returns 1.0");
+  }
+
+  // Test 5: If true branch
+  {
+    const robot = createMockRobot();
+    const vm = new VM(robot);
+    const ast = new Parser(new Lexer("if 1 == 1 {\nprint(true)\n} else {\nprint(false)\n}").tokenize()).parse();
     const result = await vm.execute(ast);
     assert(result.success, "if true branch success");
     assert(result.output.includes("true"), "if true output");
     assert(!result.output.includes("false"), "if true no false");
   }
 
-  // Test 5: If false branch
+  // Test 6: If false branch
   {
     const robot = createMockRobot();
     const vm = new VM(robot);
-    const ast = new Parser(new Lexer("if 1 == 2\nprint(true)\nelse\nprint(false)\nend").tokenize()).parse();
+    const ast = new Parser(new Lexer("if 1 == 2 {\nprint(true)\n} else {\nprint(false)\n}").tokenize()).parse();
     const result = await vm.execute(ast);
     assert(result.success, "if false branch success");
     assert(result.output.includes("false"), "if false output");
   }
 
-  // Test 6: Repeat loop
+  // Test 7: Repeat loop
   {
     const robot = createMockRobot();
     const vm = new VM(robot);
-    const ast = new Parser(new Lexer("repeat 3\nprint(42)\nend").tokenize()).parse();
+    const ast = new Parser(new Lexer("repeat 3 {\nprint(42)\n}").tokenize()).parse();
     const result = await vm.execute(ast);
     assert(result.success, "repeat loop success");
     assertEqual(result.output.filter((l) => l === "42").length, 3, "repeat 3 times");
   }
 
-  // Test 7: Variables and arithmetic
+  // Test 8: For loop
+  {
+    const robot = createMockRobot();
+    const vm = new VM(robot);
+    const ast = new Parser(new Lexer("for (i = 0; i < 5; i = i + 1) {\nprint(i)\n}").tokenize()).parse();
+    const result = await vm.execute(ast);
+    assert(result.success, "for loop success");
+    assertEqual(result.output, ["0", "1", "2", "3", "4"], "for loop output");
+  }
+
+  // Test 9: Variables and arithmetic
   {
     const robot = createMockRobot();
     const vm = new VM(robot);
@@ -307,27 +379,37 @@ async function runVMTests() {
     assert(result.output.includes("8"), "arithmetic result");
   }
 
-  // Test 8: Function definition and call
+  // Test 10: Function definition and call
   {
     const robot = createMockRobot();
     const vm = new VM(robot);
-    const ast = new Parser(new Lexer("function add(a, b)\nreturn a + b\nend\nprint(add(3, 4))").tokenize()).parse();
+    const ast = new Parser(new Lexer("function add(a, b) {\nreturn a + b\n}\nprint(add(3, 4))").tokenize()).parse();
     const result = await vm.execute(ast);
     assert(result.success, "function call success");
     assert(result.output.includes("7"), "function result");
   }
 
-  // Test 9: Infinite loop protection
+  // Test 11: Infinite loop protection
   {
     const robot = createMockRobot();
     const vm = new VM(robot);
-    const ast = new Parser(new Lexer("while true\nprint(1)\nend").tokenize()).parse();
+    const ast = new Parser(new Lexer("while true {\nprint(1)\n}").tokenize()).parse();
     const result = await vm.execute(ast);
     assert(!result.success, "infinite loop detected");
     assert(result.error?.includes("Infinite loop protection") ?? false, "error message");
   }
 
-  // Test 10: Division by zero
+  // Test 12: Infinite for loop protection
+  {
+    const robot = createMockRobot();
+    const vm = new VM(robot);
+    const ast = new Parser(new Lexer("for (i = 0; i < 1; i = i - 1) {\nprint(i)\n}").tokenize()).parse();
+    const result = await vm.execute(ast);
+    assert(!result.success, "infinite for loop detected");
+    assert((result.error?.includes("For loop exceeded") || result.error?.includes("Infinite loop protection")) ?? false, "error message");
+  }
+
+  // Test 13: Division by zero
   {
     const robot = createMockRobot();
     const vm = new VM(robot);
@@ -337,7 +419,7 @@ async function runVMTests() {
     assert(result.error?.includes("Division by zero") ?? false, "error message");
   }
 
-  // Test 11: Undefined variables
+  // Test 14: Undefined variables
   {
     const robot = createMockRobot();
     const vm = new VM(robot);
@@ -347,7 +429,7 @@ async function runVMTests() {
     assert(result.output.includes("0"), "default to 0");
   }
 
-  // Test 12: Motor with wait duration
+  // Test 15: Motor with wait duration
   {
     const robot = createMockRobot();
     const vm = new VM(robot);
@@ -356,6 +438,16 @@ async function runVMTests() {
     assert(result.success, "motor with duration success");
     assertEqual(robot.waitCalls, 1, "wait called");
     assertEqual(robot.motorCalls[robot.motorCalls.length - 1].speed, 0, "motor stopped after wait");
+  }
+
+  // Test 16: Sensor-based if condition
+  {
+    const robot = createMockRobot();
+    const vm = new VM(robot);
+    const ast = new Parser(new Lexer('if sensor(0) < sensor(1) {\nprint("near")\n} else {\nprint("far")\n}').tokenize()).parse();
+    const result = await vm.execute(ast);
+    assert(result.success, "sensor if success");
+    assert(result.output.includes("near"), "sensor(0) < sensor(1) is true");
   }
 }
 
@@ -392,7 +484,7 @@ async function runInterpreterTests() {
     const robot = createMockRobot();
     const interpreter = new Interpreter(robot);
     setTimeout(() => interpreter.stop(), 5);
-    const result = await interpreter.run("while true\nmotor(both, 1)\nend");
+    const result = await interpreter.run("while true {\nmotor(both, 1)\n}");
     assert(!result.success, "stopped execution fails");
   }
 
@@ -401,18 +493,18 @@ async function runInterpreterTests() {
     const robot = createMockRobot();
     const interpreter = new Interpreter(robot);
     const script = `
-      function drive_forward(seconds)
+      function drive_forward(seconds) {
         motor(both, 0.5)
         wait(seconds)
         motor(both, 0)
-      end
+      }
 
-      function turn(degrees)
+      function turn(degrees) {
         motor(left, 0.3)
         motor(right, -0.3)
         wait(degrees / 90)
         motor(both, 0)
-      end
+      }
 
       drive_forward(1)
       turn(90)
@@ -422,6 +514,25 @@ async function runInterpreterTests() {
     const result = await interpreter.run(script);
     assert(result.success, "multi-function script success");
     assert(result.output.includes("Mission complete"), "mission complete output");
+  }
+
+  // Test 5: Sensor-driven navigation
+  {
+    const robot = createMockRobot();
+    const interpreter = new Interpreter(robot);
+    const script = `
+      for (i = 0; i < 3; i = i + 1) {
+        if sensor(0) > 0.5 {
+          motor(both, 0.5)
+        } else {
+          motor(both, 0)
+        }
+      }
+      print("done")
+    `;
+    const result = await interpreter.run(script);
+    assert(result.success, "sensor navigation success");
+    assert(result.output.includes("done"), "done output");
   }
 }
 

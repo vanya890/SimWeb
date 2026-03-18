@@ -104,7 +104,7 @@ export enum TokenType {
   If = "IF",
   Else = "ELSE",
   While = "WHILE",
-  End = "END",
+  For = "FOR",
   Repeat = "REPEAT",
   Function = "FUNCTION",
   Return = "RETURN",
@@ -131,7 +131,10 @@ export enum TokenType {
   // Delimiters
   LParen = "LPAREN",
   RParen = "RPAREN",
+  LBrace = "LBRACE",
+  RBrace = "RBRACE",
   Comma = "COMMA",
+  Semicolon = "SEMICOLON",
   Newline = "NEWLINE",
   EOF = "EOF",
 }
@@ -154,6 +157,7 @@ export enum NodeType {
   PrintCall = "PrintCall",
   IfStatement = "IfStatement",
   WhileLoop = "WhileLoop",
+  ForLoop = "ForLoop",
   RepeatLoop = "RepeatLoop",
   FunctionDef = "FunctionDef",
   FunctionCall = "FunctionCall",
@@ -216,6 +220,14 @@ export interface WhileLoopNode extends ASTNode {
 export interface RepeatLoopNode extends ASTNode {
   type: NodeType.RepeatLoop;
   count: ASTNode;
+  body: ASTNode[];
+}
+
+export interface ForLoopNode extends ASTNode {
+  type: NodeType.ForLoop;
+  init: ASTNode;
+  condition: ASTNode;
+  increment: ASTNode;
   body: ASTNode[];
 }
 

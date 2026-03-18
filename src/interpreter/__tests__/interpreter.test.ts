@@ -26,6 +26,11 @@ function createMockRobot(): RobotAPI & {
       this.motorCalls.push({ motor, speed });
     },
     getSensor(sensor: string): number {
+      const numericId = Number(sensor);
+      if (!isNaN(numericId) && Number.isInteger(numericId) && numericId >= 0 && numericId <= 7) {
+        const distArr = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0];
+        return distArr[numericId] ?? 0;
+      }
       return this.sensorValues[sensor] ?? 0;
     },
     async wait(_ms: number): Promise<void> {
@@ -63,7 +68,6 @@ describe("Lexer", () => {
     const lexer = new Lexer("# This is a comment\nmotor(both, 1)");
     const tokens = lexer.tokenize();
 
-    // Comments are skipped, first token should be Newline then Motor
     expect(tokens.some((t) => t.type === TokenType.Motor)).toBe(true);
     expect(tokens.every((t) => t.value !== "# This is a comment")).toBe(true);
   });
@@ -77,18 +81,27 @@ describe("Lexer", () => {
   });
 
   it("should tokenize keywords", () => {
-    const lexer = new Lexer("if while end function return print true false");
+    const lexer = new Lexer("if while for function return print true false");
     const tokens = lexer.tokenize();
 
     const types = tokens.map((t) => t.type);
     expect(types).toContain(TokenType.If);
     expect(types).toContain(TokenType.While);
-    expect(types).toContain(TokenType.End);
+    expect(types).toContain(TokenType.For);
     expect(types).toContain(TokenType.Function);
     expect(types).toContain(TokenType.Return);
     expect(types).toContain(TokenType.Print);
     expect(types).toContain(TokenType.True);
     expect(types).toContain(TokenType.False);
+  });
+
+  it("should tokenize braces and semicolons", () => {
+    const lexer = new Lexer("{ } ;");
+    const tokens = lexer.tokenize();
+
+    expect(tokens[0].type).toBe(TokenType.LBrace);
+    expect(tokens[1].type).toBe(TokenType.RBrace);
+    expect(tokens[2].type).toBe(TokenType.Semicolon);
   });
 
   it("should tokenize operators", () => {
@@ -139,8 +152,8 @@ describe("Parser", () => {
     expect(ast.body[0].type).toBe(NodeType.MotorCall);
   });
 
-  it("should parse if statement", () => {
-    const lexer = new Lexer("if 1 == 1\nmotor(both, 1)\nend");
+  it("should parse if statement with braces", () => {
+    const lexer = new Lexer("if 1 == 1 {\nmotor(both, 1)\n}");
     const tokens = lexer.tokenize();
     const parser = new Parser(tokens);
     const ast = parser.parse();
@@ -152,7 +165,7 @@ describe("Parser", () => {
   });
 
   it("should parse if-else statement", () => {
-    const lexer = new Lexer("if true\nprint(1)\nelse\nprint(2)\nend");
+    const lexer = new Lexer("if true {\nprint(1)\n} else {\nprint(2)\n}");
     const tokens = lexer.tokenize();
     const parser = new Parser(tokens);
     const ast = parser.parse();
@@ -162,8 +175,24 @@ describe("Parser", () => {
     expect(ifNode.alternate.length).toBe(1);
   });
 
+  it("should parse else-if chaining", () => {
+    const lexer = new Lexer("if x == 1 {\nprint(1)\n} else if x == 2 {\nprint(2)\n} else {\nprint(3)\n}");
+    const tokens = lexer.tokenize();
+    const parser = new Parser(tokens);
+    const ast = parser.parse();
+
+    const ifNode = ast.body[0] as any;
+    expect(ifNode.type).toBe(NodeType.IfStatement);
+    expect(ifNode.alternate).toBeDefined();
+    expect(ifNode.alternate.length).toBe(1);
+    expect(ifNode.alternate[0].type).toBe(NodeType.IfStatement);
+    const innerIf = ifNode.alternate[0] as any;
+    expect(innerIf.alternate).toBeDefined();
+    expect(innerIf.alternate.length).toBe(1);
+  });
+
   it("should parse while loop", () => {
-    const lexer = new Lexer("while true\nmotor(both, 1)\nend");
+    const lexer = new Lexer("while true {\nmotor(both, 1)\n}");
     const tokens = lexer.tokenize();
     const parser = new Parser(tokens);
     const ast = parser.parse();
@@ -172,7 +201,7 @@ describe("Parser", () => {
   });
 
   it("should parse repeat loop", () => {
-    const lexer = new Lexer("repeat 5\nmotor(both, 1)\nend");
+    const lexer = new Lexer("repeat 5 {\nmotor(both, 1)\n}");
     const tokens = lexer.tokenize();
     const parser = new Parser(tokens);
     const ast = parser.parse();
@@ -180,8 +209,22 @@ describe("Parser", () => {
     expect(ast.body[0].type).toBe(NodeType.RepeatLoop);
   });
 
+  it("should parse for loop", () => {
+    const lexer = new Lexer("for (i = 0; i < 10; i = i + 1) {\nprint(i)\n}");
+    const tokens = lexer.tokenize();
+    const parser = new Parser(tokens);
+    const ast = parser.parse();
+
+    expect(ast.body[0].type).toBe(NodeType.ForLoop);
+    const forNode = ast.body[0] as any;
+    expect(forNode.init.type).toBe(NodeType.Assignment);
+    expect(forNode.condition.type).toBe(NodeType.BinaryExpression);
+    expect(forNode.increment.type).toBe(NodeType.Assignment);
+    expect(forNode.body.length).toBe(1);
+  });
+
   it("should parse function definition", () => {
-    const lexer = new Lexer("function test(a, b)\nreturn a + b\nend");
+    const lexer = new Lexer("function test(a, b) {\nreturn a + b\n}");
     const tokens = lexer.tokenize();
     const parser = new Parser(tokens);
     const ast = parser.parse();
@@ -201,13 +244,24 @@ describe("Parser", () => {
     expect(ast.body[0].type).toBe(NodeType.Assignment);
   });
 
-  it("should parse sensor read", () => {
+  it("should parse sensor read with string", () => {
     const lexer = new Lexer('sensor("distance")');
     const tokens = lexer.tokenize();
     const parser = new Parser(tokens);
     const ast = parser.parse();
 
     expect(ast.body[0].type).toBe(NodeType.SensorRead);
+  });
+
+  it("should parse sensor read with numeric ID", () => {
+    const lexer = new Lexer("sensor(0)");
+    const tokens = lexer.tokenize();
+    const parser = new Parser(tokens);
+    const ast = parser.parse();
+
+    expect(ast.body[0].type).toBe(NodeType.SensorRead);
+    const sensorNode = ast.body[0] as any;
+    expect(sensorNode.sensor).toBe("0");
   });
 
   it("should parse complex expression", () => {
@@ -227,6 +281,16 @@ describe("Parser", () => {
 
     const motorNode = ast.body[0] as any;
     expect(motorNode.duration).toBeDefined();
+  });
+
+  it("should parse multi-line brace block", () => {
+    const lexer = new Lexer("if true {\nmotor(both, 0.5)\nwait(1)\nmotor(both, 0)\n}");
+    const tokens = lexer.tokenize();
+    const parser = new Parser(tokens);
+    const ast = parser.parse();
+
+    const ifNode = ast.body[0] as any;
+    expect(ifNode.consequent.length).toBe(3);
   });
 });
 
@@ -282,9 +346,22 @@ describe("VM", () => {
     expect(result.output).toContain("3.14");
   });
 
+  it("should execute sensor read by numeric ID", async () => {
+    const vm = new VM(robot);
+    const lexer = new Lexer("print(sensor(0))");
+    const tokens = lexer.tokenize();
+    const parser = new Parser(tokens);
+    const ast = parser.parse();
+
+    const result = await vm.execute(ast);
+
+    expect(result.success).toBe(true);
+    expect(result.output).toContain("1");
+  });
+
   it("should execute if statement (true branch)", async () => {
     const vm = new VM(robot);
-    const lexer = new Lexer("if 1 == 1\nprint(true)\nelse\nprint(false)\nend");
+    const lexer = new Lexer("if 1 == 1 {\nprint(true)\n} else {\nprint(false)\n}");
     const tokens = lexer.tokenize();
     const parser = new Parser(tokens);
     const ast = parser.parse();
@@ -298,7 +375,7 @@ describe("VM", () => {
 
   it("should execute if statement (false branch)", async () => {
     const vm = new VM(robot);
-    const lexer = new Lexer("if 1 == 2\nprint(true)\nelse\nprint(false)\nend");
+    const lexer = new Lexer("if 1 == 2 {\nprint(true)\n} else {\nprint(false)\n}");
     const tokens = lexer.tokenize();
     const parser = new Parser(tokens);
     const ast = parser.parse();
@@ -311,7 +388,7 @@ describe("VM", () => {
 
   it("should execute repeat loop", async () => {
     const vm = new VM(robot);
-    const lexer = new Lexer("repeat 3\nprint(42)\nend");
+    const lexer = new Lexer("repeat 3 {\nprint(42)\n}");
     const tokens = lexer.tokenize();
     const parser = new Parser(tokens);
     const ast = parser.parse();
@@ -320,6 +397,33 @@ describe("VM", () => {
 
     expect(result.success).toBe(true);
     expect(result.output.filter((l) => l === "42").length).toBe(3);
+  });
+
+  it("should execute for loop", async () => {
+    const vm = new VM(robot);
+    const lexer = new Lexer("for (i = 0; i < 5; i = i + 1) {\nprint(i)\n}");
+    const tokens = lexer.tokenize();
+    const parser = new Parser(tokens);
+    const ast = parser.parse();
+
+    const result = await vm.execute(ast);
+
+    expect(result.success).toBe(true);
+    expect(result.output).toEqual(["0", "1", "2", "3", "4"]);
+  });
+
+  it("should execute for loop with sensor condition", async () => {
+    const vm = new VM(robot);
+    // sensor(0) returns 1.0, so loop runs while dist < 5
+    const lexer = new Lexer("d = 0\nfor (i = 0; i < 3; i = i + 1) {\nd = d + sensor(0)\n}\nprint(d)");
+    const tokens = lexer.tokenize();
+    const parser = new Parser(tokens);
+    const ast = parser.parse();
+
+    const result = await vm.execute(ast);
+
+    expect(result.success).toBe(true);
+    expect(result.output).toContain("3");
   });
 
   it("should execute variable assignment and arithmetic", async () => {
@@ -337,7 +441,7 @@ describe("VM", () => {
 
   it("should execute function definition and call", async () => {
     const vm = new VM(robot);
-    const lexer = new Lexer("function add(a, b)\nreturn a + b\nend\nprint(add(3, 4))");
+    const lexer = new Lexer("function add(a, b) {\nreturn a + b\n}\nprint(add(3, 4))");
     const tokens = lexer.tokenize();
     const parser = new Parser(tokens);
     const ast = parser.parse();
@@ -350,7 +454,7 @@ describe("VM", () => {
 
   it("should protect against infinite loops", async () => {
     const vm = new VM(robot);
-    const lexer = new Lexer("while true\nprint(1)\nend");
+    const lexer = new Lexer("while true {\nprint(1)\n}");
     const tokens = lexer.tokenize();
     const parser = new Parser(tokens);
     const ast = parser.parse();
@@ -359,6 +463,21 @@ describe("VM", () => {
 
     expect(result.success).toBe(false);
     expect(result.error).toContain("Infinite loop protection");
+  });
+
+  it("should protect against infinite for loops", async () => {
+    const vm = new VM(robot);
+    const lexer = new Lexer("for (i = 0; i < 1; i = i - 1) {\nprint(i)\n}");
+    const tokens = lexer.tokenize();
+    const parser = new Parser(tokens);
+    const ast = parser.parse();
+
+    const result = await vm.execute(ast);
+
+    expect(result.success).toBe(false);
+    expect(result.error).toBeDefined();
+    // Either "For loop exceeded" or "Infinite loop protection" — both are valid guards
+    expect(result.error!.includes("For loop exceeded") || result.error!.includes("Infinite loop protection")).toBe(true);
   });
 
   it("should handle division by zero", async () => {
@@ -398,8 +517,21 @@ describe("VM", () => {
 
     expect(result.success).toBe(true);
     expect(robot.waitCalls).toBe(1);
-    // Motor should be set to 0 after wait
     expect(robot.motorCalls[robot.motorCalls.length - 1].speed).toBe(0);
+  });
+
+  it("should execute sensor-based if condition", async () => {
+    const vm = new VM(robot);
+    // sensor(0) = 1.0, sensor(1) = 2.0
+    const lexer = new Lexer('if sensor(0) < sensor(1) {\nprint("near")\n} else {\nprint("far")\n}');
+    const tokens = lexer.tokenize();
+    const parser = new Parser(tokens);
+    const ast = parser.parse();
+
+    const result = await vm.execute(ast);
+
+    expect(result.success).toBe(true);
+    expect(result.output).toContain("near");
   });
 });
 
@@ -433,41 +565,37 @@ describe("Interpreter", () => {
 
   it("should report parse errors", async () => {
     const interpreter = new Interpreter(robot);
-    // Motor without closing paren — lexer/parser should handle gracefully
     const result = await interpreter.parse("motor(both");
 
-    // Parser should either produce an error or handle gracefully
     expect(result).toBeDefined();
   });
 
   it("should allow stopping execution", async () => {
     const interpreter = new Interpreter(robot);
-    const script = "while true\nmotor(both, 1)\nend";
+    const script = "while true {\nmotor(both, 1)\n}";
 
-    // Stop after a tiny delay
     setTimeout(() => interpreter.stop(), 10);
 
     const result = await interpreter.run(script);
 
-    // Should either fail with infinite loop or be stopped
     expect(result.success).toBe(false);
   });
 
   it("should handle complex multi-function script", async () => {
     const interpreter = new Interpreter(robot);
     const script = `
-      function drive_forward(seconds)
+      function drive_forward(seconds) {
         motor(both, 0.5)
         wait(seconds)
         motor(both, 0)
-      end
+      }
 
-      function turn(degrees)
+      function turn(degrees) {
         motor(left, 0.3)
         motor(right, -0.3)
         wait(degrees / 90)
         motor(both, 0)
-      end
+      }
 
       drive_forward(1)
       turn(90)
@@ -479,5 +607,24 @@ describe("Interpreter", () => {
 
     expect(result.success).toBe(true);
     expect(result.output).toContain("Mission complete");
+  });
+
+  it("should execute sensor-driven navigation", async () => {
+    const interpreter = new Interpreter(robot);
+    const script = `
+      for (i = 0; i < 3; i = i + 1) {
+        if sensor(0) > 0.5 {
+          motor(both, 0.5)
+        } else {
+          motor(both, 0)
+        }
+      }
+      print("done")
+    `;
+
+    const result = await interpreter.run(script);
+
+    expect(result.success).toBe(true);
+    expect(result.output).toContain("done");
   });
 });

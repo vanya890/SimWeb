@@ -15,6 +15,7 @@ import {
   type IfStatementNode,
   type WhileLoopNode,
   type RepeatLoopNode,
+  type ForLoopNode,
   type FunctionDefNode,
   type FunctionCallNode,
   type ReturnStatementNode,
@@ -62,6 +63,21 @@ export class Parser {
     return program;
   }
 
+  /** Parse a brace-delimited block: { statements } */
+  private parseBlock(): ASTNode[] {
+    this.expect(TokenType.LBrace);
+    this.skipNewlines();
+    const body: ASTNode[] = [];
+    while (!this.check(TokenType.RBrace) && !this.check(TokenType.EOF)) {
+      this.skipNewlines();
+      if (this.check(TokenType.RBrace) || this.check(TokenType.EOF)) break;
+      const stmt = this.parseStatement();
+      if (stmt) body.push(stmt);
+    }
+    this.expect(TokenType.RBrace);
+    return body;
+  }
+
   private parseStatement(): ASTNode | null {
     const token = this.current();
 
@@ -80,6 +96,8 @@ export class Parser {
         return this.parseWhileLoop();
       case TokenType.Repeat:
         return this.parseRepeatLoop();
+      case TokenType.For:
+        return this.parseForLoop();
       case TokenType.Function:
         return this.parseFunctionDef();
       case TokenType.Return:
@@ -126,16 +144,38 @@ export class Parser {
   private parseSensorRead(): ASTNode {
     const token = this.expect(TokenType.Sensor);
 
-    // Check if it's a function call style: sensor("distance")
+    // Function call style: sensor("distance") or sensor(0)
     if (this.check(TokenType.LParen)) {
       this.advance();
-      const sensorToken = this.expect(TokenType.String);
+
+      if (this.check(TokenType.String)) {
+        const sensorToken = this.advance();
+        this.expect(TokenType.RParen);
+        return {
+          type: NodeType.SensorRead,
+          sensor: sensorToken.value,
+          line: token.line,
+        } as SensorReadNode;
+      }
+
+      if (this.check(TokenType.Number)) {
+        const numToken = this.advance();
+        this.expect(TokenType.RParen);
+        return {
+          type: NodeType.SensorRead,
+          sensor: numToken.value,
+          line: token.line,
+        } as SensorReadNode;
+      }
+
+      // Fallback: parse as expression (handles sensor(i) where i is a variable)
+      const expr = this.parseExpression();
       this.expect(TokenType.RParen);
       return {
         type: NodeType.SensorRead,
-        sensor: sensorToken.value,
+        sensor: expr,
         line: token.line,
-      } as SensorReadNode;
+      } as unknown as SensorReadNode;
     }
 
     // Property access style: sensor.distance
@@ -174,28 +214,19 @@ export class Parser {
   private parseIfStatement(): IfStatementNode {
     const token = this.expect(TokenType.If);
     const condition = this.parseExpression();
-
-    const consequent: ASTNode[] = [];
-    while (!this.check(TokenType.End) && !this.check(TokenType.Else) && !this.check(TokenType.EOF)) {
-      this.skipNewlines();
-      if (this.check(TokenType.End) || this.check(TokenType.Else) || this.check(TokenType.EOF)) break;
-      const stmt = this.parseStatement();
-      if (stmt) consequent.push(stmt);
-    }
+    const consequent = this.parseBlock();
 
     let alternate: ASTNode[] | undefined;
     if (this.check(TokenType.Else)) {
       this.advance();
-      alternate = [];
-      while (!this.check(TokenType.End) && !this.check(TokenType.EOF)) {
-        this.skipNewlines();
-        if (this.check(TokenType.End) || this.check(TokenType.EOF)) break;
-        const stmt = this.parseStatement();
-        if (stmt) alternate.push(stmt);
+      if (this.check(TokenType.If)) {
+        // else if: parse nested if as single-element alternate
+        alternate = [this.parseIfStatement()];
+      } else {
+        alternate = this.parseBlock();
       }
     }
 
-    this.expect(TokenType.End);
     return {
       type: NodeType.IfStatement,
       condition,
@@ -208,16 +239,7 @@ export class Parser {
   private parseWhileLoop(): WhileLoopNode {
     const token = this.expect(TokenType.While);
     const condition = this.parseExpression();
-
-    const body: ASTNode[] = [];
-    while (!this.check(TokenType.End) && !this.check(TokenType.EOF)) {
-      this.skipNewlines();
-      if (this.check(TokenType.End) || this.check(TokenType.EOF)) break;
-      const stmt = this.parseStatement();
-      if (stmt) body.push(stmt);
-    }
-
-    this.expect(TokenType.End);
+    const body = this.parseBlock();
     return {
       type: NodeType.WhileLoop,
       condition,
@@ -229,19 +251,54 @@ export class Parser {
   private parseRepeatLoop(): RepeatLoopNode {
     const token = this.expect(TokenType.Repeat);
     const count = this.parseExpression();
-
-    const body: ASTNode[] = [];
-    while (!this.check(TokenType.End) && !this.check(TokenType.EOF)) {
-      this.skipNewlines();
-      if (this.check(TokenType.End) || this.check(TokenType.EOF)) break;
-      const stmt = this.parseStatement();
-      if (stmt) body.push(stmt);
-    }
-
-    this.expect(TokenType.End);
+    const body = this.parseBlock();
     return {
       type: NodeType.RepeatLoop,
       count,
+      body,
+      line: token.line,
+    };
+  }
+
+  private parseForLoop(): ForLoopNode {
+    const token = this.expect(TokenType.For);
+    this.expect(TokenType.LParen);
+
+    // Init: identifier = expression
+    const initName = this.expect(TokenType.Identifier);
+    this.expect(TokenType.Assign);
+    const initValue = this.parseExpression();
+    const init: AssignmentNode = {
+      type: NodeType.Assignment,
+      name: initName.value,
+      value: initValue,
+      line: initName.line,
+    };
+    this.expect(TokenType.Semicolon);
+
+    // Condition: expression
+    const condition = this.parseExpression();
+    this.expect(TokenType.Semicolon);
+
+    // Increment: identifier = expression
+    const incrName = this.expect(TokenType.Identifier);
+    this.expect(TokenType.Assign);
+    const incrValue = this.parseExpression();
+    const increment: AssignmentNode = {
+      type: NodeType.Assignment,
+      name: incrName.value,
+      value: incrValue,
+      line: incrName.line,
+    };
+
+    this.expect(TokenType.RParen);
+    const body = this.parseBlock();
+
+    return {
+      type: NodeType.ForLoop,
+      init,
+      condition,
+      increment,
       body,
       line: token.line,
     };
@@ -260,15 +317,7 @@ export class Parser {
     }
     this.expect(TokenType.RParen);
 
-    const body: ASTNode[] = [];
-    while (!this.check(TokenType.End) && !this.check(TokenType.EOF)) {
-      this.skipNewlines();
-      if (this.check(TokenType.End) || this.check(TokenType.EOF)) break;
-      const stmt = this.parseStatement();
-      if (stmt) body.push(stmt);
-    }
-
-    this.expect(TokenType.End);
+    const body = this.parseBlock();
     return {
       type: NodeType.FunctionDef,
       name: nameToken.value,
@@ -282,7 +331,11 @@ export class Parser {
     const token = this.expect(TokenType.Return);
     let value: ASTNode | undefined;
 
-    if (!this.check(TokenType.Newline) && !this.check(TokenType.EOF) && !this.check(TokenType.End)) {
+    if (
+      !this.check(TokenType.Newline) &&
+      !this.check(TokenType.EOF) &&
+      !this.check(TokenType.RBrace)
+    ) {
       value = this.parseExpression();
     }
 

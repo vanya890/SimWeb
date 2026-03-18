@@ -34,7 +34,7 @@ function registerEduScriptLanguage(monaco: typeof import("monaco-editor")) {
     tokenizer: {
       root: [
         // Keywords
-        [/\b(motor|sensor|wait|if|else|while|end|repeat|function|return|print|and|or|not|true|false)\b/, "keyword"],
+        [/\b(motor|sensor|wait|if|else|while|for|repeat|function|return|print|and|or|not|true|false)\b/, "keyword"],
 
         // Numbers
         [/\b\d+(\.\d+)?\b/, "number"],
@@ -56,17 +56,18 @@ function registerEduScriptLanguage(monaco: typeof import("monaco-editor")) {
         [/=/, "operator"],
 
         // Delimiters
-        [/[()]/, "delimiter"],
-        [/,/, "delimiter"],
+        [/[(){}]/, "delimiter"],
+        [/[,;]/, "delimiter"],
       ],
     },
   });
 
   monaco.languages.setLanguageConfiguration(EDUSCRIPT_LANGUAGE_ID, {
     comments: { lineComment: "#" },
-    brackets: [["(", ")"]],
+    brackets: [["(", ")"], ["{", "}"]],
     autoClosingPairs: [
       { open: "(", close: ")" },
+      { open: "{", close: "}" },
       { open: '"', close: '"' },
       { open: "'", close: "'" },
     ],
@@ -103,9 +104,9 @@ function registerEduScriptLanguage(monaco: typeof import("monaco-editor")) {
         {
           label: "sensor",
           kind: monaco.languages.CompletionItemKind.Function,
-          insertText: 'sensor("${1|distance,encoder,gyro|}")',
+          insertText: 'sensor("${1|distance,encoder,gyro,front,front_right,right,back_right,back,back_left,left,front_left|}")',
           insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-          documentation: "Чтение сенсора: sensor(sensor_name)",
+          documentation: "Чтение сенсора: sensor(name) или sensor(0-7). 0=front CW",
           range,
         },
         {
@@ -119,33 +120,49 @@ function registerEduScriptLanguage(monaco: typeof import("monaco-editor")) {
         {
           label: "if",
           kind: monaco.languages.CompletionItemKind.Keyword,
-          insertText: "if ${1:condition}\n\t${2}\nend",
+          insertText: "if (${1:condition}) {\n\t${2}\n}",
           insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-          documentation: "Условный оператор",
+          documentation: "Условный оператор: if (condition) { ... }",
+          range,
+        },
+        {
+          label: "else",
+          kind: monaco.languages.CompletionItemKind.Keyword,
+          insertText: "} else {\n\t${1}\n}",
+          insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: "Блок else",
           range,
         },
         {
           label: "while",
           kind: monaco.languages.CompletionItemKind.Keyword,
-          insertText: "while ${1:condition}\n\t${2}\nend",
+          insertText: "while (${1:condition}) {\n\t${2}\n}",
           insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-          documentation: "Цикл while",
+          documentation: "Цикл while: while (condition) { ... }",
+          range,
+        },
+        {
+          label: "for",
+          kind: monaco.languages.CompletionItemKind.Keyword,
+          insertText: "for (${1:i} = ${2:0}; ${1:i} < ${3:10}; ${1:i} = ${1:i} + 1) {\n\t${4}\n}",
+          insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: "Цикл for: for (init; condition; increment) { ... }",
           range,
         },
         {
           label: "repeat",
           kind: monaco.languages.CompletionItemKind.Keyword,
-          insertText: "repeat ${1:5}\n\t${2}\nend",
+          insertText: "repeat ${1:5} {\n\t${2}\n}",
           insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-          documentation: "Цикл repeat N раз",
+          documentation: "Цикл repeat N раз: repeat n { ... }",
           range,
         },
         {
           label: "function",
           kind: monaco.languages.CompletionItemKind.Keyword,
-          insertText: "function ${1:name}(${2:params})\n\t${3}\nend",
+          insertText: "function ${1:name}(${2:params}) {\n\t${3}\n}",
           insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-          documentation: "Определение функции",
+          documentation: "Определение функции: function name(params) { ... }",
           range,
         },
       ];

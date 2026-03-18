@@ -44,6 +44,12 @@ export class RobotController implements RobotAPI {
   }
 
   getSensor(sensor: string): number {
+    // Support numeric sensor IDs (0-7) matching CW order
+    const numericId = Number(sensor);
+    if (!isNaN(numericId) && Number.isInteger(numericId) && numericId >= 0 && numericId <= 7) {
+      return this.sensorData.sensorDistances?.[numericId] ?? 0;
+    }
+
     switch (sensor.toLowerCase()) {
       case "distance":
         return this.sensorData.distance;
