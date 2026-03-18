@@ -305,21 +305,28 @@ function WorldSensorRays({ yOffset }: { yOffset: number }) {
     if (!showSensorRays) return;
 
     const state = useGameStore.getState();
-    const sensorRays = state.sensorData.sensorRays;
     const sensorDistances = state.sensorData.sensorDistances;
+    const pos = state.robotPosition;
+    const rotation = state.robotRotation;
+    const baseHeading = rotation + Math.PI; // same as collision.ts
 
-    if (!sensorRays || sensorRays.length === 0) return;
+    if (!sensorDistances || sensorDistances.length === 0) return;
 
     for (let i = 0; i < lineData.length; i++) {
       const d = lineData[i];
-      const ray = sensorRays[i];
-      if (!ray) continue;
       const dist = sensorDistances[i] ?? 4.0;
 
-      // Use EXACT start/end points computed by collision.ts
+      // Start from sensor position on the ring (not robot center)
+      const angleRad = (SENSOR_ANGLES[i] * Math.PI) / 180;
+      const heading = baseHeading + angleRad;
+      const startX = pos.x + Math.sin(heading) * SENSOR_RING_RADIUS;
+      const startZ = pos.z + Math.cos(heading) * SENSOR_RING_RADIUS;
+      const endX = pos.x + Math.sin(heading) * (SENSOR_RING_RADIUS + dist);
+      const endZ = pos.z + Math.cos(heading) * (SENSOR_RING_RADIUS + dist);
+
       const attr = d.geometry.attributes.position as THREE.BufferAttribute;
-      attr.setXYZ(0, ray.startX, yOffset, ray.startZ);
-      attr.setXYZ(1, ray.endX, yOffset, ray.endZ);
+      attr.setXYZ(0, startX, yOffset, startZ);
+      attr.setXYZ(1, endX, yOffset, endZ);
       attr.needsUpdate = true;
 
       // Color based on distance
