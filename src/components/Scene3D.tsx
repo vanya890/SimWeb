@@ -398,8 +398,8 @@ function SquareRobot() {
         </mesh>
       </group>
       {/* World-space sensors use collision.ts formula directly */}
-      <WorldSensorRing yOffset={BODY_Y + 0.16} />
-      <WorldSensorRays yOffset={BODY_Y + 0.16} />
+      <WorldSensorRing yOffset={BODY_Y + 0.17} />
+      <WorldSensorRays yOffset={BODY_Y + 0.17} />
     </>
   );
 }
@@ -463,8 +463,8 @@ function RoundRobot() {
         </mesh>
       </group>
       {/* World-space sensors use collision.ts formula directly */}
-      <WorldSensorRing yOffset={DISC_Y + 0.11} />
-      <WorldSensorRays yOffset={DISC_Y + 0.11} />
+      <WorldSensorRing yOffset={DISC_Y + 0.12} />
+      <WorldSensorRays yOffset={DISC_Y + 0.12} />
     </>
   );
 }
