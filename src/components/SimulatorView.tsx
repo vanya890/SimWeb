@@ -97,7 +97,7 @@ export function SimulatorView() {
     }
 
     const robot = robotRef.current;
-    robot.reset(currentLevel?.robot.position ?? { x: 0, y: 0.17, z: 0 });
+    robot.reset(currentLevel?.robot.position ?? { x: 0, y: 0.13, z: 0 });
 
     // Connect motor changes to store
     robot.setMotorChangeCallback((left, right) => {

@@ -74,7 +74,9 @@ export interface SensorRayData {
 /** Robot sensor readings */
 export interface SensorData {
   distance: number;        // front sensor distance (backward compat = sensorDistances[0])
-  encoder: number;         // wheel encoder total rotation in radians
+  encoder: number;         // backward compat = (leftEncoder + rightEncoder) / 2
+  leftEncoder: number;     // left wheel total rotations (1 unit = 1 full rotation)
+  rightEncoder: number;    // right wheel total rotations (1 unit = 1 full rotation)
   gyro: number;            // gyroscope angle in degrees
   sensorDistances: number[]; // all 8 sensor distances [front, FR, right, BR, back, BL, left, FL]
   sensorRays: SensorRayData[]; // start/end points for each sensor ray

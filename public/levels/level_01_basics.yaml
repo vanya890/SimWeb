@@ -5,7 +5,7 @@ instructionFile: "level_01_basics.md"
 robot:
   position:
     x: 0
-    y: 0.17
+    y: 0.13
     z: 5
   rotation: 0
 objects:

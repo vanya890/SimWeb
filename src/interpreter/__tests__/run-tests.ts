@@ -49,7 +49,7 @@ interface MockRobot extends RobotAPI {
 function createMockRobot(): MockRobot {
   return {
     motorCalls: [],
-    sensorValues: { distance: 2.5, encoder: 0, gyro: 0 },
+    sensorValues: { distance: 2.5, encoder: 0, left_encoder: 0, right_encoder: 0, gyro: 0 },
     waitCalls: 0,
     setMotorSpeed(motor: string, speed: number) {
       this.motorCalls.push({ motor, speed });

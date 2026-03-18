@@ -29,7 +29,8 @@ export function SensorPanel() {
           Датчики {expanded ? "▲" : "▼"}
         </button>
         <span style={styles.sensorVal}>distance: {sensorData.distance.toFixed(2)} м</span>
-        <span style={styles.sensorVal}>encoder: {sensorData.encoder.toFixed(2)} рад</span>
+        <span style={styles.sensorVal}>left_encoder: {sensorData.leftEncoder.toFixed(2)} об</span>
+        <span style={styles.sensorVal}>right_encoder: {sensorData.rightEncoder.toFixed(2)} об</span>
         <span style={styles.sensorVal}>gyro: {sensorData.gyro.toFixed(1)}°</span>
       </div>
 

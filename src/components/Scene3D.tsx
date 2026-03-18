@@ -123,13 +123,18 @@ function LevelObjectRenderer({ obj }: { obj: LevelObject }) {
 // Robot — shared physics hook
 // ==========================================
 
+const WHEEL_RADIUS = 0.08; // meters — gives circumference ≈ 0.503m, 2 rotations ≈ 1m
+const WHEEL_CIRCUMFERENCE = 2 * Math.PI * WHEEL_RADIUS;
+const VELOCITY_SCALE = 3; // motor speed (0-1) → m/s (0-3)
+
 function useRobotPhysics() {
   const groupRef = useRef<THREE.Group>(null);
   const currentLevel = useGameStore((s) => s.currentLevel);
   const initialState = useGameStore.getState();
   const positionRef = useRef(new THREE.Vector3(initialState.robotPosition.x, initialState.robotPosition.y, initialState.robotPosition.z));
   const rotationRef = useRef(initialState.robotRotation);
-  const encoderRef = useRef(0);
+  const leftEncoderRef = useRef(0);
+  const rightEncoderRef = useRef(0);
   const obstaclesRef = useRef<CollisionObstacle[]>([]);
   const triggersRef = useRef<TriggerZone[]>([]);
 
@@ -160,7 +165,7 @@ function useRobotPhysics() {
 
     // Differential drive kinematics
     // Robot faces -Z (sensor at z=-0.45), so forward motion is -Z when rotation=0
-    const linearVel = (leftSpeed + rightSpeed) / 2 * 3; // m/s
+    const linearVel = (leftSpeed + rightSpeed) / 2 * VELOCITY_SCALE; // m/s
     const angularVel = (rightSpeed - leftSpeed) / 0.5 * 2; // wheel base 0.5m
 
     rotationRef.current += angularVel * delta;
@@ -185,8 +190,9 @@ function useRobotPhysics() {
     groupRef.current.position.copy(positionRef.current);
     groupRef.current.rotation.y = rotationRef.current;
 
-    // Update encoder
-    encoderRef.current += Math.abs(linearVel) * delta;
+    // Update per-motor encoders (1 unit = 1 full wheel rotation)
+    leftEncoderRef.current += Math.abs(leftSpeed * VELOCITY_SCALE) * delta / WHEEL_CIRCUMFERENCE;
+    rightEncoderRef.current += Math.abs(rightSpeed * VELOCITY_SCALE) * delta / WHEEL_CIRCUMFERENCE;
 
     // Compute all 8 sensor rays (single source of truth for physics + visualization)
     const sensorRays = computeSensorRays(
@@ -200,7 +206,9 @@ function useRobotPhysics() {
       distance: sensorRays[0].distance,        // backward compat
       sensorDistances: sensorRays.map((r) => r.distance),
       sensorRays: sensorRays.map((r) => ({ startX: r.startX, startZ: r.startZ, endX: r.endX, endZ: r.endZ })),
-      encoder: encoderRef.current,
+      leftEncoder: leftEncoderRef.current,
+      rightEncoder: rightEncoderRef.current,
+      encoder: (leftEncoderRef.current + rightEncoderRef.current) / 2,
       gyro: (rotationRef.current * 180) / Math.PI,
     });
 
@@ -231,7 +239,8 @@ function useRobotPhysics() {
     if (currentLevel) {
       positionRef.current.set(currentLevel.robot.position.x, currentLevel.robot.position.y, currentLevel.robot.position.z);
       rotationRef.current = currentLevel.robot.rotation;
-      encoderRef.current = 0;
+      leftEncoderRef.current = 0;
+      rightEncoderRef.current = 0;
     }
   }, [currentLevel]);
 
@@ -359,11 +368,11 @@ function SquareRobot() {
   const { groupRef, positionRef } = useRobotPhysics();
   const pos = positionRef.current;
 
-  // Wheel radius = 0.12 → wheel center at floorTop(0.05) + 0.12 = 0.17
-  // Group y = 0.17 → wheel mesh y = 0 (0.17 + 0 = 0.17)
-  // Body overlaps top half of wheels: body bottom at wheel center (0.17)
-  // Body height=0.3 → body center at 0.17 + 0.15 = 0.32
-  // Group y = 0.17 → body mesh y = 0.15
+  // Wheel radius = 0.08 → wheel center at floorTop(0.05) + 0.08 = 0.13
+  // Group y = 0.13 → wheel mesh y = 0 (0.13 + 0 = 0.13)
+  // Body overlaps top half of wheels: body bottom at wheel center (0.13)
+  // Body height=0.3 → body center at 0.13 + 0.15 = 0.28
+  // Group y = 0.13 → body mesh y = 0.15
   const WHEEL_Y = 0.0;
   const BODY_Y = 0.15;
 
@@ -377,20 +386,20 @@ function SquareRobot() {
         </mesh>
         {/* Wheels - Left */}
         <mesh position={[-0.35, WHEEL_Y, 0.25]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
+          <cylinderGeometry args={[0.08, 0.08, 0.08, 16]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         <mesh position={[-0.35, WHEEL_Y, -0.25]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
+          <cylinderGeometry args={[0.08, 0.08, 0.08, 16]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         {/* Wheels - Right */}
         <mesh position={[0.35, WHEEL_Y, 0.25]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
+          <cylinderGeometry args={[0.08, 0.08, 0.08, 16]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         <mesh position={[0.35, WHEEL_Y, -0.25]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
+          <cylinderGeometry args={[0.08, 0.08, 0.08, 16]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         {/* Sensor (ultrasonic) — on top of body front */}
@@ -422,16 +431,16 @@ function RoundRobot() {
   const { groupRef, positionRef } = useRobotPhysics();
   const pos = positionRef.current;
 
-  // Wheel radius = 0.10 → wheel center at floorTop(0.05) + 0.10 = 0.15
-  // Group y = 0.17 → wheel mesh y = -0.02
-  // Castor ball radius = 0.06 → center at 0.05 + 0.06 = 0.11 → mesh y = -0.06
-  // Disc overlaps top half of wheels: disc bottom at wheel center (0.15)
-  // Disc half-height = 0.1 → center at 0.25 → mesh y = 0.25 - 0.17 = 0.08
-  // Dome sits on disc top (0.35) → mesh y = 0.35 - 0.17 = 0.18
-  const WHEEL_Y = -0.02;
-  const CASTOR_Y = -0.06;
-  const DISC_Y = 0.08;
-  const DOME_Y = 0.18;
+  // Wheel radius = 0.08 → wheel center at floorTop(0.05) + 0.08 = 0.13
+  // Group y = 0.13 → wheel mesh y = 0
+  // Castor ball radius = 0.06 → center at 0.05 + 0.06 = 0.11 → mesh y = -0.02
+  // Disc overlaps top half of wheels: disc bottom at wheel center (0.13)
+  // Disc half-height = 0.1 → center at 0.23 → mesh y = 0.23 - 0.13 = 0.10
+  // Dome sits on disc top (0.33) → mesh y = 0.33 - 0.13 = 0.20
+  const WHEEL_Y = 0.0;
+  const CASTOR_Y = -0.02;
+  const DISC_Y = 0.10;
+  const DOME_Y = 0.20;
 
   return (
     <>
@@ -448,12 +457,12 @@ function RoundRobot() {
         </mesh>
         {/* Wheel - Left */}
         <mesh position={[-0.3, WHEEL_Y, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.1, 0.1, 0.06, 16]} />
+          <cylinderGeometry args={[0.08, 0.08, 0.06, 16]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         {/* Wheel - Right */}
         <mesh position={[0.3, WHEEL_Y, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.1, 0.1, 0.06, 16]} />
+          <cylinderGeometry args={[0.08, 0.08, 0.06, 16]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         {/* Castor ball (back support) */}

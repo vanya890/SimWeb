@@ -9,7 +9,7 @@ import { useGameStore } from "../store/gameStore";
 
 export class RobotController implements RobotAPI {
   private motorSpeeds: { left: number; right: number } = { left: 0, right: 0 };
-  private sensorData: SensorData = { distance: 0, encoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] };
+  private sensorData: SensorData = { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] };
   private running: boolean = true;
   private onMotorChange?: (left: number, right: number) => void;
 
@@ -59,6 +59,10 @@ export class RobotController implements RobotAPI {
         return data.distance;
       case "encoder":
         return data.encoder;
+      case "left_encoder":
+        return data.leftEncoder;
+      case "right_encoder":
+        return data.rightEncoder;
       case "gyro":
         return data.gyro;
       // 8 sensor ring directions
@@ -112,7 +116,7 @@ export class RobotController implements RobotAPI {
 
   reset(position: Vec3): void {
     this.motorSpeeds = { left: 0, right: 0 };
-    this.sensorData = { distance: 0, encoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] };
+    this.sensorData = { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] };
     this.running = true;
     logger.info("RobotController", "Robot reset", { position });
   }

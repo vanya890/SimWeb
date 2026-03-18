@@ -5,7 +5,7 @@ instructionFile: "level_03_maze.md"
 robot:
   position:
     x: -7
-    y: 0.17
+    y: 0.13
     z: 7
   rotation: 0
 objects:

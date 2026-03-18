@@ -20,7 +20,7 @@ function createMockRobot(): RobotAPI & {
 } {
   const robot = {
     motorCalls: [] as Array<{ motor: string; speed: number }>,
-    sensorValues: { distance: 2.5, encoder: 0, gyro: 0 } as Record<string, number>,
+    sensorValues: { distance: 2.5, encoder: 0, left_encoder: 0, right_encoder: 0, gyro: 0 } as Record<string, number>,
     waitCalls: 0,
     setMotorSpeed(motor: string, speed: number) {
       this.motorCalls.push({ motor, speed });
