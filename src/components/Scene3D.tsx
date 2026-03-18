@@ -190,9 +190,9 @@ function useRobotPhysics() {
     groupRef.current.position.copy(positionRef.current);
     groupRef.current.rotation.y = rotationRef.current;
 
-    // Update per-motor encoders (1 unit = 1 full wheel rotation)
-    leftEncoderRef.current += Math.abs(leftSpeed * VELOCITY_SCALE) * delta / WHEEL_CIRCUMFERENCE;
-    rightEncoderRef.current += Math.abs(rightSpeed * VELOCITY_SCALE) * delta / WHEEL_CIRCUMFERENCE;
+    // Update per-motor encoders (1 unit = 1 full wheel rotation, signed)
+    leftEncoderRef.current += leftSpeed * VELOCITY_SCALE * delta / WHEEL_CIRCUMFERENCE;
+    rightEncoderRef.current += rightSpeed * VELOCITY_SCALE * delta / WHEEL_CIRCUMFERENCE;
 
     // Compute all 8 sensor rays (single source of truth for physics + visualization)
     const sensorRays = computeSensorRays(
