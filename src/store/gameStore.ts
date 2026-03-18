@@ -31,6 +31,7 @@ interface GameStore {
   activeView: "start" | "menu" | "simulator";
   showInstructions: boolean;
   instructionsContent: string;
+  showSensorRays: boolean;
 
   // Actions
   setLevel: (level: Level) => void;
@@ -55,6 +56,7 @@ interface GameStore {
   setShowInstructions: (show: boolean) => void;
   setInstructionsContent: (content: string) => void;
   setSelectedRobot: (robot: RobotType) => void;
+  setShowSensorRays: (show: boolean) => void;
 }
 
 export const useGameStore = create<GameStore>((set) => ({
@@ -66,7 +68,7 @@ export const useGameStore = create<GameStore>((set) => ({
   isCompleted: false,
   robotPosition: { x: 0, y: 0.17, z: 0 },
   robotRotation: 0,
-  sensorData: { distance: 0, encoder: 0, gyro: 0 },
+  sensorData: { distance: 0, encoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0) },
   motorSpeeds: { left: 0, right: 0 },
   selectedRobot: "square" as RobotType,
   editorCode: `# EduScript — напишите код для робота\n\n# Пример: двигаться вперёд 2 секунды\nmotor(both, 0.5)\nwait(2)\nmotor(both, 0)\nprint("Готово!")\n`,
@@ -74,6 +76,7 @@ export const useGameStore = create<GameStore>((set) => ({
   activeView: "start",
   showInstructions: false,
   instructionsContent: "",
+  showSensorRays: false,
 
   // Actions
   setLevel: (level) => {
@@ -124,7 +127,7 @@ export const useGameStore = create<GameStore>((set) => ({
       isCompleted: false,
       robotPosition: level?.robot.position ?? { x: 0, y: 0.17, z: 0 },
       robotRotation: level?.robot.rotation ?? 0,
-      sensorData: { distance: 0, encoder: 0, gyro: 0 },
+      sensorData: { distance: 0, encoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0) },
       motorSpeeds: { left: 0, right: 0 },
       consoleOutput: [],
     });
@@ -151,4 +154,5 @@ export const useGameStore = create<GameStore>((set) => ({
     logger.info("Store", `Robot selected: ${robot}`);
     set({ selectedRobot: robot });
   },
+  setShowSensorRays: (show) => set({ showSensorRays: show }),
 }));

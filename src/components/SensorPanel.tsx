@@ -2,21 +2,49 @@
 // EduRoboSim — Sensor Panel Component
 // ==========================================
 
-import React from "react";
+import React, { useState } from "react";
 import { useGameStore } from "../store/gameStore";
+import { SENSOR_LABELS } from "../types";
+
+function getSensorColor(dist: number): string {
+  if (dist < 1.0) return "#ff4444";
+  if (dist < 2.0) return "#ffcc00";
+  return "#4fc3f7";
+}
 
 export function SensorPanel() {
   const { sensorData, motorSpeeds, isRunning } = useGameStore();
+  const [expanded, setExpanded] = useState(false);
+
+  const distances = sensorData.sensorDistances ?? Array(8).fill(4.0);
 
   return (
     <div style={styles.container}>
+      {/* Sensor row — collapsible */}
       <div style={styles.row}>
-        <span style={styles.sectionLabel}>Датчики</span>
+        <button
+          style={styles.expandBtn}
+          onClick={() => setExpanded(!expanded)}
+        >
+          Датчики {expanded ? "▲" : "▼"}
+        </button>
         <span style={styles.sensorVal}>Д: {sensorData.distance.toFixed(2)} м</span>
         <span style={styles.sensorVal}>Э: {sensorData.encoder.toFixed(2)} рад</span>
         <span style={styles.sensorVal}>Г: {sensorData.gyro.toFixed(1)}°</span>
       </div>
 
+      {/* Expanded 8-sensor grid */}
+      {expanded && (
+        <div style={styles.sensorGrid}>
+          {distances.map((dist, i) => (
+            <span key={i} style={{ ...styles.sensorItem, color: getSensorColor(dist) }}>
+              {SENSOR_LABELS[i]}: {dist.toFixed(2)}м
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Motor row */}
       <div style={styles.row}>
         <span style={styles.sectionLabel}>Моторы</span>
         <div style={styles.motorGroup}>
@@ -78,6 +106,18 @@ const styles: Record<string, React.CSSProperties> = {
     flexWrap: "nowrap",
     overflow: "hidden",
   },
+  expandBtn: {
+    background: "none",
+    border: "none",
+    color: "#e67e22",
+    cursor: "pointer",
+    fontSize: "11px",
+    fontWeight: "bold",
+    textTransform: "uppercase" as const,
+    letterSpacing: "0.5px",
+    padding: "2px 4px",
+    flexShrink: 0,
+  },
   sectionLabel: {
     fontWeight: "bold",
     color: "#e67e22",
@@ -89,6 +129,19 @@ const styles: Record<string, React.CSSProperties> = {
   sensorVal: {
     color: "#4fc3f7",
     flexShrink: 0,
+  },
+  sensorGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(4, 1fr)",
+    gap: "4px",
+    padding: "4px 0",
+  },
+  sensorItem: {
+    fontSize: "11px",
+    textAlign: "center" as const,
+    padding: "2px 4px",
+    backgroundColor: "#252526",
+    borderRadius: "3px",
   },
   motorGroup: {
     display: "flex",

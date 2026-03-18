@@ -190,9 +190,52 @@ function resolveSingleCollision(
 // Ultrasonic Sensor (Raycast)
 // ==========================================
 
+/** Number of sensors in the ring */
+const NUM_RING_SENSORS = 8;
+
+/** Angle offsets in degrees for each sensor (0 = forward) */
+const SENSOR_ANGLE_OFFSETS_DEG = [0, 45, 90, 135, 180, 225, 270, 315];
+
 /**
- * Compute distance from robot's ultrasonic sensor to nearest obstacle ahead.
- * Returns MAX_SENSOR_RANGE if nothing is within range.
+ * Compute distances from 8 sensors arranged in a circle around the robot.
+ * sensorAngles[0] = 0° (forward/-Z), sensorAngles[1] = 45°, etc.
+ * Returns array of 8 distances, each in [0, MAX_SENSOR_RANGE].
+ */
+export function computeAllSensorDistances(
+  robotX: number,
+  robotZ: number,
+  robotRotation: number,
+  obstacles: CollisionObstacle[]
+): number[] {
+  if (obstacles.length === 0) {
+    return Array(NUM_RING_SENSORS).fill(MAX_SENSOR_RANGE);
+  }
+
+  const baseHeading = robotRotation + Math.PI; // robot faces -Z
+  const results: number[] = [];
+
+  for (const angleDeg of SENSOR_ANGLE_OFFSETS_DEG) {
+    const angleRad = (angleDeg * Math.PI) / 180;
+    const heading = baseHeading + angleRad;
+    const dirX = Math.sin(heading);
+    const dirZ = Math.cos(heading);
+
+    let minDist = MAX_SENSOR_RANGE;
+    for (const obs of obstacles) {
+      const dist = rayVsOrientedRect(robotX, robotZ, dirX, dirZ, obs);
+      if (dist >= 0 && dist < minDist) {
+        minDist = dist;
+      }
+    }
+    results.push(minDist);
+  }
+
+  return results;
+}
+
+/**
+ * Compute distance from robot's front sensor to nearest obstacle.
+ * Backward compat wrapper around computeAllSensorDistances.
  */
 export function computeSensorDistance(
   robotX: number,
@@ -200,26 +243,7 @@ export function computeSensorDistance(
   robotRotation: number,
   obstacles: CollisionObstacle[]
 ): number {
-  if (obstacles.length === 0) {
-    return MAX_SENSOR_RANGE;
-  }
-
-  // Ray direction: robot faces forward (-Z in local space = heading direction)
-  // rotation=0 means facing -Z, so flip: dir = sin/cos(rotation + PI)
-  const heading = robotRotation + Math.PI;
-  const dirX = Math.sin(heading);
-  const dirZ = Math.cos(heading);
-
-  let minDist = MAX_SENSOR_RANGE;
-
-  for (const obs of obstacles) {
-    const dist = rayVsOrientedRect(robotX, robotZ, dirX, dirZ, obs);
-    if (dist >= 0 && dist < minDist) {
-      minDist = dist;
-    }
-  }
-
-  return minDist;
+  return computeAllSensorDistances(robotX, robotZ, robotRotation, obstacles)[0];
 }
 
 /**

@@ -19,6 +19,7 @@ export function SimulatorView() {
     isRunning,
     isCompleted,
     currentLevel,
+    showSensorRays,
     setActiveView,
     startSimulation,
     stopSimulation,
@@ -27,6 +28,7 @@ export function SimulatorView() {
     setShowInstructions,
     setInstructionsContent,
     clearConsoleOutput,
+    setShowSensorRays,
   } = useGameStore();
 
   const robotRef = useRef<RobotController | null>(null);
@@ -129,6 +131,15 @@ export function SimulatorView() {
           >
             📘 Инструкция
           </button>
+          <label style={styles.rayToggle}>
+            <input
+              type="checkbox"
+              checked={showSensorRays}
+              onChange={(e) => setShowSensorRays(e.target.checked)}
+              style={styles.rayCheckbox}
+            />
+            Лучи
+          </label>
           <button
             style={{ ...styles.runBtn, opacity: isRunning ? 0.5 : 1 }}
             onClick={handleRun}
@@ -231,12 +242,29 @@ const styles: Record<string, React.CSSProperties> = {
   instructionBtn: {
     backgroundColor: "#21262d",
     border: "1px solid #30363d",
-    color: "#e67e22",
-    padding: "6px 14px",
+    color: "#8b949e",
+    padding: "6px 12px",
     borderRadius: "4px",
     cursor: "pointer",
     fontSize: "13px",
     flexShrink: 0,
+  },
+  rayToggle: {
+    display: "flex",
+    alignItems: "center",
+    gap: "4px",
+    color: "#8b949e",
+    fontSize: "13px",
+    cursor: "pointer",
+    padding: "4px 8px",
+    border: "1px solid #30363d",
+    borderRadius: "4px",
+    backgroundColor: "#21262d",
+    flexShrink: 0,
+  },
+  rayCheckbox: {
+    cursor: "pointer",
+    accentColor: "#27ae60",
   },
   runBtn: {
     backgroundColor: "#238636",

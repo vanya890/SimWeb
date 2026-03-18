@@ -8,7 +8,7 @@ import { logger } from "../utils/logger";
 
 export class RobotController implements RobotAPI {
   private motorSpeeds: { left: number; right: number } = { left: 0, right: 0 };
-  private sensorData: SensorData = { distance: 0, encoder: 0, gyro: 0 };
+  private sensorData: SensorData = { distance: 0, encoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0) };
   private running: boolean = true;
   private onMotorChange?: (left: number, right: number) => void;
 
@@ -51,6 +51,23 @@ export class RobotController implements RobotAPI {
         return this.sensorData.encoder;
       case "gyro":
         return this.sensorData.gyro;
+      // 8 sensor ring directions
+      case "front":
+        return this.sensorData.sensorDistances?.[0] ?? 0;
+      case "front_right":
+        return this.sensorData.sensorDistances?.[1] ?? 0;
+      case "right":
+        return this.sensorData.sensorDistances?.[2] ?? 0;
+      case "back_right":
+        return this.sensorData.sensorDistances?.[3] ?? 0;
+      case "back":
+        return this.sensorData.sensorDistances?.[4] ?? 0;
+      case "back_left":
+        return this.sensorData.sensorDistances?.[5] ?? 0;
+      case "left":
+        return this.sensorData.sensorDistances?.[6] ?? 0;
+      case "front_left":
+        return this.sensorData.sensorDistances?.[7] ?? 0;
       default:
         logger.warn("RobotController", `Unknown sensor: ${sensor}`);
         return 0;
@@ -85,7 +102,7 @@ export class RobotController implements RobotAPI {
 
   reset(position: Vec3): void {
     this.motorSpeeds = { left: 0, right: 0 };
-    this.sensorData = { distance: 0, encoder: 0, gyro: 0 };
+    this.sensorData = { distance: 0, encoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0) };
     this.running = true;
     logger.info("RobotController", "Robot reset", { position });
   }

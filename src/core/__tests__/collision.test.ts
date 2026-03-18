@@ -6,6 +6,7 @@ import { describe, it, expect } from "vitest";
 import {
   resolveCollisions,
   computeSensorDistance,
+  computeAllSensorDistances,
   checkTriggerOverlap,
   levelObjectsToObstacles,
   levelObjectsToTriggers,
@@ -383,5 +384,52 @@ describe("clampDelta", () => {
 
   it("should handle zero delta", () => {
     expect(clampDelta(0)).toBe(0);
+  });
+});
+
+// ==========================================
+// computeAllSensorDistances Tests
+// ==========================================
+
+describe("computeAllSensorDistances", () => {
+  it("should return all max range when no obstacles", () => {
+    const result = computeAllSensorDistances(0, 0, 0, []);
+    expect(result).toHaveLength(8);
+    expect(result.every((d) => d === 4.0)).toBe(true);
+  });
+
+  it("should detect wall with front sensor (index 0)", () => {
+    // Wall at z=-3, robot at origin facing -Z (rotation=0)
+    const wall = makeObstacle({ id: "wall1", x: 0, z: -3, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
+    const result = computeAllSensorDistances(0, 0, 0, [wall]);
+    expect(result[0]).toBeCloseTo(2.5, 1); // front sensor
+    expect(result[4]).toBe(4.0); // back sensor should not see it
+  });
+
+  it("should detect wall with right sensor (index 2)", () => {
+    // Sensor 2 = 90° offset from forward. Robot rotation=0 faces -Z.
+    // 90° CW from -Z = -X direction. Wall at x=-3.
+    const wall = makeObstacle({ id: "wall1", x: -3, z: 0, halfSizeX: 0.5, halfSizeZ: 5, rotationY: 0 });
+    const result = computeAllSensorDistances(0, 0, 0, [wall]);
+    expect(result[2]).toBeCloseTo(2.5, 1); // right sensor at 90° (points -X)
+    expect(result[6]).toBe(4.0); // left sensor (270° = +X) should not see it
+  });
+
+  it("should detect wall with back sensor (index 4)", () => {
+    // Wall at z=3, robot at origin
+    const wall = makeObstacle({ id: "wall1", x: 0, z: 3, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
+    const result = computeAllSensorDistances(0, 0, 0, [wall]);
+    expect(result[4]).toBeCloseTo(2.5, 1); // back sensor at 180°
+    expect(result[0]).toBe(4.0); // front sensor should not see it
+  });
+
+  it("should return different values for different sensors with multiple obstacles", () => {
+    const wallFront = makeObstacle({ id: "front", x: 0, z: -2, halfSizeX: 1, halfSizeZ: 0.2, rotationY: 0 });
+    const wallLeft = makeObstacle({ id: "left", x: -2, z: 0, halfSizeX: 0.2, halfSizeZ: 1, rotationY: 0 });
+    const result = computeAllSensorDistances(0, 0, 0, [wallFront, wallLeft]);
+    expect(result[0]).toBeLessThan(4.0); // front sees wallFront
+    expect(result[2]).toBeLessThan(4.0); // right sensor (90° CW from -Z = -X) sees wallLeft
+    expect(result[4]).toBe(4.0); // back sees nothing
+    expect(result[6]).toBe(4.0); // left sensor (270° = +X) sees nothing
   });
 });

@@ -2,7 +2,7 @@
 // EduRoboSim — Main 3D Scene Component
 // ==========================================
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, Grid, Sky } from "@react-three/drei";
 import * as THREE from "three";
@@ -14,7 +14,7 @@ import {
   levelObjectsToObstacles,
   levelObjectsToTriggers,
   resolveCollisions,
-  computeSensorDistance,
+  computeAllSensorDistances,
   checkTriggerOverlap,
   clampDelta,
 } from "../core/collision";
@@ -188,8 +188,8 @@ function useRobotPhysics() {
     // Update encoder
     encoderRef.current += Math.abs(linearVel) * delta;
 
-    // Compute ultrasonic sensor distance
-    const sensorDist = computeSensorDistance(
+    // Compute all 8 sensor distances
+    const allSensorDist = computeAllSensorDistances(
       collisionResult.x,
       collisionResult.z,
       rotationRef.current,
@@ -197,7 +197,8 @@ function useRobotPhysics() {
     );
 
     useGameStore.getState().updateSensorData({
-      distance: sensorDist,
+      distance: allSensorDist[0],        // backward compat
+      sensorDistances: allSensorDist,
       encoder: encoderRef.current,
       gyro: (rotationRef.current * 180) / Math.PI,
     });
@@ -233,6 +234,95 @@ function useRobotPhysics() {
   }, [currentLevel]);
 
   return { groupRef, positionRef };
+}
+
+// ==========================================
+// Sensor Ring — 8 ultrasonic modules on a circle
+// ==========================================
+
+const SENSOR_RING_RADIUS = 0.28;
+const SENSOR_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
+
+function SensorRing({ yOffset }: { yOffset: number }) {
+  const sensors = useMemo(() => {
+    return SENSOR_ANGLES.map((angleDeg, i) => {
+      const angleRad = (angleDeg * Math.PI) / 180;
+      return {
+        x: SENSOR_RING_RADIUS * Math.sin(angleRad),
+        z: SENSOR_RING_RADIUS * Math.cos(angleRad),
+        key: i,
+      };
+    });
+  }, []);
+
+  return (
+    <group position={[0, yOffset, 0]}>
+      {sensors.map((s) => (
+        <mesh key={s.key} position={[s.x, 0, s.z]}>
+          <cylinderGeometry args={[0.025, 0.025, 0.02, 8]} />
+          <meshStandardMaterial color="#e74c3c" />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+// ==========================================
+// Sensor Rays — visual raycast lines
+// ==========================================
+
+function SensorRays({ yOffset }: { yOffset: number }) {
+  const showSensorRays = useGameStore((s) => s.showSensorRays);
+
+  // Create 8 line objects once
+  const lineData = useMemo(() => {
+    const data: { geometry: THREE.BufferGeometry; material: THREE.LineBasicMaterial; angleRad: number }[] = [];
+    for (const angleDeg of SENSOR_ANGLES) {
+      const angleRad = (angleDeg * Math.PI) / 180;
+      const positions = new Float32Array([0, 0, 0, 0, 0, 1]); // placeholder
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      const material = new THREE.LineBasicMaterial({ color: "#00ff00" });
+      data.push({ geometry, material, angleRad });
+    }
+    return data;
+  }, []);
+
+  useFrame(() => {
+    if (!showSensorRays) return;
+
+    const sensorDistances = useGameStore.getState().sensorData.sensorDistances;
+    for (let i = 0; i < lineData.length; i++) {
+      const d = lineData[i];
+      const dist = sensorDistances[i] ?? 4.0;
+      const endX = Math.sin(d.angleRad) * dist;
+      const endZ = Math.cos(d.angleRad) * dist;
+
+      const pos = d.geometry.attributes.position as THREE.BufferAttribute;
+      pos.setXYZ(0, 0, 0, 0);
+      pos.setXYZ(1, endX, 0, endZ);
+      pos.needsUpdate = true;
+
+      // Color based on distance
+      if (dist < 1.0) {
+        d.material.color.set("#ff4444");
+      } else if (dist < 2.0) {
+        d.material.color.set("#ffcc00");
+      } else {
+        d.material.color.set("#00ff00");
+      }
+    }
+  });
+
+  if (!showSensorRays) return null;
+
+  return (
+    <group position={[0, yOffset, 0]}>
+      {lineData.map((d, i) => (
+        <primitive key={i} object={new THREE.Line(d.geometry, d.material)} />
+      ))}
+    </group>
+  );
 }
 
 // ==========================================
@@ -278,6 +368,9 @@ function SquareRobot() {
         <coneGeometry args={[0.05, 0.1, 8]} />
         <meshStandardMaterial color="#e74c3c" />
       </mesh>
+      {/* 8-sensor ring */}
+      <SensorRing yOffset={0.36} />
+      <SensorRays yOffset={0.36} />
     </group>
   );
 }
@@ -327,6 +420,9 @@ function RoundRobot() {
         <coneGeometry args={[0.04, 0.08, 8]} />
         <meshStandardMaterial color="#e74c3c" />
       </mesh>
+      {/* 8-sensor ring */}
+      <SensorRing yOffset={0.24} />
+      <SensorRays yOffset={0.24} />
     </group>
   );
 }

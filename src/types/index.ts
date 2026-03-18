@@ -60,11 +60,18 @@ export interface WinCondition {
   triggerId?: string;
 }
 
+/** Sensor ring direction labels (Russian) */
+export const SENSOR_LABELS = ["Ф", "ПП", "П", "ЗП", "З", "ЗЛ", "Л", "ФЛ"] as const;
+
+/** Sensor ring direction labels (English, for script API) */
+export const SENSOR_LABELS_EN = ["front", "front_right", "right", "back_right", "back", "back_left", "left", "front_left"] as const;
+
 /** Robot sensor readings */
 export interface SensorData {
-  distance: number; // ultrasonic sensor distance in meters
-  encoder: number;  // wheel encoder total rotation in radians
-  gyro: number;     // gyroscope angle in degrees
+  distance: number;        // front sensor distance (backward compat = sensorDistances[0])
+  encoder: number;         // wheel encoder total rotation in radians
+  gyro: number;            // gyroscope angle in degrees
+  sensorDistances: number[]; // all 8 sensor distances [front, FR, right, BR, back, BL, left, FL]
 }
 
 /** Motor command */
