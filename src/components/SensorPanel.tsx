@@ -20,7 +20,7 @@ export function SensorPanel() {
 
   return (
     <div style={styles.container}>
-      {/* Sensor row — collapsible */}
+      {/* Expand button + motors always visible */}
       <div style={styles.row}>
         <button
           style={styles.expandBtn}
@@ -28,25 +28,8 @@ export function SensorPanel() {
         >
           Датчики {expanded ? "▲" : "▼"}
         </button>
-        <span style={styles.sensorVal}>distance: {sensorData.distance.toFixed(2)} м</span>
-        <span style={styles.sensorVal}>left_encoder: {sensorData.leftEncoder.toFixed(2)} об</span>
-        <span style={styles.sensorVal}>right_encoder: {sensorData.rightEncoder.toFixed(2)} об</span>
-        <span style={styles.sensorVal}>gyro: {sensorData.gyro.toFixed(1)}°</span>
-      </div>
 
-      {/* Expanded 8-sensor grid */}
-      {expanded && (
-        <div style={styles.sensorGrid}>
-          {distances.map((dist, i) => (
-            <span key={i} style={{ ...styles.sensorItem, color: getSensorColor(dist) }}>
-              {SENSOR_LABELS[i]}: {dist.toFixed(2)}м
-            </span>
-          ))}
-        </div>
-      )}
-
-      {/* Motor row */}
-      <div style={styles.row}>
+        {/* Motor row */}
         <span style={styles.sectionLabel}>Моторы</span>
         <div style={styles.motorGroup}>
           <span style={styles.motorLabel}>left</span>
@@ -84,6 +67,27 @@ export function SensorPanel() {
           {isRunning ? "▶ Работает" : "⏹ Остановлен"}
         </span>
       </div>
+
+      {/* Expanded sensor data */}
+      {expanded && (
+        <div style={styles.expandedSection}>
+          {/* Encoders & gyro */}
+          <div style={styles.infoRow}>
+            <span style={styles.sensorVal}>left_encoder: {sensorData.leftEncoder.toFixed(2)} об</span>
+            <span style={styles.sensorVal}>right_encoder: {sensorData.rightEncoder.toFixed(2)} об</span>
+            <span style={styles.sensorVal}>gyro: {sensorData.gyro.toFixed(1)}°</span>
+          </div>
+
+          {/* 8 distance sensors */}
+          <div style={styles.sensorGrid}>
+            {distances.map((dist, i) => (
+              <span key={i} style={{ ...styles.sensorItem, color: getSensorColor(dist) }}>
+                {SENSOR_LABELS[i]}: {dist.toFixed(2)}м
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -126,6 +130,16 @@ const styles: Record<string, React.CSSProperties> = {
     textTransform: "uppercase" as const,
     letterSpacing: "0.5px",
     flexShrink: 0,
+  },
+  expandedSection: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+  },
+  infoRow: {
+    display: "flex",
+    gap: "12px",
+    flexWrap: "wrap",
   },
   sensorVal: {
     color: "#4fc3f7",

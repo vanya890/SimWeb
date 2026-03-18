@@ -104,7 +104,7 @@ function registerEduScriptLanguage(monaco: typeof import("monaco-editor")) {
         {
           label: "sensor",
           kind: monaco.languages.CompletionItemKind.Function,
-          insertText: 'sensor("${1|distance,encoder,left_encoder,right_encoder,gyro,front,front_right,right,back_right,back,back_left,left,front_left|}")',
+          insertText: 'sensor("${1|front,front_right,right,back_right,back,back_left,left,front_left,left_encoder,right_encoder,gyro|}")',
           insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
           documentation: "Чтение сенсора: sensor(name) или sensor(0-7). 0=front CW",
           range,
