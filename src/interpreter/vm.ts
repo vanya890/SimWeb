@@ -141,14 +141,14 @@ export class VM {
   }
 
   private async executeMotorCall(node: MotorCallNode): Promise<void> {
-    const speed = this.evaluateExpression(node.speed) as number;
+    const speed = await this.evaluateExpression(node.speed) as number;
     const motor = node.motor;
 
     logger.debug("VM", `motor(${motor}, ${speed})`);
     this.robot.setMotorSpeed(motor, speed);
 
     if (node.duration) {
-      const duration = this.evaluateExpression(node.duration) as number;
+      const duration = await this.evaluateExpression(node.duration) as number;
       await this.robot.wait(duration * 1000);
       this.robot.setMotorSpeed(motor, 0);
     }
@@ -161,20 +161,20 @@ export class VM {
   }
 
   private async executeWaitCall(node: WaitCallNode): Promise<void> {
-    const duration = this.evaluateExpression(node.duration) as number;
+    const duration = await this.evaluateExpression(node.duration) as number;
     logger.debug("VM", `wait(${duration})`);
     await this.robot.wait(duration * 1000);
   }
 
-  private executePrintCall(node: PrintCallNode): void {
-    const value = this.evaluateExpression(node.expression);
+  private async executePrintCall(node: PrintCallNode): Promise<void> {
+    const value = await this.evaluateExpression(node.expression);
     const str = String(value);
     this.output.push(str);
     logger.debug("VM", `print: ${str}`);
   }
 
   private async executeIfStatement(node: IfStatementNode): Promise<void> {
-    const condition = this.evaluateExpression(node.condition);
+    const condition = await this.evaluateExpression(node.condition);
     if (condition) {
       for (const stmt of node.consequent) {
         await this.executeNode(stmt);
@@ -188,7 +188,7 @@ export class VM {
 
   private async executeWhileLoop(node: WhileLoopNode): Promise<void> {
     let iterations = 0;
-    while (this.evaluateExpression(node.condition)) {
+    while (await this.evaluateExpression(node.condition)) {
       iterations++;
       if (iterations > MAX_ITERATIONS) {
         throw new Error(`While loop exceeded maximum iterations (${MAX_ITERATIONS})`);
@@ -200,7 +200,7 @@ export class VM {
   }
 
   private async executeRepeatLoop(node: RepeatLoopNode): Promise<void> {
-    const count = this.evaluateExpression(node.count) as number;
+    const count = await this.evaluateExpression(node.count) as number;
     const safeCount = Math.min(Math.floor(count), MAX_ITERATIONS);
 
     for (let i = 0; i < safeCount; i++) {
@@ -211,10 +211,10 @@ export class VM {
   }
 
   private async executeForLoop(node: ForLoopNode): Promise<void> {
-    this.executeAssignment(node.init as AssignmentNode);
+    await this.executeAssignment(node.init as AssignmentNode);
     let iterations = 0;
 
-    while (this.evaluateExpression(node.condition)) {
+    while (await this.evaluateExpression(node.condition)) {
       iterations++;
       if (iterations > MAX_ITERATIONS) {
         throw new Error(`For loop exceeded maximum iterations (${MAX_ITERATIONS})`);
@@ -222,7 +222,7 @@ export class VM {
       for (const stmt of node.body) {
         await this.executeNode(stmt);
       }
-      this.executeAssignment(node.increment as AssignmentNode);
+      await this.executeAssignment(node.increment as AssignmentNode);
     }
   }
 
@@ -242,7 +242,7 @@ export class VM {
 
     // Bind parameters
     for (let i = 0; i < fn.params.length; i++) {
-      const value = i < node.args.length ? this.evaluateExpression(node.args[i]) : 0;
+      const value = i < node.args.length ? await this.evaluateExpression(node.args[i]) : 0;
       this.variables.set(fn.params[i], value);
     }
 
@@ -272,13 +272,13 @@ export class VM {
     return new ReturnValue(value);
   }
 
-  private executeAssignment(node: AssignmentNode): void {
-    const value = this.evaluateExpression(node.value);
+  private async executeAssignment(node: AssignmentNode): Promise<void> {
+    const value = await this.evaluateExpression(node.value);
     this.variables.set(node.name, value);
     logger.debug("VM", `variable ${node.name} = ${value}`);
   }
 
-  private evaluateExpression(node: ASTNode): unknown {
+  private async evaluateExpression(node: ASTNode): Promise<unknown> {
     switch (node.type) {
       case NodeType.NumberLiteral:
         return (node as NumberLiteralNode).value;
@@ -295,13 +295,7 @@ export class VM {
       case NodeType.SensorRead:
         return this.executeSensorRead(node as SensorReadNode);
       case NodeType.FunctionCall:
-        // Synchronous function call (for expressions)
-        const fn = this.functions.get((node as FunctionCallNode).name);
-        if (!fn) {
-          throw new Error(`Undefined function: ${(node as FunctionCallNode).name}`);
-        }
-        // For expression context, we evaluate synchronously
-        return this.evaluateFunctionSync(node as FunctionCallNode);
+        return this.executeFunctionCall(node as FunctionCallNode);
       default:
         logger.warn("VM", `Cannot evaluate node type: ${node.type}`);
         return 0;
@@ -317,9 +311,9 @@ export class VM {
     return value;
   }
 
-  private evaluateBinary(node: BinaryExpressionNode): unknown {
-    const left = this.evaluateExpression(node.left);
-    const right = this.evaluateExpression(node.right);
+  private async evaluateBinary(node: BinaryExpressionNode): Promise<unknown> {
+    const left = await this.evaluateExpression(node.left);
+    const right = await this.evaluateExpression(node.right);
 
     switch (node.operator) {
       case "+": return (left as number) + (right as number);
@@ -344,8 +338,8 @@ export class VM {
     }
   }
 
-  private evaluateUnary(node: UnaryExpressionNode): unknown {
-    const operand = this.evaluateExpression(node.operand);
+  private async evaluateUnary(node: UnaryExpressionNode): Promise<unknown> {
+    const operand = await this.evaluateExpression(node.operand);
     switch (node.operator) {
       case "-": return -(operand as number);
       case "not": return !operand;
@@ -353,30 +347,5 @@ export class VM {
         logger.warn("VM", `Unknown unary operator: ${node.operator}`);
         return operand;
     }
-  }
-
-  private evaluateFunctionSync(node: FunctionCallNode): unknown {
-    const fn = this.functions.get(node.name);
-    if (!fn) return 0;
-
-    const savedVars = new Map(this.variables);
-    for (let i = 0; i < fn.params.length; i++) {
-      const value = i < node.args.length ? this.evaluateExpression(node.args[i]) : 0;
-      this.variables.set(fn.params[i], value);
-    }
-
-    // For synchronous evaluation in expressions, only support simple bodies
-    let result: unknown = 0;
-    for (const stmt of fn.body) {
-      if (stmt.type === NodeType.ReturnStatement) {
-        result = (stmt as ReturnStatementNode).value
-          ? this.evaluateExpression((stmt as ReturnStatementNode).value!)
-          : 0;
-        break;
-      }
-    }
-
-    this.variables = savedVars;
-    return result;
   }
 }

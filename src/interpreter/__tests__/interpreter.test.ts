@@ -627,4 +627,23 @@ describe("Interpreter", () => {
     expect(result.success).toBe(true);
     expect(result.output).toContain("done");
   });
+
+  it("should execute all statements inside function called from if condition", async () => {
+    const interpreter = new Interpreter(robot);
+    const script = `
+      function check() {
+        print("called")
+        return sensor(0) > 0.5
+      }
+      if check() {
+        print("yes")
+      }
+    `;
+
+    const result = await interpreter.run(script);
+
+    expect(result.success).toBe(true);
+    expect(result.output).toContain("called");
+    expect(result.output).toContain("yes");
+  });
 });
