@@ -8,7 +8,7 @@ import { logger } from "../utils/logger";
 
 export class RobotController implements RobotAPI {
   private motorSpeeds: { left: number; right: number } = { left: 0, right: 0 };
-  private sensorData: SensorData = { distance: 0, encoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0) };
+  private sensorData: SensorData = { distance: 0, encoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] };
   private running: boolean = true;
   private onMotorChange?: (left: number, right: number) => void;
 
@@ -102,7 +102,7 @@ export class RobotController implements RobotAPI {
 
   reset(position: Vec3): void {
     this.motorSpeeds = { left: 0, right: 0 };
-    this.sensorData = { distance: 0, encoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0) };
+    this.sensorData = { distance: 0, encoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] };
     this.running = true;
     logger.info("RobotController", "Robot reset", { position });
   }

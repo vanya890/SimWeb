@@ -1,0 +1,78 @@
+id: level_test_sensor
+name: "Тест датчиков"
+description: "Плоская стена в 1 метре спереди робота для калибровки датчиков"
+robot:
+  position:
+    x: 0
+    y: 0.17
+    z: 0
+  rotation: 0
+objects:
+  - id: floor_main
+    type: floor
+    position:
+      x: 0
+      y: 0
+      z: 0
+    size:
+      width: 10
+      height: 0.1
+      depth: 10
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#808080"
+
+  # Стена прямо перед роботом на расстоянии 1 метр
+  # Стена: position.z = -1, depth = 0.2 => передняя грань на z = -1.1, задняя на z = -0.9
+  # Робот в z=0, луч от центра: расстояние до передней грани = 0.9м
+  - id: wall_front
+    type: wall
+    position:
+      x: 0
+      y: 0
+      z: -1
+    size:
+      width: 2
+      height: 2
+      depth: 0.2
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#e74c3c"
+
+  # Стена слева на расстоянии 3 метра (для проверки левого датчика)
+  - id: wall_left
+    type: wall
+    position:
+      x: -3
+      y: 0
+      z: 0
+    size:
+      width: 0.2
+      height: 2
+      depth: 10
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#3498db"
+
+  # Стена справа на расстоянии 3 метра (для проверки правого датчика)
+  - id: wall_right
+    type: wall
+    position:
+      x: 3
+      y: 0
+      z: 0
+    size:
+      width: 0.2
+      height: 2
+      depth: 10
+    rotation:
+      x: 0
+      y: 0
+      z: 0
+    color: "#27ae60"

@@ -56,11 +56,11 @@ describe("resolveCollisions", () => {
 
   it("should stop robot at axis-aligned wall (moving in +X)", () => {
     // Wall at x=5, z=0, halfSizeX=2, halfSizeZ=2
-    // Robot at x=0, halfWidth=0.39
-    // Robot should stop at x = 5 - 2 - 0.39 = 2.61
+    // Robot at x=0, halfWidth=0.3
+    // Robot should stop at x = 5 - 2 - 0.3 = 2.7
     const wall = makeObstacle({ id: "wall1", x: 5, z: 0, halfSizeX: 2, halfSizeZ: 2, rotationY: 0 });
     const result = resolveCollisions(3, 0, 0, [wall]);
-    expect(result.x).toBeCloseTo(2.61, 2);
+    expect(result.x).toBeCloseTo(2.7, 2);
     expect(result.z).toBe(0);
     expect(result.collided).toBe(true);
   });
@@ -68,14 +68,14 @@ describe("resolveCollisions", () => {
   it("should stop robot at axis-aligned wall (moving in -X)", () => {
     const wall = makeObstacle({ id: "wall1", x: -5, z: 0, halfSizeX: 2, halfSizeZ: 2, rotationY: 0 });
     const result = resolveCollisions(-3, 0, 0, [wall]);
-    expect(result.x).toBeCloseTo(-2.61, 2);
+    expect(result.x).toBeCloseTo(-2.7, 2);
     expect(result.collided).toBe(true);
   });
 
   it("should stop robot at axis-aligned wall (moving in +Z)", () => {
     const wall = makeObstacle({ id: "wall1", x: 0, z: 5, halfSizeX: 2, halfSizeZ: 2, rotationY: 0 });
     const result = resolveCollisions(0, 3, 0, [wall]);
-    expect(result.z).toBeCloseTo(2.55, 2); // 5 - 2 - 0.45
+    expect(result.z).toBeCloseTo(2.6, 2); // 5 - 2 - 0.4
     expect(result.collided).toBe(true);
   });
 
@@ -85,13 +85,36 @@ describe("resolveCollisions", () => {
     // Robot moves diagonally: desired x=4, z=3 (inside wall's Z range)
     const result = resolveCollisions(4, 3, 0, [wall]);
     // X should be pushed back to wall surface, Z should pass through
-    expect(result.x).toBeCloseTo(2.61, 2);
+    expect(result.x).toBeCloseTo(2.7, 2);
     expect(result.z).toBeCloseTo(3, 1); // Z movement should be preserved (sliding)
     expect(result.collided).toBe(true);
   });
 
-  it("should handle rotated wall collision", () => {
-    // Wall rotated 45 degrees (PI/4)
+  it("should push robot away from wall rotated 90° (PI/2)", () => {
+    // Wall at x=3, z=0, halfSizeX=2 (local X), halfSizeZ=0.5 (local Z)
+    // rotated by PI/2: local X axis → world -Z, local Z axis → world +X
+    // World X-extent = [3-0.5, 3+0.5] = [2.5, 3.5], Z-extent = [-2, 2]
+    // Robot at (2.6, 0) overlaps in X; push should be away from wall center
+    const wall = makeObstacle({
+      id: "wall1",
+      x: 3,
+      z: 0,
+      halfSizeX: 2,
+      halfSizeZ: 0.5,
+      rotationY: Math.PI / 2,
+    });
+    const result = resolveCollisions(2.6, 0, 0, [wall]);
+    expect(result.collided).toBe(true);
+    // Push should move robot away from wall center (x=3)
+    expect(result.x).toBeLessThan(2.6);
+    // Z should be unchanged
+    expect(result.z).toBeCloseTo(0, 3);
+  });
+
+  it("should push robot correctly with 45° rotated wall", () => {
+    // Wall at x=5, z=0, halfSizeX=3, halfSizeZ=0.5, rotated 45°
+    // Local +X axis points at ~45° world CW from +X, local +Z at ~135°
+    // The wall is thin (halfSizeZ=0.5) along local Z, long along local X
     const wall = makeObstacle({
       id: "wall1",
       x: 5,
@@ -102,8 +125,64 @@ describe("resolveCollisions", () => {
     });
     const result = resolveCollisions(4, 0, 0, [wall]);
     expect(result.collided).toBe(true);
-    // Robot should be pushed away from the rotated wall
-    expect(result.x).not.toBe(4);
+    // Robot should be pushed away from wall center, not towards it
+    const dx = result.x - 5;
+    const dz = result.z - 0;
+    const distFromWallCenter = Math.sqrt(dx * dx + dz * dz);
+    expect(distFromWallCenter).toBeGreaterThan(0.5);
+  });
+
+  it("should not collide with rotated wall when robot is outside", () => {
+    // Wall at x=5, z=0, rotated 90°, thin in local Z
+    // World extent: X=[4.5, 5.5], Z=[-2, 2]
+    // Robot at x=3 → outside (3 < 4.5), should not collide
+    const wall = makeObstacle({
+      id: "wall1",
+      x: 5,
+      z: 0,
+      halfSizeX: 2,
+      halfSizeZ: 0.5,
+      rotationY: Math.PI / 2,
+    });
+    const result = resolveCollisions(3, 0, 0, [wall]);
+    expect(result.collided).toBe(false);
+    expect(result.x).toBe(3);
+    expect(result.z).toBe(0);
+  });
+
+  it("should match Three.js Y-rotation for obstacle_1 from level 2 (rotationY=0.5)", () => {
+    // obstacle_1: x=-3, z=2, width=4, depth=0.5, rotation.y=0.5
+    const wall = makeObstacle({
+      id: "obstacle_1",
+      x: -3, z: 2,
+      halfSizeX: 2, halfSizeZ: 0.25,
+      rotationY: 0.5,
+    });
+    // Robot at (-2, 1.0): if collides, must be pushed AWAY from wall center (-3, 2)
+    const result = resolveCollisions(-2, 1.0, 0, [wall]);
+    if (result.collided) {
+      const distBefore = Math.sqrt((-2 - (-3)) ** 2 + (1.0 - 2) ** 2);
+      const distAfter = Math.sqrt((result.x - (-3)) ** 2 + (result.z - 2) ** 2);
+      expect(distAfter).toBeGreaterThanOrEqual(distBefore);
+    }
+  });
+
+  it("should push robot correctly from rotated obstacle_2 (rotationY=-0.3)", () => {
+    // obstacle_2: x=3, z=-2, width=4, depth=0.5, rotation.y=-0.3
+    const wall = makeObstacle({
+      id: "obstacle_2",
+      x: 3, z: -2,
+      halfSizeX: 2, halfSizeZ: 0.25,
+      rotationY: -0.3,
+    });
+    // Robot at (2.0, -2.0) heading in -Z: this is near the wall
+    const result = resolveCollisions(2.5, -1.5, 0, [wall]);
+    // If collision occurs, robot should be pushed AWAY from wall center (3, -2)
+    if (result.collided) {
+      const distBefore = Math.sqrt((2.5 - 3) ** 2 + (-1.5 - (-2)) ** 2);
+      const distAfter = Math.sqrt((result.x - 3) ** 2 + (result.z - (-2)) ** 2);
+      expect(distAfter).toBeGreaterThanOrEqual(distBefore);
+    }
   });
 
   it("should not collide when robot is far from obstacle", () => {

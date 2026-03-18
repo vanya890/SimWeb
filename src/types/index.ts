@@ -66,12 +66,21 @@ export const SENSOR_LABELS = ["Ф", "ПП", "П", "ЗП", "З", "ЗЛ", "Л", "�
 /** Sensor ring direction labels (English, for script API) */
 export const SENSOR_LABELS_EN = ["front", "front_right", "right", "back_right", "back", "back_left", "left", "front_left"] as const;
 
+/** Sensor ray start/end points for visualization */
+export interface SensorRayData {
+  startX: number;
+  startZ: number;
+  endX: number;
+  endZ: number;
+}
+
 /** Robot sensor readings */
 export interface SensorData {
   distance: number;        // front sensor distance (backward compat = sensorDistances[0])
   encoder: number;         // wheel encoder total rotation in radians
   gyro: number;            // gyroscope angle in degrees
   sensorDistances: number[]; // all 8 sensor distances [front, FR, right, BR, back, BL, left, FL]
+  sensorRays: SensorRayData[]; // start/end points for each sensor ray
 }
 
 /** Motor command */

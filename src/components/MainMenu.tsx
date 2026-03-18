@@ -11,6 +11,7 @@ import type { Level, LevelObject } from "../types";
 
 // Built-in levels (loaded from assets)
 const LEVEL_FILES = [
+  "level_test_sensor",
   "level_01_basics",
   "level_02_sensors",
   "level_03_maze",

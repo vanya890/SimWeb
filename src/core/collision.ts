@@ -10,11 +10,11 @@ import type { LevelObject, CollisionObstacle, TriggerZone } from "../types";
 // Constants
 // ==========================================
 
-/** Robot half-width in X (meters) — wheels span ±0.35 + radius 0.12 */
-const ROBOT_HALF_WIDTH = 0.39;
+/** Robot half-width in X (meters) — matches body boxGeometry width 0.6 */
+const ROBOT_HALF_WIDTH = 0.3;
 
-/** Robot half-depth in Z (meters) — body ±0.4 + sensor extends to -0.5 */
-const ROBOT_HALF_DEPTH = 0.45;
+/** Robot half-depth in Z (meters) — matches body boxGeometry depth 0.8 */
+const ROBOT_HALF_DEPTH = 0.4;
 
 /** Maximum ultrasonic sensor range (meters) */
 const MAX_SENSOR_RANGE = 4.0;
@@ -130,14 +130,16 @@ function resolveSingleCollision(
   robotRotation: number,
   obs: CollisionObstacle
 ): CollisionResult {
-  // Transform robot position into obstacle's local frame
+  // Transform robot position into obstacle's local frame.
+  // Three.js rotation.y is a Y-axis rotation (XZ plane), which uses this matrix:
+  //   world-to-local (rotate by -θ):  [cos θ   -sin θ] [dx]
+  //                                   [sin θ    cos θ] [dz]
   const dx = robotX - obs.x;
   const dz = robotZ - obs.z;
-
-  const cosNegR = Math.cos(-obs.rotationY);
-  const sinNegR = Math.sin(-obs.rotationY);
-  const localX = dx * cosNegR - dz * sinNegR;
-  const localZ = dx * sinNegR + dz * cosNegR;
+  const cosR = Math.cos(obs.rotationY);
+  const sinR = Math.sin(obs.rotationY);
+  const localX = dx * cosR - dz * sinR;
+  const localZ = dx * sinR + dz * cosR;
 
   // Robot heading in obstacle's local frame
   const localHeading = robotRotation - obs.rotationY;
@@ -173,9 +175,11 @@ function resolveSingleCollision(
     pushLocalX = overlapX;
   }
 
-  // Rotate push vector back to world frame
-  const cosR = Math.cos(obs.rotationY);
-  const sinR = Math.sin(obs.rotationY);
+  // Rotate push vector back to world frame.
+  // Three.js Y-axis rotation local-to-world (rotate by +θ):
+  //   [cos θ    sin θ] [pushLocalX]
+  //   [-sin θ   cos θ] [pushLocalZ]
+  // cosR/sinR already computed above
   const pushWorldX = pushLocalX * cosR + pushLocalZ * sinR;
   const pushWorldZ = -pushLocalX * sinR + pushLocalZ * cosR;
 
@@ -190,29 +194,32 @@ function resolveSingleCollision(
 // Ultrasonic Sensor (Raycast)
 // ==========================================
 
-/** Number of sensors in the ring */
-const NUM_RING_SENSORS = 8;
-
 /** Angle offsets in degrees for each sensor (0 = forward) */
 const SENSOR_ANGLE_OFFSETS_DEG = [0, 45, 90, 135, 180, 225, 270, 315];
 
 /**
- * Compute distances from 8 sensors arranged in a circle around the robot.
- * sensorAngles[0] = 0° (forward/-Z), sensorAngles[1] = 45°, etc.
- * Returns array of 8 distances, each in [0, MAX_SENSOR_RANGE].
+ * A single sensor ray with start/end points for visualization.
  */
-export function computeAllSensorDistances(
+export interface SensorRay {
+  startX: number;
+  startZ: number;
+  endX: number;
+  endZ: number;
+  distance: number;
+}
+
+/**
+ * Compute sensor rays with start/end points.
+ * This is the SINGLE SOURCE OF TRUTH for both physics and visualization.
+ */
+export function computeSensorRays(
   robotX: number,
   robotZ: number,
   robotRotation: number,
   obstacles: CollisionObstacle[]
-): number[] {
-  if (obstacles.length === 0) {
-    return Array(NUM_RING_SENSORS).fill(MAX_SENSOR_RANGE);
-  }
-
+): SensorRay[] {
   const baseHeading = robotRotation + Math.PI; // robot faces -Z
-  const results: number[] = [];
+  const rays: SensorRay[] = [];
 
   for (const angleDeg of SENSOR_ANGLE_OFFSETS_DEG) {
     const angleRad = (angleDeg * Math.PI) / 180;
@@ -221,16 +228,56 @@ export function computeAllSensorDistances(
     const dirZ = Math.cos(heading);
 
     let minDist = MAX_SENSOR_RANGE;
-    for (const obs of obstacles) {
-      const dist = rayVsOrientedRect(robotX, robotZ, dirX, dirZ, obs);
-      if (dist >= 0 && dist < minDist) {
-        minDist = dist;
+    if (obstacles.length > 0) {
+      for (const obs of obstacles) {
+        const dist = rayVsOrientedRect(robotX, robotZ, dirX, dirZ, obs);
+        if (dist >= 0 && dist < minDist) {
+          minDist = dist;
+        }
       }
     }
-    results.push(minDist);
+
+    rays.push({
+      startX: robotX,
+      startZ: robotZ,
+      endX: robotX + dirX * minDist,
+      endZ: robotZ + dirZ * minDist,
+      distance: minDist,
+    });
   }
 
-  return results;
+  // Debug output: log sensor data once per second to console
+  if (obstacles.length > 0) {
+    const now = Date.now();
+    if (now - (computeSensorRays as { _lastLog?: number })._lastLog! > 1000) {
+      (computeSensorRays as { _lastLog?: number })._lastLog = now;
+      const SENSOR_NAMES = ["front", "front_right", "right", "back_right", "back", "back_left", "left", "front_left"];
+      const rotDeg = ((robotRotation * 180) / Math.PI).toFixed(1);
+      console.group(`[Sensor Debug] robot=(${robotX.toFixed(3)}, ${robotZ.toFixed(3)}) rot=${rotDeg}°`);
+      for (let i = 0; i < rays.length; i++) {
+        const r = rays[i];
+        console.log(
+          `[${i}] ${SENSOR_NAMES[i].padEnd(12)} | start=(${r.startX.toFixed(3)}, ${r.startZ.toFixed(3)}) | end=(${r.endX.toFixed(3)}, ${r.endZ.toFixed(3)}) | dist=${r.distance.toFixed(3)}m`
+        );
+      }
+      console.groupEnd();
+    }
+  }
+
+  return rays;
+}
+
+/**
+ * Compute distances from 8 sensors arranged in a circle around the robot.
+ * Backward compat wrapper around computeSensorRays.
+ */
+export function computeAllSensorDistances(
+  robotX: number,
+  robotZ: number,
+  robotRotation: number,
+  obstacles: CollisionObstacle[]
+): number[] {
+  return computeSensorRays(robotX, robotZ, robotRotation, obstacles).map((r) => r.distance);
 }
 
 /**
@@ -257,17 +304,20 @@ function rayVsOrientedRect(
   dirZ: number,
   obs: CollisionObstacle
 ): number {
-  // Transform ray into obstacle's local frame
+  // Transform ray into obstacle's local frame.
+  // Three.js Y-axis rotation world-to-local (rotate by -θ):
+  //   [cos θ   -sin θ] [dx]
+  //   [sin θ    cos θ] [dz]
   const dx = originX - obs.x;
   const dz = originZ - obs.z;
 
-  const cosNegR = Math.cos(-obs.rotationY);
-  const sinNegR = Math.sin(-obs.rotationY);
+  const cosR = Math.cos(obs.rotationY);
+  const sinR = Math.sin(obs.rotationY);
 
-  const localOx = dx * cosNegR - dz * sinNegR;
-  const localOz = dx * sinNegR + dz * cosNegR;
-  const localDx = dirX * cosNegR - dirZ * sinNegR;
-  const localDz = dirX * sinNegR + dirZ * cosNegR;
+  const localOx = dx * cosR - dz * sinR;
+  const localOz = dx * sinR + dz * cosR;
+  const localDx = dirX * cosR - dirZ * sinR;
+  const localDz = dirX * sinR + dirZ * cosR;
 
   // Slab method: ray-AABB intersection
   let tMin = -Infinity;
