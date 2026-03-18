@@ -2,7 +2,7 @@
 // EduRoboSim — Simulator View (Main gameplay)
 // ==========================================
 
-import React, { useCallback, useRef } from "react";
+import React, { useCallback, useRef, useEffect } from "react";
 import { Scene3D } from "./Scene3D";
 import { CodeEditor } from "./CodeEditor";
 import { Console } from "./Console";
@@ -20,6 +20,7 @@ export function SimulatorView() {
     isCompleted,
     currentLevel,
     showSensorRays,
+    manualControl,
     setActiveView,
     startSimulation,
     stopSimulation,
@@ -29,10 +30,66 @@ export function SimulatorView() {
     setInstructionsContent,
     clearConsoleOutput,
     setShowSensorRays,
+    setManualControl,
   } = useGameStore();
 
   const robotRef = useRef<RobotController | null>(null);
   const interpreterRef = useRef<Interpreter | null>(null);
+
+  // WASD manual control
+  useEffect(() => {
+    if (!manualControl) return;
+
+    const keys = new Set<string>();
+    const SPEED = 0.5;
+    const TURN = 0.3;
+
+    function computeMotors() {
+      let left = 0;
+      let right = 0;
+      if (keys.has("w")) { left += SPEED; right += SPEED; }
+      if (keys.has("s")) { left -= SPEED; right -= SPEED; }
+      if (keys.has("a")) { left -= TURN; right += TURN; }
+      if (keys.has("d")) { left += TURN; right -= TURN; }
+      return { left: Math.max(-1, Math.min(1, left)), right: Math.max(-1, Math.min(1, right)) };
+    }
+
+    function onKeyDown(e: KeyboardEvent) {
+      const key = e.key.toLowerCase();
+      if (key === "w" || key === "a" || key === "s" || key === "d") {
+        e.preventDefault();
+        keys.add(key);
+        const m = computeMotors();
+        useGameStore.getState().setMotorSpeeds(m.left, m.right);
+      }
+    }
+
+    function onKeyUp(e: KeyboardEvent) {
+      const key = e.key.toLowerCase();
+      if (key === "w" || key === "a" || key === "s" || key === "d") {
+        keys.delete(key);
+        const m = computeMotors();
+        useGameStore.getState().setMotorSpeeds(m.left, m.right);
+      }
+    }
+
+    function onBlur() {
+      keys.clear();
+      useGameStore.getState().setMotorSpeeds(0, 0);
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", onBlur);
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", onBlur);
+      keys.clear();
+      useGameStore.getState().setMotorSpeeds(0, 0);
+    };
+  }, [manualControl]);
 
   const handleRun = useCallback(async () => {
     if (!robotRef.current) {
@@ -96,6 +153,18 @@ export function SimulatorView() {
     resetSimulation();
   }, [handleStop, resetSimulation]);
 
+  const handleManualToggle = useCallback((checked: boolean) => {
+    if (checked) {
+      // Stop interpreter if running
+      if (interpreterRef.current) {
+        interpreterRef.current.stop();
+      }
+      stopSimulation();
+    }
+    setManualControl(checked);
+    useGameStore.getState().setMotorSpeeds(0, 0);
+  }, [stopSimulation, setManualControl]);
+
   const handleShowInstructions = useCallback(async () => {
     if (currentLevel?.instructionFile) {
       try {
@@ -139,6 +208,15 @@ export function SimulatorView() {
               style={styles.rayCheckbox}
             />
             Лучи
+          </label>
+          <label style={{ ...styles.rayToggle, borderColor: manualControl ? "#27ae60" : undefined }}>
+            <input
+              type="checkbox"
+              checked={manualControl}
+              onChange={(e) => handleManualToggle(e.target.checked)}
+              style={styles.rayCheckbox}
+            />
+            WASD
           </label>
           <button
             style={{ ...styles.runBtn, opacity: isRunning ? 0.5 : 1 }}

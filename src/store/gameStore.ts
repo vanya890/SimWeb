@@ -32,6 +32,7 @@ interface GameStore {
   showInstructions: boolean;
   instructionsContent: string;
   showSensorRays: boolean;
+  manualControl: boolean;
 
   // Actions
   setLevel: (level: Level) => void;
@@ -57,6 +58,7 @@ interface GameStore {
   setInstructionsContent: (content: string) => void;
   setSelectedRobot: (robot: RobotType) => void;
   setShowSensorRays: (show: boolean) => void;
+  setManualControl: (v: boolean) => void;
 }
 
 export const useGameStore = create<GameStore>((set) => ({
@@ -77,6 +79,7 @@ export const useGameStore = create<GameStore>((set) => ({
   showInstructions: false,
   instructionsContent: "",
   showSensorRays: false,
+  manualControl: false,
 
   // Actions
   setLevel: (level) => {
@@ -155,4 +158,5 @@ export const useGameStore = create<GameStore>((set) => ({
     set({ selectedRobot: robot });
   },
   setShowSensorRays: (show) => set({ showSensorRays: show }),
+  setManualControl: (v) => set({ manualControl: v }),
 }));

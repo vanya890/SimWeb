@@ -150,7 +150,7 @@ function useRobotPhysics() {
 
     // Read directly from store to avoid stale closure in useFrame
     const state = useGameStore.getState();
-    if (!state.isRunning) return;
+    if (!state.isRunning && !state.manualControl) return;
 
     const leftSpeed = state.motorSpeeds.left;
     const rightSpeed = state.motorSpeeds.right;
