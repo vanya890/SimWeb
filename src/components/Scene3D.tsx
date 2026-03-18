@@ -387,19 +387,19 @@ function SquareRobot() {
           <meshStandardMaterial color="#333333" />
         </mesh>
         {/* Sensor (ultrasonic) — on top of body front */}
-        <mesh position={[0, BODY_Y + 0.2, -0.45]}>
+        <mesh position={[0, BODY_Y + 0.15, -0.45]}>
           <boxGeometry args={[0.15, 0.08, 0.1]} />
           <meshStandardMaterial color="#e74c3c" />
         </mesh>
         {/* Direction indicator */}
-        <mesh position={[0, BODY_Y + 0.17, -0.5]}>
+        <mesh position={[0, BODY_Y + 0.12, -0.5]}>
           <coneGeometry args={[0.05, 0.1, 8]} />
           <meshStandardMaterial color="#e74c3c" />
         </mesh>
       </group>
       {/* World-space sensors use collision.ts formula directly */}
-      <WorldSensorRing yOffset={BODY_Y + 0.21} />
-      <WorldSensorRays yOffset={BODY_Y + 0.21} />
+      <WorldSensorRing yOffset={BODY_Y + 0.16} />
+      <WorldSensorRays yOffset={BODY_Y + 0.16} />
     </>
   );
 }
@@ -452,19 +452,19 @@ function RoundRobot() {
           <meshStandardMaterial color="#666666" />
         </mesh>
         {/* Sensor (ultrasonic) — front of disc */}
-        <mesh position={[0, DISC_Y + 0.06, -0.35]}>
+        <mesh position={[0, DISC_Y + 0.1, -0.35]}>
           <boxGeometry args={[0.12, 0.06, 0.08]} />
           <meshStandardMaterial color="#e74c3c" />
         </mesh>
         {/* Direction indicator */}
-        <mesh position={[0, DISC_Y + 0.04, -0.38]}>
+        <mesh position={[0, DISC_Y + 0.08, -0.38]}>
           <coneGeometry args={[0.04, 0.08, 8]} />
           <meshStandardMaterial color="#e74c3c" />
         </mesh>
       </group>
       {/* World-space sensors use collision.ts formula directly */}
-      <WorldSensorRing yOffset={DISC_Y + 0.07} />
-      <WorldSensorRays yOffset={DISC_Y + 0.07} />
+      <WorldSensorRing yOffset={DISC_Y + 0.11} />
+      <WorldSensorRays yOffset={DISC_Y + 0.11} />
     </>
   );
 }
