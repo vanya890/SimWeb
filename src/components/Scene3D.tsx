@@ -14,7 +14,7 @@ import {
   levelObjectsToObstacles,
   levelObjectsToTriggers,
   resolveCollisions,
-  computeAllSensorDistances,
+  computeSensorRays,
   checkTriggerOverlap,
   clampDelta,
 } from "../core/collision";
@@ -188,8 +188,8 @@ function useRobotPhysics() {
     // Update encoder
     encoderRef.current += Math.abs(linearVel) * delta;
 
-    // Compute all 8 sensor distances
-    const allSensorDist = computeAllSensorDistances(
+    // Compute all 8 sensor rays (single source of truth for physics + visualization)
+    const sensorRays = computeSensorRays(
       collisionResult.x,
       collisionResult.z,
       rotationRef.current,
@@ -197,8 +197,9 @@ function useRobotPhysics() {
     );
 
     useGameStore.getState().updateSensorData({
-      distance: allSensorDist[0],        // backward compat
-      sensorDistances: allSensorDist,
+      distance: sensorRays[0].distance,        // backward compat
+      sensorDistances: sensorRays.map((r) => r.distance),
+      sensorRays: sensorRays.map((r) => ({ startX: r.startX, startZ: r.startZ, endX: r.endX, endZ: r.endZ })),
       encoder: encoderRef.current,
       gyro: (rotationRef.current * 180) / Math.PI,
     });
@@ -208,6 +209,7 @@ function useRobotPhysics() {
       y: positionRef.current.y,
       z: positionRef.current.z,
     });
+    useGameStore.getState().updateRobotRotation(rotationRef.current);
 
     // Check trigger overlaps (win conditions)
     const triggerId = checkTriggerOverlap(
@@ -233,7 +235,7 @@ function useRobotPhysics() {
     }
   }, [currentLevel]);
 
-  return { groupRef, positionRef };
+  return { groupRef, positionRef, rotationRef };
 }
 
 // ==========================================
@@ -243,22 +245,34 @@ function useRobotPhysics() {
 const SENSOR_RING_RADIUS = 0.28;
 const SENSOR_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
 
-function SensorRing({ yOffset }: { yOffset: number }) {
-  const sensors = useMemo(() => {
-    return SENSOR_ANGLES.map((angleDeg, i) => {
-      const angleRad = (angleDeg * Math.PI) / 180;
-      return {
-        x: SENSOR_RING_RADIUS * Math.sin(angleRad),
-        z: SENSOR_RING_RADIUS * Math.cos(angleRad),
-        key: i,
-      };
+// Sensor components are in WORLD space (not children of robot group) so that
+// they use the same coordinate convention as collision.ts (CW angles via sin/cos).
+
+function WorldSensorRing({ yOffset }: { yOffset: number }) {
+  const groupRef = useRef<THREE.Group>(null);
+
+  useFrame(() => {
+    if (!groupRef.current) return;
+    const state = useGameStore.getState();
+    const pos = state.robotPosition;
+    const rotation = state.robotRotation;
+    const baseHeading = rotation + Math.PI; // same as collision.ts
+
+    groupRef.current.children.forEach((child, i) => {
+      const angleRad = (SENSOR_ANGLES[i] * Math.PI) / 180;
+      const heading = baseHeading + angleRad;
+      child.position.set(
+        pos.x + Math.sin(heading) * SENSOR_RING_RADIUS,
+        yOffset,
+        pos.z + Math.cos(heading) * SENSOR_RING_RADIUS
+      );
     });
-  }, []);
+  });
 
   return (
-    <group position={[0, yOffset, 0]}>
-      {sensors.map((s) => (
-        <mesh key={s.key} position={[s.x, 0, s.z]}>
+    <group ref={groupRef}>
+      {SENSOR_ANGLES.map((_, i) => (
+        <mesh key={i}>
           <cylinderGeometry args={[0.025, 0.025, 0.02, 8]} />
           <meshStandardMaterial color="#e74c3c" />
         </mesh>
@@ -271,19 +285,18 @@ function SensorRing({ yOffset }: { yOffset: number }) {
 // Sensor Rays — visual raycast lines
 // ==========================================
 
-function SensorRays({ yOffset }: { yOffset: number }) {
+function WorldSensorRays({ yOffset }: { yOffset: number }) {
   const showSensorRays = useGameStore((s) => s.showSensorRays);
 
   // Create 8 line objects once
   const lineData = useMemo(() => {
-    const data: { geometry: THREE.BufferGeometry; material: THREE.LineBasicMaterial; angleRad: number }[] = [];
-    for (const angleDeg of SENSOR_ANGLES) {
-      const angleRad = (angleDeg * Math.PI) / 180;
+    const data: { geometry: THREE.BufferGeometry; material: THREE.LineBasicMaterial }[] = [];
+    for (let i = 0; i < SENSOR_ANGLES.length; i++) {
       const positions = new Float32Array([0, 0, 0, 0, 0, 1]); // placeholder
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       const material = new THREE.LineBasicMaterial({ color: "#00ff00" });
-      data.push({ geometry, material, angleRad });
+      data.push({ geometry, material });
     }
     return data;
   }, []);
@@ -291,17 +304,23 @@ function SensorRays({ yOffset }: { yOffset: number }) {
   useFrame(() => {
     if (!showSensorRays) return;
 
-    const sensorDistances = useGameStore.getState().sensorData.sensorDistances;
+    const state = useGameStore.getState();
+    const sensorRays = state.sensorData.sensorRays;
+    const sensorDistances = state.sensorData.sensorDistances;
+
+    if (!sensorRays || sensorRays.length === 0) return;
+
     for (let i = 0; i < lineData.length; i++) {
       const d = lineData[i];
+      const ray = sensorRays[i];
+      if (!ray) continue;
       const dist = sensorDistances[i] ?? 4.0;
-      const endX = Math.sin(d.angleRad) * dist;
-      const endZ = Math.cos(d.angleRad) * dist;
 
-      const pos = d.geometry.attributes.position as THREE.BufferAttribute;
-      pos.setXYZ(0, 0, 0, 0);
-      pos.setXYZ(1, endX, 0, endZ);
-      pos.needsUpdate = true;
+      // Use EXACT start/end points computed by collision.ts
+      const attr = d.geometry.attributes.position as THREE.BufferAttribute;
+      attr.setXYZ(0, ray.startX, yOffset, ray.startZ);
+      attr.setXYZ(1, ray.endX, yOffset, ray.endZ);
+      attr.needsUpdate = true;
 
       // Color based on distance
       if (dist < 1.0) {
@@ -317,7 +336,7 @@ function SensorRays({ yOffset }: { yOffset: number }) {
   if (!showSensorRays) return null;
 
   return (
-    <group position={[0, yOffset, 0]}>
+    <group>
       {lineData.map((d, i) => (
         <primitive key={i} object={new THREE.Line(d.geometry, d.material)} />
       ))}
@@ -333,45 +352,54 @@ function SquareRobot() {
   const { groupRef, positionRef } = useRobotPhysics();
   const pos = positionRef.current;
 
+  // Wheel radius = 0.12 → wheel center at floorTop(0.05) + 0.12 = 0.17
+  // Group y = 0.17 → wheel mesh y = 0 (0.17 + 0 = 0.17)
+  // Body bottom at wheel top (0.29), body height=0.3 → body center at 0.44
+  // Group y = 0.17 → body mesh y = 0.27
+  const WHEEL_Y = 0.0;
+  const BODY_Y = 0.27;
+
   return (
-    <group ref={groupRef} position={[pos.x, pos.y, pos.z]}>
-      {/* Body */}
-      <mesh position={[0, 0.15, 0]}>
-        <boxGeometry args={[0.6, 0.3, 0.8]} />
-        <meshStandardMaterial color="#f1c40f" />
-      </mesh>
-      {/* Wheels - Left */}
-      <mesh position={[-0.35, 0.1, 0.25]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
-        <meshStandardMaterial color="#333333" />
-      </mesh>
-      <mesh position={[-0.35, 0.1, -0.25]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
-        <meshStandardMaterial color="#333333" />
-      </mesh>
-      {/* Wheels - Right */}
-      <mesh position={[0.35, 0.1, 0.25]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
-        <meshStandardMaterial color="#333333" />
-      </mesh>
-      <mesh position={[0.35, 0.1, -0.25]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
-        <meshStandardMaterial color="#333333" />
-      </mesh>
-      {/* Sensor (ultrasonic) */}
-      <mesh position={[0, 0.35, -0.45]}>
-        <boxGeometry args={[0.15, 0.08, 0.1]} />
-        <meshStandardMaterial color="#e74c3c" />
-      </mesh>
-      {/* Direction indicator */}
-      <mesh position={[0, 0.32, -0.5]}>
-        <coneGeometry args={[0.05, 0.1, 8]} />
-        <meshStandardMaterial color="#e74c3c" />
-      </mesh>
-      {/* 8-sensor ring */}
-      <SensorRing yOffset={0.36} />
-      <SensorRays yOffset={0.36} />
-    </group>
+    <>
+      <group ref={groupRef} position={[pos.x, pos.y, pos.z]}>
+        {/* Body */}
+        <mesh position={[0, BODY_Y, 0]}>
+          <boxGeometry args={[0.6, 0.3, 0.8]} />
+          <meshStandardMaterial color="#f1c40f" />
+        </mesh>
+        {/* Wheels - Left */}
+        <mesh position={[-0.35, WHEEL_Y, 0.25]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
+          <meshStandardMaterial color="#333333" />
+        </mesh>
+        <mesh position={[-0.35, WHEEL_Y, -0.25]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
+          <meshStandardMaterial color="#333333" />
+        </mesh>
+        {/* Wheels - Right */}
+        <mesh position={[0.35, WHEEL_Y, 0.25]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
+          <meshStandardMaterial color="#333333" />
+        </mesh>
+        <mesh position={[0.35, WHEEL_Y, -0.25]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
+          <meshStandardMaterial color="#333333" />
+        </mesh>
+        {/* Sensor (ultrasonic) — on top of body front */}
+        <mesh position={[0, BODY_Y + 0.2, -0.45]}>
+          <boxGeometry args={[0.15, 0.08, 0.1]} />
+          <meshStandardMaterial color="#e74c3c" />
+        </mesh>
+        {/* Direction indicator */}
+        <mesh position={[0, BODY_Y + 0.17, -0.5]}>
+          <coneGeometry args={[0.05, 0.1, 8]} />
+          <meshStandardMaterial color="#e74c3c" />
+        </mesh>
+      </group>
+      {/* World-space sensors use collision.ts formula directly */}
+      <WorldSensorRing yOffset={BODY_Y + 0.21} />
+      <WorldSensorRays yOffset={BODY_Y + 0.21} />
+    </>
   );
 }
 
@@ -383,47 +411,60 @@ function RoundRobot() {
   const { groupRef, positionRef } = useRobotPhysics();
   const pos = positionRef.current;
 
+  // Wheel radius = 0.10 → wheel center at floorTop(0.05) + 0.10 = 0.15
+  // Group y = 0.17 → wheel mesh y = -0.02
+  // Castor ball radius = 0.06 → center at 0.05 + 0.06 = 0.11 → mesh y = -0.06
+  // Disc body bottom at wheel top (0.25), disc half-height = 0.1 → center at 0.35
+  // Group y = 0.17 → disc mesh y = 0.18
+  // Dome sits on disc top (0.45) → mesh y = 0.28
+  const WHEEL_Y = -0.02;
+  const CASTOR_Y = -0.06;
+  const DISC_Y = 0.18;
+  const DOME_Y = 0.28;
+
   return (
-    <group ref={groupRef} position={[pos.x, pos.y, pos.z]}>
-      {/* Body — circular disc */}
-      <mesh position={[0, 0.12, 0]}>
-        <cylinderGeometry args={[0.35, 0.35, 0.2, 32]} />
-        <meshStandardMaterial color="#3498db" />
-      </mesh>
-      {/* Top dome */}
-      <mesh position={[0, 0.22, 0]}>
-        <sphereGeometry args={[0.2, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshStandardMaterial color="#2980b9" />
-      </mesh>
-      {/* Wheel - Left */}
-      <mesh position={[-0.3, 0.08, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.1, 0.1, 0.06, 16]} />
-        <meshStandardMaterial color="#333333" />
-      </mesh>
-      {/* Wheel - Right */}
-      <mesh position={[0.3, 0.08, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.1, 0.1, 0.06, 16]} />
-        <meshStandardMaterial color="#333333" />
-      </mesh>
-      {/* Castor ball (back support) */}
-      <mesh position={[0, 0.04, 0.25]}>
-        <sphereGeometry args={[0.06, 16, 16]} />
-        <meshStandardMaterial color="#666666" />
-      </mesh>
-      {/* Sensor (ultrasonic) */}
-      <mesh position={[0, 0.18, -0.35]}>
-        <boxGeometry args={[0.12, 0.06, 0.08]} />
-        <meshStandardMaterial color="#e74c3c" />
-      </mesh>
-      {/* Direction indicator */}
-      <mesh position={[0, 0.16, -0.38]}>
-        <coneGeometry args={[0.04, 0.08, 8]} />
-        <meshStandardMaterial color="#e74c3c" />
-      </mesh>
-      {/* 8-sensor ring */}
-      <SensorRing yOffset={0.24} />
-      <SensorRays yOffset={0.24} />
-    </group>
+    <>
+      <group ref={groupRef} position={[pos.x, pos.y, pos.z]}>
+        {/* Body — circular disc */}
+        <mesh position={[0, DISC_Y, 0]}>
+          <cylinderGeometry args={[0.35, 0.35, 0.2, 32]} />
+          <meshStandardMaterial color="#3498db" />
+        </mesh>
+        {/* Top dome */}
+        <mesh position={[0, DOME_Y, 0]}>
+          <sphereGeometry args={[0.2, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          <meshStandardMaterial color="#2980b9" />
+        </mesh>
+        {/* Wheel - Left */}
+        <mesh position={[-0.3, WHEEL_Y, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.1, 0.1, 0.06, 16]} />
+          <meshStandardMaterial color="#333333" />
+        </mesh>
+        {/* Wheel - Right */}
+        <mesh position={[0.3, WHEEL_Y, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.1, 0.1, 0.06, 16]} />
+          <meshStandardMaterial color="#333333" />
+        </mesh>
+        {/* Castor ball (back support) */}
+        <mesh position={[0, CASTOR_Y, 0.25]}>
+          <sphereGeometry args={[0.06, 16, 16]} />
+          <meshStandardMaterial color="#666666" />
+        </mesh>
+        {/* Sensor (ultrasonic) — front of disc */}
+        <mesh position={[0, DISC_Y + 0.06, -0.35]}>
+          <boxGeometry args={[0.12, 0.06, 0.08]} />
+          <meshStandardMaterial color="#e74c3c" />
+        </mesh>
+        {/* Direction indicator */}
+        <mesh position={[0, DISC_Y + 0.04, -0.38]}>
+          <coneGeometry args={[0.04, 0.08, 8]} />
+          <meshStandardMaterial color="#e74c3c" />
+        </mesh>
+      </group>
+      {/* World-space sensors use collision.ts formula directly */}
+      <WorldSensorRing yOffset={DISC_Y + 0.07} />
+      <WorldSensorRays yOffset={DISC_Y + 0.07} />
+    </>
   );
 }
 
@@ -461,6 +502,7 @@ function SceneEnvironment() {
     <>
       <Grid
         args={[50, 50]}
+        position={[0, 0.051, 0]}
         cellSize={1}
         cellThickness={0.5}
         cellColor="#444444"
