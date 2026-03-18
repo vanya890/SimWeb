@@ -11,41 +11,41 @@
 
 ## Пример: алгоритм «правой руки»
 
-```python
-function turn_right()
+```eduscript
+function turn_right() {
   motor(left, 0.3)
   motor(right, -0.3)
   wait(0.5)
   motor(both, 0)
-end
+}
 
-function turn_left()
+function turn_left() {
   motor(left, -0.3)
   motor(right, 0.3)
   wait(0.5)
   motor(both, 0)
-end
+}
 
-function move_forward(duration)
+function move_forward(duration) {
   motor(both, 0.4)
   wait(duration)
   motor(both, 0)
-end
+}
 
-function wall_ahead()
-  dist = sensor("distance")
+function wall_ahead() {
+  dist = sensor("front")
   return dist < 1.0
-end
+}
 
 # Основной цикл
-repeat 30
-  if wall_ahead()
+repeat 30 {
+  if wall_ahead() {
     turn_left()
-  else
+  } else {
     move_forward(0.3)
     turn_right()
-  end
-end
+  }
+}
 
 print("Лабиринт пройден!")
 ```

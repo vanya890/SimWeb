@@ -16,22 +16,22 @@
 
 ## Пример решения
 
-```python
-function check_obstacle()
-  dist = sensor("distance")
-  if dist < 1.5
+```eduscript
+function check_obstacle() {
+  dist = sensor("front")
+  if dist < 1.5 {
     return true
-  else
+  } else {
     return false
-  end
-end
+  }
+}
 
 # Едем, пока не встретим препятствие
 motor(both, 0.4)
 
-while not check_obstacle()
+while not check_obstacle() {
   wait(0.1)
-end
+}
 
 # Поворачиваем направо
 motor(left, 0.3)
