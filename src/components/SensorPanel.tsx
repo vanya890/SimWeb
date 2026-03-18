@@ -28,9 +28,9 @@ export function SensorPanel() {
         >
           Датчики {expanded ? "▲" : "▼"}
         </button>
-        <span style={styles.sensorVal}>Д: {sensorData.distance.toFixed(2)} м</span>
-        <span style={styles.sensorVal}>Э: {sensorData.encoder.toFixed(2)} рад</span>
-        <span style={styles.sensorVal}>Г: {sensorData.gyro.toFixed(1)}°</span>
+        <span style={styles.sensorVal}>distance: {sensorData.distance.toFixed(2)} м</span>
+        <span style={styles.sensorVal}>encoder: {sensorData.encoder.toFixed(2)} рад</span>
+        <span style={styles.sensorVal}>gyro: {sensorData.gyro.toFixed(1)}°</span>
       </div>
 
       {/* Expanded 8-sensor grid */}
@@ -48,7 +48,7 @@ export function SensorPanel() {
       <div style={styles.row}>
         <span style={styles.sectionLabel}>Моторы</span>
         <div style={styles.motorGroup}>
-          <span style={styles.motorLabel}>Л</span>
+          <span style={styles.motorLabel}>left</span>
           <div style={styles.motorBar}>
             <div
               style={{
@@ -61,7 +61,7 @@ export function SensorPanel() {
           <span style={styles.motorVal}>{motorSpeeds.left.toFixed(2)}</span>
         </div>
         <div style={styles.motorGroup}>
-          <span style={styles.motorLabel}>П</span>
+          <span style={styles.motorLabel}>right</span>
           <div style={styles.motorBar}>
             <div
               style={{

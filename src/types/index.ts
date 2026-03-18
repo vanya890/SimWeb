@@ -60,11 +60,8 @@ export interface WinCondition {
   triggerId?: string;
 }
 
-/** Sensor ring direction labels (Russian), CW from forward(-Z): 0,45,90,135,180,225,270,315 */
-export const SENSOR_LABELS = ["Ф", "ФЛ", "Л", "ЗЛ", "З", "ЗП", "П", "ПП"] as const;
-
-/** Sensor ring direction labels (English, for script API), CW from forward(-Z) */
-export const SENSOR_LABELS_EN = ["front", "front_left", "left", "back_left", "back", "back_right", "right", "front_right"] as const;
+/** Sensor ring direction labels (code names, CW from forward(-Z): 0°,45°,90°,135°,180°,225°,270°,315°) */
+export const SENSOR_LABELS = ["front", "front_right", "right", "back_right", "back", "back_left", "left", "front_left"] as const;
 
 /** Sensor ray start/end points for visualization */
 export interface SensorRayData {
