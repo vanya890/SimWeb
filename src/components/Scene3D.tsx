@@ -404,9 +404,12 @@ function SquareRobot() {
           <meshStandardMaterial color="#e74c3c" />
         </mesh>
       </group>
-      {/* World-space sensors use collision.ts formula directly */}
-      <WorldSensorRing yOffset={BODY_Y + 0.17} />
-      <WorldSensorRays yOffset={BODY_Y + 0.17} />
+      {/* World-space sensors use collision.ts formula directly.
+          Body center in world: pos.y + BODY_Y = 0.17 + 0.15 = 0.32.
+          Body top in world: 0.32 + 0.15 (half-height) = 0.47.
+          Sensor cube height = 0.02, center just above body top. */}
+      <WorldSensorRing yOffset={pos.y + BODY_Y + 0.16} />
+      <WorldSensorRays yOffset={pos.y + BODY_Y + 0.16} />
     </>
   );
 }
@@ -469,9 +472,12 @@ function RoundRobot() {
           <meshStandardMaterial color="#e74c3c" />
         </mesh>
       </group>
-      {/* World-space sensors use collision.ts formula directly */}
-      <WorldSensorRing yOffset={DISC_Y + 0.12} />
-      <WorldSensorRays yOffset={DISC_Y + 0.12} />
+      {/* World-space sensors use collision.ts formula directly.
+          Disc center in world: pos.y + DISC_Y = 0.17 + 0.08 = 0.25.
+          Disc top in world: 0.25 + 0.1 (half-height) = 0.35.
+          Sensor cube height = 0.02, center just above disc top. */}
+      <WorldSensorRing yOffset={pos.y + DISC_Y + 0.11} />
+      <WorldSensorRays yOffset={pos.y + DISC_Y + 0.11} />
     </>
   );
 }
