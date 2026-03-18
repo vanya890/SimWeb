@@ -139,7 +139,7 @@ export class Parser {
     }
 
     // Property access style: sensor.distance
-    this.expect(TokenType.Dot ?? TokenType.Identifier);
+    this.expect(TokenType.Identifier);
     return {
       type: NodeType.SensorRead,
       sensor: "distance",

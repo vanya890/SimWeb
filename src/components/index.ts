@@ -9,3 +9,4 @@ export { SensorPanel } from "./SensorPanel";
 export { InstructionsViewer } from "./InstructionsViewer";
 export { MainMenu } from "./MainMenu";
 export { SimulatorView } from "./SimulatorView";
+export { StartPage } from "./StartPage";

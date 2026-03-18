@@ -1,8 +1,9 @@
 // ==========================================
 // EduRoboSim — Simple Test Runner (no Vite)
 // ==========================================
+/// <reference types="node" />
 
-import type { RobotAPI, ExecutionResult, ProgramNode } from "../../types";
+import type { RobotAPI } from "../../types";
 
 // ==========================================
 // Assertions

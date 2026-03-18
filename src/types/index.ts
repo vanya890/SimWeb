@@ -288,3 +288,25 @@ export interface GameState {
   consoleOutput: string[];
   editorCode: string;
 }
+
+/** Collision obstacle for 2D XZ plane */
+export interface CollisionObstacle {
+  id: string;
+  x: number;
+  z: number;
+  halfSizeX: number;
+  halfSizeZ: number;
+  rotationY: number;
+}
+
+/** Trigger zone (circular in XZ) */
+export interface TriggerZone {
+  id: string;
+  x: number;
+  z: number;
+  radius: number;
+  triggerAction?: string;
+}
+
+/** Robot model type */
+export type RobotType = "square" | "round";

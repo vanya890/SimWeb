@@ -38,7 +38,7 @@ export function SimulatorView() {
     }
 
     const robot = robotRef.current;
-    robot.reset(currentLevel?.robot.position ?? { x: 0, y: 0.5, z: 0 });
+    robot.reset(currentLevel?.robot.position ?? { x: 0, y: 0.17, z: 0 });
 
     // Connect motor changes to store
     robot.setMotorChangeCallback((left, right) => {
@@ -112,7 +112,7 @@ export function SimulatorView() {
   return (
     <div style={styles.container}>
       {/* Top toolbar */}
-      <div style={styles.toolbar}>
+      <header style={styles.toolbar}>
         <button
           style={styles.toolbarBtn}
           onClick={() => setActiveView("menu")}
@@ -147,7 +147,7 @@ export function SimulatorView() {
             ↺ Сброс
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Completion banner */}
       {isCompleted && (
@@ -156,14 +156,14 @@ export function SimulatorView() {
         </div>
       )}
 
-      {/* Main content */}
+      {/* Main content area */}
       <div style={styles.mainContent}>
-        {/* Left panel: 3D scene */}
+        {/* Left: 3D scene */}
         <div style={styles.scenePanel}>
           <Scene3D />
         </div>
 
-        {/* Right panel: Editor + Console + Sensors */}
+        {/* Right: Editor + Console + Sensors — vertical stack */}
         <div style={styles.rightPanel}>
           <div style={styles.editorSection}>
             <CodeEditor />
@@ -187,8 +187,11 @@ const styles: Record<string, React.CSSProperties> = {
     display: "flex",
     flexDirection: "column",
     height: "100vh",
+    width: "100vw",
+    overflow: "hidden",
     backgroundColor: "#0d1117",
     fontFamily: "'Segoe UI', system-ui, sans-serif",
+    boxSizing: "border-box",
   },
   toolbar: {
     display: "flex",
@@ -197,6 +200,8 @@ const styles: Record<string, React.CSSProperties> = {
     padding: "8px 16px",
     backgroundColor: "#161b22",
     borderBottom: "1px solid #30363d",
+    flexShrink: 0,
+    overflow: "hidden",
   },
   toolbarBtn: {
     background: "none",
@@ -206,16 +211,22 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: "4px",
     cursor: "pointer",
     fontSize: "13px",
+    flexShrink: 0,
   },
   levelName: {
     color: "#f1c40f",
     fontWeight: "bold",
     fontSize: "14px",
     flex: 1,
+    minWidth: 0,
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
   },
   toolbarActions: {
     display: "flex",
     gap: "8px",
+    flexShrink: 0,
   },
   instructionBtn: {
     backgroundColor: "#21262d",
@@ -225,6 +236,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: "4px",
     cursor: "pointer",
     fontSize: "13px",
+    flexShrink: 0,
   },
   runBtn: {
     backgroundColor: "#238636",
@@ -235,6 +247,7 @@ const styles: Record<string, React.CSSProperties> = {
     cursor: "pointer",
     fontSize: "13px",
     fontWeight: "bold",
+    flexShrink: 0,
   },
   stopBtn: {
     backgroundColor: "#da3633",
@@ -244,6 +257,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: "4px",
     cursor: "pointer",
     fontSize: "13px",
+    flexShrink: 0,
   },
   resetBtn: {
     backgroundColor: "#30363d",
@@ -253,6 +267,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: "4px",
     cursor: "pointer",
     fontSize: "13px",
+    flexShrink: 0,
   },
   completionBanner: {
     backgroundColor: "#238636",
@@ -261,36 +276,46 @@ const styles: Record<string, React.CSSProperties> = {
     padding: "10px",
     fontWeight: "bold",
     fontSize: "16px",
+    flexShrink: 0,
   },
   mainContent: {
     display: "flex",
     flex: 1,
+    minHeight: 0,  // critical: allows flex children to shrink below content size
     overflow: "hidden",
   },
   scenePanel: {
     flex: 2,
     minWidth: 0,
+    minHeight: 0,
+    overflow: "hidden",
   },
   rightPanel: {
     flex: 1,
-    minWidth: "350px",
+    minWidth: 0,
     maxWidth: "500px",
+    minHeight: 0,
     display: "flex",
     flexDirection: "column",
     borderLeft: "1px solid #30363d",
+    overflow: "hidden",
   },
   editorSection: {
     flex: 2,
     minHeight: 0,
+    overflow: "hidden",
   },
   consoleSection: {
     flex: 1,
-    minHeight: "120px",
+    minHeight: 0,
     borderTop: "1px solid #30363d",
+    overflow: "hidden",
   },
   sensorSection: {
-    flex: "0 0 auto",
-    maxHeight: "200px",
+    flex: "0 1 auto",
+    minHeight: 0,
+    maxHeight: "180px",
     borderTop: "1px solid #30363d",
+    overflow: "hidden",
   },
 };

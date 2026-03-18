@@ -49,7 +49,7 @@ const styles: Record<string, React.CSSProperties> = {
     color: "#d4d4d4",
     fontFamily: "'Consolas', 'Monaco', monospace",
     fontSize: "13px",
-    border: "1px solid #333",
+    overflow: "hidden",
   },
   header: {
     display: "flex",
@@ -58,6 +58,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: "4px 8px",
     backgroundColor: "#252526",
     borderBottom: "1px solid #333",
+    flexShrink: 0,
   },
   title: {
     fontWeight: "bold",
@@ -75,6 +76,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   output: {
     flex: 1,
+    minHeight: 0,
     overflowY: "auto",
     padding: "4px 8px",
   },

@@ -6,19 +6,11 @@
 import type { RobotAPI, SensorData, Vec3 } from "../types";
 import { logger } from "../utils/logger";
 
-export interface RobotPhysicsBody {
-  position: Vec3;
-  rotation: number;
-  velocity: Vec3;
-  angularVelocity: number;
-}
-
 export class RobotController implements RobotAPI {
   private motorSpeeds: { left: number; right: number } = { left: 0, right: 0 };
   private sensorData: SensorData = { distance: 0, encoder: 0, gyro: 0 };
   private running: boolean = true;
   private onMotorChange?: (left: number, right: number) => void;
-  private robotBody: RobotPhysicsBody | null = null;
 
   constructor() {
     logger.info("RobotController", "Controller initialized");
@@ -87,10 +79,6 @@ export class RobotController implements RobotAPI {
     this.sensorData = { ...this.sensorData, ...data };
   }
 
-  setRobotBody(body: RobotPhysicsBody): void {
-    this.robotBody = body;
-  }
-
   getMotorSpeeds(): { left: number; right: number } {
     return { ...this.motorSpeeds };
   }
@@ -99,12 +87,6 @@ export class RobotController implements RobotAPI {
     this.motorSpeeds = { left: 0, right: 0 };
     this.sensorData = { distance: 0, encoder: 0, gyro: 0 };
     this.running = true;
-    this.robotBody = {
-      position,
-      rotation: 0,
-      velocity: { x: 0, y: 0, z: 0 },
-      angularVelocity: 0,
-    };
     logger.info("RobotController", "Robot reset", { position });
   }
 }

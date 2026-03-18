@@ -1,11 +1,13 @@
 // ==========================================
-// EduRoboSim — Main Menu Component
+// EduRoboSim — Level Select (Menu)
 // ==========================================
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useGameStore } from "../store/gameStore";
 import { parseLevelYaml } from "../core/levelLoader";
 import { logger } from "../utils/logger";
+import { ObjectType } from "../types";
+import type { Level, LevelObject } from "../types";
 
 // Built-in levels (loaded from assets)
 const LEVEL_FILES = [
@@ -15,7 +17,7 @@ const LEVEL_FILES = [
 ];
 
 export function MainMenu() {
-  const { setLevel, setActiveView, setLevels, levels } = useGameStore();
+  const { setLevel, setActiveView, setLevels, levels, selectedRobot, setSelectedRobot } = useGameStore();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -54,20 +56,56 @@ export function MainMenu() {
     setActiveView("simulator");
   }
 
-  function handleOpenEditor() {
-    setActiveView("simulator");
-  }
-
   return (
     <div style={styles.container}>
       <div style={styles.header}>
-        <h1 style={styles.title}>EduRoboSim</h1>
-        <p style={styles.subtitle}>
-          Образовательный 3D-симулятор робототехники
-        </p>
+        <button
+          style={styles.backBtn}
+          onClick={() => setActiveView("start")}
+        >
+          ◀ Назад
+        </button>
+        <h1 style={styles.title}>Выбор уровня</h1>
       </div>
 
       <div style={styles.content}>
+        {/* Robot selection */}
+        <div style={styles.section}>
+          <h2 style={styles.sectionTitle}>Выбор робота</h2>
+          <div style={styles.robotGrid}>
+            <button
+              style={{
+                ...styles.robotCard,
+                borderColor: selectedRobot === "square" ? "#f1c40f" : "#30363d",
+                backgroundColor: selectedRobot === "square" ? "#1a1a2e" : "#161b22",
+              }}
+              onClick={() => setSelectedRobot("square")}
+            >
+              <div style={styles.robotPreview}>
+                <div style={styles.squareRobotIcon} />
+              </div>
+              <div style={styles.robotName}>Квадратный</div>
+              <div style={styles.robotInfo}>4 колеса, устойчивый</div>
+            </button>
+
+            <button
+              style={{
+                ...styles.robotCard,
+                borderColor: selectedRobot === "round" ? "#f1c40f" : "#30363d",
+                backgroundColor: selectedRobot === "round" ? "#1a1a2e" : "#161b22",
+              }}
+              onClick={() => setSelectedRobot("round")}
+            >
+              <div style={styles.robotPreview}>
+                <div style={styles.roundRobotIcon} />
+              </div>
+              <div style={styles.robotName}>Круглый</div>
+              <div style={styles.robotInfo}>2 колеса, маневренный</div>
+            </button>
+          </div>
+        </div>
+
+        {/* Level selection */}
         <div style={styles.section}>
           <h2 style={styles.sectionTitle}>Уровни</h2>
           {loading ? (
@@ -87,32 +125,6 @@ export function MainMenu() {
             </div>
           )}
         </div>
-
-        <div style={styles.section}>
-          <h2 style={styles.sectionTitle}>Действия</h2>
-          <div style={styles.buttonRow}>
-            <button style={styles.actionBtn} onClick={handleOpenEditor}>
-              Открыть симулятор
-            </button>
-          </div>
-        </div>
-
-        <div style={styles.section}>
-          <h2 style={styles.sectionTitle}>О проекте</h2>
-          <p style={styles.aboutText}>
-            EduRoboSim — это специализированное ПО для обучения основам
-            робототехники. Программируйте виртуального робота на языке
-            EduScript, решайте задачи и изучайте физику движения.
-          </p>
-          <div style={styles.techStack}>
-            <span style={styles.techBadge}>Tauri</span>
-            <span style={styles.techBadge}>React</span>
-            <span style={styles.techBadge}>Three.js</span>
-            <span style={styles.techBadge}>Cannon-es</span>
-            <span style={styles.techBadge}>Monaco</span>
-            <span style={styles.techBadge}>Zustand</span>
-          </div>
-        </div>
       </div>
 
       <div style={styles.footer}>
@@ -122,66 +134,68 @@ export function MainMenu() {
   );
 }
 
-function createFallbackLevel() {
+function createFallbackLevel(): Level {
+  const objects: LevelObject[] = [
+    {
+      id: "floor",
+      type: ObjectType.Floor,
+      position: { x: 0, y: 0, z: 0 },
+      size: { width: 20, height: 0.1, depth: 20 },
+      rotation: { x: 0, y: 0, z: 0 },
+      color: "#808080",
+    },
+    {
+      id: "wall1",
+      type: ObjectType.Wall,
+      position: { x: -10, y: 0, z: 0 },
+      size: { width: 0.5, height: 2, depth: 20 },
+      rotation: { x: 0, y: 0, z: 0 },
+      color: "#2c3e50",
+    },
+    {
+      id: "wall2",
+      type: ObjectType.Wall,
+      position: { x: 10, y: 0, z: 0 },
+      size: { width: 0.5, height: 2, depth: 20 },
+      rotation: { x: 0, y: 0, z: 0 },
+      color: "#2c3e50",
+    },
+    {
+      id: "wall3",
+      type: ObjectType.Wall,
+      position: { x: 0, y: 0, z: -10 },
+      size: { width: 20, height: 2, depth: 0.5 },
+      rotation: { x: 0, y: 0, z: 0 },
+      color: "#2c3e50",
+    },
+    {
+      id: "wall4",
+      type: ObjectType.Wall,
+      position: { x: 0, y: 0, z: 10 },
+      size: { width: 20, height: 2, depth: 0.5 },
+      rotation: { x: 0, y: 0, z: 0 },
+      color: "#2c3e50",
+    },
+    {
+      id: "trigger1",
+      type: ObjectType.Trigger,
+      position: { x: 5, y: 0.1, z: 5 },
+      size: { width: 1.5, height: 0.1, depth: 1.5 },
+      rotation: { x: 0, y: 0, z: 0 },
+      color: "#27ae60",
+      triggerAction: "complete",
+    },
+  ];
+
   return {
     id: "demo",
     name: "Демо-уровень",
     description: "Простой уровень для знакомства с симулятором",
     robot: {
-      position: { x: 0, y: 0.5, z: 0 },
+      position: { x: 0, y: 0.17, z: 0 },
       rotation: 0,
     },
-    objects: [
-      {
-        id: "floor",
-        type: "floor" as const,
-        position: { x: 0, y: 0, z: 0 },
-        size: { width: 20, height: 0.1, depth: 20 },
-        rotation: { x: 0, y: 0, z: 0 },
-        color: "#808080",
-      },
-      {
-        id: "wall1",
-        type: "wall" as const,
-        position: { x: -10, y: 0, z: 0 },
-        size: { width: 0.5, height: 2, depth: 20 },
-        rotation: { x: 0, y: 0, z: 0 },
-        color: "#2c3e50",
-      },
-      {
-        id: "wall2",
-        type: "wall" as const,
-        position: { x: 10, y: 0, z: 0 },
-        size: { width: 0.5, height: 2, depth: 20 },
-        rotation: { x: 0, y: 0, z: 0 },
-        color: "#2c3e50",
-      },
-      {
-        id: "wall3",
-        type: "wall" as const,
-        position: { x: 0, y: 0, z: -10 },
-        size: { width: 20, height: 2, depth: 0.5 },
-        rotation: { x: 0, y: 0, z: 0 },
-        color: "#2c3e50",
-      },
-      {
-        id: "wall4",
-        type: "wall" as const,
-        position: { x: 0, y: 0, z: 10 },
-        size: { width: 20, height: 2, depth: 0.5 },
-        rotation: { x: 0, y: 0, z: 0 },
-        color: "#2c3e50",
-      },
-      {
-        id: "trigger1",
-        type: "trigger" as const,
-        position: { x: 5, y: 0.1, z: 5 },
-        size: { width: 1.5, height: 0.1, depth: 1.5 },
-        rotation: { x: 0, y: 0, z: 0 },
-        color: "#27ae60",
-        triggerAction: "complete",
-      },
-    ],
+    objects,
     winCondition: {
       type: "reach_trigger" as const,
       triggerId: "trigger1",
@@ -191,50 +205,109 @@ function createFallbackLevel() {
 
 const styles: Record<string, React.CSSProperties> = {
   container: {
-    minHeight: "100vh",
+    height: "100vh",
     backgroundColor: "#0d1117",
     color: "#e6edf3",
     display: "flex",
     flexDirection: "column",
     fontFamily: "'Segoe UI', system-ui, sans-serif",
+    overflow: "hidden",
   },
   header: {
-    textAlign: "center" as const,
-    padding: "60px 20px 40px",
-    background: "linear-gradient(180deg, #161b22 0%, #0d1117 100%)",
+    display: "flex",
+    alignItems: "center",
+    gap: "16px",
+    padding: "16px 24px",
+    borderBottom: "1px solid #30363d",
+    backgroundColor: "#161b22",
+    flexShrink: 0,
+  },
+  backBtn: {
+    background: "none",
+    border: "1px solid #30363d",
+    color: "#8b949e",
+    padding: "6px 12px",
+    borderRadius: "4px",
+    cursor: "pointer",
+    fontSize: "13px",
+    flexShrink: 0,
   },
   title: {
-    fontSize: "48px",
-    margin: "0 0 8px",
-    background: "linear-gradient(135deg, #f1c40f, #e67e22)",
-    WebkitBackgroundClip: "text",
-    WebkitTextFillColor: "transparent",
-  },
-  subtitle: {
-    fontSize: "18px",
-    color: "#8b949e",
+    fontSize: "20px",
     margin: 0,
+    color: "#f1c40f",
+    fontWeight: "bold",
   },
   content: {
     flex: 1,
     maxWidth: "1000px",
     margin: "0 auto",
-    padding: "20px",
+    padding: "24px",
     width: "100%",
+    overflowY: "auto",
   },
   section: {
-    marginBottom: "40px",
+    marginBottom: "32px",
   },
   sectionTitle: {
-    fontSize: "20px",
+    fontSize: "18px",
     color: "#e67e22",
     borderBottom: "1px solid #333",
     paddingBottom: "8px",
     marginBottom: "16px",
+    margin: "0 0 16px",
+  },
+  robotGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(2, 1fr)",
+    gap: "16px",
+    maxWidth: "500px",
+  },
+  robotCard: {
+    border: "2px solid #30363d",
+    borderRadius: "8px",
+    padding: "16px",
+    cursor: "pointer",
+    textAlign: "center" as const,
+    color: "#e6edf3",
+    transition: "border-color 0.2s, background-color 0.2s",
+  },
+  robotPreview: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "60px",
+    marginBottom: "12px",
+  },
+  squareRobotIcon: {
+    width: "48px",
+    height: "36px",
+    backgroundColor: "#f1c40f",
+    borderRadius: "4px",
+    boxShadow: "0 2px 0 #d4a00a",
+  },
+  roundRobotIcon: {
+    width: "40px",
+    height: "40px",
+    backgroundColor: "#3498db",
+    borderRadius: "50%",
+    boxShadow: "0 2px 0 #2980b9",
+  },
+  robotName: {
+    fontSize: "15px",
+    fontWeight: "bold",
+    color: "#f1c40f",
+    marginBottom: "4px",
+  },
+  robotInfo: {
+    fontSize: "12px",
+    color: "#8b949e",
   },
   loading: {
     color: "#8b949e",
     fontStyle: "italic",
+    textAlign: "center" as const,
+    padding: "40px",
   },
   levelGrid: {
     display: "grid",
@@ -261,43 +334,12 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: "13px",
     color: "#8b949e",
   },
-  buttonRow: {
-    display: "flex",
-    gap: "12px",
-    flexWrap: "wrap" as const,
-  },
-  actionBtn: {
-    backgroundColor: "#e67e22",
-    color: "#fff",
-    border: "none",
-    borderRadius: "6px",
-    padding: "10px 24px",
-    fontSize: "14px",
-    fontWeight: "bold",
-    cursor: "pointer",
-  },
-  aboutText: {
-    color: "#8b949e",
-    lineHeight: "1.6",
-  },
-  techStack: {
-    display: "flex",
-    gap: "8px",
-    flexWrap: "wrap" as const,
-    marginTop: "12px",
-  },
-  techBadge: {
-    backgroundColor: "#21262d",
-    color: "#8b949e",
-    padding: "4px 10px",
-    borderRadius: "12px",
-    fontSize: "12px",
-  },
   footer: {
     textAlign: "center" as const,
     padding: "16px",
     color: "#484f58",
     fontSize: "13px",
     borderTop: "1px solid #21262d",
+    flexShrink: 0,
   },
 };

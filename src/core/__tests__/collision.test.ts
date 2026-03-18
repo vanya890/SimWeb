@@ -1,0 +1,387 @@
+// ==========================================
+// EduRoboSim — Collision Detection Tests
+// ==========================================
+
+import { describe, it, expect } from "vitest";
+import {
+  resolveCollisions,
+  computeSensorDistance,
+  checkTriggerOverlap,
+  levelObjectsToObstacles,
+  levelObjectsToTriggers,
+  clampDelta,
+} from "../collision";
+import { ObjectType } from "../../types";
+import type { LevelObject, CollisionObstacle, TriggerZone } from "../../types";
+
+// ==========================================
+// Test Helpers
+// ==========================================
+
+function makeObstacle(overrides: Partial<CollisionObstacle> = {}): CollisionObstacle {
+  return {
+    id: "wall",
+    x: 0,
+    z: 0,
+    halfSizeX: 2,
+    halfSizeZ: 0.5,
+    rotationY: 0,
+    ...overrides,
+  };
+}
+
+function makeTrigger(overrides: Partial<TriggerZone> = {}): TriggerZone {
+  return {
+    id: "trigger",
+    x: 5,
+    z: 5,
+    radius: 1,
+    triggerAction: "complete",
+    ...overrides,
+  };
+}
+
+// ==========================================
+// resolveCollisions Tests
+// ==========================================
+
+describe("resolveCollisions", () => {
+  it("should not modify position when no obstacles", () => {
+    const result = resolveCollisions(5, 5, 0, []);
+    expect(result.x).toBe(5);
+    expect(result.z).toBe(5);
+    expect(result.collided).toBe(false);
+  });
+
+  it("should stop robot at axis-aligned wall (moving in +X)", () => {
+    // Wall at x=5, z=0, halfSizeX=2, halfSizeZ=2
+    // Robot at x=0, halfWidth=0.39
+    // Robot should stop at x = 5 - 2 - 0.39 = 2.61
+    const wall = makeObstacle({ id: "wall1", x: 5, z: 0, halfSizeX: 2, halfSizeZ: 2, rotationY: 0 });
+    const result = resolveCollisions(3, 0, 0, [wall]);
+    expect(result.x).toBeCloseTo(2.61, 2);
+    expect(result.z).toBe(0);
+    expect(result.collided).toBe(true);
+  });
+
+  it("should stop robot at axis-aligned wall (moving in -X)", () => {
+    const wall = makeObstacle({ id: "wall1", x: -5, z: 0, halfSizeX: 2, halfSizeZ: 2, rotationY: 0 });
+    const result = resolveCollisions(-3, 0, 0, [wall]);
+    expect(result.x).toBeCloseTo(-2.61, 2);
+    expect(result.collided).toBe(true);
+  });
+
+  it("should stop robot at axis-aligned wall (moving in +Z)", () => {
+    const wall = makeObstacle({ id: "wall1", x: 0, z: 5, halfSizeX: 2, halfSizeZ: 2, rotationY: 0 });
+    const result = resolveCollisions(0, 3, 0, [wall]);
+    expect(result.z).toBeCloseTo(2.55, 2); // 5 - 2 - 0.45
+    expect(result.collided).toBe(true);
+  });
+
+  it("should slide along wall when moving diagonally", () => {
+    // Wall on right side at x=5, z=0, halfSizeX=2, halfSizeZ=10 (tall wall extending in Z)
+    const wall = makeObstacle({ id: "wall1", x: 5, z: 0, halfSizeX: 2, halfSizeZ: 10, rotationY: 0 });
+    // Robot moves diagonally: desired x=4, z=3 (inside wall's Z range)
+    const result = resolveCollisions(4, 3, 0, [wall]);
+    // X should be pushed back to wall surface, Z should pass through
+    expect(result.x).toBeCloseTo(2.61, 2);
+    expect(result.z).toBeCloseTo(3, 1); // Z movement should be preserved (sliding)
+    expect(result.collided).toBe(true);
+  });
+
+  it("should handle rotated wall collision", () => {
+    // Wall rotated 45 degrees (PI/4)
+    const wall = makeObstacle({
+      id: "wall1",
+      x: 5,
+      z: 0,
+      halfSizeX: 3,
+      halfSizeZ: 0.5,
+      rotationY: Math.PI / 4,
+    });
+    const result = resolveCollisions(4, 0, 0, [wall]);
+    expect(result.collided).toBe(true);
+    // Robot should be pushed away from the rotated wall
+    expect(result.x).not.toBe(4);
+  });
+
+  it("should not collide when robot is far from obstacle", () => {
+    const wall = makeObstacle({ id: "wall1", x: 50, z: 50, halfSizeX: 2, halfSizeZ: 2, rotationY: 0 });
+    const result = resolveCollisions(0, 0, 0, [wall]);
+    expect(result.x).toBe(0);
+    expect(result.z).toBe(0);
+    expect(result.collided).toBe(false);
+  });
+
+  it("should handle multiple obstacles", () => {
+    // Two perpendicular walls forming a corner, robot trying to enter corner
+    // North wall: spans x=[-10,10], z center=-5, halfSizeZ=0.5 → z range [-5.5, -4.5]
+    // West wall: x center=-5, halfSizeX=0.5 → x range [-5.5, -4.5], spans z=[-10,10]
+    const wall1 = makeObstacle({ id: "wall_north", x: 0, z: -5, halfSizeX: 10, halfSizeZ: 0.5, rotationY: 0 });
+    const wall2 = makeObstacle({ id: "wall_west", x: -5, z: 0, halfSizeX: 0.5, halfSizeZ: 10, rotationY: 0 });
+    // Robot desired position right at the corner: x=-4.2, z=-4.2
+    // This puts robot overlapping both walls
+    const result = resolveCollisions(-4.2, -4.2, 0, [wall1, wall2]);
+    expect(result.collided).toBe(true);
+  });
+
+  it("should handle robot spawning inside obstacle (push out)", () => {
+    // Robot spawns inside a wall
+    const wall = makeObstacle({ id: "wall1", x: 0, z: 0, halfSizeX: 2, halfSizeZ: 2, rotationY: 0 });
+    const result = resolveCollisions(0, 0, 0, [wall]);
+    expect(result.collided).toBe(true);
+    // Robot should be pushed out
+    expect(Math.abs(result.x) > 0.1 || Math.abs(result.z) > 0.1).toBe(true);
+  });
+});
+
+// ==========================================
+// computeSensorDistance Tests
+// ==========================================
+
+describe("computeSensorDistance", () => {
+  it("should return max range when no obstacles", () => {
+    const dist = computeSensorDistance(0, 0, 0, []);
+    expect(dist).toBe(4.0);
+  });
+
+  it("should detect wall directly ahead within sensor range", () => {
+    // Wall at z=-3, robot at origin facing -Z (rotation=0)
+    // Near face of wall at z=-3 + 0.5 = -2.5, distance = 2.5
+    const wall = makeObstacle({ id: "wall1", x: 0, z: -3, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
+    const dist = computeSensorDistance(0, 0, 0, [wall]);
+    expect(dist).toBeCloseTo(2.5, 1);
+  });
+
+  it("should return max range when wall is outside sensor range", () => {
+    // Wall at z=-10, robot facing -Z, distance > MAX_SENSOR_RANGE
+    const wall = makeObstacle({ id: "wall1", x: 0, z: -10, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
+    const dist = computeSensorDistance(0, 0, 0, [wall]);
+    expect(dist).toBe(4.0);
+  });
+
+  it("should return max range when facing away from wall", () => {
+    const wall = makeObstacle({ id: "wall1", x: 0, z: -3, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
+    // Robot facing +Z (rotation = PI), wall is at -Z → not detected
+    const dist = computeSensorDistance(0, 0, Math.PI, [wall]);
+    expect(dist).toBe(4.0);
+  });
+
+  it("should detect axis-aligned wall ahead", () => {
+    // Wall at z=-3, robot facing -Z (rotation=0)
+    const wall = makeObstacle({
+      id: "wall1",
+      x: 0,
+      z: -3,
+      halfSizeX: 5,
+      halfSizeZ: 0.5,
+      rotationY: 0,
+    });
+    const dist = computeSensorDistance(0, 0, 0, [wall]);
+    expect(dist).toBeGreaterThan(0);
+    expect(dist).toBeLessThan(4.0);
+  });
+
+  it("should return minimum distance among multiple obstacles", () => {
+    const wall1 = makeObstacle({ id: "wall1", x: 0, z: -10, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
+    const wall2 = makeObstacle({ id: "wall2", x: 0, z: -3, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
+    const dist = computeSensorDistance(0, 0, 0, [wall1, wall2]);
+    expect(dist).toBeCloseTo(2.5, 1); // near face of wall2 at z=-2.5
+  });
+});
+
+// ==========================================
+// checkTriggerOverlap Tests
+// ==========================================
+
+describe("checkTriggerOverlap", () => {
+  it("should return null when no triggers", () => {
+    const result = checkTriggerOverlap(5, 5, []);
+    expect(result).toBeNull();
+  });
+
+  it("should detect overlap when robot is inside trigger radius", () => {
+    const trigger = makeTrigger({ id: "goal", x: 5, z: 5, radius: 2 });
+    const result = checkTriggerOverlap(5.5, 5.5, [trigger]);
+    expect(result).toBe("goal");
+  });
+
+  it("should return null when robot is outside trigger radius", () => {
+    const trigger = makeTrigger({ id: "goal", x: 5, z: 5, radius: 1 });
+    const result = checkTriggerOverlap(10, 10, [trigger]);
+    expect(result).toBeNull();
+  });
+
+  it("should return first overlapping trigger", () => {
+    const trigger1 = makeTrigger({ id: "t1", x: 5, z: 5, radius: 2 });
+    const trigger2 = makeTrigger({ id: "t2", x: 5, z: 5, radius: 1 });
+    const result = checkTriggerOverlap(5, 5, [trigger1, trigger2]);
+    expect(result).toBe("t1");
+  });
+
+  it("should handle robot at trigger edge", () => {
+    const trigger = makeTrigger({ id: "goal", x: 0, z: 0, radius: 2 });
+    // Robot radius ~0.6, so at distance 2.5 should still overlap
+    const result = checkTriggerOverlap(2.5, 0, [trigger]);
+    expect(result).toBe("goal");
+  });
+});
+
+// ==========================================
+// levelObjectsToObstacles Tests
+// ==========================================
+
+describe("levelObjectsToObstacles", () => {
+  it("should exclude floor objects", () => {
+    const objects: LevelObject[] = [
+      {
+        id: "floor",
+        type: ObjectType.Floor,
+        position: { x: 0, y: 0, z: 0 },
+        size: { width: 20, height: 0.1, depth: 20 },
+        rotation: { x: 0, y: 0, z: 0 },
+      },
+    ];
+    const obstacles = levelObjectsToObstacles(objects);
+    expect(obstacles).toHaveLength(0);
+  });
+
+  it("should exclude trigger objects", () => {
+    const objects: LevelObject[] = [
+      {
+        id: "trigger1",
+        type: ObjectType.Trigger,
+        position: { x: 5, y: 0.1, z: 5 },
+        size: { width: 2, height: 0.1, depth: 2 },
+        rotation: { x: 0, y: 0, z: 0 },
+      },
+    ];
+    const obstacles = levelObjectsToObstacles(objects);
+    expect(obstacles).toHaveLength(0);
+  });
+
+  it("should convert wall objects to obstacles", () => {
+    const objects: LevelObject[] = [
+      {
+        id: "wall1",
+        type: ObjectType.Wall,
+        position: { x: 5, y: 0, z: 0 },
+        size: { width: 4, height: 2, depth: 0.5 },
+        rotation: { x: 0, y: 0.5, z: 0 },
+      },
+    ];
+    const obstacles = levelObjectsToObstacles(objects);
+    expect(obstacles).toHaveLength(1);
+    expect(obstacles[0].id).toBe("wall1");
+    expect(obstacles[0].x).toBe(5);
+    expect(obstacles[0].z).toBe(0);
+    expect(obstacles[0].halfSizeX).toBe(2);
+    expect(obstacles[0].halfSizeZ).toBe(0.25);
+    expect(obstacles[0].rotationY).toBe(0.5);
+  });
+
+  it("should convert bump objects to obstacles", () => {
+    const objects: LevelObject[] = [
+      {
+        id: "bump1",
+        type: ObjectType.Bump,
+        position: { x: 0, y: 0, z: 3 },
+        size: { width: 1, height: 0.3, depth: 1 },
+        rotation: { x: 0, y: 0, z: 0 },
+      },
+    ];
+    const obstacles = levelObjectsToObstacles(objects);
+    expect(obstacles).toHaveLength(1);
+    expect(obstacles[0].halfSizeX).toBe(0.5);
+  });
+
+  it("should convert ramp objects to obstacles", () => {
+    const objects: LevelObject[] = [
+      {
+        id: "ramp1",
+        type: ObjectType.Ramp,
+        position: { x: -6, y: 0, z: -6 },
+        size: { width: 3, height: 1, depth: 2 },
+        rotation: { x: 0, y: 0.3, z: 0 },
+      },
+    ];
+    const obstacles = levelObjectsToObstacles(objects);
+    expect(obstacles).toHaveLength(1);
+    expect(obstacles[0].rotationY).toBe(0.3);
+  });
+
+  it("should exclude start markers", () => {
+    const objects: LevelObject[] = [
+      {
+        id: "start1",
+        type: ObjectType.Start,
+        position: { x: 0, y: 0, z: 0 },
+        size: { width: 1, height: 0.1, depth: 1 },
+        rotation: { x: 0, y: 0, z: 0 },
+      },
+    ];
+    const obstacles = levelObjectsToObstacles(objects);
+    expect(obstacles).toHaveLength(0);
+  });
+});
+
+// ==========================================
+// levelObjectsToTriggers Tests
+// ==========================================
+
+describe("levelObjectsToTriggers", () => {
+  it("should convert trigger objects", () => {
+    const objects: LevelObject[] = [
+      {
+        id: "goal",
+        type: ObjectType.Trigger,
+        position: { x: 5, y: 0.1, z: -5 },
+        size: { width: 2, height: 0.1, depth: 2 },
+        rotation: { x: 0, y: 0, z: 0 },
+        triggerAction: "complete",
+      },
+    ];
+    const triggers = levelObjectsToTriggers(objects);
+    expect(triggers).toHaveLength(1);
+    expect(triggers[0].id).toBe("goal");
+    expect(triggers[0].x).toBe(5);
+    expect(triggers[0].z).toBe(-5);
+    expect(triggers[0].radius).toBe(1); // width/2
+    expect(triggers[0].triggerAction).toBe("complete");
+  });
+
+  it("should exclude non-trigger objects", () => {
+    const objects: LevelObject[] = [
+      {
+        id: "wall1",
+        type: ObjectType.Wall,
+        position: { x: 0, y: 0, z: 0 },
+        size: { width: 4, height: 2, depth: 0.5 },
+        rotation: { x: 0, y: 0, z: 0 },
+      },
+    ];
+    const triggers = levelObjectsToTriggers(objects);
+    expect(triggers).toHaveLength(0);
+  });
+});
+
+// ==========================================
+// clampDelta Tests
+// ==========================================
+
+describe("clampDelta", () => {
+  it("should pass through small deltas", () => {
+    expect(clampDelta(0.016)).toBe(0.016);
+    expect(clampDelta(0.033)).toBe(0.033);
+  });
+
+  it("should clamp large deltas to 0.05", () => {
+    expect(clampDelta(0.1)).toBe(0.05);
+    expect(clampDelta(1.0)).toBe(0.05);
+    expect(clampDelta(5.0)).toBe(0.05);
+  });
+
+  it("should handle zero delta", () => {
+    expect(clampDelta(0)).toBe(0);
+  });
+});

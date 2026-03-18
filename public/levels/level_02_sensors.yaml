@@ -5,7 +5,7 @@ instructionFile: "level_02_sensors.md"
 robot:
   position:
     x: 0
-    y: 0.5
+    y: 0.17
     z: 7
   rotation: 0
 objects:

@@ -2,7 +2,7 @@
 // EduRoboSim — Interpreter Unit Tests
 // ==========================================
 
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 import { Lexer } from "../lexer";
 import { Parser } from "../parser";
 import { VM } from "../vm";

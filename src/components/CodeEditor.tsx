@@ -2,10 +2,23 @@
 // EduRoboSim — Code Editor Component
 // ==========================================
 
-import React, { useCallback, useRef } from "react";
-import Editor, { type OnMount } from "@monaco-editor/react";
+import { useCallback, useRef, useEffect } from "react";
+import Editor, { type OnMount, loader } from "@monaco-editor/react";
 import { useGameStore } from "../store/gameStore";
 import { logger } from "../utils/logger";
+
+// Configure Monaco to load from local node_modules instead of CDN
+// This is required for Tauri desktop apps where external CDN may be blocked by CSP
+let monacoConfigured = false;
+function ensureMonacoConfigured() {
+  if (monacoConfigured) return;
+  monacoConfigured = true;
+  loader.config({
+    paths: {
+      vs: "monaco-editor/vs",
+    },
+  });
+}
 
 // EduScript language definition for Monaco
 const EDUSCRIPT_LANGUAGE_ID = "eduscript";
@@ -146,6 +159,11 @@ export function CodeEditor() {
   const { editorCode, setEditorCode } = useGameStore();
   const editorRef = useRef<import("monaco-editor").editor.IStandaloneCodeEditor | null>(null);
 
+  // Configure Monaco loader before rendering the Editor
+  useEffect(() => {
+    ensureMonacoConfigured();
+  }, []);
+
   const handleMount: OnMount = useCallback((editor, monaco) => {
     editorRef.current = editor;
     registerEduScriptLanguage(monaco);
@@ -169,7 +187,7 @@ export function CodeEditor() {
   );
 
   return (
-    <div style={{ width: "100%", height: "100%", border: "1px solid #333" }}>
+    <div style={{ width: "100%", height: "100%", overflow: "hidden" }}>
       <Editor
         height="100%"
         language={EDUSCRIPT_LANGUAGE_ID}
@@ -177,6 +195,11 @@ export function CodeEditor() {
         value={editorCode}
         onChange={handleChange}
         onMount={handleMount}
+        loading={
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", backgroundColor: "#1e1e1e", color: "#8b949e" }}>
+            Загрузка редактора...
+          </div>
+        }
         options={{
           wordWrap: "on",
           tabSize: 2,

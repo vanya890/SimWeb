@@ -2,14 +2,22 @@
 // EduRoboSim — Main 3D Scene Component
 // ==========================================
 
-import React, { useRef, useEffect, useCallback } from "react";
+import { useRef, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, Grid, Sky } from "@react-three/drei";
 import * as THREE from "three";
-import type { Level, LevelObject, Vec3 } from "../types";
+import type { LevelObject, CollisionObstacle, TriggerZone } from "../types";
 import { ObjectType } from "../types";
 import { useGameStore } from "../store/gameStore";
 import { logger } from "../utils/logger";
+import {
+  levelObjectsToObstacles,
+  levelObjectsToTriggers,
+  resolveCollisions,
+  computeSensorDistance,
+  checkTriggerOverlap,
+  clampDelta,
+} from "../core/collision";
 
 // ==========================================
 // Scene Objects
@@ -112,36 +120,83 @@ function LevelObjectRenderer({ obj }: { obj: LevelObject }) {
 }
 
 // ==========================================
-// Robot
+// Robot — shared physics hook
 // ==========================================
 
-function Robot() {
+function useRobotPhysics() {
   const groupRef = useRef<THREE.Group>(null);
-  const { robotPosition, robotRotation, motorSpeeds, isRunning } = useGameStore();
+  const { robotPosition, robotRotation, currentLevel } = useGameStore();
   const positionRef = useRef(new THREE.Vector3(robotPosition.x, robotPosition.y, robotPosition.z));
   const rotationRef = useRef(robotRotation);
   const encoderRef = useRef(0);
+  const obstaclesRef = useRef<CollisionObstacle[]>([]);
+  const triggersRef = useRef<TriggerZone[]>([]);
 
-  useFrame((_, delta) => {
-    if (!groupRef.current || !isRunning) return;
+  // Pre-compute collision data when level changes
+  useEffect(() => {
+    if (currentLevel) {
+      obstaclesRef.current = levelObjectsToObstacles(currentLevel.objects);
+      triggersRef.current = levelObjectsToTriggers(currentLevel.objects);
+      logger.info("Robot", `Collision data: ${obstaclesRef.current.length} obstacles, ${triggersRef.current.length} triggers`);
+    } else {
+      obstaclesRef.current = [];
+      triggersRef.current = [];
+    }
+  }, [currentLevel]);
 
-    const leftSpeed = motorSpeeds.left;
-    const rightSpeed = motorSpeeds.right;
+  useFrame((_, rawDelta) => {
+    if (!groupRef.current) return;
+
+    // Read directly from store to avoid stale closure in useFrame
+    const state = useGameStore.getState();
+    if (!state.isRunning) return;
+
+    const leftSpeed = state.motorSpeeds.left;
+    const rightSpeed = state.motorSpeeds.right;
+
+    // Clamp delta to prevent tunneling
+    const delta = clampDelta(rawDelta);
 
     // Differential drive kinematics
+    // Robot faces -Z (sensor at z=-0.45), so forward motion is -Z when rotation=0
     const linearVel = (leftSpeed + rightSpeed) / 2 * 3; // m/s
     const angularVel = (rightSpeed - leftSpeed) / 0.5 * 2; // wheel base 0.5m
 
     rotationRef.current += angularVel * delta;
-    positionRef.current.x += Math.sin(rotationRef.current) * linearVel * delta;
-    positionRef.current.z += Math.cos(rotationRef.current) * linearVel * delta;
+
+    // Desired position from kinematics (forward = -Z when rotation=0)
+    const heading = rotationRef.current + Math.PI; // flip so positive speed → -Z
+    const desiredX = positionRef.current.x + Math.sin(heading) * linearVel * delta;
+    const desiredZ = positionRef.current.z + Math.cos(heading) * linearVel * delta;
+
+    // Resolve collisions with level obstacles
+    const collisionResult = resolveCollisions(
+      desiredX,
+      desiredZ,
+      rotationRef.current,
+      obstaclesRef.current
+    );
+
+    // Apply corrected position
+    positionRef.current.x = collisionResult.x;
+    positionRef.current.z = collisionResult.z;
 
     groupRef.current.position.copy(positionRef.current);
     groupRef.current.rotation.y = rotationRef.current;
 
     // Update encoder
     encoderRef.current += Math.abs(linearVel) * delta;
+
+    // Compute ultrasonic sensor distance
+    const sensorDist = computeSensorDistance(
+      collisionResult.x,
+      collisionResult.z,
+      rotationRef.current,
+      obstaclesRef.current
+    );
+
     useGameStore.getState().updateSensorData({
+      distance: sensorDist,
       encoder: encoderRef.current,
       gyro: (rotationRef.current * 180) / Math.PI,
     });
@@ -151,6 +206,20 @@ function Robot() {
       y: positionRef.current.y,
       z: positionRef.current.z,
     });
+
+    // Check trigger overlaps (win conditions)
+    const triggerId = checkTriggerOverlap(
+      collisionResult.x,
+      collisionResult.z,
+      triggersRef.current
+    );
+    if (triggerId) {
+      const state = useGameStore.getState();
+      if (!state.isCompleted) {
+        logger.info("Robot", `Trigger activated: ${triggerId}`);
+        state.completeLevel();
+      }
+    }
   });
 
   // Reset on level change
@@ -159,6 +228,16 @@ function Robot() {
     rotationRef.current = robotRotation;
     encoderRef.current = 0;
   }, [robotPosition, robotRotation]);
+
+  return { groupRef, robotPosition };
+}
+
+// ==========================================
+// Square Robot (4 wheels)
+// ==========================================
+
+function SquareRobot() {
+  const { groupRef, robotPosition } = useRobotPhysics();
 
   return (
     <group ref={groupRef} position={[robotPosition.x, robotPosition.y, robotPosition.z]}>
@@ -197,6 +276,63 @@ function Robot() {
       </mesh>
     </group>
   );
+}
+
+// ==========================================
+// Round Robot (2 wheels, circular body)
+// ==========================================
+
+function RoundRobot() {
+  const { groupRef, robotPosition } = useRobotPhysics();
+
+  return (
+    <group ref={groupRef} position={[robotPosition.x, robotPosition.y, robotPosition.z]}>
+      {/* Body — circular disc */}
+      <mesh position={[0, 0.12, 0]}>
+        <cylinderGeometry args={[0.35, 0.35, 0.2, 32]} />
+        <meshStandardMaterial color="#3498db" />
+      </mesh>
+      {/* Top dome */}
+      <mesh position={[0, 0.22, 0]}>
+        <sphereGeometry args={[0.2, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshStandardMaterial color="#2980b9" />
+      </mesh>
+      {/* Wheel - Left */}
+      <mesh position={[-0.3, 0.08, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.1, 0.1, 0.06, 16]} />
+        <meshStandardMaterial color="#333333" />
+      </mesh>
+      {/* Wheel - Right */}
+      <mesh position={[0.3, 0.08, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.1, 0.1, 0.06, 16]} />
+        <meshStandardMaterial color="#333333" />
+      </mesh>
+      {/* Castor ball (back support) */}
+      <mesh position={[0, 0.04, 0.25]}>
+        <sphereGeometry args={[0.06, 16, 16]} />
+        <meshStandardMaterial color="#666666" />
+      </mesh>
+      {/* Sensor (ultrasonic) */}
+      <mesh position={[0, 0.18, -0.35]}>
+        <boxGeometry args={[0.12, 0.06, 0.08]} />
+        <meshStandardMaterial color="#e74c3c" />
+      </mesh>
+      {/* Direction indicator */}
+      <mesh position={[0, 0.16, -0.38]}>
+        <coneGeometry args={[0.04, 0.08, 8]} />
+        <meshStandardMaterial color="#e74c3c" />
+      </mesh>
+    </group>
+  );
+}
+
+// ==========================================
+// Robot — selects variant based on store
+// ==========================================
+
+function Robot() {
+  const selectedRobot = useGameStore((s) => s.selectedRobot);
+  return selectedRobot === "round" ? <RoundRobot /> : <SquareRobot />;
 }
 
 // ==========================================

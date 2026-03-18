@@ -10,62 +10,45 @@ export function SensorPanel() {
 
   return (
     <div style={styles.container}>
-      <div style={styles.title}>Датчики</div>
-
       <div style={styles.row}>
-        <span style={styles.label}>Дальномер:</span>
-        <span style={styles.value}>{sensorData.distance.toFixed(2)} м</span>
+        <span style={styles.sectionLabel}>Датчики</span>
+        <span style={styles.sensorVal}>Д: {sensorData.distance.toFixed(2)} м</span>
+        <span style={styles.sensorVal}>Э: {sensorData.encoder.toFixed(2)} рад</span>
+        <span style={styles.sensorVal}>Г: {sensorData.gyro.toFixed(1)}°</span>
       </div>
 
       <div style={styles.row}>
-        <span style={styles.label}>Энкодер:</span>
-        <span style={styles.value}>{sensorData.encoder.toFixed(2)} рад</span>
-      </div>
-
-      <div style={styles.row}>
-        <span style={styles.label}>Гироскоп:</span>
-        <span style={styles.value}>{sensorData.gyro.toFixed(1)}°</span>
-      </div>
-
-      <div style={styles.separator} />
-
-      <div style={styles.title}>Моторы</div>
-
-      <div style={styles.row}>
-        <span style={styles.label}>Левый:</span>
-        <div style={styles.motorBar}>
-          <div
-            style={{
-              ...styles.motorFill,
-              width: `${Math.abs(motorSpeeds.left) * 100}%`,
-              backgroundColor: motorSpeeds.left >= 0 ? "#27ae60" : "#e74c3c",
-            }}
-          />
+        <span style={styles.sectionLabel}>Моторы</span>
+        <div style={styles.motorGroup}>
+          <span style={styles.motorLabel}>Л</span>
+          <div style={styles.motorBar}>
+            <div
+              style={{
+                ...styles.motorFill,
+                width: `${Math.abs(motorSpeeds.left) * 100}%`,
+                backgroundColor: motorSpeeds.left >= 0 ? "#27ae60" : "#e74c3c",
+              }}
+            />
+          </div>
+          <span style={styles.motorVal}>{motorSpeeds.left.toFixed(2)}</span>
         </div>
-        <span style={styles.value}>{motorSpeeds.left.toFixed(2)}</span>
-      </div>
-
-      <div style={styles.row}>
-        <span style={styles.label}>Правый:</span>
-        <div style={styles.motorBar}>
-          <div
-            style={{
-              ...styles.motorFill,
-              width: `${Math.abs(motorSpeeds.right) * 100}%`,
-              backgroundColor: motorSpeeds.right >= 0 ? "#27ae60" : "#e74c3c",
-            }}
-          />
+        <div style={styles.motorGroup}>
+          <span style={styles.motorLabel}>П</span>
+          <div style={styles.motorBar}>
+            <div
+              style={{
+                ...styles.motorFill,
+                width: `${Math.abs(motorSpeeds.right) * 100}%`,
+                backgroundColor: motorSpeeds.right >= 0 ? "#27ae60" : "#e74c3c",
+              }}
+            />
+          </div>
+          <span style={styles.motorVal}>{motorSpeeds.right.toFixed(2)}</span>
         </div>
-        <span style={styles.value}>{motorSpeeds.right.toFixed(2)}</span>
-      </div>
-
-      <div style={styles.separator} />
-
-      <div style={styles.row}>
-        <span style={styles.label}>Статус:</span>
         <span
           style={{
-            ...styles.value,
+            ...styles.statusBadge,
+            backgroundColor: isRunning ? "#1a472a" : "#4a1a1a",
             color: isRunning ? "#27ae60" : "#e74c3c",
           }}
         >
@@ -78,51 +61,72 @@ export function SensorPanel() {
 
 const styles: Record<string, React.CSSProperties> = {
   container: {
-    padding: "12px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    padding: "8px 12px",
     backgroundColor: "#1e1e1e",
     color: "#d4d4d4",
     fontFamily: "'Consolas', monospace",
-    fontSize: "13px",
-    border: "1px solid #333",
-    height: "100%",
-  },
-  title: {
-    fontWeight: "bold",
-    color: "#e67e22",
-    marginBottom: "8px",
     fontSize: "12px",
-    textTransform: "uppercase",
-    letterSpacing: "1px",
+    overflow: "hidden",
   },
   row: {
     display: "flex",
     alignItems: "center",
     gap: "8px",
-    marginBottom: "6px",
+    flexWrap: "nowrap",
+    overflow: "hidden",
   },
-  label: {
-    minWidth: "80px",
-    color: "#888",
-  },
-  value: {
+  sectionLabel: {
     fontWeight: "bold",
-    color: "#4fc3f7",
+    color: "#e67e22",
+    fontSize: "11px",
+    textTransform: "uppercase" as const,
+    letterSpacing: "0.5px",
+    flexShrink: 0,
   },
-  separator: {
-    height: "1px",
-    backgroundColor: "#333",
-    margin: "10px 0",
+  sensorVal: {
+    color: "#4fc3f7",
+    flexShrink: 0,
+  },
+  motorGroup: {
+    display: "flex",
+    alignItems: "center",
+    gap: "4px",
+    flexShrink: 0,
+  },
+  motorLabel: {
+    color: "#888",
+    minWidth: "12px",
+    flexShrink: 0,
   },
   motorBar: {
-    flex: 1,
-    height: "8px",
+    width: "48px",
+    height: "6px",
     backgroundColor: "#333",
-    borderRadius: "4px",
+    borderRadius: "3px",
     overflow: "hidden",
+    flexShrink: 0,
   },
   motorFill: {
     height: "100%",
-    borderRadius: "4px",
+    borderRadius: "3px",
     transition: "width 0.1s, background-color 0.1s",
+  },
+  motorVal: {
+    color: "#4fc3f7",
+    fontWeight: "bold",
+    minWidth: "32px",
+    textAlign: "right" as const,
+    flexShrink: 0,
+  },
+  statusBadge: {
+    padding: "2px 8px",
+    borderRadius: "4px",
+    fontSize: "11px",
+    fontWeight: "bold",
+    flexShrink: 0,
+    marginLeft: "auto",
   },
 };
