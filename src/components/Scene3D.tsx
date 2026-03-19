@@ -166,23 +166,58 @@ function ColliderWireframe({ obj }: { obj: LevelObject }) {
       }
 
       case ObjectType.Ramp: {
-        // Ramp is an extruded 2D shape. Build its prism wireframe.
+        // Ramp shape: right triangle in XY (width w, height h), extruded by depth d.
+        // Shape vertices before center(): (0,0), (w,0), (w,h). Extrude along Z.
+        // After centering, the prism is centered at origin. Build its wireframe explicitly.
+        // The triangular prism has 9 vertices: 3 on bottom, 3 on top.
+        // We'll define vertices in local coords centered.
+        // Original right triangle: A=(0,0), B=(w,0), C=(w,h). Extrude back by d => creates a triangular prism.
+        // After center(), the center of mass is at (w/2, h/3, d/2) relative to origin? Actually ExtrudeGeometry center() centers the bounding box.
+        // Bounding box dimensions: X: [0, w] => width w; Y: [0, h] => height h; Z: [0, d] => depth d.
+        // After centering, offsets: X: -w/2..w/2, Y: -h/2..h/2, Z: -d/2..d/2.
+        // The triangular prism vertices (local):
+        // Bottom face triangle (Z = -d/2):
+        //   V0: (-w/2, -h/2, -d/2)
+        //   V1: ( w/2, -h/2, -d/2)
+        //   V2: ( w/2,  h/2, -d/2)
+        // Top face triangle (Z = d/2):
+        //   V3: (-w/2, -h/2,  d/2)
+        //   V4: ( w/2, -h/2,  d/2)
+        //   V5: ( w/2,  h/2,  d/2)
+        // Note: The triangle is right-angled at X=max? Actually after centering, the triangle's right angle is at (w/2, -h/2)?? Let's reconstruct.
+        // Original triangle before centering: (0,0) bottom-left, (w,0) bottom-right, (w,h) top-right. That's a right triangle at bottom-right corner? Actually legs along +X and +Y from (w,0)? Points: A(0,0) left-bottom, B(w,0) right-bottom, C(w,h) right-top. Right angle at B(w,0) (since AB along +X, BC along +Y). After centering, subtract (w/2, h/3? No, center of bounding box is at (w/2, h/2). But ExtrudeGeometry.center() centers the bounding box (not centroid). Bounding box: minX=0, maxX=w, minY=0, maxY=h => center = (w/2, h/2). So subtract (w/2, h/2) from all vertices.
+        // Subtract (w/2, h/2):
+        // A: (0 - w/2, 0 - h/2) = (-w/2, -h/2)
+        // B: (w - w/2, 0 - h/2) = ( w/2, -h/2)
+        // C: (w - w/2, h - h/2) = ( w/2,  h/2)
+        // Z: extrude from 0 to d, center Z at d/2. Subtract d/2: Z coordinates become -d/2..d/2.
+        // So vertices:
+        // Bottom: A(-w/2,-h/2,-d/2), B(w/2,-h/2,-d/2), C(w/2,h/2,-d/2)
+        // Top: A'(-w/2,-h/2,d/2), B'(w/2,-h/2,d/2), C'(w/2,h/2,d/2)
+        // That's a right triangular prism. The right angle at B/B'.
+        // Edges: bottom triangle (A-B, B-C, C-A), top triangle (A'-B', B'-C', C'-A'), and vertical edges (A-A', B-B', C-C').
         const hw = w / 2;
         const hh = h / 2;
         const hd = d / 2;
+        const v0 = [-hw, -hh, -hd];
+        const v1 = [ hw, -hh, -hd];
+        const v2 = [ hw,  hh, -hd];
+        const v3 = [-hw, -hh,  hd];
+        const v4 = [ hw, -hh,  hd];
+        const v5 = [ hw,  hh,  hd];
         positions = [
-          -hw, -hh, -hd,   hw, -hh, -hd,
-          hw, -hh, -hd,   hw, -hh,  hd,
-          hw, -hh,  hd,  -hw, -hh,  hd,
-          -hw, -hh,  hd,  -hw, -hh, -hd,
-          -hw,  hh, -hd,   hw,  hh, -hd,
-          hw,  hh, -hd,   hw,  hh,  hd,
-          hw,  hh,  hd,  -hw,  hh,  hd,
-          -hw,  hh,  hd,  -hw,  hh, -hd,
-          -hw, -hh, -hd,  -hw,  hh, -hd,
-          hw, -hh, -hd,   hw,  hh, -hd,
-          hw, -hh,  hd,   hw,  hh,  hd,
-          -hw, -hh,  hd,  -hw,  hh,  hd,
+          // bottom triangle edges
+          ...v0, ...v1,
+          ...v1, ...v2,
+          ...v2, ...v0,
+          // top triangle edges
+          ...v3, ...v4,
+          ...v4, ...v5,
+          ...v5, ...v3,
+          // vertical edges
+          ...v0, ...v3,
+          ...v1, ...v4,
+          ...v2, ...v5,
         ];
         break;
       }
