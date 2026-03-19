@@ -124,32 +124,49 @@ function LevelObjectRenderer({ obj }: { obj: LevelObject }) {
 // Collider Wireframe Debug View
 // ==========================================
 
-// Debug renderer for robot collision bounds
+// Debug renderer for robot collision bounds — EXACT shape matching
 function RobotColliderDebug() {
   const showColliders = useGameStore((s) => s.showColliders);
   const selectedRobot = useGameStore((s) => s.selectedRobot);
   const robotRotation = useGameStore((s) => s.robotRotation);
   const position = useGameStore((s) => s.robotPosition);
 
-  // Collision shape: oriented bounding box (halfWidth=0.3, halfDepth=0.4)
-  // Height for visualization: 0.25m
-  const geometry = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(0.6, 0.25, 0.8)), []);
-  const material = useMemo(() => new THREE.LineBasicMaterial({ color: "#ff00ff" }), []);
-
   if (!showColliders) return null;
 
-  // Offset to align collider with visual body center
-  // Square robot: body center at BODY_Y (0.15) relative to group origin
-  // Round robot: body center at DISC_Y (0.10) relative to group origin
-  const yOffset = selectedRobot === "square" ? 0.15 : 0.10;
+  const material = useMemo(() => new THREE.LineBasicMaterial({ color: "#ff00ff" }), []);
 
-  return (
-    <primitive
-      object={new THREE.LineSegments(geometry, material)}
-      position={[position.x, position.y + yOffset, position.z]}
-      rotation={[0, robotRotation, 0]}
-    />
-  );
+  if (selectedRobot === "square") {
+    // Square robot: body box 0.6 x 0.3 x 0.8
+    // Group origin at wheel center (y = pos.y = 0.13)
+    // Body mesh positioned at y = BODY_Y = 0.15, so body center world Y = pos.y + 0.15
+    const geometry = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(0.6, 0.3, 0.8)), []);
+    return (
+      <primitive
+        object={new THREE.LineSegments(geometry, material)}
+        position={[position.x, position.y + 0.15, position.z]}
+        rotation={[0, robotRotation, 0]}
+      />
+    );
+  } else {
+    // Round robot: disc cylinder (r=0.35, h=0.2) + dome hemisphere (r=0.2, top half)
+    const cylinderGeom = useMemo(() => new THREE.EdgesGeometry(new THREE.CylinderGeometry(0.35, 0.35, 0.2, 32)), []);
+    const hemisphereGeom = useMemo(() => new THREE.EdgesGeometry(new THREE.SphereGeometry(0.2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2)), []);
+
+    return (
+      <group rotation={[0, robotRotation, 0]} position={[position.x, position.y, position.z]}>
+        {/* Disc body — centered at DISC_Y = 0.10 */}
+        <primitive
+          object={new THREE.LineSegments(cylinderGeom, material)}
+          position={[0, 0.10, 0]}
+        />
+        {/* Dome — centered at DOME_Y = 0.20 */}
+        <primitive
+          object={new THREE.LineSegments(hemisphereGeom, material)}
+          position={[0, 0.20, 0]}
+        />
+      </group>
+    );
+  }
 }
 
 function ColliderWireframe({ obj }: { obj: LevelObject }) {
