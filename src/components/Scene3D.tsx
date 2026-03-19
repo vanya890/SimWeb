@@ -124,6 +124,34 @@ function LevelObjectRenderer({ obj }: { obj: LevelObject }) {
 // Collider Wireframe Debug View
 // ==========================================
 
+// Debug renderer for robot collision bounds
+function RobotColliderDebug() {
+  const showColliders = useGameStore((s) => s.showColliders);
+  const selectedRobot = useGameStore((s) => s.selectedRobot);
+  const robotRotation = useGameStore((s) => s.robotRotation);
+  const position = useGameStore((s) => s.robotPosition);
+
+  // Collision shape: oriented bounding box (halfWidth=0.3, halfDepth=0.4)
+  // Height for visualization: 0.25m
+  const geometry = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(0.6, 0.25, 0.8)), []);
+  const material = useMemo(() => new THREE.LineBasicMaterial({ color: "#ff00ff" }), []);
+
+  if (!showColliders) return null;
+
+  // Offset to align collider with visual body center
+  // Square robot: body center at BODY_Y (0.15) relative to group origin
+  // Round robot: body center at DISC_Y (0.10) relative to group origin
+  const yOffset = selectedRobot === "square" ? 0.15 : 0.10;
+
+  return (
+    <primitive
+      object={new THREE.LineSegments(geometry, material)}
+      position={[position.x, position.y + yOffset, position.z]}
+      rotation={[0, robotRotation, 0]}
+    />
+  );
+}
+
 function ColliderWireframe({ obj }: { obj: LevelObject }) {
   // Wireframe material — bright cyan, always visible
   const wireframeMaterial = useMemo(() => new THREE.LineBasicMaterial({ color: "#00ffff", linewidth: 2 }), []);
@@ -543,6 +571,7 @@ function SquareRobot() {
           Sensor ring Y = pos.y + SENSOR_Y_OFFSET matches sensor cube center. */}
       <WorldSensorRing sensorYOffset={SENSOR_Y_OFFSET} />
       <WorldSensorRays />
+      <RobotColliderDebug />
     </>
   );
 }
@@ -607,6 +636,7 @@ function RoundRobot() {
       {/* World-space sensors use physics-computed coordinates. */}
       <WorldSensorRing sensorYOffset={SENSOR_Y_OFFSET} />
       <WorldSensorRays />
+      <RobotColliderDebug />
     </>
   );
 }

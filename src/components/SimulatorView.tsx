@@ -49,29 +49,40 @@ export function SimulatorView() {
     function computeMotors() {
       let left = 0;
       let right = 0;
-      if (keys.has("w")) { left += SPEED; right += SPEED; }
-      if (keys.has("s")) { left -= SPEED; right -= SPEED; }
-      if (keys.has("a")) { left -= TURN; right += TURN; }
-      if (keys.has("d")) { left += TURN; right -= TURN; }
+      if (keys.has("KeyW")) { left += SPEED; right += SPEED; }
+      if (keys.has("KeyS")) { left -= SPEED; right -= SPEED; }
+      if (keys.has("KeyA")) { left -= TURN; right += TURN; }
+      if (keys.has("KeyD")) { left += TURN; right -= TURN; }
       return { left: Math.max(-1, Math.min(1, left)), right: Math.max(-1, Math.min(1, right)) };
     }
 
     function onKeyDown(e: KeyboardEvent) {
-      const key = e.key.toLowerCase();
-      if (key === "w" || key === "a" || key === "s" || key === "d") {
-        e.preventDefault();
-        keys.add(key);
-        const m = computeMotors();
-        useGameStore.getState().setMotorSpeeds(m.left, m.right);
+      // Use e.code for layout-independent key detection
+      // KeyW corresponds to physical 'W' key regardless of keyboard layout
+      switch (e.code) {
+        case "KeyW":
+        case "KeyA":
+        case "KeyS":
+        case "KeyD":
+          e.preventDefault();
+          keys.add(e.code); // store code, not character
+          const mDown = computeMotors();
+          useGameStore.getState().setMotorSpeeds(mDown.left, mDown.right);
+          break;
       }
     }
 
     function onKeyUp(e: KeyboardEvent) {
-      const key = e.key.toLowerCase();
-      if (key === "w" || key === "a" || key === "s" || key === "d") {
-        keys.delete(key);
-        const m = computeMotors();
-        useGameStore.getState().setMotorSpeeds(m.left, m.right);
+      switch (e.code) {
+        case "KeyW":
+        case "KeyA":
+        case "KeyS":
+        case "KeyD":
+          e.preventDefault();
+          keys.delete(e.code);
+          const mUp = computeMotors();
+          useGameStore.getState().setMotorSpeeds(mUp.left, mUp.right);
+          break;
       }
     }
 
