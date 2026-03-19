@@ -3,7 +3,7 @@
 // ==========================================
 
 import { create } from "zustand";
-import type { Level, SensorData, Vec3, RobotType } from "../types";
+import type { Level, SensorData, Vec3, RobotType, SensorRay } from "../types";
 import { logger } from "../utils/logger";
 
 interface GameStore {
@@ -32,6 +32,7 @@ interface GameStore {
   showInstructions: boolean;
   instructionsContent: string;
   showSensorRays: boolean;
+  showColliders: boolean;
   manualControl: boolean;
 
   // Actions
@@ -58,6 +59,7 @@ interface GameStore {
   setInstructionsContent: (content: string) => void;
   setSelectedRobot: (robot: RobotType) => void;
   setShowSensorRays: (show: boolean) => void;
+  setShowColliders: (show: boolean) => void;
   setManualControl: (v: boolean) => void;
 }
 
@@ -70,7 +72,7 @@ export const useGameStore = create<GameStore>((set) => ({
   isCompleted: false,
   robotPosition: { x: 0, y: 0.13, z: 0 },
   robotRotation: 0,
-  sensorData: { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] },
+  sensorData: { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] as SensorRay[] },
   motorSpeeds: { left: 0, right: 0 },
   selectedRobot: "square" as RobotType,
   editorCode: `# EduScript — напишите код для робота\n\n# Пример: двигаться вперёд 2 секунды\nmotor(both, 0.5)\nwait(2)\nmotor(both, 0)\nprint("Готово!")\n`,
@@ -79,6 +81,7 @@ export const useGameStore = create<GameStore>((set) => ({
   showInstructions: false,
   instructionsContent: "",
   showSensorRays: false,
+  showColliders: false,
   manualControl: false,
 
   // Actions
@@ -130,7 +133,7 @@ export const useGameStore = create<GameStore>((set) => ({
       isCompleted: false,
       robotPosition: level?.robot.position ?? { x: 0, y: 0.13, z: 0 },
       robotRotation: level?.robot.rotation ?? 0,
-      sensorData: { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] },
+      sensorData: { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] as SensorRay[] },
       motorSpeeds: { left: 0, right: 0 },
       consoleOutput: [],
     });
@@ -169,5 +172,6 @@ export const useGameStore = create<GameStore>((set) => ({
     set({ selectedRobot: robot });
   },
   setShowSensorRays: (show) => set({ showSensorRays: show }),
+  setShowColliders: (show) => set({ showColliders: show }),
   setManualControl: (v) => set({ manualControl: v }),
 }));

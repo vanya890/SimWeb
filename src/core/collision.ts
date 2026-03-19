@@ -3,8 +3,9 @@
 // Pure math functions for XZ-plane collision
 // ==========================================
 
-import { ObjectType } from "../types";
+import { ObjectType, SensorRay } from "../types";
 import type { LevelObject, CollisionObstacle, TriggerZone } from "../types";
+import { SENSOR_RING_RADIUS, SENSOR_ANGLE_OFFSETS_DEG } from "./sensorConfig";
 
 // ==========================================
 // Constants
@@ -194,29 +195,23 @@ function resolveSingleCollision(
 // Ultrasonic Sensor (Raycast)
 // ==========================================
 
-/** Angle offsets in degrees for each sensor (0 = forward) */
-const SENSOR_ANGLE_OFFSETS_DEG = [0, 45, 90, 135, 180, 225, 270, 315];
-
-/**
- * A single sensor ray with start/end points for visualization.
- */
-export interface SensorRay {
-  startX: number;
-  startZ: number;
-  endX: number;
-  endZ: number;
-  distance: number;
-}
-
 /**
  * Compute sensor rays with start/end points.
  * This is the SINGLE SOURCE OF TRUTH for both physics and visualization.
+ *
+ * @param robotX - Robot center X coordinate
+ * @param robotZ - Robot center Z coordinate
+ * @param robotRotation - Robot yaw in radians (0 = facing -Z)
+ * @param obstacles - Collision obstacles in the scene
+ * @param sensorY - Height (Y) of the sensor ring above ground (meters)
+ * @returns Array of 8 sensor rays with full 3D coordinates
  */
 export function computeSensorRays(
   robotX: number,
   robotZ: number,
   robotRotation: number,
-  obstacles: CollisionObstacle[]
+  obstacles: CollisionObstacle[],
+  sensorY: number
 ): SensorRay[] {
   const baseHeading = robotRotation + Math.PI; // robot faces -Z
   const rays: SensorRay[] = [];
@@ -227,10 +222,14 @@ export function computeSensorRays(
     const dirX = Math.sin(heading);
     const dirZ = Math.cos(heading);
 
+    // Start from the sensor position on the ring, not robot center
+    const startX = robotX + dirX * SENSOR_RING_RADIUS;
+    const startZ = robotZ + dirZ * SENSOR_RING_RADIUS;
+
     let minDist = MAX_SENSOR_RANGE;
     if (obstacles.length > 0) {
       for (const obs of obstacles) {
-        const dist = rayVsOrientedRect(robotX, robotZ, dirX, dirZ, obs);
+        const dist = rayVsOrientedRect(startX, startZ, dirX, dirZ, obs);
         if (dist >= 0 && dist < minDist) {
           minDist = dist;
         }
@@ -238,10 +237,12 @@ export function computeSensorRays(
     }
 
     rays.push({
-      startX: robotX,
-      startZ: robotZ,
-      endX: robotX + dirX * minDist,
-      endZ: robotZ + dirZ * minDist,
+      startX,
+      startY: sensorY,
+      startZ,
+      endX: startX + dirX * minDist,
+      endY: sensorY,
+      endZ: startZ + dirZ * minDist,
       distance: minDist,
     });
   }
@@ -270,6 +271,7 @@ export function computeSensorRays(
 /**
  * Compute distances from 8 sensors arranged in a circle around the robot.
  * Backward compat wrapper around computeSensorRays.
+ * Note: sensorY does not affect distance calculations; using 0.
  */
 export function computeAllSensorDistances(
   robotX: number,
@@ -277,7 +279,7 @@ export function computeAllSensorDistances(
   robotRotation: number,
   obstacles: CollisionObstacle[]
 ): number[] {
-  return computeSensorRays(robotX, robotZ, robotRotation, obstacles).map((r) => r.distance);
+  return computeSensorRays(robotX, robotZ, robotRotation, obstacles, 0).map((r) => r.distance);
 }
 
 /**
@@ -290,7 +292,7 @@ export function computeSensorDistance(
   robotRotation: number,
   obstacles: CollisionObstacle[]
 ): number {
-  return computeAllSensorDistances(robotX, robotZ, robotRotation, obstacles)[0];
+  return computeSensorRays(robotX, robotZ, robotRotation, obstacles, 0)[0].distance;
 }
 
 /**

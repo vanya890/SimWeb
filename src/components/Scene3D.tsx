@@ -18,6 +18,7 @@ import {
   checkTriggerOverlap,
   clampDelta,
 } from "../core/collision";
+import { SENSOR_RING_RADIUS, SENSOR_ANGLE_OFFSETS_DEG } from "../core/sensorConfig";
 
 // ==========================================
 // Scene Objects
@@ -120,6 +121,105 @@ function LevelObjectRenderer({ obj }: { obj: LevelObject }) {
 }
 
 // ==========================================
+// Collider Wireframe Debug View
+// ==========================================
+
+function ColliderWireframe({ obj }: { obj: LevelObject }) {
+  // Wireframe material — bright cyan, always visible
+  const wireframeMaterial = useMemo(() => new THREE.LineBasicMaterial({ color: "#00ffff", linewidth: 2 }), []);
+
+  // Build wireframe geometry based on object type and transform
+  const wireframeGeometry = useMemo((): THREE.BufferGeometry | null => {
+    const geometry = new THREE.BufferGeometry();
+    let positions: number[];
+
+    // All objects are axis-aligned boxes except Ramp (extruded shape)
+    const w = obj.size.width;
+    const h = obj.size.height;
+    const d = obj.size.depth;
+
+    switch (obj.type) {
+      case ObjectType.Wall:
+      case ObjectType.Bump:
+      case ObjectType.Floor:
+      case ObjectType.Trigger: {
+        // Box wireframe (12 edges)
+        const x = w / 2, y = h / 2, z = d / 2;
+        positions = [
+          // Bottom face
+          -x, -y, -z,   x, -y, -z,
+          x, -y, -z,   x, -y,  z,
+          x, -y,  z,  -x, -y,  z,
+          -x, -y,  z,  -x, -y, -z,
+          // Top face
+          -x,  y, -z,   x,  y, -z,
+          x,  y, -z,   x,  y,  z,
+          x,  y,  z,  -x,  y,  z,
+          -x,  y,  z,  -x,  y, -z,
+          // Vertical edges
+          -x, -y, -z,  -x,  y, -z,
+          x, -y, -z,   x,  y, -z,
+          x, -y,  z,   x,  y,  z,
+          -x, -y,  z,  -x,  y,  z,
+        ];
+        break;
+      }
+
+      case ObjectType.Ramp: {
+        // Ramp is an extruded 2D shape. Build its prism wireframe.
+        const hw = w / 2;
+        const hh = h / 2;
+        const hd = d / 2;
+        positions = [
+          -hw, -hh, -hd,   hw, -hh, -hd,
+          hw, -hh, -hd,   hw, -hh,  hd,
+          hw, -hh,  hd,  -hw, -hh,  hd,
+          -hw, -hh,  hd,  -hw, -hh, -hd,
+          -hw,  hh, -hd,   hw,  hh, -hd,
+          hw,  hh, -hd,   hw,  hh,  hd,
+          hw,  hh,  hd,  -hw,  hh,  hd,
+          -hw,  hh,  hd,  -hw,  hh, -hd,
+          -hw, -hh, -hd,  -hw,  hh, -hd,
+          hw, -hh, -hd,   hw,  hh, -hd,
+          hw, -hh,  hd,   hw,  hh,  hd,
+          -hw, -hh,  hd,  -hw,  hh,  hd,
+        ];
+        break;
+      }
+
+      case ObjectType.Start:
+        return null;
+
+      default:
+        return null;
+    }
+
+    const vertices = new Float32Array(positions);
+    geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+    return geometry;
+  }, [obj.type, obj.size]);
+
+  if (!wireframeGeometry) return null;
+
+  // Transform: Y offset by half-height to match rendered object position
+  const position = useMemo(() => [
+    obj.position.x,
+    obj.position.y + obj.size.height / 2,
+    obj.position.z
+  ] as [number, number, number], [obj.position.x, obj.position.y, obj.size.height, obj.position.z]);
+
+  const rotation = useMemo(() => [
+    obj.rotation.x,
+    obj.rotation.y,
+    obj.rotation.z
+  ] as [number, number, number], [obj.rotation.x, obj.rotation.y, obj.rotation.z]);
+
+  return (
+    <primitive object={new THREE.LineSegments(wireframeGeometry, wireframeMaterial)} position={position} rotation={rotation} />
+  );
+}
+
+// ==========================================
 // Robot — shared physics hook
 // ==========================================
 
@@ -127,7 +227,7 @@ const WHEEL_RADIUS = 0.08; // meters — gives circumference ≈ 0.503m, 2 rotat
 const WHEEL_CIRCUMFERENCE = 2 * Math.PI * WHEEL_RADIUS;
 const VELOCITY_SCALE = 3; // motor speed (0-1) → m/s (0-3)
 
-function useRobotPhysics() {
+function useRobotPhysics(sensorYOffset: number) {
   const groupRef = useRef<THREE.Group>(null);
   const currentLevel = useGameStore((s) => s.currentLevel);
   const initialState = useGameStore.getState();
@@ -194,18 +294,23 @@ function useRobotPhysics() {
     leftEncoderRef.current += leftSpeed * VELOCITY_SCALE * delta / WHEEL_CIRCUMFERENCE;
     rightEncoderRef.current += rightSpeed * VELOCITY_SCALE * delta / WHEEL_CIRCUMFERENCE;
 
+    // Compute Y position for sensor ring
+    const robotY = positionRef.current.y + sensorYOffset;
+    const sensorY = robotY;
+
     // Compute all 8 sensor rays (single source of truth for physics + visualization)
     const sensorRays = computeSensorRays(
       collisionResult.x,
       collisionResult.z,
       rotationRef.current,
-      obstaclesRef.current
+      obstaclesRef.current,
+      sensorY
     );
 
     useGameStore.getState().updateSensorData({
       distance: sensorRays[0].distance,        // backward compat
       sensorDistances: sensorRays.map((r) => r.distance),
-      sensorRays: sensorRays.map((r) => ({ startX: r.startX, startZ: r.startZ, endX: r.endX, endZ: r.endZ })),
+      sensorRays: sensorRays,
       leftEncoder: leftEncoderRef.current,
       rightEncoder: rightEncoderRef.current,
       encoder: (leftEncoderRef.current + rightEncoderRef.current) / 2,
@@ -251,13 +356,10 @@ function useRobotPhysics() {
 // Sensor Ring — 8 ultrasonic modules on a circle
 // ==========================================
 
-const SENSOR_RING_RADIUS = 0.28;
-const SENSOR_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
-
 // Sensor components are in WORLD space (not children of robot group) so that
-// they use the same coordinate convention as collision.ts (CW angles via sin/cos).
+// they use the same coordinate convention as collision.ts.
 
-function WorldSensorRing({ yOffset }: { yOffset: number }) {
+function WorldSensorRing({ sensorYOffset }: { sensorYOffset: number }) {
   const groupRef = useRef<THREE.Group>(null);
 
   useFrame(() => {
@@ -266,13 +368,14 @@ function WorldSensorRing({ yOffset }: { yOffset: number }) {
     const pos = state.robotPosition;
     const rotation = state.robotRotation;
     const baseHeading = rotation + Math.PI; // same as collision.ts
+    const absoluteY = pos.y + sensorYOffset;
 
     groupRef.current.children.forEach((child, i) => {
-      const angleRad = (SENSOR_ANGLES[i] * Math.PI) / 180;
+      const angleRad = (SENSOR_ANGLE_OFFSETS_DEG[i] * Math.PI) / 180;
       const heading = baseHeading + angleRad;
       child.position.set(
         pos.x + Math.sin(heading) * SENSOR_RING_RADIUS,
-        yOffset,
+        absoluteY,
         pos.z + Math.cos(heading) * SENSOR_RING_RADIUS
       );
     });
@@ -280,7 +383,7 @@ function WorldSensorRing({ yOffset }: { yOffset: number }) {
 
   return (
     <group ref={groupRef}>
-      {SENSOR_ANGLES.map((_, i) => (
+      {SENSOR_ANGLE_OFFSETS_DEG.map((_, i) => (
         <mesh key={i}>
           <cylinderGeometry args={[0.025, 0.025, 0.02, 8]} />
           <meshStandardMaterial color="#e74c3c" />
@@ -294,13 +397,14 @@ function WorldSensorRing({ yOffset }: { yOffset: number }) {
 // Sensor Rays — visual raycast lines
 // ==========================================
 
-function WorldSensorRays({ yOffset }: { yOffset: number }) {
+function WorldSensorRays() {
   const showSensorRays = useGameStore((s) => s.showSensorRays);
+  const sensorRays = useGameStore((s) => s.sensorData.sensorRays);
 
   // Create 8 line objects once
   const lineData = useMemo(() => {
     const data: { geometry: THREE.BufferGeometry; material: THREE.LineBasicMaterial }[] = [];
-    for (let i = 0; i < SENSOR_ANGLES.length; i++) {
+    for (let i = 0; i < SENSOR_ANGLE_OFFSETS_DEG.length; i++) {
       const positions = new Float32Array([0, 0, 0, 0, 0, 1]); // placeholder
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
@@ -313,39 +417,22 @@ function WorldSensorRays({ yOffset }: { yOffset: number }) {
   useFrame(() => {
     if (!showSensorRays) return;
 
-    const state = useGameStore.getState();
-    const sensorDistances = state.sensorData.sensorDistances;
-    const pos = state.robotPosition;
-    const rotation = state.robotRotation;
-    const baseHeading = rotation + Math.PI; // same as collision.ts
-
-    // Always provide 8 valid distances, default to max range
-    const defaultDist = 4.0;
-    const distances = Array.isArray(sensorDistances) && sensorDistances.length === 8
-      ? sensorDistances
-      : Array(8).fill(defaultDist);
+    // Guard: ensure we have 8 rays
+    if (!sensorRays || sensorRays.length !== 8) return;
 
     for (let i = 0; i < lineData.length; i++) {
       const d = lineData[i];
-      const dist = distances[i];
-
-      // Start from sensor position on the ring (not robot center)
-      const angleRad = (SENSOR_ANGLES[i] * Math.PI) / 180;
-      const heading = baseHeading + angleRad;
-      const startX = pos.x + Math.sin(heading) * SENSOR_RING_RADIUS;
-      const startZ = pos.z + Math.cos(heading) * SENSOR_RING_RADIUS;
-      const endX = pos.x + Math.sin(heading) * (SENSOR_RING_RADIUS + dist);
-      const endZ = pos.z + Math.cos(heading) * (SENSOR_RING_RADIUS + dist);
+      const ray = sensorRays[i];
 
       const attr = d.geometry.attributes.position as THREE.BufferAttribute;
-      attr.setXYZ(0, startX, yOffset, startZ);
-      attr.setXYZ(1, endX, yOffset, endZ);
+      attr.setXYZ(0, ray.startX, ray.startY, ray.startZ);
+      attr.setXYZ(1, ray.endX, ray.endY, ray.endZ);
       attr.needsUpdate = true;
 
       // Color based on distance
-      if (dist < 1.0) {
+      if (ray.distance < 1.0) {
         d.material.color.set("#ff4444");
-      } else if (dist < 2.0) {
+      } else if (ray.distance < 2.0) {
         d.material.color.set("#ffcc00");
       } else {
         d.material.color.set("#00ff00");
@@ -369,16 +456,16 @@ function WorldSensorRays({ yOffset }: { yOffset: number }) {
 // ==========================================
 
 function SquareRobot() {
-  const { groupRef, positionRef } = useRobotPhysics();
-  const pos = positionRef.current;
-
-  // Wheel radius = 0.08 → wheel center at floorTop(0.05) + 0.08 = 0.13
-  // Group y = 0.13 → wheel mesh y = 0 (0.13 + 0 = 0.13)
-  // Body overlaps top half of wheels: body bottom at wheel center (0.13)
-  // Body height=0.3 → body center at 0.13 + 0.15 = 0.28
-  // Group y = 0.13 → body mesh y = 0.15
   const WHEEL_Y = 0.0;
   const BODY_Y = 0.15;
+  const SENSOR_Y_OFFSET = BODY_Y + 0.15; // 0.30 m above robot group origin
+  const { groupRef, positionRef } = useRobotPhysics(SENSOR_Y_OFFSET);
+  const pos = positionRef.current;
+
+  // Sensor height in world coordinates:
+  // robot group y = pos.y (usually 0.13 from ground)
+  // sensor Y = pos.y + SENSOR_Y_OFFSET = 0.13 + 0.30 = 0.43
+  // Measured from floor to center of sensor cube (height 0.08) → top at 0.47
 
   return (
     <>
@@ -417,12 +504,10 @@ function SquareRobot() {
           <meshStandardMaterial color="#e74c3c" />
         </mesh>
       </group>
-      {/* World-space sensors use collision.ts formula directly.
-          Body center in world: pos.y + BODY_Y = 0.17 + 0.15 = 0.32.
-          Body top in world: 0.32 + 0.15 (half-height) = 0.47.
-          Sensor cube height = 0.02, center just above body top. */}
-      <WorldSensorRing yOffset={pos.y + BODY_Y + 0.16} />
-      <WorldSensorRays yOffset={pos.y + BODY_Y + 0.16} />
+      {/* World-space sensors use physics-computed coordinates.
+          Sensor ring Y = pos.y + SENSOR_Y_OFFSET matches sensor cube center. */}
+      <WorldSensorRing sensorYOffset={SENSOR_Y_OFFSET} />
+      <WorldSensorRays />
     </>
   );
 }
@@ -432,19 +517,18 @@ function SquareRobot() {
 // ==========================================
 
 function RoundRobot() {
-  const { groupRef, positionRef } = useRobotPhysics();
-  const pos = positionRef.current;
-
-  // Wheel radius = 0.08 → wheel center at floorTop(0.05) + 0.08 = 0.13
-  // Group y = 0.13 → wheel mesh y = 0
-  // Castor ball radius = 0.06 → center at 0.05 + 0.06 = 0.11 → mesh y = -0.02
-  // Disc overlaps top half of wheels: disc bottom at wheel center (0.13)
-  // Disc half-height = 0.1 → center at 0.23 → mesh y = 0.23 - 0.13 = 0.10
-  // Dome sits on disc top (0.33) → mesh y = 0.33 - 0.13 = 0.20
   const WHEEL_Y = 0.0;
   const CASTOR_Y = -0.02;
   const DISC_Y = 0.10;
   const DOME_Y = 0.20;
+  const SENSOR_Y_OFFSET = DISC_Y + 0.1; // 0.20 m above robot group origin
+  const { groupRef, positionRef } = useRobotPhysics(SENSOR_Y_OFFSET);
+  const pos = positionRef.current;
+
+  // Sensor height in world:
+  // robot group y = pos.y (typically 0.13)
+  // sensor Y = pos.y + 0.20 = 0.33 above ground
+  // Sensor cube center matches this.
 
   return (
     <>
@@ -485,12 +569,9 @@ function RoundRobot() {
           <meshStandardMaterial color="#e74c3c" />
         </mesh>
       </group>
-      {/* World-space sensors use collision.ts formula directly.
-          Disc center in world: pos.y + DISC_Y = 0.17 + 0.08 = 0.25.
-          Disc top in world: 0.25 + 0.1 (half-height) = 0.35.
-          Sensor cube height = 0.02, center just above disc top. */}
-      <WorldSensorRing yOffset={pos.y + DISC_Y + 0.11} />
-      <WorldSensorRays yOffset={pos.y + DISC_Y + 0.11} />
+      {/* World-space sensors use physics-computed coordinates. */}
+      <WorldSensorRing sensorYOffset={SENSOR_Y_OFFSET} />
+      <WorldSensorRays />
     </>
   );
 }
@@ -575,7 +656,7 @@ function CameraController() {
 // ==========================================
 
 export function Scene3D() {
-  const { currentLevel } = useGameStore();
+  const { currentLevel, showColliders } = useGameStore();
 
   return (
     <div style={{ width: "100%", height: "100%", background: "#1a1a2e" }}>
@@ -591,6 +672,14 @@ export function Scene3D() {
         {currentLevel?.objects.map((obj) => (
           <LevelObjectRenderer key={obj.id} obj={obj} />
         ))}
+
+        {showColliders && (
+          <group>
+            {currentLevel?.objects.map((obj) => (
+              <ColliderWireframe key={obj.id} obj={obj} />
+            ))}
+          </group>
+        )}
 
         <Robot />
       </Canvas>

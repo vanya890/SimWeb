@@ -63,12 +63,15 @@ export interface WinCondition {
 /** Sensor ring direction labels (code names, CW from forward(-Z): 0°,45°,90°,135°,180°,225°,270°,315°) */
 export const SENSOR_LABELS = ["front", "front_left", "left", "back_left", "back", "back_right", "right", "front_right"] as const;
 
-/** Sensor ray start/end points for visualization */
-export interface SensorRayData {
+/** Sensor ray start/end points for visualization (3D) */
+export interface SensorRay {
   startX: number;
+  startY: number;
   startZ: number;
   endX: number;
+  endY: number;
   endZ: number;
+  distance: number;
 }
 
 /** Robot sensor readings */
@@ -79,7 +82,7 @@ export interface SensorData {
   rightEncoder: number;    // right wheel total rotations (1 unit = 1 full rotation)
   gyro: number;            // gyroscope angle in degrees
   sensorDistances: number[]; // all 8 sensor distances [front, FR, right, BR, back, BL, left, FL]
-  sensorRays: SensorRayData[]; // start/end points for each sensor ray
+  sensorRays: SensorRay[]; // start/end points for each sensor ray
 }
 
 /** Motor command */

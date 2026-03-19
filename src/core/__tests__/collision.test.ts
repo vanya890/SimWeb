@@ -7,6 +7,7 @@ import {
   resolveCollisions,
   computeSensorDistance,
   computeAllSensorDistances,
+  computeSensorRays,
   checkTriggerOverlap,
   levelObjectsToObstacles,
   levelObjectsToTriggers,
@@ -227,10 +228,10 @@ describe("computeSensorDistance", () => {
 
   it("should detect wall directly ahead within sensor range", () => {
     // Wall at z=-3, robot at origin facing -Z (rotation=0)
-    // Near face of wall at z=-3 + 0.5 = -2.5, distance = 2.5
+    // Sensor is at ring radius (0.28m) ahead of center, so distance = (3 - 0.5) - 0.28 = 2.22
     const wall = makeObstacle({ id: "wall1", x: 0, z: -3, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
     const dist = computeSensorDistance(0, 0, 0, [wall]);
-    expect(dist).toBeCloseTo(2.5, 1);
+    expect(dist).toBeCloseTo(2.22, 1);
   });
 
   it("should return max range when wall is outside sensor range", () => {
@@ -266,7 +267,7 @@ describe("computeSensorDistance", () => {
     const wall1 = makeObstacle({ id: "wall1", x: 0, z: -10, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
     const wall2 = makeObstacle({ id: "wall2", x: 0, z: -3, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
     const dist = computeSensorDistance(0, 0, 0, [wall1, wall2]);
-    expect(dist).toBeCloseTo(2.5, 1); // near face of wall2 at z=-2.5
+    expect(dist).toBeCloseTo(2.22, 1); // near face of wall2 at z=-2.5 minus ring offset
   });
 });
 
@@ -479,26 +480,30 @@ describe("computeAllSensorDistances", () => {
 
   it("should detect wall with front sensor (index 0)", () => {
     // Wall at z=-3, robot at origin facing -Z (rotation=0)
+    // Sensor originates from ring radius (0.28m ahead), near face at z=-2.5
+    // Distance = (3 - 0.5) - 0.28 = 2.22m
     const wall = makeObstacle({ id: "wall1", x: 0, z: -3, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
     const result = computeAllSensorDistances(0, 0, 0, [wall]);
-    expect(result[0]).toBeCloseTo(2.5, 1); // front sensor
+    expect(result[0]).toBeCloseTo(2.22, 1); // front sensor
     expect(result[4]).toBe(4.0); // back sensor should not see it
   });
 
   it("should detect wall with right sensor (index 2)", () => {
     // Sensor 2 = 90° offset from forward. Robot rotation=0 faces -Z.
-    // 90° CW from -Z = -X direction. Wall at x=-3.
+    // 90° CW from -Z = -X direction. Wall at x=-3, near face at x=-2.5.
+    // Distance = 2.5 - 0.28 = 2.22m
     const wall = makeObstacle({ id: "wall1", x: -3, z: 0, halfSizeX: 0.5, halfSizeZ: 5, rotationY: 0 });
     const result = computeAllSensorDistances(0, 0, 0, [wall]);
-    expect(result[2]).toBeCloseTo(2.5, 1); // right sensor at 90° (points -X)
+    expect(result[2]).toBeCloseTo(2.22, 1); // right sensor at 90° (points -X)
     expect(result[6]).toBe(4.0); // left sensor (270° = +X) should not see it
   });
 
   it("should detect wall with back sensor (index 4)", () => {
-    // Wall at z=3, robot at origin
+    // Wall at z=3, robot at origin facing -Z. Back sensor points +Z (180°).
+    // Near face at z=2.5. Distance = 2.5 - 0.28 = 2.22m.
     const wall = makeObstacle({ id: "wall1", x: 0, z: 3, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
     const result = computeAllSensorDistances(0, 0, 0, [wall]);
-    expect(result[4]).toBeCloseTo(2.5, 1); // back sensor at 180°
+    expect(result[4]).toBeCloseTo(2.22, 1); // back sensor at 180°
     expect(result[0]).toBe(4.0); // front sensor should not see it
   });
 
@@ -510,5 +515,80 @@ describe("computeAllSensorDistances", () => {
     expect(result[2]).toBeLessThan(4.0); // right sensor (90° CW from -Z = -X) sees wallLeft
     expect(result[4]).toBe(4.0); // back sees nothing
     expect(result[6]).toBe(4.0); // left sensor (270° = +X) sees nothing
+  });
+});
+
+// ==========================================
+// computeSensorRays Tests (3D)
+// ==========================================
+
+describe("computeSensorRays", () => {
+  it("should return 8 rays with correct 3D coordinates", () => {
+    const rays = computeSensorRays(0, 0, 0, [], 0.3);
+    expect(rays).toHaveLength(8);
+
+    // All rays should have same Y (sensorY)
+    for (const ray of rays) {
+      expect(ray.startY).toBe(0.3);
+      expect(ray.endY).toBe(0.3);
+      expect(typeof ray.startX).toBe("number");
+      expect(typeof ray.startZ).toBe("number");
+      expect(typeof ray.endX).toBe("number");
+      expect(typeof ray.endZ).toBe("number");
+      expect(typeof ray.distance).toBe("number");
+    }
+  });
+
+  it("should place start points on sensor ring (radius 0.28)", () => {
+    // Robot at (0,0), rotation=0 (faces -Z)
+    const rays = computeSensorRays(0, 0, 0, [], 0.3);
+
+    // Front sensor (index 0, angle 0°): starts at (0, 0.3, -0.28)
+    expect(rays[0].startX).toBeCloseTo(0, 3);
+    expect(rays[0].startZ).toBeCloseTo(-0.28, 3);
+    expect(rays[0].startY).toBe(0.3);
+
+    // Right sensor (index 2, angle 90°): direction is -X (CW from -Z)
+    // start = ( -0.28, 0.3, 0 )
+    expect(rays[2].startX).toBeCloseTo(-0.28, 3);
+    expect(rays[2].startZ).toBeCloseTo(0, 3);
+
+    // Back sensor (index 4, angle 180°): direction is +Z
+    // start = (0, 0.3, 0.28)
+    expect(rays[4].startX).toBeCloseTo(0, 3);
+    expect(rays[4].startZ).toBeCloseTo(0.28, 3);
+  });
+
+  it("should compute end points at correct distance", () => {
+    // Wall directly in front at z=-3, near face at z=-2.5
+    // With ring offset (0.28), the ray travels: 4.0 - (2.5) - 0.28 = 2.22? Wait no, we need exact intersection distance
+    // Actually: wall near face = -3 + 0.5 = -2.5.
+    // Ray origin at (0, ?, -0.28). Direction -Z.
+    // Distance = 2.5 - 0.28 = 2.22.
+    const wall = makeObstacle({ id: "wall1", x: 0, z: -3, halfSizeX: 5, halfSizeZ: 0.5, rotationY: 0 });
+    const rays = computeSensorRays(0, 0, 0, [wall], 0.3);
+    const frontRay = rays[0];
+
+    // Front ray should go to z = -0.28 - 2.22 = -2.5
+    expect(frontRay.endZ).toBeCloseTo(-2.5, 2);
+    expect(frontRay.endY).toBe(0.3);
+    expect(frontRay.distance).toBeCloseTo(2.22, 2);
+  });
+
+  it("should respect sensorY for all coordinates", () => {
+    const sensorY = 0.5;
+    const rays = computeSensorRays(1, 2, Math.PI / 4, [], sensorY);
+    for (const ray of rays) {
+      expect(ray.startY).toBe(sensorY);
+      expect(ray.endY).toBe(sensorY);
+    }
+  });
+
+  it("should handle no obstacles (max range)", () => {
+    const rays = computeSensorRays(0, 0, 0, [], 0.3);
+    const maxRange = 4.0;
+    for (const ray of rays) {
+      expect(ray.distance).toBe(maxRange);
+    }
   });
 });

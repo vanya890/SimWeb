@@ -20,6 +20,7 @@ export function SimulatorView() {
     isCompleted,
     currentLevel,
     showSensorRays,
+    showColliders,
     manualControl,
     setActiveView,
     startSimulation,
@@ -30,6 +31,7 @@ export function SimulatorView() {
     setInstructionsContent,
     clearConsoleOutput,
     setShowSensorRays,
+    setShowColliders,
     setManualControl,
   } = useGameStore();
 
@@ -212,6 +214,15 @@ export function SimulatorView() {
               style={styles.rayCheckbox}
             />
             Лучи
+          </label>
+          <label style={styles.rayToggle}>
+            <input
+              type="checkbox"
+              checked={showColliders}
+              onChange={(e) => setShowColliders(e.target.checked)}
+              style={styles.rayCheckbox}
+            />
+            Коллайдеры
           </label>
           <label style={{ ...styles.rayToggle, borderColor: manualControl ? "#27ae60" : undefined }}>
             <input
