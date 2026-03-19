@@ -139,7 +139,18 @@ export const useGameStore = create<GameStore>((set) => ({
   updateRobotPosition: (pos) => set({ robotPosition: pos }),
   updateRobotRotation: (rot) => set({ robotRotation: rot }),
   updateSensorData: (data) =>
-    set((state) => ({ sensorData: { ...state.sensorData, ...data } })),
+    set((state) => ({
+      sensorData: {
+        ...state.sensorData,
+        ...data,
+        // Ensure sensorDistances is always an array of 8 numbers
+        sensorDistances: data.sensorDistances
+          ? (Array.isArray(data.sensorDistances) && data.sensorDistances.length === 8
+              ? data.sensorDistances
+              : (state.sensorData.sensorDistances ?? Array(8).fill(4.0)))
+          : state.sensorData.sensorDistances,
+      },
+    })),
   setMotorSpeeds: (left, right) => set({ motorSpeeds: { left, right } }),
 
   setEditorCode: (code) => set({ editorCode: code }),

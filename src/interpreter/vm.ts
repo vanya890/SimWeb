@@ -32,8 +32,22 @@ import { logger } from "../utils/logger";
 const MAX_ITERATIONS = 100000;
 const MAX_CALL_DEPTH = 100;
 
+/** Sentinel error that indicates user-initiated stop (not a crash) */
+class AbortError extends Error {
+  readonly isAbort = true;
+  constructor() {
+    super("Execution stopped by user");
+    this.name = "AbortError";
+  }
+}
+
 class ReturnValue {
   constructor(public value: unknown) {}
+}
+
+export interface VMOptions {
+  /** Optional callback for real-time output (called on each print) */
+  onOutput?: (line: string) => void;
 }
 
 export class VM {
@@ -44,9 +58,11 @@ export class VM {
   private iterationCount: number = 0;
   private callDepth: number = 0;
   private aborted: boolean = false;
+  private onOutput?: (line: string) => void;
 
-  constructor(robot: RobotAPI) {
+  constructor(robot: RobotAPI, options?: VMOptions) {
     this.robot = robot;
+    this.onOutput = options?.onOutput;
     logger.info("VM", "Virtual machine created");
   }
 
@@ -81,6 +97,16 @@ export class VM {
         output: this.output,
       };
     } catch (err: unknown) {
+      // Check for user-initiated stop
+      if (err instanceof AbortError) {
+        logger.info("VM", "Execution stopped by user");
+        return {
+          success: false,
+          output: this.output,
+          stoppedByUser: true,
+        };
+      }
+
       const error = err instanceof Error ? err.message : String(err);
       logger.error("VM", "Execution error", { error });
       return {
@@ -98,12 +124,12 @@ export class VM {
 
   private checkLimits(): void {
     if (this.aborted) {
-      throw new Error("Execution stopped by user");
+      throw new AbortError();
     }
 
     this.iterationCount++;
     if (this.iterationCount > MAX_ITERATIONS) {
-      throw new Error(`Infinite loop protection: exceeded ${MAX_ITERATIONS} iterations`);
+      throw Error(`Infinite loop protection: exceeded ${MAX_ITERATIONS} iterations`);
     }
   }
 
@@ -170,6 +196,8 @@ export class VM {
     const value = await this.evaluateExpression(node.expression);
     const str = String(value);
     this.output.push(str);
+    // Emit real-time output callback if configured
+    this.onOutput?.(str);
     logger.debug("VM", `print: ${str}`);
   }
 

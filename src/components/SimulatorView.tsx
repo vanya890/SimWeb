@@ -104,7 +104,9 @@ export function SimulatorView() {
       useGameStore.getState().setMotorSpeeds(left, right);
     });
 
-    interpreterRef.current = new Interpreter(robot);
+    interpreterRef.current = new Interpreter(robot, {
+      onOutput: (line) => appendConsoleOutput(line),
+    });
     clearConsoleOutput();
     startSimulation();
 
@@ -121,6 +123,8 @@ export function SimulatorView() {
 
       if (result.success) {
         appendConsoleOutput("✓ Программа завершена успешно");
+      } else if (result.stoppedByUser) {
+        appendConsoleOutput("⏹ Программа остановлена пользователем");
       } else {
         appendConsoleOutput(`✗ Ошибка: ${result.error}`);
         if (result.errorLine) {

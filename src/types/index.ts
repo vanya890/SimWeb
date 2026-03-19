@@ -293,6 +293,8 @@ export interface ExecutionResult {
   output: string[];
   error?: string;
   errorLine?: number;
+  /** Set to true when user explicitly stops execution (not a crash) */
+  stoppedByUser?: boolean;
 }
 
 /** Robot API exposed to scripts */

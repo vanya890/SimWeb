@@ -12,9 +12,11 @@ export class Interpreter {
   private robot: RobotAPI;
   private vm: VM | null = null;
   private currentProgram: ProgramNode | null = null;
+  private onOutput?: (line: string) => void;
 
-  constructor(robot: RobotAPI) {
+  constructor(robot: RobotAPI, options?: { onOutput?: (line: string) => void }) {
     this.robot = robot;
+    this.onOutput = options?.onOutput;
     logger.info("Interpreter", "Created interpreter");
   }
 
@@ -55,7 +57,7 @@ export class Interpreter {
     }
 
     this.currentProgram = ast;
-    this.vm = new VM(this.robot);
+    this.vm = new VM(this.robot, { onOutput: this.onOutput });
     const result = await this.vm.execute(ast);
     return result;
   }

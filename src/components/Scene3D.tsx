@@ -319,11 +319,15 @@ function WorldSensorRays({ yOffset }: { yOffset: number }) {
     const rotation = state.robotRotation;
     const baseHeading = rotation + Math.PI; // same as collision.ts
 
-    if (!sensorDistances || sensorDistances.length === 0) return;
+    // Always provide 8 valid distances, default to max range
+    const defaultDist = 4.0;
+    const distances = Array.isArray(sensorDistances) && sensorDistances.length === 8
+      ? sensorDistances
+      : Array(8).fill(defaultDist);
 
     for (let i = 0; i < lineData.length; i++) {
       const d = lineData[i];
-      const dist = sensorDistances[i] ?? 4.0;
+      const dist = distances[i];
 
       // Start from sensor position on the ring (not robot center)
       const angleRad = (SENSOR_ANGLES[i] * Math.PI) / 180;

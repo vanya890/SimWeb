@@ -572,13 +572,18 @@ describe("Interpreter", () => {
 
   it("should allow stopping execution", async () => {
     const interpreter = new Interpreter(robot);
-    const script = "while true {\nmotor(both, 1)\n}";
+    // Use wait(0) to yield to event loop, ensuring stop signal is processed
+    const script = "while true { wait(0) motor(both, 1) }";
 
-    setTimeout(() => interpreter.stop(), 10);
+    // Delay stop to ensure at least one iteration completes
+    await new Promise<void>((resolve) => setTimeout(resolve, 10));
+    interpreter.stop();
 
     const result = await interpreter.run(script);
 
     expect(result.success).toBe(false);
+    expect(result.stoppedByUser).toBe(true);
+    expect(result.error).toBeUndefined();
   });
 
   it("should handle complex multi-function script", async () => {
@@ -645,5 +650,77 @@ describe("Interpreter", () => {
     expect(result.success).toBe(true);
     expect(result.output).toContain("called");
     expect(result.output).toContain("yes");
+  });
+
+  // ==========================================
+  // New Tests: Abort Handling
+  // ==========================================
+
+  it("should return stoppedByUser flag when execution is stopped", async () => {
+    const interpreter = new Interpreter(robot);
+    const script = "while true {\nmotor(both, 1)\n}";
+
+    setTimeout(() => interpreter.stop(), 5);
+
+    const result = await interpreter.run(script);
+
+    expect(result.success).toBe(false);
+    expect(result.stoppedByUser).toBe(true);
+    expect(result.error).toBeUndefined();
+  });
+
+  it("should not set stoppedByUser on actual errors (division by zero)", async () => {
+    const interpreter = new Interpreter(robot);
+    const script = "print(1 / 0)";
+
+    const result = await interpreter.run(script);
+
+    expect(result.success).toBe(false);
+    expect(result.stoppedByUser).toBeUndefined();
+    expect(result.error).toContain("Division by zero");
+  });
+
+  // ==========================================
+  // New Tests: Real-Time Output Callback
+  // ==========================================
+
+  it("should call onOutput callback for each print statement", async () => {
+    const outputLines: string[] = [];
+    const interpreter = new Interpreter(robot, {
+      onOutput: (line) => outputLines.push(line),
+    });
+    const script = `print("A")\nprint("B")\nprint("C")`;
+
+    const result = await interpreter.run(script);
+
+    expect(result.success).toBe(true);
+    expect(outputLines).toEqual(["A", "B", "C"]);
+    // Also verify final result.output has all lines (backward compat)
+    expect(result.output).toEqual(["A", "B", "C"]);
+  });
+
+  it("should handle rapid successive prints with callback", async () => {
+    const outputLines: string[] = [];
+    const interpreter = new Interpreter(robot, {
+      onOutput: (line) => outputLines.push(line),
+    });
+    const script = `repeat 10 {\nprint("x")\n}`;
+
+    const result = await interpreter.run(script);
+
+    expect(result.success).toBe(true);
+    expect(outputLines.length).toBe(10);
+    expect(outputLines.every((l) => l === "x")).toBe(true);
+  });
+
+  it("should work without onOutput callback (backward compatibility)", async () => {
+    // No callback provided
+    const interpreter = new Interpreter(robot);
+    const script = `print("test")`;
+
+    const result = await interpreter.run(script);
+
+    expect(result.success).toBe(true);
+    expect(result.output).toContain("test");
   });
 });
