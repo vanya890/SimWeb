@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
@@ -10,6 +11,13 @@ export default defineConfig(async () => ({
     },
   },
   clearScreen: false,
+  test: {
+    globals: true,
+    environment: "jsdom",
+    setupFiles: "./src/test/setup.ts",
+    css: false,
+    include: ["src/**/*.test.{ts,tsx}"],
+  },
   server: {
     port: 1420,
     host: "0.0.0.0",

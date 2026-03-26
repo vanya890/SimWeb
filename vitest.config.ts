@@ -8,9 +8,11 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   test: {
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
     globals: true,
-    environment: "node",
+    environment: "jsdom",
+    setupFiles: "./src/test/setup.ts",
+    css: false,
   },
   resolve: {
     alias: {

@@ -125,33 +125,49 @@ function LevelObjectRenderer({ obj }: { obj: LevelObject }) {
 // ==========================================
 
 // Debug renderer for robot collision bounds — EXACT shape matching
-function RobotColliderDebug() {
+export function RobotColliderDebug() {
+  // ============================================
+  // ALL HOOKS FIRST — Rules of Hooks compliance
+  // ============================================
   const showColliders = useGameStore((s) => s.showColliders);
   const selectedRobot = useGameStore((s) => s.selectedRobot);
   const robotRotation = useGameStore((s) => s.robotRotation);
   const position = useGameStore((s) => s.robotPosition);
 
-  if (!showColliders) return null;
-
+  // Pre-create materials and geometries to ensure consistent hook order
   const material = useMemo(() => new THREE.LineBasicMaterial({ color: "#ff00ff" }), []);
+
+  const squareGeometry = useMemo(
+    () => new THREE.EdgesGeometry(new THREE.BoxGeometry(0.6, 0.3, 0.8)),
+    []
+  );
+
+  const cylinderGeom = useMemo(
+    () => new THREE.EdgesGeometry(new THREE.CylinderGeometry(0.35, 0.35, 0.2, 32)),
+    []
+  );
+
+  const hemisphereGeom = useMemo(
+    () => new THREE.EdgesGeometry(new THREE.SphereGeometry(0.2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2)),
+    []
+  );
+
+  // Early return AFTER all hooks
+  if (!showColliders) return null;
 
   if (selectedRobot === "square") {
     // Square robot: body box 0.6 x 0.3 x 0.8
     // Group origin at wheel center (y = pos.y = 0.13)
     // Body mesh positioned at y = BODY_Y = 0.15, so body center world Y = pos.y + 0.15
-    const geometry = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(0.6, 0.3, 0.8)), []);
     return (
       <primitive
-        object={new THREE.LineSegments(geometry, material)}
+        object={new THREE.LineSegments(squareGeometry, material)}
         position={[position.x, position.y + 0.15, position.z]}
         rotation={[0, robotRotation, 0]}
       />
     );
   } else {
     // Round robot: disc cylinder (r=0.35, h=0.2) + dome hemisphere (r=0.2, top half)
-    const cylinderGeom = useMemo(() => new THREE.EdgesGeometry(new THREE.CylinderGeometry(0.35, 0.35, 0.2, 32)), []);
-    const hemisphereGeom = useMemo(() => new THREE.EdgesGeometry(new THREE.SphereGeometry(0.2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2)), []);
-
     return (
       <group rotation={[0, robotRotation, 0]} position={[position.x, position.y, position.z]}>
         {/* Disc body — centered at DISC_Y = 0.10 */}
