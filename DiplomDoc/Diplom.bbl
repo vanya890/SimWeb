@@ -16,5 +16,762 @@
   {}
 \endgroup
 
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{ros}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=ee129c16ea7bb397a736406a9ec55a1e}{%
+           family={{Open Source Robotics Foundation}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{fullhash}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{fullhashraw}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{bibnamehash}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{authorbibnamehash}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{authornamehash}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{authorfullhash}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{authorfullhashraw}{ee129c16ea7bb397a736406a9ec55a1e}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{russian}
+      \field{media}{eresource}
+      \field{title}{ROS. The Robot Operating System}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.ros.org/
+      \endverb
+      \verb{url}
+      \verb https://www.ros.org/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{gazebo}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=ee129c16ea7bb397a736406a9ec55a1e}{%
+           family={{Open Source Robotics Foundation}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{fullhash}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{fullhashraw}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{bibnamehash}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{authorbibnamehash}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{authornamehash}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{authorfullhash}{ee129c16ea7bb397a736406a9ec55a1e}
+      \strng{authorfullhashraw}{ee129c16ea7bb397a736406a9ec55a1e}
+      \field{extraname}{2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{russian}
+      \field{media}{eresource}
+      \field{title}{Gazebo. Robust physics engine and high-quality graphics}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://gazebosim.org/
+      \endverb
+      \verb{url}
+      \verb https://gazebosim.org/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{webots}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=f0349df14e3bb1f1e190d27541d7303a}{%
+           family={{Cyberbotics}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{f0349df14e3bb1f1e190d27541d7303a}
+      \strng{fullhash}{f0349df14e3bb1f1e190d27541d7303a}
+      \strng{fullhashraw}{f0349df14e3bb1f1e190d27541d7303a}
+      \strng{bibnamehash}{f0349df14e3bb1f1e190d27541d7303a}
+      \strng{authorbibnamehash}{f0349df14e3bb1f1e190d27541d7303a}
+      \strng{authornamehash}{f0349df14e3bb1f1e190d27541d7303a}
+      \strng{authorfullhash}{f0349df14e3bb1f1e190d27541d7303a}
+      \strng{authorfullhashraw}{f0349df14e3bb1f1e190d27541d7303a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{eresource}
+      \field{title}{Webots. Robot Simulator}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://cyberbotics.com/
+      \endverb
+      \verb{url}
+      \verb https://cyberbotics.com/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{coppelia}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=d0a08affc2ffbda3cb539391daa8f954}{%
+           family={{Coppelia Robotics}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{d0a08affc2ffbda3cb539391daa8f954}
+      \strng{fullhash}{d0a08affc2ffbda3cb539391daa8f954}
+      \strng{fullhashraw}{d0a08affc2ffbda3cb539391daa8f954}
+      \strng{bibnamehash}{d0a08affc2ffbda3cb539391daa8f954}
+      \strng{authorbibnamehash}{d0a08affc2ffbda3cb539391daa8f954}
+      \strng{authornamehash}{d0a08affc2ffbda3cb539391daa8f954}
+      \strng{authorfullhash}{d0a08affc2ffbda3cb539391daa8f954}
+      \strng{authorfullhashraw}{d0a08affc2ffbda3cb539391daa8f954}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{eresource}
+      \field{title}{CoppeliaSim. The robotics simulator}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.coppeliarobotics.com/
+      \endverb
+      \verb{url}
+      \verb https://www.coppeliarobotics.com/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{komarov_robotics}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=acad0050b5a7e931132ca25665be590b}{%
+           family={Комаров},
+           familyi={К\bibinitperiod},
+           given={М.\bibnamedelimi А.},
+           giveni={М\bibinitperiod\bibinitdelim А\bibinitperiod}}}%
+        {{hash=438f9cbecc3c447ee2407e6c66384042}{%
+           family={Смирнов},
+           familyi={С\bibinitperiod},
+           given={А.\bibnamedelimi П.},
+           giveni={А\bibinitperiod\bibinitdelim П\bibinitperiod}}}%
+      }
+      \strng{namehash}{fa0238c9761bc581ef2ee1ffec97289f}
+      \strng{fullhash}{fa0238c9761bc581ef2ee1ffec97289f}
+      \strng{fullhashraw}{fa0238c9761bc581ef2ee1ffec97289f}
+      \strng{bibnamehash}{fa0238c9761bc581ef2ee1ffec97289f}
+      \strng{authorbibnamehash}{fa0238c9761bc581ef2ee1ffec97289f}
+      \strng{authornamehash}{fa0238c9761bc581ef2ee1ffec97289f}
+      \strng{authorfullhash}{fa0238c9761bc581ef2ee1ffec97289f}
+      \strng{authorfullhashraw}{fa0238c9761bc581ef2ee1ffec97289f}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Вестник образования и науки}
+      \field{langid}{russian}
+      \field{media}{text}
+      \field{title}{Проблемы интеграции образовательной робототехники в школьный курс информатики}
+      \field{year}{2020}
+      \field{number}{4}
+      \range{number}{1}
+      \field{pages}{12\bibrangedash 18}
+      \range{pages}{7}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{smirnov_ros}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=438f9cbecc3c447ee2407e6c66384042}{%
+           family={Смирнов},
+           familyi={С\bibinitperiod},
+           given={А.\bibnamedelimi П.},
+           giveni={А\bibinitperiod\bibinitdelim П\bibinitperiod}}}%
+      }
+      \strng{namehash}{438f9cbecc3c447ee2407e6c66384042}
+      \strng{fullhash}{438f9cbecc3c447ee2407e6c66384042}
+      \strng{fullhashraw}{438f9cbecc3c447ee2407e6c66384042}
+      \strng{bibnamehash}{438f9cbecc3c447ee2407e6c66384042}
+      \strng{authorbibnamehash}{438f9cbecc3c447ee2407e6c66384042}
+      \strng{authornamehash}{438f9cbecc3c447ee2407e6c66384042}
+      \strng{authorfullhash}{438f9cbecc3c447ee2407e6c66384042}
+      \strng{authorfullhashraw}{438f9cbecc3c447ee2407e6c66384042}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Информационные технологии в образовании}
+      \field{langid}{russian}
+      \field{media}{text}
+      \field{title}{Анализ применимости платформы ROS в учебном процессе}
+      \field{year}{2021}
+      \field{number}{2}
+      \range{number}{1}
+      \field{pages}{45\bibrangedash 50}
+      \range{pages}{6}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{robotc}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=3cd14f341635554aa8982666f5656c3a}{%
+           family={{Carnegie Mellon Robotics Academy}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{3cd14f341635554aa8982666f5656c3a}
+      \strng{fullhash}{3cd14f341635554aa8982666f5656c3a}
+      \strng{fullhashraw}{3cd14f341635554aa8982666f5656c3a}
+      \strng{bibnamehash}{3cd14f341635554aa8982666f5656c3a}
+      \strng{authorbibnamehash}{3cd14f341635554aa8982666f5656c3a}
+      \strng{authornamehash}{3cd14f341635554aa8982666f5656c3a}
+      \strng{authorfullhash}{3cd14f341635554aa8982666f5656c3a}
+      \strng{authorfullhashraw}{3cd14f341635554aa8982666f5656c3a}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{eresource}
+      \field{title}{RobotC. A C-based programming language for robotics}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2020}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb http://www.robotc.net/
+      \endverb
+      \verb{url}
+      \verb http://www.robotc.net/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{rvw}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=e80ac660019996a361ecf74cbde4362c}{%
+           family={{Robomatter Inc.}},
+           familyi={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{e80ac660019996a361ecf74cbde4362c}
+      \strng{fullhash}{e80ac660019996a361ecf74cbde4362c}
+      \strng{fullhashraw}{e80ac660019996a361ecf74cbde4362c}
+      \strng{bibnamehash}{e80ac660019996a361ecf74cbde4362c}
+      \strng{authorbibnamehash}{e80ac660019996a361ecf74cbde4362c}
+      \strng{authornamehash}{e80ac660019996a361ecf74cbde4362c}
+      \strng{authorfullhash}{e80ac660019996a361ecf74cbde4362c}
+      \strng{authorfullhashraw}{e80ac660019996a361ecf74cbde4362c}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{eresource}
+      \field{title}{Robot Virtual Worlds}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2020}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb http://www.robotvirtualworlds.com/
+      \endverb
+      \verb{url}
+      \verb http://www.robotvirtualworlds.com/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{trik}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=3e604c9e6787139143c8632f2d7fb610}{%
+           family={{ООО «КиберТех»}},
+           familyi={О\bibinitperiod}}}%
+      }
+      \strng{namehash}{3e604c9e6787139143c8632f2d7fb610}
+      \strng{fullhash}{3e604c9e6787139143c8632f2d7fb610}
+      \strng{fullhashraw}{3e604c9e6787139143c8632f2d7fb610}
+      \strng{bibnamehash}{3e604c9e6787139143c8632f2d7fb610}
+      \strng{authorbibnamehash}{3e604c9e6787139143c8632f2d7fb610}
+      \strng{authornamehash}{3e604c9e6787139143c8632f2d7fb610}
+      \strng{authorfullhash}{3e604c9e6787139143c8632f2d7fb610}
+      \strng{authorfullhashraw}{3e604c9e6787139143c8632f2d7fb610}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{russian}
+      \field{media}{eresource}
+      \field{title}{TRIK Studio. Среда программирования роботов}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://trikset.com/products/trik-studio
+      \endverb
+      \verb{url}
+      \verb https://trikset.com/products/trik-studio
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{lego}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=d8bc33d35872e25a14217c38e91b86ec}{%
+           family={{LEGO Group}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{d8bc33d35872e25a14217c38e91b86ec}
+      \strng{fullhash}{d8bc33d35872e25a14217c38e91b86ec}
+      \strng{fullhashraw}{d8bc33d35872e25a14217c38e91b86ec}
+      \strng{bibnamehash}{d8bc33d35872e25a14217c38e91b86ec}
+      \strng{authorbibnamehash}{d8bc33d35872e25a14217c38e91b86ec}
+      \strng{authornamehash}{d8bc33d35872e25a14217c38e91b86ec}
+      \strng{authorfullhash}{d8bc33d35872e25a14217c38e91b86ec}
+      \strng{authorfullhashraw}{d8bc33d35872e25a14217c38e91b86ec}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{eresource}
+      \field{title}{LEGO Mindstorms Education}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2023}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://education.lego.com/
+      \endverb
+      \verb{url}
+      \verb https://education.lego.com/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{petrov_cloud}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=7dce2b611b388972c76d8ee39be4032e}{%
+           family={Петров},
+           familyi={П\bibinitperiod},
+           given={И.\bibnamedelimi В.},
+           giveni={И\bibinitperiod\bibinitdelim В\bibinitperiod}}}%
+      }
+      \strng{namehash}{7dce2b611b388972c76d8ee39be4032e}
+      \strng{fullhash}{7dce2b611b388972c76d8ee39be4032e}
+      \strng{fullhashraw}{7dce2b611b388972c76d8ee39be4032e}
+      \strng{bibnamehash}{7dce2b611b388972c76d8ee39be4032e}
+      \strng{authorbibnamehash}{7dce2b611b388972c76d8ee39be4032e}
+      \strng{authornamehash}{7dce2b611b388972c76d8ee39be4032e}
+      \strng{authorfullhash}{7dce2b611b388972c76d8ee39be4032e}
+      \strng{authorfullhashraw}{7dce2b611b388972c76d8ee39be4032e}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Современные технологии образования}
+      \field{langid}{russian}
+      \field{media}{text}
+      \field{title}{Перспективы применения облачных симуляторов в дистанционном обучении конструированию}
+      \field{year}{2022}
+      \field{number}{1}
+      \range{number}{1}
+      \field{pages}{22\bibrangedash 28}
+      \range{pages}{7}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{vex}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=39badfa7cc160441653738112274c704}{%
+           family={{VEX Robotics}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{39badfa7cc160441653738112274c704}
+      \strng{fullhash}{39badfa7cc160441653738112274c704}
+      \strng{fullhashraw}{39badfa7cc160441653738112274c704}
+      \strng{bibnamehash}{39badfa7cc160441653738112274c704}
+      \strng{authorbibnamehash}{39badfa7cc160441653738112274c704}
+      \strng{authornamehash}{39badfa7cc160441653738112274c704}
+      \strng{authorfullhash}{39badfa7cc160441653738112274c704}
+      \strng{authorfullhashraw}{39badfa7cc160441653738112274c704}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{eresource}
+      \field{title}{VEXcode VR. Virtual Robot Simulator}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://vr.vex.com/
+      \endverb
+      \verb{url}
+      \verb https://vr.vex.com/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{tinkercad}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=9c7306886f3a8ddfba1be85aa9257ff7}{%
+           family={{Autodesk Inc.}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{9c7306886f3a8ddfba1be85aa9257ff7}
+      \strng{fullhash}{9c7306886f3a8ddfba1be85aa9257ff7}
+      \strng{fullhashraw}{9c7306886f3a8ddfba1be85aa9257ff7}
+      \strng{bibnamehash}{9c7306886f3a8ddfba1be85aa9257ff7}
+      \strng{authorbibnamehash}{9c7306886f3a8ddfba1be85aa9257ff7}
+      \strng{authornamehash}{9c7306886f3a8ddfba1be85aa9257ff7}
+      \strng{authorfullhash}{9c7306886f3a8ddfba1be85aa9257ff7}
+      \strng{authorfullhashraw}{9c7306886f3a8ddfba1be85aa9257ff7}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{eresource}
+      \field{title}{Tinkercad Circuits. Online Arduino Simulator}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.tinkercad.com/circuits
+      \endverb
+      \verb{url}
+      \verb https://www.tinkercad.com/circuits
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{dragon_book}{book}{useauthor=false}{}
+      \name{author}{4}{}{%
+        {{hash=2c212447cf69dea35d9923d406da9de7}{%
+           family={Aho},
+           familyi={A\bibinitperiod},
+           given={A.\bibnamedelimi V.},
+           giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=63dddf6a6ccde8c3c9fd17b6ed18011c}{%
+           family={Lam},
+           familyi={L\bibinitperiod},
+           given={M.\bibnamedelimi S.},
+           giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=47ac274a9bf30a719d1604fef94218aa}{%
+           family={Sethi},
+           familyi={S\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=c2a6f3f5770dc36d6e168640a2cd5991}{%
+           family={Ullman},
+           familyi={U\bibinitperiod},
+           given={J.\bibnamedelimi D.},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Boston}%
+      }
+      \list{publisher}{1}{%
+        {Pearson Education}%
+      }
+      \strng{authorbibnamehash}{4c216d562c93fa258040480c8bccabfc}
+      \strng{authornamehash}{4c216d562c93fa258040480c8bccabfc}
+      \strng{authorfullhash}{b6c5198a83d774d29a89b76fff4ed229}
+      \strng{authorfullhashraw}{b6c5198a83d774d29a89b76fff4ed229}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{text}
+      \field{pagetotal}{1009}
+      \field{title}{Compilers: Principles, Techniques, and Tools}
+      \field{year}{2006}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{collision_sat}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=bdafd263c7e701e81a35e8f64ccc9750}{%
+           family={Eberly},
+           familyi={E\bibinitperiod},
+           given={D.\bibnamedelimi H.},
+           giveni={D\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {San Francisco}%
+      }
+      \list{publisher}{1}{%
+        {Morgan Kaufmann}%
+      }
+      \strng{namehash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{fullhash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{fullhashraw}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{bibnamehash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{authorbibnamehash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{authornamehash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{authorfullhash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{authorfullhashraw}{bdafd263c7e701e81a35e8f64ccc9750}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{text}
+      \field{pagetotal}{1040}
+      \field{title}{3D Game Engine Design: A Practical Approach to Real-Time Computer Graphics}
+      \field{year}{2006}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{unity_perf}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=9280f6a9678df44eddf7b19ca6ffc207}{%
+           family={Ivanov},
+           familyi={I\bibinitperiod},
+           given={I.\bibnamedelimi I.},
+           giveni={I\bibinitperiod\bibinitdelim I\bibinitperiod}}}%
+      }
+      \strng{namehash}{9280f6a9678df44eddf7b19ca6ffc207}
+      \strng{fullhash}{9280f6a9678df44eddf7b19ca6ffc207}
+      \strng{fullhashraw}{9280f6a9678df44eddf7b19ca6ffc207}
+      \strng{bibnamehash}{9280f6a9678df44eddf7b19ca6ffc207}
+      \strng{authorbibnamehash}{9280f6a9678df44eddf7b19ca6ffc207}
+      \strng{authornamehash}{9280f6a9678df44eddf7b19ca6ffc207}
+      \strng{authorfullhash}{9280f6a9678df44eddf7b19ca6ffc207}
+      \strng{authorfullhashraw}{9280f6a9678df44eddf7b19ca6ffc207}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Software Engineering and Simulation}
+      \field{langid}{english}
+      \field{media}{text}
+      \field{title}{Analysis of Runtime Overhead in Modern Game Engines for Educational Applications}
+      \field{year}{2022}
+      \field{number}{3}
+      \range{number}{1}
+      \field{pages}{45\bibrangedash 52}
+      \range{pages}{8}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{unreal_arch}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=3eb711a0783c4f9d5bf35b5f657919cf}{%
+           family={Gregory},
+           familyi={G\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Boca Raton}%
+      }
+      \list{publisher}{1}{%
+        {CRC Press}%
+      }
+      \strng{namehash}{3eb711a0783c4f9d5bf35b5f657919cf}
+      \strng{fullhash}{3eb711a0783c4f9d5bf35b5f657919cf}
+      \strng{fullhashraw}{3eb711a0783c4f9d5bf35b5f657919cf}
+      \strng{bibnamehash}{3eb711a0783c4f9d5bf35b5f657919cf}
+      \strng{authorbibnamehash}{3eb711a0783c4f9d5bf35b5f657919cf}
+      \strng{authornamehash}{3eb711a0783c4f9d5bf35b5f657919cf}
+      \strng{authorfullhash}{3eb711a0783c4f9d5bf35b5f657919cf}
+      \strng{authorfullhashraw}{3eb711a0783c4f9d5bf35b5f657919cf}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{text}
+      \field{pagetotal}{1234}
+      \field{title}{Game Engine Architecture}
+      \field{year}{2018}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{tauri}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=c063ad8a44d09997a139bbae67f25e27}{%
+           family={{Tauri Team}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{c063ad8a44d09997a139bbae67f25e27}
+      \strng{fullhash}{c063ad8a44d09997a139bbae67f25e27}
+      \strng{fullhashraw}{c063ad8a44d09997a139bbae67f25e27}
+      \strng{bibnamehash}{c063ad8a44d09997a139bbae67f25e27}
+      \strng{authorbibnamehash}{c063ad8a44d09997a139bbae67f25e27}
+      \strng{authornamehash}{c063ad8a44d09997a139bbae67f25e27}
+      \strng{authorfullhash}{c063ad8a44d09997a139bbae67f25e27}
+      \strng{authorfullhashraw}{c063ad8a44d09997a139bbae67f25e27}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{eresource}
+      \field{title}{Tauri. Build an optimized, secure, and frontend-independent application for multi-platform deployment}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://tauri.app/
+      \endverb
+      \verb{url}
+      \verb https://tauri.app/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{react}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=8be4bc579e714ed92aa654e9ef52d376}{%
+           family={{Meta Platforms Inc.}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{8be4bc579e714ed92aa654e9ef52d376}
+      \strng{fullhash}{8be4bc579e714ed92aa654e9ef52d376}
+      \strng{fullhashraw}{8be4bc579e714ed92aa654e9ef52d376}
+      \strng{bibnamehash}{8be4bc579e714ed92aa654e9ef52d376}
+      \strng{authorbibnamehash}{8be4bc579e714ed92aa654e9ef52d376}
+      \strng{authornamehash}{8be4bc579e714ed92aa654e9ef52d376}
+      \strng{authorfullhash}{8be4bc579e714ed92aa654e9ef52d376}
+      \strng{authorfullhashraw}{8be4bc579e714ed92aa654e9ef52d376}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{eresource}
+      \field{title}{React. A JavaScript library for building user interfaces}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://react.dev/
+      \endverb
+      \verb{url}
+      \verb https://react.dev/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{monaco}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=b9a8b868588ad4bc6b36c29936e26423}{%
+           family={{Microsoft Corporation}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{b9a8b868588ad4bc6b36c29936e26423}
+      \strng{fullhash}{b9a8b868588ad4bc6b36c29936e26423}
+      \strng{fullhashraw}{b9a8b868588ad4bc6b36c29936e26423}
+      \strng{bibnamehash}{b9a8b868588ad4bc6b36c29936e26423}
+      \strng{authorbibnamehash}{b9a8b868588ad4bc6b36c29936e26423}
+      \strng{authornamehash}{b9a8b868588ad4bc6b36c29936e26423}
+      \strng{authorfullhash}{b9a8b868588ad4bc6b36c29936e26423}
+      \strng{authorfullhashraw}{b9a8b868588ad4bc6b36c29936e26423}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{eresource}
+      \field{title}{Monaco Editor. The code editor that powers VS Code}
+      \field{urlday}{27}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://microsoft.github.io/monaco-editor/
+      \endverb
+      \verb{url}
+      \verb https://microsoft.github.io/monaco-editor/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{threejs}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=0a248c93f45c6f0517db16cc5022065b}{%
+           family={Cabello},
+           familyi={C\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{0a248c93f45c6f0517db16cc5022065b}
+      \strng{fullhash}{0a248c93f45c6f0517db16cc5022065b}
+      \strng{fullhashraw}{0a248c93f45c6f0517db16cc5022065b}
+      \strng{bibnamehash}{0a248c93f45c6f0517db16cc5022065b}
+      \strng{authorbibnamehash}{0a248c93f45c6f0517db16cc5022065b}
+      \strng{authornamehash}{0a248c93f45c6f0517db16cc5022065b}
+      \strng{authorfullhash}{0a248c93f45c6f0517db16cc5022065b}
+      \strng{authorfullhashraw}{0a248c93f45c6f0517db16cc5022065b}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{eresource}
+      \field{title}{Three.js. JavaScript 3D Library}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://threejs.org/
+      \endverb
+      \verb{url}
+      \verb https://threejs.org/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{babylonjs}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=3fecd14f25482e213267b91846cf761f}{%
+           family={{Babylon.js Team}},
+           familyi={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{3fecd14f25482e213267b91846cf761f}
+      \strng{fullhash}{3fecd14f25482e213267b91846cf761f}
+      \strng{fullhashraw}{3fecd14f25482e213267b91846cf761f}
+      \strng{bibnamehash}{3fecd14f25482e213267b91846cf761f}
+      \strng{authorbibnamehash}{3fecd14f25482e213267b91846cf761f}
+      \strng{authornamehash}{3fecd14f25482e213267b91846cf761f}
+      \strng{authorfullhash}{3fecd14f25482e213267b91846cf761f}
+      \strng{authorfullhashraw}{3fecd14f25482e213267b91846cf761f}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{eresource}
+      \field{title}{Babylon.js. A powerful, beautiful, simple, and open game and rendering engine}
+      \field{urlday}{27}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.babylonjs.com/
+      \endverb
+      \verb{url}
+      \verb https://www.babylonjs.com/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+  \enddatalist
+\endrefsection
 \endinput
 
