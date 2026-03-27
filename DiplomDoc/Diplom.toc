@@ -1,0 +1,25 @@
+\changetocdepth {2}
+\babel@toc {russian}{}\relax 
+\contentsline {chapter}{ВВЕДЕНИЕ}{5}{chapter*.3}%
+\contentsline {chapter}{\chapternumberline {1}АНАЛИЗ ПРЕДМЕТНОЙ ОБЛАСТИ И ВЫБОР ИНСТРУМЕНТАЛЬНЫХ СРЕДСТВ}{6}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Обзор и анализ существующих программных решений для обучения робототехнике}{6}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Обоснование отказа от тяжеловесных игровых движков в пользу легковесной архитектуры}{6}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Анализ и выбор технологического стека разработки (Tauri, React, Three.js)}{6}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Формирование функциональных и нефункциональных требований к симулятору}{6}{section.1.4}%
+\contentsline {chapter}{\chapternumberline {2}ПРОЕКТИРОВАНИЕ АРХИТЕКТУРЫ И МАТЕМАТИЧЕСКОГО ОБЕСПЕЧЕНИЯ СИМУЛЯТОРА}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Разработка общей архитектуры программного комплекса на основе паттерна MVC}{7}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Математическое и физическое моделирование виртуальной среды}{7}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Кинематические модели роботов с дифференциальным приводом (двухколесная и четырехколесная базы)}{7}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Разработка алгоритма обработки столкновений на основе ориентированных ограничивающих параллелепипедов (2D OBB)}{7}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Моделирование работы сенсорных систем (ультразвуковые дальномеры, энкодер, гироскоп)}{7}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}Проектирование предметно-ориентированного языка программирования EduScript}{7}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Проектирование структуры данных для хранения уровней (YAML) и образовательных сценариев}{7}{section.2.4}%
+\contentsline {chapter}{\chapternumberline {3}ПРОГРАММНАЯ РЕАЛИЗАЦИЯ И ТЕСТИРОВАНИЕ КОМПЛЕКСА}{8}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Реализация пользовательского интерфейса и визуализации трехмерной сцены}{8}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Программная реализация физического ядра и контроллера управления роботом}{8}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Разработка транслятора языка EduScript (лексический анализатор, парсер, виртуальная машина)}{8}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Интеграция редактора кода и модуля визуального конструирования уровней}{8}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Тестирование функциональных модулей, сборка и профилирование дистрибутива}{8}{section.3.5}%
+\contentsline {chapter}{ЗАКЛЮЧЕНИЕ}{9}{chapter*.5}%
+\contentsline {chapter}{СПИСОК ЛИТЕРАТУРЫ}{10}{chapter*.7}%
+\contentsline {appendix}{\chapternumberline {A}ПРИЛОЖЕНИЕ А}{11}{appendix.A}%

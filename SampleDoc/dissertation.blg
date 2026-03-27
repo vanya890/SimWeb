@@ -1,0 +1,38 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is 'dissertation.blg'
+[103] biber-MSWIN64:342> INFO - === 
+[138] Biber.pm:421> INFO - Reading 'dissertation.bcf'
+[294] Biber.pm:1002> INFO - Found 3 citekeys in bib section 0
+[294] Biber.pm:999> INFO - Using all citekeys in bib section 1
+[294] Biber.pm:1002> INFO - Found 0 citekeys in bib section 0
+[294] Biber.pm:1002> INFO - Found 5 citekeys in bib section 2
+[296] Biber.pm:1002> INFO - Found 47 citekeys in bib section 0
+[322] Biber.pm:4487> INFO - Processing section 0
+[335] Biber.pm:4678> INFO - Looking for bibtex file 'biblio/external.bib' for section 0
+[385] bibtex.pm:1713> INFO - LaTeX decoding ...
+[444] bibtex.pm:1519> INFO - Found BibTeX data source 'biblio/external.bib'
+[664] Biber.pm:4678> INFO - Looking for bibtex file 'biblio/author.bib' for section 0
+[707] bibtex.pm:1713> INFO - LaTeX decoding ...
+[736] bibtex.pm:1519> INFO - Found BibTeX data source 'biblio/author.bib'
+[791] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'variable = shifted' with 'variable = non-ignorable'
+[792] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[792] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'ru-RU'
+[792] Biber.pm:4313> INFO - No sort tailoring available for locale 'ru-RU'
+[829] Biber.pm:4487> INFO - Processing section 1
+[829] Biber.pm:4678> INFO - Looking for bibtex file 'biblio/author.bib' for section 1
+[936] Biber.pm:4678> INFO - Looking for bibtex file 'biblio/registered.bib' for section 1
+[975] bibtex.pm:1713> INFO - LaTeX decoding ...
+[985] bibtex.pm:1519> INFO - Found BibTeX data source 'biblio/registered.bib'
+[1019] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'variable = shifted' with 'variable = non-ignorable'
+[1019] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[1019] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'ru-RU'
+[1019] Biber.pm:4313> INFO - No sort tailoring available for locale 'ru-RU'
+[1033] Biber.pm:4487> INFO - Processing section 2
+[1034] Biber.pm:4678> INFO - Looking for bibtex file 'biblio/author.bib' for section 2
+[1069] Biber.pm:4678> INFO - Looking for bibtex file 'biblio/registered.bib' for section 2
+[1112] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[1112] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'variable = shifted' with 'variable = non-ignorable'
+[1112] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'ru-RU'
+[1112] Biber.pm:4313> INFO - No sort tailoring available for locale 'ru-RU'
+[1116] bbl.pm:676> INFO - Writing 'dissertation.bbl' with encoding 'UTF-8'
+[1152] bbl.pm:779> INFO - Output to dissertation.bbl
