@@ -87,6 +87,10 @@ export function parseLevelYaml(content: string): Level | null {
           ? (d.winCondition as Record<string, unknown>).triggerId as string
           : undefined,
       } : undefined,
+      constraints: d.constraints ? {
+        allowedCommands: Array.isArray((d.constraints as any).allowedCommands) ? (d.constraints as any).allowedCommands : undefined,
+        forbiddenCommands: Array.isArray((d.constraints as any).forbiddenCommands) ? (d.constraints as any).forbiddenCommands : undefined,
+      } : undefined,
     };
 
     logger.info("LevelLoader", `Loaded level: ${level.name}`, { objects: objects.length });
@@ -119,6 +123,7 @@ export function serializeLevel(level: Level): string {
       triggerAction: obj.triggerAction,
     })),
     winCondition: level.winCondition,
+    constraints: level.constraints,
   };
 
   return yaml.dump(data, { indent: 2, lineWidth: 120 });

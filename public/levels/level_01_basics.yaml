@@ -1,5 +1,5 @@
 id: level_01_basics
-name: "Основы движения"
+name: "Урок 1: Движение по времени"
 description: "Научитесь управлять моторами робота"
 instructionFile: "level_01_basics.md"
 robot:

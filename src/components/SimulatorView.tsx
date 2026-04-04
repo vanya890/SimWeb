@@ -2,16 +2,47 @@
 // EduRoboSim — Simulator View (Main gameplay)
 // ==========================================
 
-import React, { useCallback, useRef, useEffect } from "react";
+import React, { useCallback, useRef, useEffect, useState } from "react";
 import { Scene3D } from "./Scene3D";
 import { CodeEditor } from "./CodeEditor";
 import { Console } from "./Console";
 import { SensorPanel } from "./SensorPanel";
 import { InstructionsViewer } from "./InstructionsViewer";
+import { type LevelConstraints } from "../types";
 import { useGameStore } from "../store/gameStore";
 import { Interpreter } from "../interpreter";
 import { RobotController } from "../core/robotController";
 import { logger } from "../utils/logger";
+
+const RulesPanel = ({ constraints }: { constraints?: LevelConstraints }) => {
+  if (!constraints || (!constraints.allowedCommands && !constraints.forbiddenCommands)) return null;
+
+  return (
+    <div style={styles.rulesContainer}>
+      <h4 style={styles.rulesTitle}>📝 Правила урока</h4>
+      {constraints.forbiddenCommands && constraints.forbiddenCommands.length > 0 && (
+        <div style={styles.ruleItem}>
+          <span style={styles.ruleLabel}>Запрещено:</span>
+          <div style={styles.badgeContainer}>
+            {constraints.forbiddenCommands.map(cmd => (
+              <code key={cmd} style={styles.forbiddenBadge}>{cmd}()</code>
+            ))}
+          </div>
+        </div>
+      )}
+      {constraints.allowedCommands && constraints.allowedCommands.length > 0 && (
+        <div style={styles.ruleItem}>
+          <span style={styles.ruleLabel}>Доступно:</span>
+          <div style={styles.badgeContainer}>
+            {constraints.allowedCommands.map(cmd => (
+              <code key={cmd} style={styles.allowedBadge}>{cmd}()</code>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 export function SimulatorView() {
   const {
@@ -38,6 +69,7 @@ export function SimulatorView() {
     lastResetTime,
   } = useGameStore();
 
+  const [showInstructions, setShowInstructionsInternal] = useState(false);
   const robotRef = useRef<RobotController | null>(null);
   const interpreterRef = useRef<Interpreter | null>(null);
 
@@ -60,15 +92,13 @@ export function SimulatorView() {
     }
 
     function onKeyDown(e: KeyboardEvent) {
-      // Use e.code for layout-independent key detection
-      // KeyW corresponds to physical 'W' key regardless of keyboard layout
       switch (e.code) {
         case "KeyW":
         case "KeyA":
         case "KeyS":
         case "KeyD":
           e.preventDefault();
-          keys.add(e.code); // store code, not character
+          keys.add(e.code);
           const mDown = computeMotors();
           useGameStore.getState().setMotorSpeeds(mDown.left, mDown.right);
           break;
@@ -115,7 +145,6 @@ export function SimulatorView() {
     const robot = robotRef.current;
     robot.reset(currentLevel?.robot.position ?? { x: 0, y: 0.13, z: 0 });
 
-    // Connect motor changes to store
     robot.setMotorChangeCallback((left, right) => {
       useGameStore.getState().setMotorSpeeds(left, right);
     });
@@ -129,7 +158,7 @@ export function SimulatorView() {
     appendConsoleOutput("▶ Запуск программы...");
 
     try {
-      const result = await interpreterRef.current.run(editorCode);
+      const result = await interpreterRef.current.run(editorCode, currentLevel?.constraints);
 
       if (result.output.length > 0) {
         for (const line of result.output) {
@@ -175,7 +204,6 @@ export function SimulatorView() {
 
   const handleManualToggle = useCallback((checked: boolean) => {
     if (checked) {
-      // Stop interpreter if running
       if (interpreterRef.current) {
         interpreterRef.current.stop();
       }
@@ -197,6 +225,7 @@ export function SimulatorView() {
         logger.warn("SimulatorView", "Failed to load instructions");
       }
     }
+    setShowInstructionsInternal(true);
     setShowInstructions(true);
   }, [currentLevel, setShowInstructions, setInstructionsContent]);
 
@@ -299,6 +328,7 @@ export function SimulatorView() {
           <div style={styles.editorSection}>
             <CodeEditor />
           </div>
+          <RulesPanel constraints={currentLevel?.constraints} />
           <div style={styles.consoleSection}>
             <Console />
           </div>
@@ -430,7 +460,7 @@ const styles: Record<string, React.CSSProperties> = {
   mainContent: {
     display: "flex",
     flex: 1,
-    minHeight: 0,  // critical: allows flex children to shrink below content size
+    minHeight: 0,
     overflow: "hidden",
   },
   scenePanel: {
@@ -487,5 +517,51 @@ const styles: Record<string, React.CSSProperties> = {
     width: "80px",
     cursor: "pointer",
     accentColor: "#2ecc71",
+  },
+  rulesContainer: {
+    backgroundColor: "#161b22",
+    borderBottom: "1px solid #30363d",
+    padding: "10px 16px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+  },
+  rulesTitle: {
+    margin: 0,
+    fontSize: "13px",
+    color: "#f1c40f",
+    fontWeight: "bold",
+  },
+  ruleItem: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    fontSize: "12px",
+    flexWrap: "wrap",
+  },
+  ruleLabel: {
+    color: "#8b949e",
+    fontWeight: "500",
+  },
+  badgeContainer: {
+    display: "flex",
+    gap: "6px",
+    flexWrap: "wrap",
+  },
+  forbiddenBadge: {
+    backgroundColor: "rgba(231, 76, 60, 0.1)",
+    color: "#e74c3c",
+    padding: "2px 6px",
+    borderRadius: "3px",
+    border: "1px solid rgba(231, 76, 60, 0.2)",
+    fontFamily: "'Fira Code', monospace",
+  },
+  allowedBadge: {
+    backgroundColor: "rgba(39, 174, 96, 0.1)",
+    color: "#2ecc71",
+    padding: "2px 6px",
+    borderRadius: "3px",
+    border: "1px solid rgba(39, 174, 96, 0.2)",
+    fontFamily: "'Fira Code', monospace",
   },
 };

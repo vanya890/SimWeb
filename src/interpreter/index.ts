@@ -5,7 +5,8 @@
 import { Lexer } from "./lexer";
 import { Parser } from "./parser";
 import { VM } from "./vm";
-import { type RobotAPI, type ExecutionResult, type ProgramNode } from "../types";
+import { type RobotAPI, type ExecutionResult, type ProgramNode, type LevelConstraints } from "../types";
+import { validateScript } from "./validator";
 import { logger } from "../utils/logger";
 
 export class Interpreter {
@@ -43,8 +44,8 @@ export class Interpreter {
     }
   }
 
-  /** Execute source code */
-  async run(source: string): Promise<ExecutionResult> {
+  /** Execute source code with optional level constraints */
+  async run(source: string, constraints?: LevelConstraints): Promise<ExecutionResult> {
     logger.info("Interpreter", "Running script", { length: source.length });
 
     const { ast, errors } = this.parse(source);
@@ -54,6 +55,18 @@ export class Interpreter {
         output: [],
         error: errors[0],
       };
+    }
+
+    // Validate against constraints if provided
+    if (constraints) {
+      const validation = validateScript(ast, constraints);
+      if (!validation.success) {
+        return {
+          success: false,
+          output: [],
+          error: validation.error,
+        };
+      }
     }
 
     this.currentProgram = ast;

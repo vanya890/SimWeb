@@ -43,6 +43,12 @@ export interface RobotConfig {
   rotation: number;
 }
 
+/** Level constraints (allowed/forbidden commands) */
+export interface LevelConstraints {
+  allowedCommands?: string[];
+  forbiddenCommands?: string[];
+}
+
 /** Level definition (YAML schema) */
 export interface Level {
   id: string;
@@ -52,6 +58,7 @@ export interface Level {
   robot: RobotConfig;
   objects: LevelObject[];
   winCondition?: WinCondition;
+  constraints?: LevelConstraints;
 }
 
 /** How the player wins the level */

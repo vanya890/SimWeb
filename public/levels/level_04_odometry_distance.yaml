@@ -1,5 +1,5 @@
 id: "level_04_odometry_distance"
-name: "Урок 4: Точная дистанция"
+name: "Урок 2: Точная дистанция"
 description: "Задача: Используйте энкодеры, чтобы проехать ровно 1 метр и попасть в зеленую зону."
 robot:
   position: { x: 0, y: 0.13, z: 0 }
@@ -7,6 +7,9 @@ robot:
 winCondition:
   type: "reach_trigger"
   triggerId: "finish"
+constraints:
+  forbiddenCommands: ["wait"]
+  allowedCommands: ["motor", "sensor", "if", "while", "print"]
 objects:
   - id: "floor"
     type: "floor"
