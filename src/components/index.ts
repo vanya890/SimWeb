@@ -10,3 +10,6 @@ export { InstructionsViewer } from "./InstructionsViewer";
 export { MainMenu } from "./MainMenu";
 export { SimulatorView } from "./SimulatorView";
 export { StartPage } from "./StartPage";
+export { MapEditorView } from "./MapEditorView";
+export { EditorScene3D } from "./EditorScene3D";
+export { EditorSidebar } from "./EditorSidebar";

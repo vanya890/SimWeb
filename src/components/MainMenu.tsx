@@ -61,6 +61,28 @@ export function MainMenu() {
     setActiveView("simulator");
   }
 
+  const handleOpenEditor = () => {
+    const blankLevel: Level = {
+      id: `custom_${Date.now()}`,
+      name: "Новый уровень",
+      description: "Описание вашего уровня",
+      robot: { position: { x: 0, y: 0.13, z: 0 }, rotation: 0 },
+      objects: [
+        {
+          id: "floor_1",
+          type: ObjectType.Floor,
+          position: { x: 0, y: 0, z: 0 },
+          size: { width: 10, height: 0.1, depth: 10 },
+          rotation: { x: 0, y: 0, z: 0 },
+          color: "#34495e"
+        }
+      ],
+      winCondition: { type: "reach_trigger", triggerId: "finish" }
+    };
+    useGameStore.getState().setEditorLevel(blankLevel);
+    setActiveView("editor");
+  };
+
   return (
     <div style={styles.container}>
       <div style={styles.header}>
@@ -106,6 +128,12 @@ export function MainMenu() {
               </div>
               <div style={styles.robotName}>Круглый</div>
               <div style={styles.robotInfo}>2 колеса, маневренный</div>
+            </button>
+          </div>
+
+          <div style={styles.editorNav}>
+            <button style={styles.editorBtn} onClick={handleOpenEditor}>
+              🌍 Редактор карт
             </button>
           </div>
         </div>
@@ -346,5 +374,21 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: "13px",
     borderTop: "1px solid #21262d",
     flexShrink: 0,
+  },
+  editorNav: {
+    marginTop: "30px",
+    width: "100%",
+  },
+  editorBtn: {
+    width: "100%",
+    padding: "16px",
+    backgroundColor: "#161b22",
+    border: "1px solid #30363d",
+    borderRadius: "12px",
+    color: "#f1c40f",
+    fontSize: "18px",
+    fontWeight: "bold",
+    cursor: "pointer",
+    transition: "all 0.2s",
   },
 };

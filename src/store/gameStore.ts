@@ -3,7 +3,7 @@
 // ==========================================
 
 import { create } from "zustand";
-import type { Level, SensorData, Vec3, RobotType, SensorRay } from "../types";
+import type { Level, SensorData, Vec3, RobotType, SensorRay, LevelObject } from "../types";
 import { logger } from "../utils/logger";
 
 interface GameStore {
@@ -31,7 +31,7 @@ interface GameStore {
   consoleOutput: string[];
 
   // UI state
-  activeView: "start" | "menu" | "simulator";
+  activeView: "start" | "menu" | "simulator" | "editor";
   showInstructions: boolean;
   instructionsContent: string;
   showSensorRays: boolean;
@@ -39,6 +39,10 @@ interface GameStore {
   trailMaxLength: number;
   lastResetTime: number;
   manualControl: boolean;
+
+  // Editor (Map) state
+  activeLevelEditor: Level | null;
+  selectedObjectId: string | null;
 
   // Actions
   setLevel: (level: Level) => void;
@@ -62,13 +66,20 @@ interface GameStore {
   appendConsoleOutput: (line: string) => void;
   clearConsoleOutput: () => void;
 
-  setActiveView: (view: "start" | "menu" | "simulator") => void;
+  setActiveView: (view: "start" | "menu" | "simulator" | "editor") => void;
   setShowInstructions: (show: boolean) => void;
   setInstructionsContent: (content: string) => void;
   setSelectedRobot: (robot: RobotType) => void;
   setShowSensorRays: (show: boolean) => void;
   setShowColliders: (show: boolean) => void;
   setManualControl: (v: boolean) => void;
+
+  setEditorLevel: (level: Level | null) => void;
+  updateEditorLevel: (level: Partial<Level>) => void;
+  setSelectedObjectId: (id: string | null) => void;
+  updateEditorObject: (id: string, updates: Partial<LevelObject>) => void;
+  addEditorObject: (obj: LevelObject) => void;
+  removeEditorObject: (id: string) => void;
 }
 
 export const useGameStore = create<GameStore>((set) => ({
@@ -96,6 +107,9 @@ export const useGameStore = create<GameStore>((set) => ({
   trailMaxLength: 500,
   lastResetTime: 0,
   manualControl: false,
+
+  activeLevelEditor: null,
+  selectedObjectId: null,
 
   // Actions
   setLevel: (level) => {
@@ -202,4 +216,26 @@ export const useGameStore = create<GameStore>((set) => ({
   setShowSensorRays: (show) => set({ showSensorRays: show }),
   setShowColliders: (show) => set({ showColliders: show }),
   setManualControl: (v) => set({ manualControl: v }),
+
+  setEditorLevel: (level) => set({ activeLevelEditor: level, selectedObjectId: null }),
+  updateEditorLevel: (updates) => set((state) => ({
+    activeLevelEditor: state.activeLevelEditor ? { ...state.activeLevelEditor, ...updates } : null
+  })),
+  setSelectedObjectId: (id) => set({ selectedObjectId: id }),
+  updateEditorObject: (id, updates) => set((state) => {
+    if (!state.activeLevelEditor) return {};
+    const newObjects = state.activeLevelEditor.objects.map(obj => 
+      obj.id === id ? { ...obj, ...updates } : obj
+    );
+    return { activeLevelEditor: { ...state.activeLevelEditor, objects: newObjects } };
+  }),
+  addEditorObject: (obj) => set((state) => {
+    if (!state.activeLevelEditor) return {};
+    return { activeLevelEditor: { ...state.activeLevelEditor, objects: [...state.activeLevelEditor.objects, obj] } };
+  }),
+  removeEditorObject: (id) => set((state) => {
+    if (!state.activeLevelEditor) return {};
+    const newObjects = state.activeLevelEditor.objects.filter(obj => obj.id !== id);
+    return { activeLevelEditor: { ...state.activeLevelEditor, objects: newObjects }, selectedObjectId: null };
+  }),
 }));

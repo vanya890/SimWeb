@@ -59,6 +59,7 @@ export interface Level {
   objects: LevelObject[];
   winCondition?: WinCondition;
   constraints?: LevelConstraints;
+  instructionMarkdown?: string;
 }
 
 /** How the player wins the level */
