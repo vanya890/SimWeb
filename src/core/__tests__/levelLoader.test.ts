@@ -66,7 +66,7 @@ winCondition:
   });
 
   it("should handle invalid YAML gracefully", () => {
-    const result = parseLevelYaml("{{invalid yaml:::}}");
+    const result = parseLevelYaml("]::::invalid yaml");
     expect(result).toBeNull();
   });
 

@@ -17,8 +17,9 @@ import {
   computeSensorRays,
   checkTriggerOverlap,
   clampDelta,
+  computeRobotTilt,
 } from "../core/collision";
-import { SENSOR_RING_RADIUS, SENSOR_ANGLE_OFFSETS_DEG } from "../core/sensorConfig";
+import { SENSOR_ANGLE_OFFSETS_DEG } from "../core/sensorConfig";
 
 // ==========================================
 // Scene Objects
@@ -132,6 +133,8 @@ export function RobotColliderDebug() {
   const showColliders = useGameStore((s) => s.showColliders);
   const selectedRobot = useGameStore((s) => s.selectedRobot);
   const robotRotation = useGameStore((s) => s.robotRotation);
+  const pitch = useGameStore((s) => s.robotPitch);
+  const roll = useGameStore((s) => s.robotRoll);
   const position = useGameStore((s) => s.robotPosition);
 
   // Pre-create materials and geometries to ensure consistent hook order
@@ -163,13 +166,13 @@ export function RobotColliderDebug() {
       <primitive
         object={new THREE.LineSegments(squareGeometry, material)}
         position={[position.x, position.y + 0.15, position.z]}
-        rotation={[0, robotRotation, 0]}
+        rotation={new THREE.Euler(pitch, robotRotation, roll, "YXZ")}
       />
     );
   } else {
     // Round robot: disc cylinder (r=0.35, h=0.2) + dome hemisphere (r=0.2, top half)
     return (
-      <group rotation={[0, robotRotation, 0]} position={[position.x, position.y, position.z]}>
+      <group rotation={new THREE.Euler(pitch, robotRotation, roll, "YXZ")} position={[position.x, position.y, position.z]}>
         {/* Disc body — centered at DISC_Y = 0.10 */}
         <primitive
           object={new THREE.LineSegments(cylinderGeom, material)}
@@ -329,6 +332,8 @@ function useRobotPhysics(sensorYOffset: number) {
   const initialState = useGameStore.getState();
   const positionRef = useRef(new THREE.Vector3(initialState.robotPosition.x, initialState.robotPosition.y, initialState.robotPosition.z));
   const rotationRef = useRef(initialState.robotRotation);
+  const pitchRef = useRef(0);
+  const rollRef = useRef(0);
   const leftEncoderRef = useRef(0);
   const rightEncoderRef = useRef(0);
   const obstaclesRef = useRef<CollisionObstacle[]>([]);
@@ -371,20 +376,42 @@ function useRobotPhysics(sensorYOffset: number) {
     const desiredX = positionRef.current.x + Math.sin(heading) * linearVel * delta;
     const desiredZ = positionRef.current.z + Math.cos(heading) * linearVel * delta;
 
+    const selectedRobot = useGameStore.getState().selectedRobot;
+    // Square robot body is centered at Y=0.15 relative to group, Round is at Y=0.10 relative to group
+    const bodyCenterOffset = selectedRobot === "square" ? 0.15 : 0.10;
+    const robotHalfHeight = selectedRobot === "square" ? 0.15 : 0.10; // simplified
+    const desiredY = positionRef.current.y + bodyCenterOffset;
+
     // Resolve collisions with level obstacles
     const collisionResult = resolveCollisions(
       desiredX,
+      desiredY,
       desiredZ,
+      robotHalfHeight,
       rotationRef.current,
       obstaclesRef.current
     );
 
     // Apply corrected position
     positionRef.current.x = collisionResult.x;
+    positionRef.current.y = collisionResult.y - bodyCenterOffset;
     positionRef.current.z = collisionResult.z;
 
+    const baseHeight = collisionResult.y - robotHalfHeight;
+    const tilt = computeRobotTilt(
+      collisionResult.x,
+      collisionResult.z,
+      rotationRef.current,
+      baseHeight,
+      obstaclesRef.current
+    );
+
+    // Smooth the visual tilt interpolation (0.2 alpha)
+    pitchRef.current = THREE.MathUtils.lerp(pitchRef.current, tilt.pitch, 0.2);
+    rollRef.current = THREE.MathUtils.lerp(rollRef.current, tilt.roll, 0.2);
+
     groupRef.current.position.copy(positionRef.current);
-    groupRef.current.rotation.y = rotationRef.current;
+    groupRef.current.rotation.set(pitchRef.current, rotationRef.current, rollRef.current, "YXZ");
 
     // Update per-motor encoders (1 unit = 1 full wheel rotation, signed)
     leftEncoderRef.current += leftSpeed * VELOCITY_SCALE * delta / WHEEL_CIRCUMFERENCE;
@@ -400,7 +427,9 @@ function useRobotPhysics(sensorYOffset: number) {
       collisionResult.z,
       rotationRef.current,
       obstaclesRef.current,
-      sensorY
+      sensorY,
+      pitchRef.current,
+      rollRef.current
     );
 
     useGameStore.getState().updateSensorData({
@@ -419,6 +448,7 @@ function useRobotPhysics(sensorYOffset: number) {
       z: positionRef.current.z,
     });
     useGameStore.getState().updateRobotRotation(rotationRef.current);
+    useGameStore.getState().updateRobotTilt(pitchRef.current, rollRef.current);
 
     // Check trigger overlaps (win conditions)
     const triggerId = checkTriggerOverlap(
@@ -440,6 +470,8 @@ function useRobotPhysics(sensorYOffset: number) {
     if (currentLevel) {
       positionRef.current.set(currentLevel.robot.position.x, currentLevel.robot.position.y, currentLevel.robot.position.z);
       rotationRef.current = currentLevel.robot.rotation;
+      pitchRef.current = 0;
+      rollRef.current = 0;
       leftEncoderRef.current = 0;
       rightEncoderRef.current = 0;
     }
@@ -455,25 +487,22 @@ function useRobotPhysics(sensorYOffset: number) {
 // Sensor components are in WORLD space (not children of robot group) so that
 // they use the same coordinate convention as collision.ts.
 
-function WorldSensorRing({ sensorYOffset }: { sensorYOffset: number }) {
+function WorldSensorRing() {
   const groupRef = useRef<THREE.Group>(null);
 
   useFrame(() => {
     if (!groupRef.current) return;
     const state = useGameStore.getState();
-    const pos = state.robotPosition;
-    const rotation = state.robotRotation;
-    const baseHeading = rotation + Math.PI; // same as collision.ts
-    const absoluteY = pos.y + sensorYOffset;
+    const rays = state.sensorData.sensorRays;
+    const pitch = state.robotPitch;
+    const yaw = state.robotRotation;
+    const roll = state.robotRoll;
 
     groupRef.current.children.forEach((child, i) => {
-      const angleRad = (SENSOR_ANGLE_OFFSETS_DEG[i] * Math.PI) / 180;
-      const heading = baseHeading + angleRad;
-      child.position.set(
-        pos.x + Math.sin(heading) * SENSOR_RING_RADIUS,
-        absoluteY,
-        pos.z + Math.cos(heading) * SENSOR_RING_RADIUS
-      );
+      if (!rays || !rays[i]) return;
+      child.position.set(rays[i].startX, rays[i].startY, rays[i].startZ);
+      // Optional: align visually with rotation
+      child.rotation.set(pitch, yaw, roll, "YXZ");
     });
   });
 
@@ -602,7 +631,7 @@ function SquareRobot() {
       </group>
       {/* World-space sensors use physics-computed coordinates.
           Sensor ring Y = pos.y + SENSOR_Y_OFFSET matches sensor cube center. */}
-      <WorldSensorRing sensorYOffset={SENSOR_Y_OFFSET} />
+      <WorldSensorRing />
       <WorldSensorRays />
       <RobotColliderDebug />
     </>
@@ -667,7 +696,7 @@ function RoundRobot() {
         </mesh>
       </group>
       {/* World-space sensors use physics-computed coordinates. */}
-      <WorldSensorRing sensorYOffset={SENSOR_Y_OFFSET} />
+      <WorldSensorRing />
       <WorldSensorRays />
       <RobotColliderDebug />
     </>

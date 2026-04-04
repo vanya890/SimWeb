@@ -20,6 +20,8 @@ interface GameStore {
   selectedRobot: RobotType;
   robotPosition: Vec3;
   robotRotation: number;
+  robotPitch: number;
+  robotRoll: number;
   sensorData: SensorData;
   motorSpeeds: { left: number; right: number };
 
@@ -47,6 +49,7 @@ interface GameStore {
 
   updateRobotPosition: (pos: Vec3) => void;
   updateRobotRotation: (rot: number) => void;
+  updateRobotTilt: (pitch: number, roll: number) => void;
   updateSensorData: (data: Partial<SensorData>) => void;
   setMotorSpeeds: (left: number, right: number) => void;
 
@@ -72,6 +75,8 @@ export const useGameStore = create<GameStore>((set) => ({
   isCompleted: false,
   robotPosition: { x: 0, y: 0.13, z: 0 },
   robotRotation: 0,
+  robotPitch: 0,
+  robotRoll: 0,
   sensorData: { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] as SensorRay[] },
   motorSpeeds: { left: 0, right: 0 },
   selectedRobot: "square" as RobotType,
@@ -91,6 +96,8 @@ export const useGameStore = create<GameStore>((set) => ({
       currentLevel: level,
       robotPosition: level.robot.position,
       robotRotation: level.robot.rotation,
+      robotPitch: 0,
+      robotRoll: 0,
       isCompleted: false,
       consoleOutput: [],
     });
@@ -133,6 +140,8 @@ export const useGameStore = create<GameStore>((set) => ({
       isCompleted: false,
       robotPosition: level?.robot.position ?? { x: 0, y: 0.13, z: 0 },
       robotRotation: level?.robot.rotation ?? 0,
+      robotPitch: 0,
+      robotRoll: 0,
       sensorData: { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] as SensorRay[] },
       motorSpeeds: { left: 0, right: 0 },
       consoleOutput: [],
@@ -141,6 +150,7 @@ export const useGameStore = create<GameStore>((set) => ({
 
   updateRobotPosition: (pos) => set({ robotPosition: pos }),
   updateRobotRotation: (rot) => set({ robotRotation: rot }),
+  updateRobotTilt: (pitch, roll) => set({ robotPitch: pitch, robotRoll: roll }),
   updateSensorData: (data) =>
     set((state) => ({
       sensorData: {

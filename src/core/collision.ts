@@ -1,11 +1,12 @@
 // ==========================================
-// EduRoboSim — 2D Collision Detection System
-// Pure math functions for XZ-plane collision
+// EduRoboSim — 3D Collision Detection System
+// Pure math functions for 3D OBB/AABB collision
 // ==========================================
 
 import { ObjectType, SensorRay } from "../types";
 import type { LevelObject, CollisionObstacle, TriggerZone } from "../types";
 import { SENSOR_RING_RADIUS, SENSOR_ANGLE_OFFSETS_DEG } from "./sensorConfig";
+import { generateRampTriangles, transformTrianglesToWorld, rayVsTriangle } from "./math3d";
 
 // ==========================================
 // Constants
@@ -39,13 +40,24 @@ export function levelObjectsToObstacles(objects: LevelObject[]): CollisionObstac
     if (obj.type === ObjectType.Trigger) continue;
     if (obj.type === ObjectType.Start) continue;
 
+    const centerY = obj.position.y + obj.size.height / 2;
+    let triangles = undefined;
+    
+    if (obj.type === ObjectType.Ramp) {
+      const localTris = generateRampTriangles(obj.size.width, obj.size.height, obj.size.depth);
+      triangles = transformTrianglesToWorld(localTris, obj.position.x, centerY, obj.position.z, obj.rotation.y);
+    }
+
     obstacles.push({
       id: obj.id,
       x: obj.position.x,
+      y: centerY,
       z: obj.position.z,
       halfSizeX: obj.size.width / 2,
+      halfSizeY: obj.size.height / 2,
       halfSizeZ: obj.size.depth / 2,
       rotationY: obj.rotation.y,
+      triangles
     });
   }
 
@@ -79,34 +91,91 @@ export function levelObjectsToTriggers(objects: LevelObject[]): TriggerZone[] {
 
 export interface CollisionResult {
   x: number;
+  y: number;
   z: number;
   collided: boolean;
 }
 
+const MAX_STEP_HEIGHT = 0.05;
+
+/**
+ * Computes the maximum height of any obstacle directly under the (x, z) coordinates.
+ * Shoots a ray down from y=10.0.
+ */
+function computeGroundHeightAt(x: number, z: number, robotRotation: number, currentBaseY: number, obstacles: CollisionObstacle[]): number {
+  let maxY = 0;
+
+  // We sample multiple points across the robot's footprint to find the highest ground it's standing on.
+  const cosR = Math.cos(robotRotation);
+  const sinR = Math.sin(robotRotation);
+  
+  const samplePoints = [
+    { x: 0, z: 0 },
+    { x: -ROBOT_HALF_WIDTH, z: -ROBOT_HALF_DEPTH },
+    { x: ROBOT_HALF_WIDTH, z: -ROBOT_HALF_DEPTH },
+    { x: -ROBOT_HALF_WIDTH, z: ROBOT_HALF_DEPTH },
+    { x: ROBOT_HALF_WIDTH, z: ROBOT_HALF_DEPTH },
+    { x: 0, z: -ROBOT_HALF_DEPTH },
+    { x: 0, z: ROBOT_HALF_DEPTH },
+    { x: -ROBOT_HALF_WIDTH, z: 0 },
+    { x: ROBOT_HALF_WIDTH, z: 0 }
+  ];
+
+  for (const obs of obstacles) {
+    for (const pt of samplePoints) {
+      const ptWorldX = x + pt.x * cosR + pt.z * sinR;
+      const ptWorldZ = z - pt.x * sinR + pt.z * cosR;
+
+      // Start ray high enough above any possible obstacle
+      const rayStartX = ptWorldX;
+      const rayStartY = 10.0;
+      const rayStartZ = ptWorldZ;
+
+      const dist = rayVsOrientedBox3D(rayStartX, rayStartY, rayStartZ, 0, -1, 0, obs);
+      if (dist >= 0 && dist <= 10.0) {
+        const hitY = rayStartY - dist;
+        // Anti-teleportation check: only snap to planes we can step onto or fall onto!
+        // If a surface is extremely high compared to our current base, we treat it as a wall ceiling, not ground.
+        if (hitY > maxY && hitY <= currentBaseY + MAX_STEP_HEIGHT) {
+          maxY = hitY;
+        }
+      }
+    }
+  }
+  return maxY;
+}
+
 /**
  * Resolve collisions between the robot and all obstacles.
- * Uses oriented bounding box (OBB) collision with minimum-penetration push-out.
+ * Uses oriented bounding box (OBB) collision with minimum-penetration push-out in XZ.
+ * Ignores obstacles that do not intersect in the Y axis.
  * Runs multiple iterations to handle simultaneous contacts.
  */
 export function resolveCollisions(
   desiredX: number,
+  desiredY: number,
   desiredZ: number,
+  robotHalfHeight: number,
   robotRotation: number,
   obstacles: CollisionObstacle[]
 ): CollisionResult {
   if (obstacles.length === 0) {
-    return { x: desiredX, z: desiredZ, collided: false };
+    return { x: desiredX, y: desiredY, z: desiredZ, collided: false };
   }
 
   let x = desiredX;
   let z = desiredZ;
+  let currentBaseY = desiredY - robotHalfHeight;
   let anyCollided = false;
 
   for (let iter = 0; iter < COLLISION_ITERATIONS; iter++) {
     let iterCollided = false;
 
+    // Fallback to normal XZ push-out for obstacles
     for (const obs of obstacles) {
-      const result = resolveSingleCollision(x, z, robotRotation, obs);
+      // Compute robot's actual center Y
+      const robotY = currentBaseY + robotHalfHeight;
+      const result = resolveSingleCollision(x, robotY, z, robotHalfHeight, robotRotation, obs);
       if (result.collided) {
         x = result.x;
         z = result.z;
@@ -115,11 +184,15 @@ export function resolveCollisions(
       }
     }
 
-    // If no collisions this iteration, we're done
     if (!iterCollided) break;
   }
 
-  return { x, z, collided: anyCollided };
+  // Final base Y computation
+  const finalGroundY = computeGroundHeightAt(x, z, robotRotation, currentBaseY, obstacles);
+  // Optional: smooth landing or falling could be implemented here. For now, strict adherence:
+  const nextY = finalGroundY + robotHalfHeight;
+
+  return { x, y: nextY, z, collided: anyCollided };
 }
 
 /**
@@ -127,10 +200,12 @@ export function resolveCollisions(
  */
 function resolveSingleCollision(
   robotX: number,
+  robotY: number,
   robotZ: number,
+  robotHalfHeight: number,
   robotRotation: number,
   obs: CollisionObstacle
-): CollisionResult {
+): { x: number; z: number; collided: boolean } {
   // Transform robot position into obstacle's local frame.
   // Three.js rotation.y is a Y-axis rotation (XZ plane), which uses this matrix:
   //   world-to-local (rotate by -θ):  [cos θ   -sin θ] [dx]
@@ -154,9 +229,64 @@ function resolveSingleCollision(
   // AABB overlap test
   const overlapX = robotHalfX + obs.halfSizeX - Math.abs(localX);
   const overlapZ = robotHalfZ + obs.halfSizeZ - Math.abs(localZ);
+  const overlapY = robotHalfHeight + obs.halfSizeY - Math.abs(robotY - obs.y);
 
-  if (overlapX <= 0 || overlapZ <= 0) {
+  if (overlapX <= 0 || overlapZ <= 0 || overlapY <= 0) {
     return { x: robotX, z: robotZ, collided: false };
+  }
+
+  // STEP OVER / RAMP LOGIC
+  // If this obstacle is a ramp and our center is over it, or its top is lower than step height, we don't push out.
+  // First, check if it's a simple step (overall box height is low enough)
+  const obsMaxY = obs.y + obs.halfSizeY;
+  const currentBaseY = robotY - robotHalfHeight;
+  if (obsMaxY <= currentBaseY + MAX_STEP_HEIGHT) {
+    return { x: robotX, z: robotZ, collided: false }; // Step over
+  }
+
+  // If it has triangles (Ramp), we check the height precisely over the robot's footprint
+  if (obs.triangles && obs.triangles.length > 0) {
+    // Sample points around the robot to see if any part of the footprint hits a tall wall of the mesh
+    const ptsCosR = Math.cos(robotRotation);
+    const ptsSinR = Math.sin(robotRotation);
+    
+    // We only need to check the front/back/sides to see if we're hitting a wall.
+    // If the height difference at ANY point is > MAX_STEP_HEIGHT, we collide.
+    const samplePoints = [
+      { x: -ROBOT_HALF_WIDTH, z: -ROBOT_HALF_DEPTH },
+      { x: ROBOT_HALF_WIDTH, z: -ROBOT_HALF_DEPTH },
+      { x: -ROBOT_HALF_WIDTH, z: ROBOT_HALF_DEPTH },
+      { x: ROBOT_HALF_WIDTH, z: ROBOT_HALF_DEPTH },
+      { x: 0, z: -ROBOT_HALF_DEPTH },
+      { x: 0, z: ROBOT_HALF_DEPTH },
+      { x: -ROBOT_HALF_WIDTH, z: 0 },
+      { x: ROBOT_HALF_WIDTH, z: 0 }
+    ];
+
+    let canStepOver = true;
+    for (const pt of samplePoints) {
+      const ptWorldX = robotX + pt.x * ptsCosR + pt.z * ptsSinR;
+      const ptWorldZ = robotZ - pt.x * ptsSinR + pt.z * ptsCosR;
+      
+      let highestHitForPt = 0;
+      for (const tri of obs.triangles) {
+        const dist = rayVsTriangle(ptWorldX, 10.0, ptWorldZ, 0, -1, 0, tri);
+        if (dist >= 0 && dist <= 10.0) {
+          const y = 10.0 - dist;
+          if (y > highestHitForPt) highestHitForPt = y;
+        }
+      }
+
+      // If at this corner, the mesh is higher than we can step up, it's a collision
+      if (highestHitForPt > currentBaseY + MAX_STEP_HEIGHT) {
+        canStepOver = false;
+        break;
+      }
+    }
+
+    if (canStepOver) {
+      return { x: robotX, z: robotZ, collided: false };
+    }
   }
 
   // Push out along minimum penetration axis (produces wall sliding)
@@ -192,6 +322,106 @@ function resolveSingleCollision(
 }
 
 // ==========================================
+// Tilt / Slope adaptation
+// ==========================================
+
+export interface TiltResult {
+  pitch: number;
+  roll: number;
+}
+
+/**
+ * Calculates visual pitch and roll by taking 4 height samples around the robot's boundary.
+ */
+export function computeRobotTilt(
+  x: number,
+  z: number,
+  robotRotation: number,
+  currentBaseY: number,
+  obstacles: CollisionObstacle[]
+): TiltResult {
+  const cosR = Math.cos(robotRotation);
+  const sinR = Math.sin(robotRotation);
+
+  // Helper single-point raycast
+  const getHeightAt = (offsetX: number, offsetZ: number) => {
+    const ptWorldX = x + offsetX * cosR + offsetZ * sinR;
+    const ptWorldZ = z - offsetX * sinR + offsetZ * cosR;
+    
+    let y = 0;
+    for (const obs of obstacles) {
+      const dist = rayVsOrientedBox3D(ptWorldX, 10.0, ptWorldZ, 0, -1, 0, obs);
+      if (dist >= 0 && dist <= 10.0) {
+        const hitY = 10.0 - dist;
+        if (hitY > y && hitY <= currentBaseY + MAX_STEP_HEIGHT) {
+          y = hitY;
+        }
+      }
+    }
+    return y;
+  };
+
+  const frontY = Math.max(getHeightAt(-ROBOT_HALF_WIDTH/2, -ROBOT_HALF_DEPTH), getHeightAt(ROBOT_HALF_WIDTH/2, -ROBOT_HALF_DEPTH));
+  const backY = Math.max(getHeightAt(-ROBOT_HALF_WIDTH/2, ROBOT_HALF_DEPTH), getHeightAt(ROBOT_HALF_WIDTH/2, ROBOT_HALF_DEPTH));
+  
+  const leftY = Math.max(getHeightAt(-ROBOT_HALF_WIDTH, -ROBOT_HALF_DEPTH/2), getHeightAt(-ROBOT_HALF_WIDTH, ROBOT_HALF_DEPTH/2));
+  const rightY = Math.max(getHeightAt(ROBOT_HALF_WIDTH, -ROBOT_HALF_DEPTH/2), Math.max(getHeightAt(ROBOT_HALF_WIDTH, ROBOT_HALF_DEPTH/2)));
+
+  // front is -Z
+  // if front is higher than back, nose goes UP. 
+  // Rotating around X axis positively generally turns +Y towards +Z, so nose (-Z) goes UP (+Y) ? 
+  // Wait, if pitch is rotating around X: 
+  // A positive angle means nose(-Z) tilts UP.
+  let pitch = Math.atan2(frontY - backY, ROBOT_HALF_DEPTH * 2);
+  
+  // Right is +X, Left is -X
+  // If left side is higher than right, we need NEGATIVE roll (to lift left).
+  // Positive rotation around Z means +X goes to +Y (Right side lifts).
+  // So roll = atan2(rightY - leftY, width).
+  let roll = Math.atan2(rightY - leftY, ROBOT_HALF_WIDTH * 2);
+
+  // Overhang / Cliff detection:
+  // If the sampled height at any tip of the robot is vastly lower/higher than the robot's current base,
+  // it implies the robot is hanging off a cliff or hitting a vertical wall. 
+  // We zero out the tilt so it doesn't do a smooth nose-dive while hovering in the air.
+  const MAX_TILT_DROP = 0.4; // Max allowed altitude difference from base (handles 0.5 slope ramps nicely)
+  if (Math.abs(frontY - currentBaseY) > MAX_TILT_DROP || Math.abs(backY - currentBaseY) > MAX_TILT_DROP) {
+    pitch = 0;
+  }
+  if (Math.abs(leftY - currentBaseY) > MAX_TILT_DROP || Math.abs(rightY - currentBaseY) > MAX_TILT_DROP) {
+    roll = 0;
+  }
+
+  return { pitch, roll };
+}
+
+// ==========================================
+// Math / Rotation Helpers
+// ==========================================
+
+export function applyEulerYXZ(x: number, y: number, z: number, pitch: number, yaw: number, roll: number) {
+  const c1 = Math.cos(yaw), s1 = Math.sin(yaw);
+  const c2 = Math.cos(pitch), s2 = Math.sin(pitch);
+  const c3 = Math.cos(roll), s3 = Math.sin(roll);
+
+  const m11 = c1 * c3 + s1 * s2 * s3;
+  const m12 = c3 * s1 * s2 - c1 * s3;
+  const m13 = c2 * s1;
+  const m21 = c2 * s3;
+  const m22 = c2 * c3;
+  const m23 = -s2;
+  const m31 = c1 * s2 * s3 - c3 * s1;
+  const m32 = c1 * c3 * s2 + s1 * s3;
+  const m33 = c1 * c2;
+
+  return {
+    x: m11 * x + m12 * y + m13 * z,
+    y: m21 * x + m22 * y + m23 * z,
+    z: m31 * x + m32 * y + m33 * z
+  };
+}
+
+// ==========================================
 // Ultrasonic Sensor (Raycast)
 // ==========================================
 
@@ -204,6 +434,8 @@ function resolveSingleCollision(
  * @param robotRotation - Robot yaw in radians (0 = facing -Z)
  * @param obstacles - Collision obstacles in the scene
  * @param sensorY - Height (Y) of the sensor ring above ground (meters)
+ * @param pitch - Visually calculated robot pitch
+ * @param roll - Visually calculated robot roll
  * @returns Array of 8 sensor rays with full 3D coordinates
  */
 export function computeSensorRays(
@@ -211,25 +443,34 @@ export function computeSensorRays(
   robotZ: number,
   robotRotation: number,
   obstacles: CollisionObstacle[],
-  sensorY: number
+  sensorY: number,
+  pitch: number = 0,
+  roll: number = 0
 ): SensorRay[] {
-  const baseHeading = robotRotation + Math.PI; // robot faces -Z
   const rays: SensorRay[] = [];
 
   for (const angleDeg of SENSOR_ANGLE_OFFSETS_DEG) {
     const angleRad = (angleDeg * Math.PI) / 180;
-    const heading = baseHeading + angleRad;
-    const dirX = Math.sin(heading);
-    const dirZ = Math.cos(heading);
+    
+    // Local unrotated vector (Yaw=0 means facing -Z, Yaw=+Angle is rotation from forward)
+    // Forward is (0, 0, -1). If angleRad is + (left), it rotates CCW viewing from top.
+    const lx = Math.sin(angleRad + Math.PI);
+    const lz = Math.cos(angleRad + Math.PI);
 
-    // Start from the sensor position on the ring, not robot center
-    const startX = robotX + dirX * SENSOR_RING_RADIUS;
-    const startZ = robotZ + dirZ * SENSOR_RING_RADIUS;
+    // Apply 3D rotation to the local direction vector
+    const dir = applyEulerYXZ(lx, 0, lz, pitch, robotRotation, roll);
+
+    // Apply 3D rotation to the local starting position of the sensor ring
+    const relStart = applyEulerYXZ(lx * SENSOR_RING_RADIUS, 0, lz * SENSOR_RING_RADIUS, pitch, robotRotation, roll);
+
+    const startX = robotX + relStart.x;
+    const startY = sensorY + relStart.y;
+    const startZ = robotZ + relStart.z;
 
     let minDist = MAX_SENSOR_RANGE;
     if (obstacles.length > 0) {
       for (const obs of obstacles) {
-        const dist = rayVsOrientedRect(startX, startZ, dirX, dirZ, obs);
+        const dist = rayVsOrientedBox3D(startX, startY, startZ, dir.x, dir.y, dir.z, obs);
         if (dist >= 0 && dist < minDist) {
           minDist = dist;
         }
@@ -238,11 +479,11 @@ export function computeSensorRays(
 
     rays.push({
       startX,
-      startY: sensorY,
+      startY,
       startZ,
-      endX: startX + dirX * minDist,
-      endY: sensorY,
-      endZ: startZ + dirZ * minDist,
+      endX: startX + dir.x * minDist,
+      endY: startY + dir.y * minDist,
+      endZ: startZ + dir.z * minDist,
       distance: minDist,
     });
   }
@@ -296,13 +537,15 @@ export function computeSensorDistance(
 }
 
 /**
- * Ray vs oriented rectangle intersection (2D slab method).
+ * Ray vs oriented 3D Box intersection.
  * Returns distance to hit, or -1 if no hit.
  */
-function rayVsOrientedRect(
+export function rayVsOrientedBox3D(
   originX: number,
+  originY: number,
   originZ: number,
   dirX: number,
+  dirY: number,
   dirZ: number,
   obs: CollisionObstacle
 ): number {
@@ -351,9 +594,38 @@ function rayVsOrientedRect(
     if (tMin > tMax) return -1;
   }
 
-  // Return closest positive intersection
+  // Y axis
+  const localOy = originY - obs.y;
+  if (Math.abs(dirY) < 1e-8) {
+    if (Math.abs(localOy) > obs.halfSizeY) return -1;
+  } else {
+    const t1 = (-obs.halfSizeY - localOy) / dirY;
+    const t2 = (obs.halfSizeY - localOy) / dirY;
+    const tNear = Math.min(t1, t2);
+    const tFar = Math.max(t1, t2);
+    tMin = Math.max(tMin, tNear);
+    tMax = Math.min(tMax, tFar);
+    if (tMin > tMax) return -1;
+  }
+
+  // Box intersection fails
   if (tMax < 0) return -1;
-  return tMin >= 0 ? tMin : tMax;
+  const aabbDistance = tMin >= 0 ? tMin : tMax;
+
+  // If the object has fine-grained triangles, verify against them
+  if (obs.triangles && obs.triangles.length > 0) {
+    let closestTriDist = Infinity;
+    for (const tri of obs.triangles) {
+      const dist = rayVsTriangle(originX, originY, originZ, dirX, dirY, dirZ, tri);
+      if (dist >= 0 && dist < closestTriDist) {
+        closestTriDist = dist;
+      }
+    }
+    return closestTriDist === Infinity ? -1 : closestTriDist;
+  }
+
+  // Otherwise fallback to AABB distance
+  return aabbDistance;
 }
 
 // ==========================================

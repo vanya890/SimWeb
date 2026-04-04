@@ -321,14 +321,24 @@ export interface GameState {
   editorCode: string;
 }
 
-/** Collision obstacle for 2D XZ plane */
+/** 3D Triangle */
+export interface Triangle {
+  v0: Vec3;
+  v1: Vec3;
+  v2: Vec3;
+}
+
+/** Collision obstacle for 3D physics */
 export interface CollisionObstacle {
   id: string;
   x: number;
+  y: number;
   z: number;
   halfSizeX: number;
+  halfSizeY: number;
   halfSizeZ: number;
   rotationY: number;
+  triangles?: Triangle[];
 }
 
 /** Trigger zone (circular in XZ) */
