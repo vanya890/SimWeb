@@ -33,6 +33,9 @@ export function SimulatorView() {
     setShowSensorRays,
     setShowColliders,
     setManualControl,
+    trailMaxLength,
+    setTrailMaxLength,
+    lastResetTime,
   } = useGameStore();
 
   const robotRef = useRef<RobotController | null>(null);
@@ -244,6 +247,19 @@ export function SimulatorView() {
             />
             WASD
           </label>
+          <div style={styles.trailControl}>
+            <span style={styles.trailLabel}>След:</span>
+            <input
+              type="range"
+              min="0"
+              max="2000"
+              step="50"
+              value={trailMaxLength}
+              onChange={(e) => setTrailMaxLength(parseInt(e.target.value))}
+              style={styles.trailSlider}
+              title={`Длина следа: ${trailMaxLength} точек`}
+            />
+          </div>
           <button
             style={{ ...styles.runBtn, opacity: isRunning ? 0.5 : 1 }}
             onClick={handleRun}
@@ -259,7 +275,7 @@ export function SimulatorView() {
             ⏹ Стоп
           </button>
           <button style={styles.resetBtn} onClick={handleReset}>
-            ↺ Сброс
+            ↺ Рестарт
           </button>
         </div>
       </header>
@@ -275,7 +291,7 @@ export function SimulatorView() {
       <div style={styles.mainContent}>
         {/* Left: 3D scene */}
         <div style={styles.scenePanel}>
-          <Scene3D />
+          <Scene3D key={`${currentLevel?.id}-${lastResetTime}`} />
         </div>
 
         {/* Right: Editor + Console + Sensors — vertical stack */}
@@ -392,13 +408,14 @@ const styles: Record<string, React.CSSProperties> = {
     flexShrink: 0,
   },
   resetBtn: {
-    backgroundColor: "#30363d",
+    backgroundColor: "#e67e22",
     border: "none",
-    color: "#8b949e",
+    color: "#fff",
     padding: "6px 16px",
     borderRadius: "4px",
     cursor: "pointer",
     fontSize: "13px",
+    fontWeight: "bold",
     flexShrink: 0,
   },
   completionBanner: {
@@ -449,5 +466,26 @@ const styles: Record<string, React.CSSProperties> = {
     maxHeight: "180px",
     borderTop: "1px solid #30363d",
     overflow: "hidden",
+  },
+  trailControl: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    padding: "0 8px",
+    borderLeft: "1px solid #30363d",
+    borderRight: "1px solid #30363d",
+    marginLeft: "8px",
+    marginRight: "8px",
+    flexShrink: 0,
+  },
+  trailLabel: {
+    color: "#8b949e",
+    fontSize: "12px",
+    whiteSpace: "nowrap",
+  },
+  trailSlider: {
+    width: "80px",
+    cursor: "pointer",
+    accentColor: "#2ecc71",
   },
 };

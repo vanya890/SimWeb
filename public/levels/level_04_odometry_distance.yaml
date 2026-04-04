@@ -1,0 +1,23 @@
+id: "level_04_odometry_distance"
+name: "Урок 4: Точная дистанция"
+description: "Задача: Используйте энкодеры, чтобы проехать ровно 1 метр и попасть в зеленую зону."
+robot:
+  position: { x: 0, y: 0.13, z: 0 }
+  rotation: 0
+winCondition:
+  type: "reach_trigger"
+  triggerId: "finish"
+objects:
+  - id: "floor"
+    type: "floor"
+    position: { x: 0, y: 0, z: -0.5 }
+    size: { width: 5, height: 0.1, depth: 3 }
+    rotation: { x: 0, y: 0, z: 0 }
+    color: "#34495e"
+  - id: "finish"
+    type: "trigger"
+    position: { x: 0, y: 0.05, z: -1.0 }
+    size: { width: 0.4, height: 0.1, depth: 0.4 }
+    rotation: { x: 0, y: 0, z: 0 }
+    color: "#2ecc71"
+    triggerAction: "complete"

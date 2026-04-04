@@ -15,6 +15,10 @@ const LEVEL_FILES = [
   "level_01_basics",
   "level_02_sensors",
   "level_03_maze",
+  "level_04_odometry_distance",
+  "level_05_odometry_rotation",
+  "level_06_pid_stop",
+  "level_07_wall_follow",
 ];
 
 export function MainMenu() {

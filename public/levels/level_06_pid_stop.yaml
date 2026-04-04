@@ -1,0 +1,29 @@
+id: "level_06_pid_stop"
+name: "Урок 6: Плавная остановка"
+description: "Задача: Используйте П-регулятор, чтобы плавно затормозить перед стеной. Скрытая финишная зона находится ровно в 20 см от неё."
+robot:
+  position: { x: 0, y: 0.13, z: 0 }
+  rotation: 0
+winCondition:
+  type: "reach_trigger"
+  triggerId: "finish"
+objects:
+  - id: "floor"
+    type: "floor"
+    position: { x: 0, y: 0, z: -1.0 }
+    size: { width: 5, height: 0.1, depth: 4 }
+    rotation: { x: 0, y: 0, z: 0 }
+    color: "#34495e"
+  - id: "wall_end"
+    type: "wall"
+    position: { x: 0, y: 0, z: -2.5 }
+    size: { width: 5, height: 1, depth: 0.2 }
+    rotation: { x: 0, y: 0, z: 0 }
+    color: "#c0392b"
+  - id: "finish"
+    type: "trigger"
+    position: { x: 0, y: 0.05, z: -2.2 }
+    size: { width: 0.5, height: 0.1, depth: 0.5 }
+    rotation: { x: 0, y: 0, z: 0 }
+    color: "#2ecc71"
+    triggerAction: "complete"

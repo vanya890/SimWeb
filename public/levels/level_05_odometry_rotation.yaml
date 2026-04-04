@@ -1,0 +1,23 @@
+id: "level_05_odometry_rotation"
+name: "Урок 5: Точный поворот"
+description: "Задача: Используйте энкодеры, чтобы повернуться точно на 90 градусов направо, а затем проехать 1 метр вперед к финишу."
+robot:
+  position: { x: 0, y: 0.13, z: 0 }
+  rotation: 0
+winCondition:
+  type: "reach_trigger"
+  triggerId: "finish"
+objects:
+  - id: "floor"
+    type: "floor"
+    position: { x: -0.5, y: 0, z: 0 }
+    size: { width: 3, height: 0.1, depth: 3 }
+    rotation: { x: 0, y: 0, z: 0 }
+    color: "#34495e"
+  - id: "finish"
+    type: "trigger"
+    position: { x: -1.0, y: 0.05, z: 0 }
+    size: { width: 0.4, height: 0.1, depth: 0.4 }
+    rotation: { x: 0, y: 0, z: 0 }
+    color: "#2ecc71"
+    triggerAction: "complete"

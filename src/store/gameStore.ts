@@ -22,6 +22,7 @@ interface GameStore {
   robotRotation: number;
   robotPitch: number;
   robotRoll: number;
+  robotTrail: Vec3[];
   sensorData: SensorData;
   motorSpeeds: { left: number; right: number };
 
@@ -35,6 +36,8 @@ interface GameStore {
   instructionsContent: string;
   showSensorRays: boolean;
   showColliders: boolean;
+  trailMaxLength: number;
+  lastResetTime: number;
   manualControl: boolean;
 
   // Actions
@@ -50,6 +53,8 @@ interface GameStore {
   updateRobotPosition: (pos: Vec3) => void;
   updateRobotRotation: (rot: number) => void;
   updateRobotTilt: (pitch: number, roll: number) => void;
+  addTrailPoint: (pos: Vec3) => void;
+  setTrailMaxLength: (length: number) => void;
   updateSensorData: (data: Partial<SensorData>) => void;
   setMotorSpeeds: (left: number, right: number) => void;
 
@@ -77,6 +82,7 @@ export const useGameStore = create<GameStore>((set) => ({
   robotRotation: 0,
   robotPitch: 0,
   robotRoll: 0,
+  robotTrail: [],
   sensorData: { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] as SensorRay[] },
   motorSpeeds: { left: 0, right: 0 },
   selectedRobot: "square" as RobotType,
@@ -87,6 +93,8 @@ export const useGameStore = create<GameStore>((set) => ({
   instructionsContent: "",
   showSensorRays: false,
   showColliders: false,
+  trailMaxLength: 500,
+  lastResetTime: 0,
   manualControl: false,
 
   // Actions
@@ -98,6 +106,7 @@ export const useGameStore = create<GameStore>((set) => ({
       robotRotation: level.robot.rotation,
       robotPitch: 0,
       robotRoll: 0,
+      robotTrail: [],
       isCompleted: false,
       consoleOutput: [],
     });
@@ -131,8 +140,7 @@ export const useGameStore = create<GameStore>((set) => ({
   },
 
   resetSimulation: () => {
-    const state = useGameStore.getState();
-    const level = state.currentLevel;
+    const level = useGameStore.getState().currentLevel;
     logger.info("Store", "Simulation reset");
     set({
       isRunning: false,
@@ -142,6 +150,8 @@ export const useGameStore = create<GameStore>((set) => ({
       robotRotation: level?.robot.rotation ?? 0,
       robotPitch: 0,
       robotRoll: 0,
+      robotTrail: [],
+      lastResetTime: Date.now(),
       sensorData: { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] as SensorRay[] },
       motorSpeeds: { left: 0, right: 0 },
       consoleOutput: [],
@@ -151,6 +161,14 @@ export const useGameStore = create<GameStore>((set) => ({
   updateRobotPosition: (pos) => set({ robotPosition: pos }),
   updateRobotRotation: (rot) => set({ robotRotation: rot }),
   updateRobotTilt: (pitch, roll) => set({ robotPitch: pitch, robotRoll: roll }),
+  addTrailPoint: (pos) => set((state) => {
+    const newTrail = [...state.robotTrail, pos];
+    if (newTrail.length > state.trailMaxLength) {
+      return { robotTrail: newTrail.slice(newTrail.length - state.trailMaxLength) };
+    }
+    return { robotTrail: newTrail };
+  }),
+  setTrailMaxLength: (length) => set({ trailMaxLength: length }),
   updateSensorData: (data) =>
     set((state) => ({
       sensorData: {

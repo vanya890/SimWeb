@@ -2,9 +2,9 @@
 // EduRoboSim — Main 3D Scene Component
 // ==========================================
 
-import { useRef, useEffect, useMemo } from "react";
+import { useRef, useEffect, useLayoutEffect, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Grid, Sky } from "@react-three/drei";
+import { OrbitControls, Grid, Sky, Line } from "@react-three/drei";
 import * as THREE from "three";
 import type { LevelObject, CollisionObstacle, TriggerZone } from "../types";
 import { ObjectType } from "../types";
@@ -330,6 +330,7 @@ function useRobotPhysics(sensorYOffset: number) {
   const groupRef = useRef<THREE.Group>(null);
   const currentLevel = useGameStore((s) => s.currentLevel);
   const initialState = useGameStore.getState();
+  const lastResetTime = useGameStore((s) => s.lastResetTime);
   const positionRef = useRef(new THREE.Vector3(initialState.robotPosition.x, initialState.robotPosition.y, initialState.robotPosition.z));
   const rotationRef = useRef(initialState.robotRotation);
   const pitchRef = useRef(0);
@@ -338,6 +339,10 @@ function useRobotPhysics(sensorYOffset: number) {
   const rightEncoderRef = useRef(0);
   const obstaclesRef = useRef<CollisionObstacle[]>([]);
   const triggersRef = useRef<TriggerZone[]>([]);
+  const lastTrailPosRef = useRef<THREE.Vector3>(new THREE.Vector3(initialState.robotPosition.x, initialState.robotPosition.y, initialState.robotPosition.z));
+  const stationaryStartTimeRef = useRef<number | null>(null);
+  const lastPhysicalPosRef = useRef<THREE.Vector3>(new THREE.Vector3(initialState.robotPosition.x, initialState.robotPosition.y, initialState.robotPosition.z));
+  const lastPhysicalRotationRef = useRef<number>(initialState.robotRotation);
 
   // Pre-compute collision data when level changes
   useEffect(() => {
@@ -356,7 +361,10 @@ function useRobotPhysics(sensorYOffset: number) {
 
     // Read directly from store to avoid stale closure in useFrame
     const state = useGameStore.getState();
-    if (!state.isRunning && !state.manualControl) return;
+    // Continue physics and trigger checks even if script finished (!isRunning),
+    // because we need 2 seconds of stationary time AFTER the script stops.
+    // We only skip if the level is ALREADY completed or if some other blocking state is active.
+    if (state.isCompleted) return;
 
     const leftSpeed = state.motorSpeeds.left;
     const rightSpeed = state.motorSpeeds.right;
@@ -450,23 +458,58 @@ function useRobotPhysics(sensorYOffset: number) {
     useGameStore.getState().updateRobotRotation(rotationRef.current);
     useGameStore.getState().updateRobotTilt(pitchRef.current, rollRef.current);
 
+    // Trail logic: log position every 2cm
+    if (positionRef.current.distanceTo(lastTrailPosRef.current) > 0.02) {
+      useGameStore.getState().addTrailPoint({
+        x: positionRef.current.x,
+        y: positionRef.current.y,
+        z: positionRef.current.z
+      });
+      lastTrailPosRef.current.copy(positionRef.current);
+    }
+
     // Check trigger overlaps (win conditions)
     const triggerId = checkTriggerOverlap(
       collisionResult.x,
       collisionResult.z,
       triggersRef.current
     );
-    if (triggerId) {
-      const state = useGameStore.getState();
-      if (!state.isCompleted) {
-        logger.info("Robot", `Trigger activated: ${triggerId}`);
-        state.completeLevel();
+    
+    // Physical stationary check: did we actually move in the last frame?
+    const distMoved = positionRef.current.distanceTo(lastPhysicalPosRef.current);
+    const rotMoved = Math.abs(rotationRef.current - lastPhysicalRotationRef.current);
+    
+    // 1mm displacement or 0.1 degree rotation threshold for "stopped"
+    const isPhysicallyStopped = distMoved < 0.001 && rotMoved < 0.001;
+    // But we only clear the timer if we moved significantly (hysteresis to prevent jitter)
+    const movedSignificantly = distMoved > 0.005 || rotMoved > 0.01;
+
+    if (triggerId && isPhysicallyStopped) {
+      if (stationaryStartTimeRef.current === null) {
+        stationaryStartTimeRef.current = Date.now();
+        useGameStore.getState().appendConsoleOutput("Финишируем... не двигайтесь 2 сек.");
+      } else {
+        const elapsed = (Date.now() - stationaryStartTimeRef.current) / 1000;
+        if (elapsed >= 2.0) {
+          const state = useGameStore.getState();
+          if (!state.isCompleted) {
+            logger.info("Robot", `Trigger activated stationary: ${triggerId}`);
+            state.completeLevel();
+            stationaryStartTimeRef.current = null;
+          }
+        }
       }
+    } else if (movedSignificantly || !triggerId) {
+      stationaryStartTimeRef.current = null;
     }
+    
+    // Update physical tracking refs for next frame
+    lastPhysicalPosRef.current.copy(positionRef.current);
+    lastPhysicalRotationRef.current = rotationRef.current;
   });
 
   // Reset on level change only (not on every position update)
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (currentLevel) {
       positionRef.current.set(currentLevel.robot.position.x, currentLevel.robot.position.y, currentLevel.robot.position.z);
       rotationRef.current = currentLevel.robot.rotation;
@@ -474,8 +517,12 @@ function useRobotPhysics(sensorYOffset: number) {
       rollRef.current = 0;
       leftEncoderRef.current = 0;
       rightEncoderRef.current = 0;
+      lastTrailPosRef.current.set(currentLevel.robot.position.x, currentLevel.robot.position.y, currentLevel.robot.position.z);
+      lastPhysicalPosRef.current.set(currentLevel.robot.position.x, currentLevel.robot.position.y, currentLevel.robot.position.z);
+      lastPhysicalRotationRef.current = currentLevel.robot.rotation;
+      stationaryStartTimeRef.current = null;
     }
-  }, [currentLevel]);
+  }, [currentLevel, lastResetTime]);
 
   return { groupRef, positionRef, rotationRef };
 }
@@ -577,6 +624,33 @@ function WorldSensorRays() {
 }
 
 // ==========================================
+// Trail Renderer (Odometry visual)
+// ==========================================
+
+function WorldTrailRenderer() {
+  const points = useGameStore((s) => s.robotTrail);
+
+  // Convert Vec3[] to THREE.Vector3 array
+  const linePoints = useMemo(() => {
+    // Lift the trail slightly above ground (y+0.01) to prevent z-fighting
+    return points.map((p) => new THREE.Vector3(p.x, p.y + 0.01, p.z));
+  }, [points]);
+
+  // We only draw if we have at least 2 points
+  if (!points || points.length < 2) return null;
+
+  return (
+    <Line
+      points={linePoints}
+      color="#2ecc71"
+      lineWidth={3}
+      transparent={true}
+      opacity={0.8}
+    />
+  );
+}
+
+// ==========================================
 // Square Robot (4 wheels)
 // ==========================================
 
@@ -633,6 +707,7 @@ function SquareRobot() {
           Sensor ring Y = pos.y + SENSOR_Y_OFFSET matches sensor cube center. */}
       <WorldSensorRing />
       <WorldSensorRays />
+      <WorldTrailRenderer />
       <RobotColliderDebug />
     </>
   );
@@ -698,6 +773,7 @@ function RoundRobot() {
       {/* World-space sensors use physics-computed coordinates. */}
       <WorldSensorRing />
       <WorldSensorRays />
+      <WorldTrailRenderer />
       <RobotColliderDebug />
     </>
   );
