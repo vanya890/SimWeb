@@ -451,7 +451,7 @@ function useRobotPhysics(sensorYOffset: number) {
       leftEncoder: leftEncoderRef.current,
       rightEncoder: rightEncoderRef.current,
       encoder: (leftEncoderRef.current + rightEncoderRef.current) / 2,
-      gyro: (rotationRef.current * 180) / Math.PI,
+      gyro: -(rotationRef.current * 180) / Math.PI,
     });
 
     useGameStore.getState().updateRobotPosition({

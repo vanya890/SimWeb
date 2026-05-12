@@ -158,12 +158,6 @@ export function SimulatorView() {
     try {
       const result = await interpreterRef.current.run(editorCode, currentLevel?.constraints);
 
-      if (result.output.length > 0) {
-        for (const line of result.output) {
-          appendConsoleOutput(line);
-        }
-      }
-
       if (result.success) {
         appendConsoleOutput("✓ Программа завершена успешно");
       } else if (result.stoppedByUser) {

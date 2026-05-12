@@ -1,7 +1,7 @@
-id: "level_04_odometry_distance"
-name: "Урок 2: Точная дистанция"
-description: "Задача: Используйте энкодеры, чтобы проехать ровно 1 метр и попасть в зеленую зону."
-instructionFile: "level_04_odometry_distance.md"
+id: "level_03_odometry_rotation"
+name: "Урок 3: Точный поворот"
+description: "Задача: Используйте гироскоп, чтобы повернуться точно на 90 градусов направо, а затем проехать вперед к финишу."
+instructionFile: "level_03_odometry_rotation.md"
 robot:
   position: { x: 0, y: 0.13, z: 0 }
   rotation: 0
@@ -14,13 +14,13 @@ constraints:
 objects:
   - id: "floor"
     type: "floor"
-    position: { x: 0, y: 0, z: -0.5 }
-    size: { width: 5, height: 0.1, depth: 3 }
+    position: { x: -0.5, y: 0, z: 0 }
+    size: { width: 3, height: 0.1, depth: 3 }
     rotation: { x: 0, y: 0, z: 0 }
     color: "#34495e"
   - id: "finish"
     type: "trigger"
-    position: { x: 0, y: 0.05, z: -1.0 }
+    position: { x: -1.0, y: 0.05, z: 0 }
     size: { width: 0.4, height: 0.1, depth: 0.4 }
     rotation: { x: 0, y: 0, z: 0 }
     color: "#2ecc71"

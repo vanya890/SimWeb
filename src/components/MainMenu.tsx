@@ -12,10 +12,10 @@ import type { Level, LevelObject } from "../types";
 // Built-in levels (loaded from assets)
 const LEVEL_FILES = [
   "level_01_basics",
-  "level_04_odometry_distance",
-  "level_05_odometry_rotation",
-  "level_02_sensors",
-  "level_03_maze",
+  "level_02_odometry_distance",
+  "level_03_odometry_rotation",
+  "level_04_sensors",
+  "level_05_maze",
   "level_06_pid_stop",
   "level_07_wall_follow",
   "level_test_sensor",

@@ -1,7 +1,7 @@
-id: level_02_sensors
+id: level_04_sensors
 name: "Урок 4: Глаза робота"
 description: "Используйте датчики для обхода препятствий"
-instructionFile: "level_02_sensors.md"
+instructionFile: "level_04_sensors.md"
 robot:
   position:
     x: 0

@@ -1,7 +1,7 @@
-id: level_03_maze
+id: level_05_maze
 name: "Урок 5: Навигация в лабиринте"
 description: "Пройдите лабиринт, используя датчики и логику"
-instructionFile: "level_03_maze.md"
+instructionFile: "level_05_maze.md"
 robot:
   position:
     x: -7
