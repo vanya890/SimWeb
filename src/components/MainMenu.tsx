@@ -17,7 +17,6 @@ const LEVEL_FILES = [
   "level_04_sensors",
   "level_05_maze",
   "level_06_pid_stop",
-  "level_07_wall_follow",
   "level_test_sensor",
 ];
 
