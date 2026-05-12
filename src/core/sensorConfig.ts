@@ -3,7 +3,7 @@
 // ==========================================
 
 /**
- * Distance from robot center to each ultrasonic sensor (meters)
+ * Distance from robot center to each distance sensor (meters)
  * Matches physical layout: sensors mounted on a ring around robot body
  */
 export const SENSOR_RING_RADIUS = 0.28;

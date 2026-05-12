@@ -567,7 +567,7 @@ function useRobotPhysics(sensorYOffset: number) {
 }
 
 // ==========================================
-// Sensor Ring — 8 ultrasonic modules on a circle
+// Sensor Ring — 8 distance sensor modules on a circle
 // ==========================================
 
 // Sensor components are in WORLD space (not children of robot group) so that
@@ -731,7 +731,7 @@ function SquareRobot() {
           <cylinderGeometry args={[0.08, 0.08, 0.08, 32]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
-        {/* Sensor (ultrasonic) — on top of body front */}
+        {/* Sensor (distance sensor) — on top of body front */}
         <mesh position={[0, BODY_Y + 0.15, -0.45]}>
           <boxGeometry args={[0.15, 0.08, 0.1]} />
           <meshStandardMaterial color="#e74c3c" />
