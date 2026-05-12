@@ -91,16 +91,42 @@
 
 \begin{figure}[h]
 \centering
-\fbox{
-    \begin{minipage}{0.9\linewidth}
-        \centering
-        \vspace{1cm}
-        [Схема архитектуры MVC: Model (глобальное состояние) $\leftrightarrow$ Controller (физический цикл + интерпретатор) $\rightarrow$ View (React + R3F)]\\
-        \vspace{1cm}
-        \textit{Рисунок~\ref{fig:mvc_arch}~--- Архитектура симулятора на основе паттерна MVC}
-        \vspace{1cm}
-    \end{minipage}
-}
+\begin{tikzpicture}[
+    node distance=2cm,
+    auto,
+    >=Latex,
+    block/.style={
+        rectangle,
+        draw,
+        fill=blue!10,
+        text width=8em,
+        text centered,
+        rounded corners,
+        minimum height=4em,
+        font=\small
+    },
+    line/.style={
+        draw,
+        ->,
+        thick
+    }
+]
+    % Nodes
+    \node [block] (model) {Модель\\(Model)};
+    \node [block, right of=model, xshift=3cm] (controller) {Контроллер\\(Controller)};
+    \node [block, right of=controller, xshift=3cm] (view) {Представление\\(View)};
+    
+    % Arrows
+    \draw [line] (model) -- node[above, font=\footnotesize] {Состояние} (controller);
+    \draw [line] (controller) -- node[above, font=\footnotesize] {Команды} (model);
+    \draw [line] (controller) -- node[above, font=\footnotesize] {Данные} (view);
+    \draw [line] (view) -- node[below, font=\footnotesize] {События} (controller);
+    
+    % Labels
+    \node [below of=model, yshift=1cm, text width=8em, text centered, font=\footnotesize] {Глобальное состояние};
+    \node [below of=controller, yshift=1cm, text width=8em, text centered, font=\footnotesize] {Физический цикл + интерпретатор};
+    \node [below of=view, yshift=1cm, text width=8em, text centered, font=\footnotesize] {React + R3F};
+\end{tikzpicture}
 \caption{Архитектура симулятора на основе паттерна MVC}
 \label{fig:mvc_arch}
 \end{figure}
@@ -172,10 +198,10 @@
 В базовой версии симулятора инерционные эффекты пренебрежимо малы, однако для расширения функциональности и повышения физической достоверности предусмотрена возможность включения динамической модели привода. Динамическая модель учитывает следующие факторы:
 
 \begin{itemize}
-    \item \textbf{Момент инерции робота:} $J = m \cdot k^2$, где $m$~--- масса робота, $k$~--- радиус инерции относительно вертикальной оси;
-    \item \textbf{Крутящий момент моторов:} $\tau = K_t \cdot I$, где $K_t$~--- константа момента мотора, $I$~--- ток якоря;
-    \item \textbf{Электромагнитная индукция:} $V = R \cdot I + L \cdot \frac{dI}{dt} + K_e \cdot \omega$, где $R$~--- сопротивление якоря, $L$~--- индуктивность, $K_e$~--- константа противо-ЭДС;
-    \item \textbf{Сухое и вязкое трение:} $F_{\text{fric}} = F_{\text{dry}} \cdot \text{sgn}(v) + B \cdot v$, где $B$~--- коэффициент вязкого трения.
+    \item Момент инерции робота: $J = m \cdot k^2$, где $m$~--- масса робота, $k$~--- радиус инерции относительно вертикальной оси;
+    \item Крутящий момент моторов: $\tau = K_t \cdot I$, где $K_t$~--- константа момента мотора, $I$~--- ток якоря;
+    \item Электромагнитная индукция: $V = R \cdot I + L \cdot \frac{dI}{dt} + K_e \cdot \omega$, где $R$~--- сопротивление якоря, $L$~--- индуктивность, $K_e$~--- константа противо-ЭДС;
+    \item Сухое и вязкое трение: $F_{\text{fric}} = F_{\text{dry}} \cdot \text{sgn}(v) + B \cdot v$, где $B$~--- коэффициент вязкого трения.
 \end{itemize}
 
 Уравнение динамики вращательного движения записывается в виде:
