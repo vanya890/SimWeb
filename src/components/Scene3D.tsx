@@ -473,11 +473,15 @@ function useRobotPhysics(sensorYOffset: number) {
     }
 
     // Check trigger overlaps (win conditions)
-    const triggerId = checkTriggerOverlap(
+    const activeTriggerId = checkTriggerOverlap(
       collisionResult.x,
       collisionResult.z,
       triggersRef.current
     );
+    
+    // Find the actual trigger object to check its required stationary time
+    const activeTrigger = activeTriggerId ? triggersRef.current.find(t => t.id === activeTriggerId) : null;
+    const requiredTime = activeTrigger?.requiredStationaryTime ?? 2.0; // Default to 2s for backward compat
     
     // Physical stationary check: did we actually move in the last frame?
     const distMoved = positionRef.current.distanceTo(lastPhysicalPosRef.current);
@@ -488,22 +492,35 @@ function useRobotPhysics(sensorYOffset: number) {
     // But we only clear the timer if we moved significantly (hysteresis to prevent jitter)
     const movedSignificantly = distMoved > 0.005 || rotMoved > 0.01;
 
-    if (triggerId && isPhysicallyStopped) {
-      if (stationaryStartTimeRef.current === null) {
-        stationaryStartTimeRef.current = Date.now();
-        useGameStore.getState().appendConsoleOutput("Финишируем... не двигайтесь 2 сек.");
-      } else {
-        const elapsed = (Date.now() - stationaryStartTimeRef.current) / 1000;
-        if (elapsed >= 2.0) {
-          const state = useGameStore.getState();
-          if (!state.isCompleted) {
-            logger.info("Robot", `Trigger activated stationary: ${triggerId}`);
-            state.completeLevel();
-            stationaryStartTimeRef.current = null;
+    if (activeTrigger) {
+      // If required time is 0, finish instantly on touch (even in motion)
+      if (requiredTime <= 0) {
+        const state = useGameStore.getState();
+        if (!state.isCompleted) {
+          logger.info("Robot", `Trigger activated instant: ${activeTrigger.id}`);
+          state.completeLevel();
+        }
+      } 
+      // Otherwise, require robot to stop for the specified time
+      else if (isPhysicallyStopped) {
+        if (stationaryStartTimeRef.current === null) {
+          stationaryStartTimeRef.current = Date.now();
+          useGameStore.getState().appendConsoleOutput(`Финишируем... не двигайтесь ${requiredTime.toFixed(1)} сек.`);
+        } else {
+          const elapsed = (Date.now() - stationaryStartTimeRef.current) / 1000;
+          if (elapsed >= requiredTime) {
+            const state = useGameStore.getState();
+            if (!state.isCompleted) {
+              logger.info("Robot", `Trigger activated stationary: ${activeTrigger.id}`);
+              state.completeLevel();
+              stationaryStartTimeRef.current = null;
+            }
           }
         }
+      } else if (movedSignificantly) {
+        stationaryStartTimeRef.current = null;
       }
-    } else if (movedSignificantly || !triggerId) {
+    } else {
       stationaryStartTimeRef.current = null;
     }
     

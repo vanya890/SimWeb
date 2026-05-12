@@ -204,6 +204,7 @@ objects:
     size: { width: 2, height: 0.1, depth: 2 }
     color: "#27ae60"
     triggerAction: complete
+    requiredStationaryTime: 0
 
 winCondition:
   type: reach_trigger

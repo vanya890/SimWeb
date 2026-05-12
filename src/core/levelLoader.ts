@@ -48,6 +48,7 @@ function validateObject(obj: unknown): LevelObject | null {
     rotation: { x: rotation.x ?? 0, y: rotation.y ?? 0, z: rotation.z ?? 0 },
     color: typeof o.color === "string" ? o.color : DEFAULT_COLORS[type],
     triggerAction: typeof o.triggerAction === "string" ? o.triggerAction : undefined,
+    requiredStationaryTime: o.requiredStationaryTime !== undefined ? Number(o.requiredStationaryTime) : undefined,
   };
 }
 
@@ -121,6 +122,7 @@ export function serializeLevel(level: Level): string {
       rotation: obj.rotation,
       color: obj.color,
       triggerAction: obj.triggerAction,
+      requiredStationaryTime: obj.requiredStationaryTime,
     })),
     winCondition: level.winCondition,
     constraints: level.constraints,

@@ -79,6 +79,7 @@ export function levelObjectsToTriggers(objects: LevelObject[]): TriggerZone[] {
       z: obj.position.z,
       radius: obj.size.width / 2,
       triggerAction: obj.triggerAction,
+      requiredStationaryTime: obj.requiredStationaryTime,
     });
   }
 
