@@ -64,13 +64,6 @@ objects:
     size: { width: 0.2, height: 0.005, depth: 4.2 }
     color: "#000000"
 
-  # Stop marker (wide strip)
-  - id: stop_line
-    type: line
-    position: { x: 8, y: 0.05, z: 8 }
-    size: { width: 1.5, height: 0.005, depth: 0.5 }
-    color: "#000000"
-
   # Goal
   - id: goal
     type: trigger
@@ -78,7 +71,7 @@ objects:
     size: { width: 1.5, height: 0.1, depth: 1.5 }
     color: "#27ae60"
     triggerAction: complete
-    requiredStationaryTime: 1.0
+    requiredStationaryTime: 0
 
 winCondition:
   type: reach_trigger
