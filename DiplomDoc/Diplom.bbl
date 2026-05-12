@@ -459,6 +459,82 @@
       \endverb
       \keyw{,biblioexternal,bibliofull}
     \endentry
+    \entry{dragon_book}{book}{useauthor=false}{}
+      \name{author}{4}{}{%
+        {{hash=2c212447cf69dea35d9923d406da9de7}{%
+           family={Aho},
+           familyi={A\bibinitperiod},
+           given={A.\bibnamedelimi V.},
+           giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=63dddf6a6ccde8c3c9fd17b6ed18011c}{%
+           family={Lam},
+           familyi={L\bibinitperiod},
+           given={M.\bibnamedelimi S.},
+           giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=47ac274a9bf30a719d1604fef94218aa}{%
+           family={Sethi},
+           familyi={S\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=c2a6f3f5770dc36d6e168640a2cd5991}{%
+           family={Ullman},
+           familyi={U\bibinitperiod},
+           given={J.\bibnamedelimi D.},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Boston}%
+      }
+      \list{publisher}{1}{%
+        {Pearson Education}%
+      }
+      \strng{authorbibnamehash}{4c216d562c93fa258040480c8bccabfc}
+      \strng{authornamehash}{4c216d562c93fa258040480c8bccabfc}
+      \strng{authorfullhash}{b6c5198a83d774d29a89b76fff4ed229}
+      \strng{authorfullhashraw}{b6c5198a83d774d29a89b76fff4ed229}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{text}
+      \field{pagetotal}{1009}
+      \field{title}{Compilers: Principles, Techniques, and Tools}
+      \field{year}{2006}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{collision_sat}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=bdafd263c7e701e81a35e8f64ccc9750}{%
+           family={Eberly},
+           familyi={E\bibinitperiod},
+           given={D.\bibnamedelimi H.},
+           giveni={D\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {San Francisco}%
+      }
+      \list{publisher}{1}{%
+        {Morgan Kaufmann}%
+      }
+      \strng{namehash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{fullhash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{fullhashraw}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{bibnamehash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{authorbibnamehash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{authornamehash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{authorfullhash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{authorfullhashraw}{bdafd263c7e701e81a35e8f64ccc9750}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{media}{text}
+      \field{pagetotal}{1040}
+      \field{title}{3D Game Engine Design: A Practical Approach to Real-Time Computer Graphics}
+      \field{year}{2006}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
     \entry{unity_perf}{article}{}{}
       \name{author}{1}{}{%
         {{hash=9280f6a9678df44eddf7b19ca6ffc207}{%
@@ -605,8 +681,8 @@
       \strng{authornamehash}{b9a8b868588ad4bc6b36c29936e26423}
       \strng{authorfullhash}{b9a8b868588ad4bc6b36c29936e26423}
       \strng{authorfullhashraw}{b9a8b868588ad4bc6b36c29936e26423}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{langid}{english}
@@ -641,8 +717,8 @@
       \strng{authornamehash}{0a248c93f45c6f0517db16cc5022065b}
       \strng{authorfullhash}{0a248c93f45c6f0517db16cc5022065b}
       \strng{authorfullhashraw}{0a248c93f45c6f0517db16cc5022065b}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{langid}{english}

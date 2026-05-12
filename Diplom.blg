@@ -1,0 +1,5 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is 'Diplom.blg'
+[93] biber-MSWIN64:342> INFO - === 
+[549] Utils.pm:479> ERROR - Cannot find 'Diplom.bcf'!
+[550] Biber.pm:137> INFO - ERRORS: 1
