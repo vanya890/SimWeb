@@ -1,6 +1,7 @@
 id: "level_04_odometry_distance"
 name: "Урок 2: Точная дистанция"
 description: "Задача: Используйте энкодеры, чтобы проехать ровно 1 метр и попасть в зеленую зону."
+instructionFile: "level_04_odometry_distance.md"
 robot:
   position: { x: 0, y: 0.13, z: 0 }
   rotation: 0

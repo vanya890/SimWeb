@@ -1,6 +1,7 @@
 id: "level_06_pid_stop"
 name: "Урок 6: Мягкая остановка (PID)"
 description: "Задача: Используйте П-регулятор, чтобы плавно затормозить перед стеной. Скрытая финишная зона находится ровно в 20 см от неё."
+instructionFile: "level_06_pid_stop.md"
 robot:
   position: { x: 0, y: 0.13, z: 0 }
   rotation: 0

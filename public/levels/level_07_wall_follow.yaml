@@ -1,6 +1,7 @@
 id: "level_07_wall_follow"
 name: "Урок 7: Езда вдоль стены (PID)"
 description: "Задача: Проследуйте вдоль извилистой стены, поддерживая дистанцию в 30 см, и доберитесь до финиша."
+instructionFile: "level_07_wall_follow.md"
 robot:
   position: { x: 0, y: 0.13, z: 0 }
   rotation: 0
