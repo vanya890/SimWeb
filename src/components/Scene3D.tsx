@@ -80,7 +80,7 @@ function TriggerObject({ obj }: { obj: LevelObject }) {
   return (
     <mesh
       ref={ref}
-      position={[obj.position.x, obj.position.y + 0.01, obj.position.z]}
+      position={[obj.position.x, obj.position.y + 0.025, obj.position.z]}
     >
       <cylinderGeometry args={[obj.size.width / 2, obj.size.width / 2, 0.05, 32]} />
       <meshStandardMaterial
@@ -141,12 +141,12 @@ export function RobotColliderDebug() {
   const material = useMemo(() => new THREE.LineBasicMaterial({ color: "#ff00ff" }), []);
 
   const squareGeometry = useMemo(
-    () => new THREE.EdgesGeometry(new THREE.BoxGeometry(0.6, 0.3, 0.8)),
+    () => new THREE.EdgesGeometry(new THREE.BoxGeometry(0.6, 0.382, 0.8)), // 0.38 + 2mm margin
     []
   );
 
   const cylinderGeom = useMemo(
-    () => new THREE.EdgesGeometry(new THREE.CylinderGeometry(0.35, 0.35, 0.2, 32)),
+    () => new THREE.EdgesGeometry(new THREE.CylinderGeometry(0.35, 0.35, 0.202, 32)), // 0.2 + 2mm margin
     []
   );
 
@@ -161,27 +161,28 @@ export function RobotColliderDebug() {
   if (selectedRobot === "square") {
     // Square robot: body box 0.6 x 0.3 x 0.8
     // Group origin at wheel center (y = pos.y = 0.13)
-    // Body mesh positioned at y = BODY_Y = 0.15, so body center world Y = pos.y + 0.15
+    // Collision center at y = 0.11 relative to group origin
     return (
       <primitive
         object={new THREE.LineSegments(squareGeometry, material)}
-        position={[position.x, position.y + 0.15, position.z]}
+        position={[position.x, position.y + 0.11, position.z]}
         rotation={new THREE.Euler(pitch, robotRotation, roll, "YXZ")}
       />
     );
   } else {
     // Round robot: disc cylinder (r=0.35, h=0.2) + dome hemisphere (r=0.2, top half)
+    // Collision center at y = 0.16 relative to group origin
     return (
       <group rotation={new THREE.Euler(pitch, robotRotation, roll, "YXZ")} position={[position.x, position.y, position.z]}>
-        {/* Disc body — centered at DISC_Y = 0.10 */}
+        {/* Disc body + dome — collective center at 0.16 */}
         <primitive
           object={new THREE.LineSegments(cylinderGeom, material)}
-          position={[0, 0.10, 0]}
+          position={[0, 0.16, 0]}
         />
-        {/* Dome — centered at DOME_Y = 0.20 */}
+        {/* Dome visualization match */}
         <primitive
           object={new THREE.LineSegments(hemisphereGeom, material)}
-          position={[0, 0.20, 0]}
+          position={[0, 0.26, 0]}
         />
       </group>
     );
@@ -300,12 +301,13 @@ function ColliderWireframe({ obj }: { obj: LevelObject }) {
 
   if (!wireframeGeometry) return null;
 
-  // Transform: Y offset by half-height to match rendered object position
+  // Transform: Y offset matches the collider's center calculation
+  const centerY = obj.type === ObjectType.Floor ? obj.position.y : obj.position.y + obj.size.height / 2;
   const position = useMemo(() => [
     obj.position.x,
-    obj.position.y + obj.size.height / 2,
+    centerY,
     obj.position.z
-  ] as [number, number, number], [obj.position.x, obj.position.y, obj.size.height, obj.position.z]);
+  ] as [number, number, number], [obj.position.x, centerY, obj.position.z]);
 
   const rotation = useMemo(() => [
     obj.rotation.x,
@@ -385,9 +387,11 @@ function useRobotPhysics(sensorYOffset: number) {
     const desiredZ = positionRef.current.z + Math.cos(heading) * linearVel * delta;
 
     const selectedRobot = useGameStore.getState().selectedRobot;
-    // Square robot body is centered at Y=0.15 relative to group, Round is at Y=0.10 relative to group
-    const bodyCenterOffset = selectedRobot === "square" ? 0.15 : 0.10;
-    const robotHalfHeight = selectedRobot === "square" ? 0.15 : 0.10; // simplified
+    // Square: body top 0.30, wheel bottom -0.08 => height 0.38 => half 0.19, center 0.11
+    // Round: dome top 0.40, wheel bottom -0.08 => height 0.48 => half 0.24, center 0.16
+    // Added 1mm margin to halfHeight to prevent sinking
+    const bodyCenterOffset = selectedRobot === "square" ? 0.11 : 0.16;
+    const robotHalfHeight = selectedRobot === "square" ? 0.191 : 0.241;
     const desiredY = positionRef.current.y + bodyCenterOffset;
 
     // Resolve collisions with level obstacles
@@ -676,20 +680,20 @@ function SquareRobot() {
         </mesh>
         {/* Wheels - Left */}
         <mesh position={[-0.35, WHEEL_Y, 0.25]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.08, 0.08, 0.08, 16]} />
+          <cylinderGeometry args={[0.08, 0.08, 0.08, 32]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         <mesh position={[-0.35, WHEEL_Y, -0.25]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.08, 0.08, 0.08, 16]} />
+          <cylinderGeometry args={[0.08, 0.08, 0.08, 32]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         {/* Wheels - Right */}
         <mesh position={[0.35, WHEEL_Y, 0.25]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.08, 0.08, 0.08, 16]} />
+          <cylinderGeometry args={[0.08, 0.08, 0.08, 32]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         <mesh position={[0.35, WHEEL_Y, -0.25]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.08, 0.08, 0.08, 16]} />
+          <cylinderGeometry args={[0.08, 0.08, 0.08, 32]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         {/* Sensor (ultrasonic) — on top of body front */}
@@ -746,12 +750,12 @@ function RoundRobot() {
         </mesh>
         {/* Wheel - Left */}
         <mesh position={[-0.3, WHEEL_Y, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.08, 0.08, 0.06, 16]} />
+          <cylinderGeometry args={[0.08, 0.08, 0.06, 32]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         {/* Wheel - Right */}
         <mesh position={[0.3, WHEEL_Y, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.08, 0.08, 0.06, 16]} />
+          <cylinderGeometry args={[0.08, 0.08, 0.06, 32]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         {/* Castor ball (back support) */}

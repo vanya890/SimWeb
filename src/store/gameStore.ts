@@ -46,6 +46,7 @@ interface GameStore {
 
   // Actions
   setLevel: (level: Level) => void;
+  addLevel: (level: Level) => void;
   setLevels: (levels: Level[]) => void;
   startSimulation: () => void;
   stopSimulation: () => void;
@@ -126,6 +127,7 @@ export const useGameStore = create<GameStore>((set) => ({
     });
   },
 
+  addLevel: (level) => set((state) => ({ levels: [...state.levels, level] })),
   setLevels: (levels) => set({ levels }),
 
   startSimulation: () => {

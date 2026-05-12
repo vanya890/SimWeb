@@ -36,11 +36,10 @@ export function levelObjectsToObstacles(objects: LevelObject[]): CollisionObstac
   const obstacles: CollisionObstacle[] = [];
 
   for (const obj of objects) {
-    if (obj.type === ObjectType.Floor) continue;
     if (obj.type === ObjectType.Trigger) continue;
     if (obj.type === ObjectType.Start) continue;
 
-    const centerY = obj.position.y + obj.size.height / 2;
+    const centerY = obj.type === ObjectType.Floor ? obj.position.y : obj.position.y + obj.size.height / 2;
     let triangles = undefined;
     
     if (obj.type === ObjectType.Ramp) {
@@ -50,6 +49,7 @@ export function levelObjectsToObstacles(objects: LevelObject[]): CollisionObstac
 
     obstacles.push({
       id: obj.id,
+      type: obj.type,
       x: obj.position.x,
       y: centerY,
       z: obj.position.z,
@@ -135,8 +135,10 @@ function computeGroundHeightAt(x: number, z: number, robotRotation: number, curr
       if (dist >= 0 && dist <= 10.0) {
         const hitY = rayStartY - dist;
         // Anti-teleportation check: only snap to planes we can step onto or fall onto!
-        // If a surface is extremely high compared to our current base, we treat it as a wall ceiling, not ground.
-        if (hitY > maxY && hitY <= currentBaseY + MAX_STEP_HEIGHT) {
+        // Floor objects are exempted from the strict step-height check because they represent 
+        // the base ground of the level.
+        const isFloor = obs.type === ObjectType.Floor;
+        if (hitY > maxY && (isFloor || hitY <= currentBaseY + MAX_STEP_HEIGHT)) {
           maxY = hitY;
         }
       }
@@ -232,6 +234,11 @@ function resolveSingleCollision(
   const overlapY = robotHalfHeight + obs.halfSizeY - Math.abs(robotY - obs.y);
 
   if (overlapX <= 0 || overlapZ <= 0 || overlapY <= 0) {
+    return { x: robotX, z: robotZ, collided: false };
+  }
+
+  // Floors are only used for ground height, not for XZ collisions
+  if (obs.type === ObjectType.Floor) {
     return { x: robotX, z: robotZ, collided: false };
   }
 

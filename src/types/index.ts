@@ -339,6 +339,7 @@ export interface Triangle {
 /** Collision obstacle for 3D physics */
 export interface CollisionObstacle {
   id: string;
+  type?: ObjectType;
   x: number;
   y: number;
   z: number;

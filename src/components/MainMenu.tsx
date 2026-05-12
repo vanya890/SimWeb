@@ -22,7 +22,7 @@ const LEVEL_FILES = [
 ];
 
 export function MainMenu() {
-  const { setLevel, setActiveView, setLevels, levels, selectedRobot, setSelectedRobot } = useGameStore();
+  const { setLevel, addLevel, setActiveView, setLevels, levels, selectedRobot, setSelectedRobot } = useGameStore();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -82,6 +82,24 @@ export function MainMenu() {
     useGameStore.getState().setEditorLevel(blankLevel);
     setActiveView("editor");
   };
+  
+  const handleImportYaml = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const content = event.target?.result as string;
+      const level = parseLevelYaml(content);
+      if (level) {
+        addLevel(level);
+        logger.info("MainMenu", `Imported level: ${level.name}`);
+      } else {
+        alert("Ошибка при разборе YAML файла");
+      }
+    };
+    reader.readAsText(file);
+  };
 
   return (
     <div style={styles.container}>
@@ -135,6 +153,18 @@ export function MainMenu() {
             <button style={styles.editorBtn} onClick={handleOpenEditor}>
               🌍 Редактор карт
             </button>
+          </div>
+          
+          <div style={{ ...styles.editorNav, marginTop: "16px" }}>
+            <label style={styles.importBtn}>
+              📥 Загрузить уровень (YAML)
+              <input 
+                type="file" 
+                accept=".yaml,.yml" 
+                onChange={handleImportYaml} 
+                style={{ display: "none" }} 
+              />
+            </label>
           </div>
         </div>
 
@@ -390,5 +420,20 @@ const styles: Record<string, React.CSSProperties> = {
     fontWeight: "bold",
     cursor: "pointer",
     transition: "all 0.2s",
+  },
+  importBtn: {
+    display: "block",
+    width: "100%",
+    padding: "16px",
+    backgroundColor: "#161b22",
+    border: "1px solid #30363d",
+    borderRadius: "12px",
+    color: "#2ecc71",
+    fontSize: "18px",
+    fontWeight: "bold",
+    cursor: "pointer",
+    transition: "all 0.2s",
+    textAlign: "center",
+    boxSizing: "border-box",
   },
 };

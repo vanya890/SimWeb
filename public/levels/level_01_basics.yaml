@@ -93,7 +93,7 @@ objects:
     type: trigger
     position:
       x: 0
-      y: 0.1
+      y: 0.05
       z: -5
     size:
       width: 2
