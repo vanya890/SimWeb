@@ -181,7 +181,15 @@ export class VM {
 
     if (node.duration) {
       const duration = await this.evaluateExpression(node.duration) as number;
-      await this.robot.wait(duration * 1000);
+      const ms = duration * 1000;
+      const start = Date.now();
+      
+      while (Date.now() - start < ms) {
+        if (this.aborted) throw new AbortError();
+        const remaining = ms - (Date.now() - start);
+        await new Promise(resolve => setTimeout(resolve, Math.min(50, remaining)));
+      }
+      
       this.robot.setMotorSpeed(motor, 0);
     }
   }
@@ -206,7 +214,17 @@ export class VM {
   private async executeWaitCall(node: WaitCallNode): Promise<void> {
     const duration = await this.evaluateExpression(node.duration) as number;
     logger.debug("VM", `wait(${duration})`);
-    await this.robot.wait(duration * 1000);
+    
+    const ms = duration * 1000;
+    const start = Date.now();
+    
+    // Polling wait to allow interruption
+    while (Date.now() - start < ms) {
+      if (this.aborted) throw new AbortError();
+      // Sleep in small chunks
+      const remaining = ms - (Date.now() - start);
+      await new Promise(resolve => setTimeout(resolve, Math.min(50, remaining)));
+    }
   }
 
   private async executePrintCall(node: PrintCallNode): Promise<void> {

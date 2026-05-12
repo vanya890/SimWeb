@@ -189,6 +189,20 @@ export function SimulatorView() {
     appendConsoleOutput("⏹ Программа остановлена");
   }, [stopSimulation, appendConsoleOutput]);
 
+  // Stop simulation when level is completed
+  useEffect(() => {
+    if (isCompleted && isRunning) {
+      handleStop();
+    }
+  }, [isCompleted, isRunning, handleStop]);
+
+  // Stop simulation on unmount or level change
+  useEffect(() => {
+    return () => {
+      handleStop();
+    };
+  }, [currentLevel?.id, handleStop]);
+
   const handleReset = useCallback(() => {
     handleStop();
     resetSimulation();

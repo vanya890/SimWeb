@@ -31,12 +31,12 @@ while True {
     
     if L < 0.5 {
         # Левый датчик на линии — подруливаем влево
-        motor(left, 0.1)
+        motor(left, -0.1)
         motor(right, 0.4)
     } else if R < 0.5 {
         # Правый датчик на линии — подруливаем вправо
         motor(left, 0.4)
-        motor(right, 0.1)
+        motor(right, -0.1)
     } else {
         # Линия между датчиками — едем прямо
         motor(both, 0.5)
