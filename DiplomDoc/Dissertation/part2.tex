@@ -91,16 +91,8 @@
 
 \begin{figure}[h]
 \centering
-\fbox{
-    \begin{minipage}{0.9\linewidth}
-        \centering
-        \vspace{1cm}
-        [Схема архитектуры MVC: Model (глобальное состояние) $\leftrightarrow$ Controller (физический цикл + интерпретатор) $\rightarrow$ View (React + R3F)]\\
-        \vspace{1cm}
-        \textit{Рисунок~\ref{fig:mvc_arch}~--- Архитектура симулятора на основе паттерна MVC}
-        \vspace{1cm}
-    \end{minipage}
-}
+\tikzsetnextfilename{mvc_arch}
+\input{images/mvc_arch.tikz}
 \caption{Архитектура симулятора на основе паттерна MVC}
 \label{fig:mvc_arch}
 \end{figure}
