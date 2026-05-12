@@ -76,6 +76,12 @@ export function SensorPanel() {
             <span style={styles.sensorVal}>left_encoder: {sensorData.leftEncoder.toFixed(2)} об</span>
             <span style={styles.sensorVal}>right_encoder: {sensorData.rightEncoder.toFixed(2)} об</span>
             <span style={styles.sensorVal}>gyro: {sensorData.gyro.toFixed(1)}°</span>
+            <span style={{ ...styles.sensorVal, color: sensorData.lineLeft < 0.5 ? "#f1c40f" : "#ffffff" }}>
+              line_left: {sensorData.lineLeft.toFixed(2)}
+            </span>
+            <span style={{ ...styles.sensorVal, color: sensorData.lineRight < 0.5 ? "#f1c40f" : "#ffffff" }}>
+              line_right: {sensorData.lineRight.toFixed(2)}
+            </span>
           </div>
 
           {/* 8 distance sensors */}

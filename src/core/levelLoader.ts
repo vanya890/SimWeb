@@ -14,6 +14,7 @@ const OBJECT_TYPE_MAP: Record<string, ObjectType> = {
   bump: ObjectType.Bump,
   trigger: ObjectType.Trigger,
   start: ObjectType.Start,
+  line: ObjectType.Line,
 };
 
 const DEFAULT_COLORS: Record<ObjectType, string> = {
@@ -23,6 +24,7 @@ const DEFAULT_COLORS: Record<ObjectType, string> = {
   [ObjectType.Bump]: "#95a5a6",
   [ObjectType.Trigger]: "#27ae60",
   [ObjectType.Start]: "#3498db",
+  [ObjectType.Line]: "#000000",
 };
 
 function validateObject(obj: unknown): LevelObject | null {

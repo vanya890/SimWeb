@@ -95,7 +95,7 @@ export const useGameStore = create<GameStore>((set) => ({
   robotPitch: 0,
   robotRoll: 0,
   robotTrail: [],
-  sensorData: { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] as SensorRay[] },
+  sensorData: { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] as SensorRay[], lineLeft: 0, lineRight: 0 },
   motorSpeeds: { left: 0, right: 0 },
   selectedRobot: "square" as RobotType,
   editorCode: `# EduScript — напишите код для робота\n\n# Пример: двигаться вперёд 2 секунды\nmotor(both, 0.5)\nwait(2)\nmotor(both, 0)\nprint("Готово!")\n`,
@@ -168,7 +168,7 @@ export const useGameStore = create<GameStore>((set) => ({
       robotRoll: 0,
       robotTrail: [],
       lastResetTime: Date.now(),
-      sensorData: { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] as SensorRay[] },
+      sensorData: { distance: 0, encoder: 0, leftEncoder: 0, rightEncoder: 0, gyro: 0, sensorDistances: Array(8).fill(4.0), sensorRays: [] as SensorRay[], lineLeft: 0, lineRight: 0 },
       motorSpeeds: { left: 0, right: 0 },
       consoleOutput: [],
     });

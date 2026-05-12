@@ -10,6 +10,7 @@ export enum ObjectType {
   Bump = "bump",
   Trigger = "trigger",
   Start = "start",
+  Line = "line",
 }
 
 /** 3D position */
@@ -92,6 +93,8 @@ export interface SensorData {
   gyro: number;            // gyroscope angle in degrees
   sensorDistances: number[]; // all 8 sensor distances [front, FR, right, BR, back, BL, left, FL]
   sensorRays: SensorRay[]; // start/end points for each sensor ray
+  lineLeft: number;        // brightness under left hood sensor
+  lineRight: number;       // brightness under right hood sensor
 }
 
 /** Motor command */
@@ -349,6 +352,7 @@ export interface CollisionObstacle {
   halfSizeZ: number;
   rotationY: number;
   triangles?: Triangle[];
+  color?: string;
 }
 
 /** Trigger zone (circular in XZ) */

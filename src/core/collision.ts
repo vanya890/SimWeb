@@ -57,7 +57,8 @@ export function levelObjectsToObstacles(objects: LevelObject[]): CollisionObstac
       halfSizeY: obj.size.height / 2,
       halfSizeZ: obj.size.depth / 2,
       rotationY: obj.rotation.y,
-      triangles
+      triangles,
+      color: obj.color
     });
   }
 
@@ -238,8 +239,8 @@ function resolveSingleCollision(
     return { x: robotX, z: robotZ, collided: false };
   }
 
-  // Floors are only used for ground height, not for XZ collisions
-  if (obs.type === ObjectType.Floor) {
+  // Floors and Lines are only used for ground height/color, not for XZ collisions
+  if (obs.type === ObjectType.Floor || obs.type === ObjectType.Line) {
     return { x: robotX, z: robotZ, collided: false };
   }
 
@@ -679,4 +680,77 @@ export function checkTriggerOverlap(
  */
 export function clampDelta(delta: number): number {
   return Math.min(delta, 0.05);
+}
+
+// ==========================================
+// Line Sensor Detection
+// ==========================================
+
+/**
+ * Converts a hex color string to brightness (0.0 to 1.0).
+ * Handles #RRGGBB and #RGB formats.
+ */
+function colorToBrightness(color: string): number {
+  let hex = color.replace("#", "");
+  if (hex.length === 3) {
+    hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+  }
+  
+  const r = parseInt(hex.substring(0, 2), 16) / 255;
+  const g = parseInt(hex.substring(2, 4), 16) / 255;
+  const b = parseInt(hex.substring(4, 6), 16) / 255;
+  
+  // Standard relative luminance formula
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/**
+ * Samples the "floor color" at the robot's front sensor position.
+ * The sensor is located 0.45m ahead of the robot center.
+ */
+export function getLineSensorValue(
+  robotX: number,
+  robotZ: number,
+  robotRotation: number,
+  obstacles: CollisionObstacle[],
+  sensorOffsetX: number = 0,
+  sensorOffsetZ: number = -0.4
+): number {
+  // Direction is -Z when rotation=0.
+  const cosR = Math.cos(robotRotation);
+  const sinR = Math.sin(robotRotation);
+  
+  const worldX = robotX + sensorOffsetX * cosR + sensorOffsetZ * sinR;
+  const worldZ = robotZ - sensorOffsetX * sinR + sensorOffsetZ * cosR;
+  
+  let topBrightness = 1.0; // Default floor is white
+  let maxHitY = -Infinity;
+
+  for (const obs of obstacles) {
+    // Only Line and Floor objects contribute to "floor color"
+    // We check overlap in XZ for the sensor point
+    const dx = worldX - obs.x;
+    const dz = worldZ - obs.z;
+    const cosO = Math.cos(obs.rotationY);
+    const sinO = Math.sin(obs.rotationY);
+    
+    const localX = dx * cosO - dz * sinO;
+    const localZ = dx * sinO + dz * cosO;
+    
+    if (Math.abs(localX) <= obs.halfSizeX && Math.abs(localZ) <= obs.halfSizeZ) {
+      // Hit! Find the top-most object at this point
+      const topY = obs.y + obs.halfSizeY;
+      if (topY > maxHitY) {
+        maxHitY = topY;
+        if (obs.color) {
+          topBrightness = colorToBrightness(obs.color);
+        } else {
+          // Default for floor if no color is specified
+          topBrightness = obs.type === ObjectType.Floor ? 1.0 : 0.0;
+        }
+      }
+    }
+  }
+
+  return topBrightness;
 }

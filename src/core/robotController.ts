@@ -67,6 +67,11 @@ export class RobotController implements RobotAPI {
         return data.rightEncoder;
       case "gyro":
         return data.gyro;
+      case "line":
+      case "line_left":
+        return data.lineLeft;
+      case "line_right":
+        return data.lineRight;
       // 8 sensor ring directions (mirrored names to match physics)
       case "front":
         return data.sensorDistances?.[0] ?? 0;

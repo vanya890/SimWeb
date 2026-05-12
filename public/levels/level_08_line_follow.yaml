@@ -1,0 +1,85 @@
+id: level_08_line_follow
+name: "Урок 8: Движение по линии"
+description: "Используйте датчик линии на капоте, чтобы пройти по трассе"
+instructionFile: "level_08_line_follow.md"
+robot:
+  position:
+    x: -8
+    y: 0.13
+    z: 9
+  rotation: 0
+objects:
+  - id: floor_main
+    type: floor
+    position:
+      x: 0
+      y: 0
+      z: 0
+    size:
+      width: 24
+      height: 0.1
+      depth: 24
+    color: "#ffffff"
+
+  # Track Segments (Black Line)
+  - id: line_1
+    type: line
+    position: { x: -8, y: 0.05, z: 4.5 }
+    size: { width: 0.2, height: 0.005, depth: 9 }
+    color: "#000000"
+
+  - id: line_2
+    type: line
+    position: { x: -6, y: 0.05, z: 0 }
+    size: { width: 4.2, height: 0.005, depth: 0.2 }
+    color: "#000000"
+
+  - id: line_3
+    type: line
+    position: { x: -4, y: 0.05, z: -2 }
+    size: { width: 0.2, height: 0.005, depth: 4.2 }
+    color: "#000000"
+
+  - id: line_4
+    type: line
+    position: { x: 0, y: 0.05, z: -4 }
+    size: { width: 8.2, height: 0.005, depth: 0.2 }
+    color: "#000000"
+
+  - id: line_5
+    type: line
+    position: { x: 4, y: 0.05, z: 0 }
+    size: { width: 0.2, height: 0.005, depth: 8.2 }
+    color: "#000000"
+
+  - id: line_6
+    type: line
+    position: { x: 6, y: 0.05, z: 4 }
+    size: { width: 4.2, height: 0.005, depth: 0.2 }
+    color: "#000000"
+
+  - id: line_7
+    type: line
+    position: { x: 8, y: 0.05, z: 6 }
+    size: { width: 0.2, height: 0.005, depth: 4.2 }
+    color: "#000000"
+
+  # Stop marker (wide strip)
+  - id: stop_line
+    type: line
+    position: { x: 8, y: 0.05, z: 8 }
+    size: { width: 1.5, height: 0.005, depth: 0.5 }
+    color: "#000000"
+
+  # Goal
+  - id: goal
+    type: trigger
+    position: { x: 8, y: 0.05, z: 9 }
+    size: { width: 1.5, height: 0.1, depth: 1.5 }
+    color: "#27ae60"
+    triggerAction: complete
+    requiredStationaryTime: 1.0
+
+winCondition:
+  type: reach_trigger
+  triggerId: goal

@@ -15,6 +15,7 @@ import {
   levelObjectsToTriggers,
   resolveCollisions,
   computeSensorRays,
+  getLineSensorValue,
   checkTriggerOverlap,
   clampDelta,
   computeRobotTilt,
@@ -101,6 +102,19 @@ function BumpObject({ obj }: { obj: LevelObject }) {
   );
 }
 
+function LineObject({ obj }: { obj: LevelObject }) {
+  // Render slightly above its specified Y position to avoid z-fighting
+  return (
+    <mesh 
+      position={[obj.position.x, obj.position.y + 0.001, obj.position.z]}
+      rotation={[obj.rotation.x, obj.rotation.y, obj.rotation.z]}
+    >
+      <boxGeometry args={[obj.size.width, 0.002, obj.size.depth]} />
+      <meshStandardMaterial color={obj.color ?? "#000000"} />
+    </mesh>
+  );
+}
+
 function LevelObjectRenderer({ obj }: { obj: LevelObject }) {
   switch (obj.type) {
     case ObjectType.Floor:
@@ -113,6 +127,8 @@ function LevelObjectRenderer({ obj }: { obj: LevelObject }) {
       return <TriggerObject obj={obj} />;
     case ObjectType.Bump:
       return <BumpObject obj={obj} />;
+    case ObjectType.Line:
+      return <LineObject obj={obj} />;
     case ObjectType.Start:
       return null; // Start marker is implicit in robot position
     default:
@@ -452,6 +468,8 @@ function useRobotPhysics(sensorYOffset: number) {
       rightEncoder: rightEncoderRef.current,
       encoder: (leftEncoderRef.current + rightEncoderRef.current) / 2,
       gyro: -(rotationRef.current * 180) / Math.PI,
+      lineLeft: getLineSensorValue(collisionResult.x, collisionResult.z, rotationRef.current, obstaclesRef.current, -0.2, -0.4),
+      lineRight: getLineSensorValue(collisionResult.x, collisionResult.z, rotationRef.current, obstaclesRef.current, 0.2, -0.4),
     });
 
     useGameStore.getState().updateRobotPosition({
@@ -723,6 +741,15 @@ function SquareRobot() {
           <coneGeometry args={[0.05, 0.1, 8]} />
           <meshStandardMaterial color="#e74c3c" />
         </mesh>
+        {/* Line sensors (visual) — on the "hood" */}
+        <mesh position={[-0.2, BODY_Y + 0.01, -0.4]}>
+          <cylinderGeometry args={[0.03, 0.03, 0.02, 16]} />
+          <meshStandardMaterial color="#2c3e50" />
+        </mesh>
+        <mesh position={[0.2, BODY_Y + 0.01, -0.4]}>
+          <cylinderGeometry args={[0.03, 0.03, 0.02, 16]} />
+          <meshStandardMaterial color="#2c3e50" />
+        </mesh>
       </group>
       {/* World-space sensors use physics-computed coordinates.
           Sensor ring Y = pos.y + SENSOR_Y_OFFSET matches sensor cube center. */}
@@ -789,6 +816,15 @@ function RoundRobot() {
         <mesh position={[0, DISC_Y + 0.08, -0.38]}>
           <coneGeometry args={[0.04, 0.08, 8]} />
           <meshStandardMaterial color="#e74c3c" />
+        </mesh>
+        {/* Line sensors (visual) — on the "hood" */}
+        <mesh position={[-0.18, DISC_Y + 0.105, -0.3]}>
+          <cylinderGeometry args={[0.02, 0.02, 0.01, 16]} />
+          <meshStandardMaterial color="#2c3e50" />
+        </mesh>
+        <mesh position={[0.18, DISC_Y + 0.105, -0.3]}>
+          <cylinderGeometry args={[0.02, 0.02, 0.01, 16]} />
+          <meshStandardMaterial color="#2c3e50" />
         </mesh>
       </group>
       {/* World-space sensors use physics-computed coordinates. */}
