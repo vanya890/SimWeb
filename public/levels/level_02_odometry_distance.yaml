@@ -14,14 +14,14 @@ constraints:
 objects:
   - id: "floor"
     type: "floor"
-    position: { x: 0, y: 0, z: -0.5 }
-    size: { width: 5, height: 0.1, depth: 3 }
+    position: { x: 0, y: 0, z: -5 }
+    size: { width: 6, height: 0.1, depth: 15 }
     rotation: { x: 0, y: 0, z: 0 }
     color: "#34495e"
   - id: "finish"
     type: "trigger"
-    position: { x: 0, y: 0.05, z: -1.0 }
-    size: { width: 0.4, height: 0.1, depth: 0.4 }
+    position: { x: 0, y: 0.05, z: -10.0 }
+    size: { width: 0.6, height: 0.1, depth: 0.6 }
     rotation: { x: 0, y: 0, z: 0 }
     color: "#2ecc71"
     triggerAction: "complete"
