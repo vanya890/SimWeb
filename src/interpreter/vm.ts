@@ -29,7 +29,7 @@ import {
 } from "../types";
 import { logger } from "../utils/logger";
 
-const MAX_ITERATIONS = 100000;
+const MAX_ITERATIONS = 999999;
 const MAX_CALL_DEPTH = 100;
 
 /** Sentinel error that indicates user-initiated stop (not a crash) */

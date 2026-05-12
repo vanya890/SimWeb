@@ -4,9 +4,9 @@ description: "Пройдите лабиринт, используя датчик
 instructionFile: "level_05_maze.md"
 robot:
   position:
-    x: -7
+    x: -10
     y: 0.13
-    z: 7
+    z: 10
   rotation: 0
 objects:
   - id: floor_main
@@ -90,103 +90,118 @@ objects:
       z: 0
     color: "#2c3e50"
 
-  # Maze internal walls
-  - id: maze_h1
+  # Narrow Corridor Maze Walls (8 lanes, 3 units wide)
+  # Horizontal Walls (Z-fixed)
+  - id: w1_a
     type: wall
-    position:
-      x: -4
-      y: 0
-      z: 4
-    size:
-      width: 8
-      height: 1.5
-      depth: 0.4
-    rotation:
-      x: 0
-      y: 0
-      z: 0
-    color: "#34495e"
-
-  - id: maze_v1
+    position: { x: -9, y: 0, z: 9 }
+    size: { width: 6, height: 1.5, depth: 0.4 }
+  - id: w1_b
     type: wall
-    position:
-      x: 0
-      y: 0
-      z: 0
-    size:
-      width: 0.4
-      height: 1.5
-      depth: 8
-    rotation:
-      x: 0
-      y: 0
-      z: 0
-    color: "#34495e"
-
-  - id: maze_h2
+    position: { x: 0, y: 0, z: 9 }
+    size: { width: 6, height: 1.5, depth: 0.4 }
+  - id: w1_c
     type: wall
-    position:
-      x: 4
-      y: 0
-      z: -4
-    size:
-      width: 8
-      height: 1.5
-      depth: 0.4
-    rotation:
-      x: 0
-      y: 0
-      z: 0
-    color: "#34495e"
+    position: { x: 9, y: 0, z: 9 }
+    size: { width: 6, height: 1.5, depth: 0.4 }
 
-  - id: maze_v2
+  - id: w2_a
     type: wall
-    position:
-      x: 6
-      y: 0
-      z: 2
-    size:
-      width: 0.4
-      height: 1.5
-      depth: 8
-    rotation:
-      x: 0
-      y: 0
-      z: 0
-    color: "#34495e"
+    position: { x: -10.5, y: 0, z: 6 }
+    size: { width: 3, height: 1.5, depth: 0.4 }
+  - id: w2_b
+    type: wall
+    position: { x: 1.5, y: 0, z: 6 }
+    size: { width: 15, height: 1.5, depth: 0.4 }
 
-  # Ramps
-  - id: ramp_1
-    type: ramp
-    position:
-      x: -6
-      y: 0
-      z: -6
-    size:
-      width: 3
-      height: 1
-      depth: 2
-    rotation:
-      x: 0
-      y: 0.3
-      z: 0
-    color: "#e67e22"
+  - id: w3_a
+    type: wall
+    position: { x: -3, y: 0, z: 3 }
+    size: { width: 12, height: 1.5, depth: 0.4 }
+  - id: w3_b
+    type: wall
+    position: { x: 9, y: 0, z: 3 }
+    size: { width: 6, height: 1.5, depth: 0.4 }
 
-  # Goal
+  - id: w4_a
+    type: wall
+    position: { x: -9, y: 0, z: 0 }
+    size: { width: 6, height: 1.5, depth: 0.4 }
+  - id: w4_b
+    type: wall
+    position: { x: 3, y: 0, z: 0 }
+    size: { width: 12, height: 1.5, depth: 0.4 }
+
+  - id: w5_a
+    type: wall
+    position: { x: -10.5, y: 0, z: -3 }
+    size: { width: 3, height: 1.5, depth: 0.4 }
+  - id: w5_b
+    type: wall
+    position: { x: -3, y: 0, z: -3 }
+    size: { width: 6, height: 1.5, depth: 0.4 }
+  - id: w5_c
+    type: wall
+    position: { x: 7.5, y: 0, z: -3 }
+    size: { width: 9, height: 1.5, depth: 0.4 }
+
+  - id: w6_a
+    type: wall
+    position: { x: -1.5, y: 0, z: -6 }
+    size: { width: 15, height: 1.5, depth: 0.4 }
+  - id: w6_b
+    type: wall
+    position: { x: 10.5, y: 0, z: -6 }
+    size: { width: 3, height: 1.5, depth: 0.4 }
+
+  - id: w7_a
+    type: wall
+    position: { x: -9, y: 0, z: -9 }
+    size: { width: 6, height: 1.5, depth: 0.4 }
+  - id: w7_b
+    type: wall
+    position: { x: -1.5, y: 0, z: -9 }
+    size: { width: 3, height: 1.5, depth: 0.4 }
+  - id: w7_c
+    type: wall
+    position: { x: 7.5, y: 0, z: -9 }
+    size: { width: 9, height: 1.5, depth: 0.4 }
+
+  # Vertical Blocks (to force turns)
+  - id: b1
+    type: wall
+    position: { x: 0, y: 0, z: 10.5 }
+    size: { width: 0.4, height: 1.5, depth: 3 }
+  - id: b2
+    type: wall
+    position: { x: 0, y: 0, z: 7.5 }
+    size: { width: 0.4, height: 1.5, depth: 3 }
+  - id: b3
+    type: wall
+    position: { x: -3, y: 0, z: 4.5 }
+    size: { width: 0.4, height: 1.5, depth: 3 }
+  - id: b4
+    type: wall
+    position: { x: -3, y: 0, z: 1.5 }
+    size: { width: 0.4, height: 1.5, depth: 3 }
+  - id: b5
+    type: wall
+    position: { x: -1.5, y: 0, z: -1.5 }
+    size: { width: 0.4, height: 1.5, depth: 3 }
+  - id: b6
+    type: wall
+    position: { x: -1.5, y: 0, z: -4.5 }
+    size: { width: 0.4, height: 1.5, depth: 3 }
+  - id: b7
+    type: wall
+    position: { x: -1.5, y: 0, z: -7.5 }
+    size: { width: 0.4, height: 1.5, depth: 3 }
+
+  # Goal at the end of the path
   - id: goal
     type: trigger
-    position:
-      x: 8
-      y: 0.05
-      z: -8
-    size:
-      width: 2
-      height: 0.1
-      depth: 2
-    rotation:
-      x: 0
-      y: 0
-      z: 0
+    position: { x: 10.5, y: 0.05, z: 10.5 }
+    size: { width: 2, height: 0.1, depth: 2 }
     color: "#27ae60"
     triggerAction: complete
 

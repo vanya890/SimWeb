@@ -35,6 +35,7 @@ export interface LevelObject {
   rotation: Vec3;
   color?: string;
   triggerAction?: string;
+  requiredStationaryTime?: number;
 }
 
 /** Robot start configuration */
@@ -357,6 +358,7 @@ export interface TriggerZone {
   z: number;
   radius: number;
   triggerAction?: string;
+  requiredStationaryTime?: number;
 }
 
 /** Robot model type */
