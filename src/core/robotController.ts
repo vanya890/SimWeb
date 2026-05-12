@@ -24,7 +24,8 @@ export class RobotController implements RobotAPI {
   setMotorSpeed(motor: string, speed: number): void {
     const clampedSpeed = Math.max(-1, Math.min(1, speed));
 
-    switch (motor.toLowerCase()) {
+    const motorStr = String(motor).toLowerCase();
+    switch (motorStr) {
       case "left":
         this.motorSpeeds.left = clampedSpeed;
         break;
@@ -54,7 +55,8 @@ export class RobotController implements RobotAPI {
       return data.sensorDistances?.[numericId] ?? 0;
     }
 
-    switch (sensor.toLowerCase()) {
+    const sensorStr = String(sensor).toLowerCase();
+    switch (sensorStr) {
       case "distance":
         return data.distance;
       case "encoder":

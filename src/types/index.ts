@@ -201,7 +201,7 @@ export interface MotorCallNode extends ASTNode {
 
 export interface SensorReadNode extends ASTNode {
   type: NodeType.SensorRead;
-  sensor: string;
+  sensor: string | ASTNode;
 }
 
 export interface WaitCallNode extends ASTNode {

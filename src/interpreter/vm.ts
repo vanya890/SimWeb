@@ -122,7 +122,7 @@ export class VM {
     this.aborted = true;
   }
 
-  private checkLimits(): void {
+  private async checkLimits(): Promise<void> {
     if (this.aborted) {
       throw new AbortError();
     }
@@ -131,16 +131,22 @@ export class VM {
     if (this.iterationCount > MAX_ITERATIONS) {
       throw Error(`Infinite loop protection: exceeded ${MAX_ITERATIONS} iterations`);
     }
+
+    // Yield to the main thread every 10 iterations to prevent UI freezing
+    // and allow the physics loop to run.
+    if (this.iterationCount % 10 === 0) {
+      await new Promise(resolve => setTimeout(resolve, 0));
+    }
   }
 
   private async executeNode(node: ASTNode): Promise<unknown> {
-    this.checkLimits();
+    await this.checkLimits();
 
     switch (node.type) {
       case NodeType.MotorCall:
         return this.executeMotorCall(node as MotorCallNode);
       case NodeType.SensorRead:
-        return this.executeSensorRead(node as SensorReadNode);
+        return await this.executeSensorRead(node as SensorReadNode);
       case NodeType.WaitCall:
         return this.executeWaitCall(node as WaitCallNode);
       case NodeType.PrintCall:
@@ -180,9 +186,20 @@ export class VM {
     }
   }
 
-  private executeSensorRead(node: SensorReadNode): number {
-    const value = this.robot.getSensor(node.sensor);
-    logger.debug("VM", `sensor(${node.sensor}) = ${value}`);
+  private async executeSensorRead(node: SensorReadNode): Promise<number> {
+    // sensor can be a string literal, a number, or an expression (IdentifierNode, etc.)
+    let sensorName: string | number;
+    
+    if (typeof node.sensor === "string" || typeof node.sensor === "number") {
+      sensorName = node.sensor;
+    } else {
+      // Evaluate the AST node (expression) to get the actual sensor name
+      const val = await this.evaluateExpression(node.sensor as ASTNode);
+      sensorName = String(val);
+    }
+
+    const value = this.robot.getSensor(sensorName as string);
+    logger.debug("VM", `sensor(${sensorName}) = ${value}`);
     return value;
   }
 
@@ -321,7 +338,7 @@ export class VM {
       case NodeType.UnaryExpression:
         return this.evaluateUnary(node as UnaryExpressionNode);
       case NodeType.SensorRead:
-        return this.executeSensorRead(node as SensorReadNode);
+        return await this.executeSensorRead(node as SensorReadNode);
       case NodeType.FunctionCall:
         return this.executeFunctionCall(node as FunctionCallNode);
       default:

@@ -168,6 +168,16 @@ export class Parser {
         } as SensorReadNode;
       }
 
+      if (this.check(TokenType.Identifier)) {
+        const sensorToken = this.advance();
+        this.expect(TokenType.RParen);
+        return {
+          type: NodeType.SensorRead,
+          sensor: sensorToken.value.toLowerCase(),
+          line: token.line,
+        } as SensorReadNode;
+      }
+
       // Fallback: parse as expression (handles sensor(i) where i is a variable)
       const expr = this.parseExpression();
       this.expect(TokenType.RParen);
@@ -179,10 +189,10 @@ export class Parser {
     }
 
     // Property access style: sensor.distance
-    this.expect(TokenType.Identifier);
+    const idToken = this.expect(TokenType.Identifier);
     return {
       type: NodeType.SensorRead,
-      sensor: "distance",
+      sensor: idToken.value.toLowerCase(),
       line: token.line,
     } as SensorReadNode;
   }

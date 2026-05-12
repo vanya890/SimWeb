@@ -138,9 +138,7 @@ export function SimulatorView() {
   }, [manualControl]);
 
   const handleRun = useCallback(async () => {
-    if (!robotRef.current) {
-      robotRef.current = new RobotController();
-    }
+    robotRef.current = new RobotController();
 
     const robot = robotRef.current;
     robot.reset(currentLevel?.robot.position ?? { x: 0, y: 0.13, z: 0 });
