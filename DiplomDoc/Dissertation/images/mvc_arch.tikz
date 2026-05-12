@@ -1,0 +1,15 @@
+\begin{tikzpicture}[
+    node distance=2cm,
+    box/.style={rectangle, draw, minimum width=2.5cm, minimum height=1.5cm, align=center, font=\small},
+    arrow/.style={->, >=stealth, thick}
+]
+    % Nodes
+    \node[box] (model) {Model};
+    \node[box, right=of model] (controller) {Controller};
+    \node[box, right=of controller] (view) {View};
+
+    % Arrows
+    \draw[arrow] ([yshift=5mm] model.east) -- ([yshift=5mm] controller.west);
+    \draw[arrow] ([yshift=-5mm] controller.west) -- ([yshift=-5mm] model.east);
+    \draw[arrow] (controller.east) -- (view.west);
+\end{tikzpicture}
