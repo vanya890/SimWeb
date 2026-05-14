@@ -2,6 +2,9 @@
 \chapter{ПРОГРАММНАЯ РЕАЛИЗАЦИЯ И ТЕСТИРОВАНИЕ КОМПЛЕКСА}
 \label{ch:impl}
 
+% Настройка листингов для главы 3: без нумерации строк, без лишних отступов
+\lstset{numbers=none, xleftmargin=0pt, aboveskip=0.4em, belowskip=0.4em}
+
 Настоящая глава посвящена описанию программной реализации симулятора <<EduRoboSim>>, разработанного на основе архитектурных решений и математических моделей, изложенных в главе~2. В отличие от предыдущей главы, где все вопросы рассматривались на теоретическом уровне, здесь приводится детальное описание конкретных программных решений, структуры исходного кода, использованных библиотек и фреймворков, а также результатов тестирования функциональных модулей.
 
 Программный комплекс реализован на языке TypeScript с использованием фреймворка React для построения пользовательского интерфейса, библиотеки Three.js (через надстройку React Three Fiber) для трёхмерной визуализации и фреймворка Tauri для обеспечения кроссплатформенного настольного исполнения. Управление состоянием приложения осуществляется посредством библиотеки Zustand. Общий объём исходного кода составляет более 3500~строк.
@@ -24,7 +27,20 @@
     \item \texttt{MapEditorView}~--- редактор виртуальных полигонов для конструирования учебных уровней.
 \end{enumerate}
 
-Переключение между экранами осуществляется вызовом действия \texttt{setActiveView}, которое обновляет соответствующее поле в глобальном хранилище. Данный подход, в отличие от традиционной маршрутизации на основе URL (например, с использованием библиотеки React Router), выбран намеренно: настольное приложение, развёрнутое через Tauri, не использует URL-адресацию, и управление навигацией через состояние обеспечивает более предсказуемое поведение и упрощает синхронизацию с другими компонентами состояния (например, сброс параметров симуляции при переходе на другой экран).
+Переключение между экранами осуществляется вызовом действия \texttt{setActiveView}, которое обновляет соответствующее поле в глобальном хранилище (листинг~\ref{lst:app_routing}). Данный подход, в отличие от традиционной маршрутизации на основе URL (например, с использованием библиотеки React Router), выбран намеренно: настольное приложение, развёрнутое через Tauri, не использует URL-адресацию, и управление навигацией через состояние обеспечивает более предсказуемое поведение и упрощает синхронизацию с другими компонентами состояния (например, сброс параметров симуляции при переходе на другой экран).
+
+\begin{lstlisting}[label=lst:app_routing,caption={Маршрутизация экранов в корневом компоненте App}]
+function App() {
+  const { activeView } = useGameStore();
+  switch (activeView) {
+    case "start":     return <StartPage />;
+    case "menu":      return <MainMenu />;
+    case "simulator": return <SimulatorView />;
+    case "editor":    return <MapEditorView />;
+    default:          return <StartPage />;
+  }
+}
+\end{lstlisting}
 
 Стартовый экран \texttt{StartPage} (файл \texttt{src/components/StartPage.tsx}) представляет собой лендинг с наименованием приложения <<EduRoboSim>>, подзаголовком <<Образовательный 3D-симулятор робототехники>> и кнопкой <<Старт>>. В нижней части экрана отображается информационная строка с указанием учебного года и данных автора. Визуальное оформление выполнено в тёмной цветовой гамме (фоновый цвет \texttt{\#0d1117}), характерной для современных сред разработки, что создаёт у пользователя ассоциацию с профессиональными инструментами программирования.
 
@@ -57,7 +73,19 @@
 
 Взаимодействие между компонентами экрана симуляции осуществляется через глобальное хранилище и механизм обратных вызовов. При нажатии кнопки <<Запуск>> создаётся экземпляр контроллера робота \texttt{RobotController} и интерпретатора \texttt{Interpreter}. Контроллер инициализируется начальной позицией робота из текущего уровня, а интерпретатор получает ссылку на контроллер для выполнения команд языка EduScript. Результаты выполнения программы (успех, ошибка, остановка пользователем) выводятся в консоль.
 
-Ручное управление роботом реализовано через обработчики событий клавиатуры (\texttt{keydown}/\texttt{keyup}). Клавиши W, A, S, D управляют скоростью левого и правого моторов: W~--- движение вперёд, S~--- назад, A~--- поворот налево, D~--- направо. Скорости моторов вычисляются функцией \texttt{computeMotors} и ограничиваются диапазоном $[-1; 1]$. При потере фокуса окном (событие \texttt{blur}) скорости моторов автоматически сбрасываются в ноль, что предотвращает неконтролируемое движение робота.
+Ручное управление роботом реализовано через обработчики событий клавиатуры (\texttt{keydown}/\texttt{keyup}). Клавиши W, A, S, D управляют скоростью левого и правого моторов (листинг~\ref{lst:wasd}). Скорости моторов вычисляются функцией \texttt{computeMotors} и ограничиваются диапазоном $[-1; 1]$. При потере фокуса окном (событие \texttt{blur}) скорости моторов автоматически сбрасываются в ноль, что предотвращает неконтролируемое движение робота.
+
+\begin{lstlisting}[label=lst:wasd,caption={Вычисление скоростей моторов при ручном управлении WASD}]
+function computeMotors() {
+  let left = 0, right = 0;
+  if (keys.has("KeyW")) { left += SPEED; right += SPEED; }
+  if (keys.has("KeyS")) { left -= SPEED; right -= SPEED; }
+  if (keys.has("KeyA")) { left -= TURN;  right += TURN; }
+  if (keys.has("KeyD")) { left += TURN;  right -= TURN; }
+  return { left: Math.max(-1, Math.min(1, left)),
+           right: Math.max(-1, Math.min(1, right)) };
+}
+\end{lstlisting}
 
 \subsection{Панель датчиков и мониторинг состояния робота}
 
@@ -104,7 +132,17 @@
 
 Рендеринг объектов уровня реализован через компонент \texttt{LevelObjectRenderer}, который выбирает соответствующий подкомпонент на основе типа объекта. Для каждого типа объекта создан отдельный компонент: \texttt{FloorObject}, \texttt{WallObject}, \texttt{RampObject}, \texttt{TriggerObject}, \texttt{BumpObject}, \texttt{LineObject}. Такой подход обеспечивает чистоту кода и возможность независимой модификации визуального представления каждого типа.
 
-Особого внимания заслуживает реализация рампы (\texttt{RampObject}). Поскольку рампа представляет собой треугольную призму, для её визуализации используется объект \texttt{ExtrudeGeometry} библиотеки Three.js. Форма сечения задаётся объектом \texttt{Shape}, описывающим прямоугольный треугольник, который затем выдавливается на заданную глубину. Центрирование геометрии выполняется методом \texttt{center()}, что обеспечивает корректное позиционирование объекта в сцене.
+Особого внимания заслуживает реализация рампы (\texttt{RampObject}). Поскольку рампа представляет собой треугольную призму, для её визуализации используется объект \texttt{ExtrudeGeometry} библиотеки Three.js (листинг~\ref{lst:ramp_render}). Форма сечения задаётся объектом \texttt{Shape}, описывающим прямоугольный треугольник, который затем выдавливается на заданную глубину. Центрирование геометрии выполняется методом \texttt{center()}, что обеспечивает корректное позиционирование объекта в сцене.
+
+\begin{lstlisting}[label=lst:ramp_render,caption={Создание геометрии рампы с помощью ExtrudeGeometry}]
+const shape = new THREE.Shape();
+shape.moveTo(0, 0);
+shape.lineTo(obj.size.width, 0);
+shape.lineTo(obj.size.width, obj.size.height);
+shape.closePath();
+const geometry = new THREE.ExtrudeGeometry(shape, { depth: obj.size.depth, bevelEnabled: false });
+geometry.center();
+\end{lstlisting}
 
 Триггерные зоны визуализируются в виде полупрозрачных цилиндров зелёного цвета (\texttt{\#27ae60}, непрозрачность 0{,}6), которые медленно вращаются вокруг своей оси для привлечения внимания учащегося. Линии отображаются в виде тонких плоских объектов чёрного цвета, приподнятых на 1~мм над поверхностью пола для устранения эффекта z-fighting (конфликта глубин при наложении копланарных поверхностей).
 
@@ -116,17 +154,25 @@
 \begin{enumerate}
     \item Считывание текущих скоростей моторов из глобального хранилища.
     \item Ограничение временного шага $\Delta t$ для предотвращения туннелирования (прохождения сквозь препятствия при больших значениях $\Delta t$).
-    \item Вычисление линейной и угловой скоростей по формулам кинематики дифференциального привода:
-    \begin{equation}
-        v = \frac{u_L + u_R}{2} \cdot k_v, \qquad \omega = \frac{u_R - u_L}{L} \cdot k_\omega,
-        \label{eq:impl_kinematics}
-    \end{equation}
-    где $u_L$, $u_R$~--- нормализованные скорости левого и правого моторов, $k_v = 3$~--- масштабный коэффициент скорости (м/с), $L = 0{,}5$~м~--- колёсная база, $k_\omega = 2$~--- масштабный коэффициент угловой скорости.
-    \item Обновление угла поворота робота: $\theta \leftarrow \theta + \omega \cdot \Delta t$.
-    \item Вычисление желаемой позиции с учётом ориентации робота (направление вперёд соответствует оси $-Z$ при $\theta = 0$).
+    \item Вычисление линейной и угловой скоростей по формулам кинематики дифференциального привода. Данная реализация соответствует выражениям, выведенным в главе~2, и использует масштабные коэффициенты $k_v = 3$~м/с и колёсную базу $L = 0{,}5$~м (листинг~\ref{lst:kinematics}).
+    \begin{lstlisting}[label=lst:kinematics,caption={Вычисление линейной и угловой скоростей дифференциального привода}]
+const linearVel  = (leftSpeed + rightSpeed) / 2 * VELOCITY_SCALE;
+const angularVel = (rightSpeed - leftSpeed) / 0.5 * 2;
+    \end{lstlisting}
+    \item Обновление угла поворота и вычисление желаемой позиции с учётом ориентации робота (направление вперёд соответствует оси $-Z$ при $\theta = 0$) (листинг~\ref{lst:position_update}).
+    \begin{lstlisting}[label=lst:position_update,caption={Обновление позиции робота на основе кинематики}]
+rotationRef.current += angularVel * delta;
+const heading = rotationRef.current + Math.PI;
+const desiredX = positionRef.current.x + Math.sin(heading) * linearVel * delta;
+const desiredZ = positionRef.current.z + Math.cos(heading) * linearVel * delta;
+    \end{lstlisting}
     \item Разрешение коллизий с препятствиями уровня посредством функции \texttt{resolveCollisions}.
     \item Вычисление наклона робота на рампах и неровностях через функцию \texttt{computeRobotTilt}.
-    \item Плавная интерполяция визуального наклона с коэффициентом $\alpha = 0{,}2$ для устранения резких рывков.
+    \item Плавная интерполяция визуального наклона с коэффициентом $\alpha = 0{,}2$ для устранения резких рывков (листинг~\ref{lst:tilt_lerp}).
+    \begin{lstlisting}[label=lst:tilt_lerp,caption={Плавная интерполяция углов наклона робота}]
+pitchRef.current = THREE.MathUtils.lerp(pitchRef.current, tilt.pitch, 0.2);
+rollRef.current  = THREE.MathUtils.lerp(rollRef.current, tilt.roll, 0.2);
+    \end{lstlisting}
     \item Обновление показаний энкодеров, датчиков расстояния, гироскопа и датчиков линии.
     \item Запись точки траектории при перемещении робота более чем на 2~см.
     \item Проверка условий завершения уровня (перекрытие с триггерной зоной).
@@ -190,28 +236,28 @@
 
 Разрешение отдельного столкновения (функция \texttt{resolveSingleCollision}) выполняется в следующей последовательности:
 \begin{enumerate}
-    \item Преобразование позиции робота в локальную систему координат препятствия путём поворота на угол $-\theta_{\text{obs}}$:
-    \begin{equation}
-        x_{\text{local}} = \Delta x \cos\theta_{\text{obs}} - \Delta z \sin\theta_{\text{obs}}, \qquad
-        z_{\text{local}} = \Delta x \sin\theta_{\text{obs}} + \Delta z \cos\theta_{\text{obs}},
-        \label{eq:local_transform}
-    \end{equation}
-    где $\Delta x = x_{\text{robot}} - x_{\text{obs}}$, $\Delta z = z_{\text{robot}} - z_{\text{obs}}$.
-    \item Вычисление проекции робота на оси локальной системы координат с учётом его ориентации:
-    \begin{equation}
-        r_x = |\cos\alpha| \cdot w + |\sin\alpha| \cdot d, \qquad
-        r_z = |\sin\alpha| \cdot w + |\cos\alpha| \cdot d,
-        \label{eq:robot_projection}
-    \end{equation}
-    где $\alpha = \theta_{\text{robot}} - \theta_{\text{obs}}$~--- относительный угол, $w = 0{,}3$~м~--- полуширина робота, $d = 0{,}4$~м~--- полуглубина робота.
-    \item Проверка пересечения по осям X, Z и Y (тест AABB):
-    \begin{equation}
-        o_x = r_x + h_x - |x_{\text{local}}|, \qquad
-        o_z = r_z + h_z - |z_{\text{local}}|, \qquad
-        o_y = r_y + h_y - |y_{\text{robot}} - y_{\text{obs}}|,
-        \label{eq:overlap_test}
-    \end{equation}
-    где $h_x$, $h_z$, $h_y$~--- половинные размеры препятствия. Если хотя бы одна из величин $o_x$, $o_z$, $o_y$ неположительна, столкновение отсутствует.
+    \item Преобразование позиции робота в локальную систему координат препятствия путём поворота на угол $-\theta_{\text{obs}}$ (листинг~\ref{lst:local_transform}).
+    \begin{lstlisting}[label=lst:local_transform,caption={Преобразование координат робота в локальную систему препятствия}]
+const dx = robotX - obs.x;
+const dz = robotZ - obs.z;
+const localX = dx * Math.cos(obs.rotationY) - dz * Math.sin(obs.rotationY);
+const localZ = dx * Math.sin(obs.rotationY) + dz * Math.cos(obs.rotationY);
+    \end{lstlisting}
+    \item Вычисление проекции робота на оси локальной системы координат с учётом его ориентации. Здесь $\alpha = \theta_{\text{robot}} - \theta_{\text{obs}}$~--- относительный угол, $w = 0{,}3$~м~--- полуширина, $d = 0{,}4$~м~--- полуглубина робота (листинг~\ref{lst:robot_projection}).
+    \begin{lstlisting}[label=lst:robot_projection,caption={Вычисление проекции робота в локальной системе координат}]
+const localHeading = robotRotation - obs.rotationY;
+const robotHalfX = Math.abs(Math.cos(localHeading)) * ROBOT_HALF_WIDTH
+                 + Math.abs(Math.sin(localHeading)) * ROBOT_HALF_DEPTH;
+const robotHalfZ = Math.abs(Math.sin(localHeading)) * ROBOT_HALF_WIDTH
+                 + Math.abs(Math.cos(localHeading)) * ROBOT_HALF_DEPTH;
+    \end{lstlisting}
+    \item Проверка пересечения по осям X, Z и Y (тест AABB). Если хотя бы одна из величин $o_x$, $o_z$, $o_y$ неположительна, столкновение отсутствует (листинг~\ref{lst:overlap_test}).
+    \begin{lstlisting}[label=lst:overlap_test,caption={Проверка пересечения ограничивающих объёмов по трём осям}]
+const overlapX = robotHalfX + obs.halfSizeX - Math.abs(localX);
+const overlapZ = robotHalfZ + obs.halfSizeZ - Math.abs(localZ);
+const overlapY = robotHalfHeight + obs.halfSizeY - Math.abs(robotY - obs.y);
+if (overlapX <= 0 || overlapZ <= 0 || overlapY <= 0) return noCollision;
+    \end{lstlisting}
     \item Выбор оси минимального проникновения и выталкивание робота вдоль этой оси.
 \end{enumerate}
 
@@ -219,17 +265,32 @@
 
 \subsubsection{Обработка рамп и наклонных поверхностей}
 
-Рампы представляют собой особый тип препятствий, требующий специализированной обработки. Поскольку рампа является треугольной призмой, её коллизионная форма не может быть адекватно описана простым параллелепипедом. Вместо этого используется набор треугольников, генерируемых функцией \texttt{generateRampTriangles}.
+Рампы представляют собой особый тип препятствий, требующий специализированной обработки. Поскольку рампа является треугольной призмой, её коллизионная форма не может быть адекватно описана простым параллелепипедом. Вместо этого используется набор треугольников, генерируемых функцией \texttt{generateRampTriangles} (листинг~\ref{lst:ramp_triangles}).
 
-Для определения высоты поверхности рампы под роботом выполняется проверка пересечения вертикального луча (направленного вниз) с каждым треугольником сетки рампы. Пересечение луча с треугольником вычисляется по алгоритму Мёллера--Трамбора (реализован в функции \texttt{rayVsTriangle} модуля \texttt{math3d}). Максимальная высота среди всех точек пересечения принимается за высоту поверхности под роботом.
+\begin{lstlisting}[label=lst:ramp_triangles,caption={Генерация треугольной сетки рампы}]
+return [{ v0, v1, v2 }, { v0: v3, v1: v4, v2: v5 }, ...];
+\end{lstlisting}
 
-Аналогичный подход используется для вычисления наклона робота на рампе (функция \texttt{computeRobotTilt}). Производятся замеры высоты в нескольких точках под роботом (центр, передняя, задняя, левая и правая точки), после чего вычисляются углы тангажа (pitch) и крена (roll) на основе разности высот.
+Для определения высоты поверхности рампы под роботом выполняется проверка пересечения вертикального луча с каждым треугольником сетки. Пересечение вычисляется по алгоритму Мёллера--Трамбора (листинг~\ref{lst:ray_triangle}).
+
+\begin{lstlisting}[label=lst:ray_triangle,caption={Алгоритм Мёллера--Трамбора: пересечение луча с треугольником}]
+const t = f * (edge2X * qX + edge2Y * qY + edge2Z * qZ);
+return t > EPSILON ? t : -1;
+\end{lstlisting}
+
+Максимальная высота среди всех точек пересечения принимается за высоту поверхности под роботом. Аналогичный подход используется для вычисления наклона робота на рампе (функция \texttt{computeRobotTilt}). Производятся замеры высоты в нескольких точках под роботом (центр, передняя, задняя, левая и правая точки), после чего вычисляются углы тангажа (pitch) и крена (roll) на основе разности высот.
 
 \subsubsection{Вычисление показаний сенсорных систем}
 
 Функция \texttt{computeSensorRays} реализует вычисление расстояний до препятствий по восьми направлениям. Для каждого из восьми датчиков, расположенных на кольце радиусом 0{,}28~м вокруг центра робота с угловым шагом 45°, выполняется пуск луча и поиск ближайшего пересечения с препятствием.
 
-Луч пускается из точки расположения датчика в горизонтальной плоскости на высоте сенсорного кольца. Направление луча определяется ориентацией робота и угловым смещением датчика. Для каждого препятствия проверяется пересечение луча с его ограничивающим параллелепипедом (функция \texttt{rayVsOrientedBox3D}), а для рамп~--- дополнительно с треугольной сеткой. Минимальное расстояние среди всех пересечений принимается за показание датчика. Максимальная дальность обнаружения составляет 4~м (константа \texttt{MAX\_SENSOR\_RANGE}).
+Луч пускается из точки расположения датчика в горизонтальной плоскости на высоте сенсорного кольца. Направление луча определяется ориентацией робота и угловым смещением датчика (листинг~\ref{lst:sensor_rays}). Для каждого препятствия проверяется пересечение луча с его ограничивающим параллелепипедом (функция \texttt{rayVsOrientedBox3D}), а для рамп~--- дополнительно с треугольной сеткой. Минимальное расстояние среди всех пересечений принимается за показание датчика. Максимальная дальность обнаружения составляет 4~м (константа \texttt{MAX\_SENSOR\_RANGE}).
+
+\begin{lstlisting}[label=lst:sensor_rays,caption={Вычисление показаний ультразвуковых датчиков}]
+const sensorRays = computeSensorRays(x, z, rotation, obstacles, sensorY, pitch, roll);
+updateSensorData({ distance: sensorRays[0].distance,
+  sensorDistances: sensorRays.map(r => r.distance), sensorRays });
+\end{lstlisting}
 
 Датчики линии (функция \texttt{getLineSensorValue}) работают по иному принципу: они определяют яркость поверхности под роботом в заданной точке. Если точка находится в пределах объекта типа <<линия>> (чёрная полоса на полу), датчик возвращает значение 0 (чёрный), в противном случае~--- 1 (белый). Два датчика линии расположены симметрично на расстоянии $\pm 0{,}2$~м от продольной оси робота и на 0{,}4~м впереди центра.
 
@@ -244,20 +305,32 @@
     \item \texttt{wait(ms)}~--- ожидание заданного количества миллисекунд.
 \end{itemize}
 
-Метод \texttt{getSensor} считывает свежие данные из глобального хранилища, которые обновляются физическим циклом на каждом кадре. Это обеспечивает актуальность показаний датчиков: когда программа на EduScript запрашивает расстояние до препятствия, она получает значение, вычисленное на последнем кадре физической симуляции.
+Метод \texttt{getSensor} считывает свежие данные из глобального хранилища, которые обновляются физическим циклом на каждом кадре (листинг~\ref{lst:get_sensor}). Это обеспечивает актуальность показаний датчиков: когда программа на EduScript запрашивает расстояние до препятствия, она получает значение, вычисленное на последнем кадре физической симуляции.
 
-Контроллер также реализует механизм обратного вызова \texttt{onMotorChange}, который уведомляет компонент симуляции об изменении скоростей моторов. Это необходимо для синхронизации состояния: когда программа на EduScript устанавливает скорость мотора, контроллер передаёт это значение в глобальное хранилище, откуда оно считывается физическим циклом на следующем кадре.
+\begin{lstlisting}[label=lst:get_sensor,caption={Чтение показаний датчика через контроллер}]
+const data = useGameStore.getState().sensorData;
+if (!isNaN(Number(sensor)) && Number(sensor) >= 0 && Number(sensor) <= 7)
+  return data.sensorDistances?.[Number(sensor)] ?? 0;
+\end{lstlisting}
+
+Контроллер также реализует механизм обратного вызова \texttt{onMotorChange}, который уведомляет компонент симуляции об изменении скоростей моторов (листинг~\ref{lst:set_motor}). Это необходимо для синхронизации состояния: когда программа на EduScript устанавливает скорость мотора, контроллер передаёт это значение в глобальное хранилище, откуда оно считывается физическим циклом на следующем кадре.
+
+\begin{lstlisting}[label=lst:set_motor,caption={Установка скорости мотора с ограничением}]
+const clampedSpeed = Math.max(-1, Math.min(1, speed));
+this.onMotorChange?.(this.motorSpeeds.left, this.motorSpeeds.right);
+\end{lstlisting}
 
 \subsection{Реализация загрузчика уровней}
 
 Загрузчик уровней (файл \texttt{src/core/levelLoader.ts}) обеспечивает разбор файлов в формате YAML и преобразование их во внутреннее представление уровня. Модуль использует библиотеку \texttt{js-yaml} для парсинга YAML и реализует两层ную валидацию данных.
 
-Функция \texttt{parseLevelYaml} выполняет следующие действия:
-\begin{enumerate}
-    \item Разбор YAML-документа в объект JavaScript.
-    \item Валидация каждого объекта уровня функцией \texttt{validateObject}, которая проверяет корректность типа объекта, наличие обязательных полей и заполняет значения по умолчанию.
-    \item Формирование структуры уровня \texttt{Level} с конфигурацией робота, массивом объектов, условием завершения и ограничениями на команды.
-\end{enumerate}
+Функция \texttt{parseLevelYaml} выполняет разбор YAML-документа и валидацию данных (листинг~\ref{lst:parse_yaml}).
+
+\begin{lstlisting}[label=lst:parse_yaml,caption={Разбор YAML-файла уровня}]
+const data = yaml.load(content) as Record<string, unknown>;
+const objects = data.objects.filter(o => validateObject(o));
+return { id: data.id, name: data.name, robot: data.robot, objects, ... };
+\end{lstlisting}
 
 Функция \texttt{serializeLevel} выполняет обратное преобразование~--- сериализацию структуры уровня в формат YAML. Она используется в редакторе карт для экспорта созданных уровней.
 
@@ -307,7 +380,14 @@
     \item Распознавание односимвольных токенов.
 \end{enumerate}
 
-Регистр ключевых слов не имеет значения: сравнение выполняется после приведения к нижнему регистру. Это снижает когнитивную нагрузку на начинающего программиста и позволяет писать код как \texttt{Motor(both, 0.5)}, так и \texttt{motor(both, 0.5)}.
+Регистр ключевых слов не имеет значения: сравнение выполняется после приведения к нижнему регистру (листинг~\ref{lst:lexer_keyword}). Это снижает когнитивную нагрузку на начинающего программиста и позволяет писать код как \texttt{Motor(both, 0.5)}, так и \texttt{motor(both, 0.5)}.
+
+\begin{lstlisting}[label=lst:lexer_keyword,caption={Распознавание ключевых слов в лексическом анализаторе}]
+const value = this.source.substring(start, this.position);
+const keywordType = KEYWORDS[value.toLowerCase()];
+const type = keywordType ?? TokenType.Identifier;
+this.tokens.push({ type, value, line: this.line, column: startCol });
+\end{lstlisting}
 
 \subsection{Синтаксический анализатор}
 
@@ -340,15 +420,26 @@
 
 Разбор выражений реализован с учётом приоритетов операторов. Метод \texttt{parseExpression()} вызывает \texttt{parseComparison()}, который, в свою очередь, вызывает \texttt{parseAddition()}, и так далее по цепочке: сравнения $\to$ сложение/вычитание $\to$ умножение/деление $\to$ унарные операции $\to$ первичные выражения (литералы, идентификаторы, вызовы функций). Такая структура обеспечивает корректную обработку приоритетов операторов без явного использования таблицы приоритетов.
 
-Особенности реализации отдельных конструкций:
-\begin{itemize}
-    \item \textbf{Команда motor:} синтаксис \texttt{motor(name, speed)} или \texttt{motor(name, speed, duration)}. Первый аргумент~--- идентификатор мотора (left, right, both), второй~--- скорость, третий (опциональный)~--- длительность в секундах.
-    \item \textbf{Команда sensor:} поддерживает три синтаксиса: функциональный со строковым аргументом \texttt{sensor("distance")}, функциональный с числовым аргументом \texttt{sensor(0)}, с идентификатором \texttt{sensor(front)} и точечный \texttt{sensor.distance}.
-    \item \textbf{Цикл for:} синтаксис \texttt{for(i = 0; i < 10; i = i + 1) \{~\dots~\}} с обязательными точками с запятой в заголовке.
-    \item \textbf{Цикл repeat:} синтаксис \texttt{repeat N \{~\dots~\}}, где N~--- выражение, определяющее количество итераций.
-    \item \textbf{Определение функции:} синтаксис \texttt{function name(param1, param2) \{~\dots~\}}.
-    \item \textbf{Условный оператор:} поддержка цепочек \texttt{if-else if-else}.
-\end{itemize}
+Команда \texttt{motor} разбирается методом \texttt{parseMotorCall}, который извлекает идентификатор мотора, скорость и опциональную длительность (листинг~\ref{lst:parse_motor}).
+
+\begin{lstlisting}[label=lst:parse_motor,caption={Разбор команды motor в синтаксическом анализаторе}]
+return { type: NodeType.MotorCall, motor: motorToken.value.toLowerCase(),
+  speed: this.parseExpression(), duration, line: token.line };
+\end{lstlisting}
+
+Цикл \texttt{repeat} разбирается методом \texttt{parseRepeatLoop}, считывающим выражение счётчика и блок тела (листинг~\ref{lst:parse_repeat}).
+
+\begin{lstlisting}[label=lst:parse_repeat,caption={Разбор цикла repeat в синтаксическом анализаторе}]
+return { type: NodeType.RepeatLoop, count: this.parseExpression(),
+  body: this.parseBlock(), line: token.line };
+\end{lstlisting}
+
+Условный оператор \texttt{if} поддерживает цепочки \texttt{else-if} за счёт рекурсивного вызова \texttt{parseIfStatement} в ветви \texttt{else} (листинг~\ref{lst:parse_if}).
+
+\begin{lstlisting}[label=lst:parse_if,caption={Разбор условного оператора с поддержкой else-if}]
+alternate = this.check(TokenType.If)
+  ? [this.parseIfStatement()] : this.parseBlock();
+\end{lstlisting}
 
 \subsection{Виртуальная машина}
 
@@ -372,7 +463,13 @@
     \item \textbf{Ограничение глубины стека:} при каждом вызове функции счётчик глубины увеличивается, при возврате~--- уменьшается. При превышении лимита в 100 вложенных вызовов генерируется ошибка. Это предотвращает переполнение стека при бесконечной рекурсии.
 \end{itemize}
 
-Дополнительно, каждые 10 итераций виртуальная машина передаёт управление главному потоку посредством вызова \texttt{setTimeout(resolve, 0)}. Это предотвращает блокировку пользовательского интерфейса при выполнении длительных циклов и позволяет физическому циклу обновлять состояние симуляции.
+Дополнительно, каждые 10 итераций виртуальная машина передаёт управление главному потоку посредством вызова \texttt{setTimeout(resolve, 0)} (листинг~\ref{lst:vm_limits}). Это предотвращает блокировку пользовательского интерфейса при выполнении длительных циклов и позволяет физическому циклу обновлять состояние симуляции.
+
+\begin{lstlisting}[label=lst:vm_limits,caption={Проверка лимитов и передача управления}]
+if (this.aborted) throw new AbortError();
+if (++this.iterationCount > MAX_ITERATIONS) throw Error("Infinite loop");
+if (this.iterationCount % 10 === 0) await new Promise(r => setTimeout(r, 0));
+\end{lstlisting}
 
 \subsubsection{Механизм прерывания выполнения}
 
@@ -388,7 +485,17 @@
 
 \subsection{Валидатор скриптов}
 
-Модуль валидации (файл \texttt{src/interpreter/validator.ts}) обеспечивает проверку программы на языке EduScript на соответствие ограничениям, заданным в конфигурации уровня. Функция \texttt{validateScript} выполняет рекурсивный обход AST и проверяет каждый узел на соответствие списку разрешённых (\texttt{allowedCommands}) и запрещённых (\texttt{forbiddenCommands}) команд.
+Модуль валидации (файл \texttt{src/interpreter/validator.ts}) обеспечивает проверку программы на языке EduScript на соответствие ограничениям, заданным в конфигурации уровня. Функция \texttt{validateScript} выполняет рекурсивный обход AST и проверяет каждый узел на соответствие списку разрешённых (\texttt{allowedCommands}) и запрещённых (\texttt{forbiddenCommands}) команд (листинг~\ref{lst:validator}).
+
+\begin{lstlisting}[label=lst:validator,caption={Рекурсивная валидация AST против ограничений уровня}]
+function walk(node: ASTNode): boolean {
+  const commandName = NODE_TYPE_TO_COMMAND[node.type];
+  if (commandName && forbiddenCommands?.includes(commandName)) return false;
+  if (commandName && allowedCommands && !allowedCommands.includes(commandName)) return false;
+  // ... рекурсивный обход дочерних узлов: body, consequent, alternate
+  return true;
+}
+\end{lstlisting}
 
 Соответствие между типами узлов AST и именами команд задано словарём \texttt{NODE\_TYPE\_TO\_COMMAND}. Например, узел \texttt{MotorCall} соответствует команде \texttt{"motor"}, узел \texttt{WhileLoop}~--- команде \texttt{"while"}, и так далее. При обнаружении запрещённой или неразрешённой команды валидация прекращается и возвращается ошибка с указанием некорректной команды.
 
@@ -396,13 +503,14 @@
 
 \subsection{Интеграция компонентов транслятора}
 
-Класс \texttt{Interpreter} (файл \texttt{src/interpreter/index.ts}) объединяет все компоненты транслятора в единый интерфейс. Метод \texttt{run()} выполняет следующую последовательность действий:
-\begin{enumerate}
-    \item Лексический анализ исходного кода (создание экземпляра \texttt{Lexer}, вызов \texttt{tokenize()}).
-    \item Синтаксический анализ (создание экземпляра \texttt{Parser}, вызов \texttt{parse()}).
-    \item Валидация AST на соответствие ограничениям уровня (вызов \texttt{validateScript()}).
-    \item Создание экземпляра виртуальной машины и выполнение программы (вызов \texttt{vm.execute()}).
-\end{enumerate}
+Класс \texttt{Interpreter} (файл \texttt{src/interpreter/index.ts}) объединяет все компоненты транслятора в единый интерфейс. Метод \texttt{run()} выполняет конвейер обработки программы (листинг~\ref{lst:interpreter_run}).
+
+\begin{lstlisting}[label=lst:interpreter_run,caption={Конвейер выполнения программы в интерпретаторе}]
+const { ast, errors } = this.parse(source);
+if (errors.length > 0) return { success: false, error: errors[0] };
+if (constraints) { const v = validateScript(ast, constraints); if (!v.success) return { success: false, error: v.error }; }
+return await new VM(this.robot, { onOutput: this.onOutput }).execute(ast);
+\end{lstlisting}
 
 При возникновении ошибки на любом этапе выполнение прекращается, и возвращается результат с описанием ошибки и номером строки. Метод \texttt{stop()} обеспечивает прерывание выполнения через делегирование виртуальной машине.
 
@@ -553,7 +661,19 @@ loader.config({
     \item \textbf{Состояние редактора карт:} \texttt{activeLevelEditor}, \texttt{selectedObjectId}~--- данные визуального редактора.
 \end{itemize}
 
-Каждое действие хранилища (action) инкапсулирует логику обновления состояния. Например, действие \texttt{setLevel} не только устанавливает текущий уровень, но и инициализирует позицию робота, сбрасывает траекторию и консоль. Действие \texttt{resetSimulation} восстанавливает все параметры симуляции в начальное состояние текущего уровня. Такой подход обеспечивает консистентность состояния и устраняет дублирование логики в компонентах.
+Каждое действие хранилища (action) инкапсулирует логику обновления состояния (листинг~\ref{lst:zustand_action}). Например, действие \texttt{setLevel} не только устанавливает текущий уровень, но и инициализирует позицию робота, сбрасывает траекторию и консоль. Действие \texttt{resetSimulation} восстанавливает все параметры симуляции в начальное состояние текущего уровня. Такой подход обеспечивает консистентность состояния и устраняет дублирование логики в компонентах.
+
+\begin{lstlisting}[label=lst:zustand_action,caption={Действие setLevel хранилища Zustand}]
+setLevel: (level) => {
+  set({
+    currentLevel: level,
+    robotPosition: level.robot.position,
+    robotRotation: level.robot.rotation,
+    robotPitch: 0, robotRoll: 0,
+    robotTrail: [], isCompleted: false, consoleOutput: [],
+  });
+},
+\end{lstlisting}
 
 Выбор библиотеки Zustand обусловлен её простотой, малым размером (менее 3~КБ) и отсутствием необходимости в обёртках (boilerplate), характерных для Redux. Zustand не требует провайдеров контекста и позволяет подписываться на отдельные поля хранилища, что минимизирует количество лишних рендеров компонентов.
 
