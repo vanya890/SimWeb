@@ -1,0 +1,89 @@
+%&preformat-disser
+\RequirePackage[l2tabu,orthodox]{nag}
+\documentclass[a4paper,14pt,oneside,openany]{memoir}
+
+\input{../DiplomDoc/common/setup}            % общие настройки шаблона
+\input{../DiplomDoc/common/packages}         % Пакеты общие 
+\synopsisfalse                               % Этот документ --- не автореферат
+\input{../DiplomDoc/Dissertation/dispackages}% Пакеты для диссертации
+\input{../DiplomDoc/Dissertation/userpackages}% Пакеты для специфических задач
+
+\input{../DiplomDoc/Dissertation/setup}      % Упрощённые настройки шаблона
+\input{../DiplomDoc/common/newnames}         % Новые переменные
+\input{../DiplomDoc/common/data}             % Основные сведения
+\input{../DiplomDoc/common/fonts}            % Определение шрифтов
+\input{../DiplomDoc/common/styles}           % Стили общие
+\input{../DiplomDoc/Dissertation/disstyles}  % Стили для диссертации
+\input{../DiplomDoc/Dissertation/userstyles} % Стили для специфических задач
+
+\begin{document}
+
+\begin{center}
+    МИНИСТЕРСТВО ОБРАЗОВАНИЯ И НАУКИ РОССИЙСКОЙ ФЕДЕРАЦИИ \\
+    ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ ОБРАЗОВАТЕЛЬНОЕ \\
+    УЧРЕЖДЕНИЕ ВЫСШЕГО ОБРАЗОВАНИЯ \\
+    «МОСКОВСКИЙ ПОЛИТЕХНИЧЕСКИЙ УНИВЕРСИТЕТ» \\
+    (МОСКОВСКИЙ ПОЛИТЕХ) \\
+    Факультет информационных технологий \\
+    Кафедра «СМАРТ-технологии»
+\end{center}
+
+\vspace{1em}
+
+\begin{flushright}
+    Утверждаю: \\[0.5em]
+    \begin{tabular}{@{}l c l@{}}
+        Зав. кафедрой & \underline{\hspace{3.5cm}} & Е.В. Петрунина \\
+    \end{tabular} \\[0.5em]
+    «\underline{\hspace{1cm}}» \underline{\hspace{3cm}} 2026 г.
+\end{flushright}
+
+\vspace{2em}
+
+\begin{center}
+    \textbf{Задание}
+\end{center}
+\noindent на выпускную квалификационную работу студенту Кузыку Ивану Романовичу факультета информационных технологий, направление подготовки 09.03.01 «Информатика и вычислительная техника», группа 221-327
+
+\vspace{1em}
+
+\noindent\textbf{Тема дипломного проекта:} Разработка образовательного симулятора для изучения основ робототехники \\
+(тема утверждена приказом от «\underline{\hspace{1cm}}» \underline{\hspace{3cm}} 2026 г. № \underline{\hspace{2cm}})
+
+\vspace{0.5em}
+\noindent\textbf{Срок сдачи студентом законченного дипломного проекта:} \\
+«\underline{\hspace{1cm}}» \underline{\hspace{3cm}} 2026 г.
+
+\vspace{0.5em}
+\vspace{0.5em}
+\noindent\textbf{Исходные данные к проекту:}
+\begin{itemize}
+    \item Требования к образовательным платформам в области робототехники.
+    \item Техническая документация на современные веб-технологии (React, TypeScript).
+    \item Математические модели кинематики мобильных роботов.
+\end{itemize}
+
+\vspace{0.5em}
+\noindent\textbf{Перечень вопросов, подлежащих разработке в основной части проекта:}
+\begin{itemize}
+    \item Анализ существующих решений и формирование требований к образовательному веб-симулятору.
+    \item Проектирование архитектуры программного комплекса и пользовательского интерфейса.
+    \item Разработка модуля физической симуляции и алгоритмов обработки столкновений.
+    \item Разработка подсистемы интерпретации команд управления роботом.
+    \item Разработка пользовательского интерфейса, включая редактор сцен и визуализатор симуляции.
+    \item Тестирование и отладка разработанного программного обеспечения.
+\end{itemize}
+
+\vspace{1em}
+\noindent
+\begin{tabular}{@{}p{0.55\textwidth} c r@{}}
+    \textbf{Руководитель проекта:} \newline
+    Кандидат технических наук, Доцент, \newline
+    Доцент, к.н. & \underline{\hspace{3.5cm}} & А.А. Никольский \\[2em]
+    
+    \textbf{Задание принял к исполнению:} \newline
+    Студент & \underline{\hspace{3.5cm}} & И.Р. Кузык \\[0.5em]
+    \multicolumn{3}{l}{«\underline{\hspace{1cm}}» \underline{\hspace{3cm}} 2026 г.}
+\end{tabular}
+
+\end{document}
