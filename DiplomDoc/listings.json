@@ -1,0 +1,140 @@
+[
+  {
+    "num": 1,
+    "label": "lst:app_routing",
+    "caption": "Маршрутизация экранов в корневом компоненте App",
+    "code": "function App() {\n  const { activeView } = useGameStore();\n  switch (activeView) {\n    case \"start\":     return <StartPage />;\n    case \"menu\":      return <MainMenu />;\n    case \"simulator\": return <SimulatorView />;\n    case \"editor\":    return <MapEditorView />;\n    default:          return <StartPage />;\n  }\n}\n"
+  },
+  {
+    "num": 2,
+    "label": "lst:wasd",
+    "caption": "Вычисление скоростей моторов при ручном управлении WASD",
+    "code": "function computeMotors() {\n  let left = 0, right = 0;\n  if (keys.has(\"KeyW\")) { left += SPEED; right += SPEED; }\n  if (keys.has(\"KeyS\")) { left -= SPEED; right -= SPEED; }\n  if (keys.has(\"KeyA\")) { left -= TURN;  right += TURN; }\n  if (keys.has(\"KeyD\")) { left += TURN;  right -= TURN; }\n  return { left: Math.max(-1, Math.min(1, left)),\n           right: Math.max(-1, Math.min(1, right)) };\n}\n"
+  },
+  {
+    "num": 3,
+    "label": "lst:ramp_render",
+    "caption": "Создание геометрии рампы с помощью ExtrudeGeometry",
+    "code": "const shape = new THREE.Shape();\nshape.moveTo(0, 0);\nshape.lineTo(obj.size.width, 0);\nshape.lineTo(obj.size.width, obj.size.height);\nshape.closePath();\nconst geometry = new THREE.ExtrudeGeometry(shape, { depth: obj.size.depth, bevelEnabled: false });\ngeometry.center();\n"
+  },
+  {
+    "num": 4,
+    "label": "lst:kinematics",
+    "caption": "Вычисление линейной и угловой скоростей дифференциального привода",
+    "code": "const linearVel  = (leftSpeed + rightSpeed) / 2 * VELOCITY_SCALE;\nconst angularVel = (rightSpeed - leftSpeed) / 0.5 * 2;\n    "
+  },
+  {
+    "num": 5,
+    "label": "lst:position_update",
+    "caption": "Обновление позиции робота на основе кинематики",
+    "code": "rotationRef.current += angularVel * delta;\nconst heading = rotationRef.current + Math.PI;\nconst desiredX = positionRef.current.x + Math.sin(heading) * linearVel * delta;\nconst desiredZ = positionRef.current.z + Math.cos(heading) * linearVel * delta;\n    "
+  },
+  {
+    "num": 6,
+    "label": "lst:tilt_lerp",
+    "caption": "Плавная интерполяция углов наклона робота",
+    "code": "pitchRef.current = THREE.MathUtils.lerp(pitchRef.current, tilt.pitch, 0.2);\nrollRef.current  = THREE.MathUtils.lerp(rollRef.current, tilt.roll, 0.2);\n    "
+  },
+  {
+    "num": 7,
+    "label": "lst:local_transform",
+    "caption": "Преобразование координат робота в локальную систему препятствия",
+    "code": "const dx = robotX - obs.x;\nconst dz = robotZ - obs.z;\nconst localX = dx * Math.cos(obs.rotationY) - dz * Math.sin(obs.rotationY);\nconst localZ = dx * Math.sin(obs.rotationY) + dz * Math.cos(obs.rotationY);\n    "
+  },
+  {
+    "num": 8,
+    "label": "lst:robot_projection",
+    "caption": "Вычисление проекции робота в локальной системе координат",
+    "code": "const localHeading = robotRotation - obs.rotationY;\nconst robotHalfX = Math.abs(Math.cos(localHeading)) * ROBOT_HALF_WIDTH\n                 + Math.abs(Math.sin(localHeading)) * ROBOT_HALF_DEPTH;\nconst robotHalfZ = Math.abs(Math.sin(localHeading)) * ROBOT_HALF_WIDTH\n                 + Math.abs(Math.cos(localHeading)) * ROBOT_HALF_DEPTH;\n    "
+  },
+  {
+    "num": 9,
+    "label": "lst:overlap_test",
+    "caption": "Проверка пересечения ограничивающих объёмов по трём осям",
+    "code": "const overlapX = robotHalfX + obs.halfSizeX - Math.abs(localX);\nconst overlapZ = robotHalfZ + obs.halfSizeZ - Math.abs(localZ);\nconst overlapY = robotHalfHeight + obs.halfSizeY - Math.abs(robotY - obs.y);\nif (overlapX <= 0 || overlapZ <= 0 || overlapY <= 0) return noCollision;\n    "
+  },
+  {
+    "num": 10,
+    "label": "lst:ramp_triangles",
+    "caption": "Генерация треугольной сетки рампы",
+    "code": "return [{ v0, v1, v2 }, { v0: v3, v1: v4, v2: v5 }, ...];\n"
+  },
+  {
+    "num": 11,
+    "label": "lst:ray_triangle",
+    "caption": "Алгоритм Мёллера--Трамбора: пересечение луча с треугольником",
+    "code": "const t = f * (edge2X * qX + edge2Y * qY + edge2Z * qZ);\nreturn t > EPSILON ? t : -1;\n"
+  },
+  {
+    "num": 12,
+    "label": "lst:sensor_rays",
+    "caption": "Вычисление показаний ультразвуковых датчиков",
+    "code": "const sensorRays = computeSensorRays(x, z, rotation, obstacles, sensorY, pitch, roll);\nupdateSensorData({ distance: sensorRays[0].distance,\n  sensorDistances: sensorRays.map(r => r.distance), sensorRays });\n"
+  },
+  {
+    "num": 13,
+    "label": "lst:get_sensor",
+    "caption": "Чтение показаний датчика через контроллер",
+    "code": "const data = useGameStore.getState().sensorData;\nif (!isNaN(Number(sensor)) && Number(sensor) >= 0 && Number(sensor) <= 7)\n  return data.sensorDistances?.[Number(sensor)] ?? 0;\n"
+  },
+  {
+    "num": 14,
+    "label": "lst:set_motor",
+    "caption": "Установка скорости мотора с ограничением",
+    "code": "const clampedSpeed = Math.max(-1, Math.min(1, speed));\nthis.onMotorChange?.(this.motorSpeeds.left, this.motorSpeeds.right);\n"
+  },
+  {
+    "num": 15,
+    "label": "lst:parse_yaml",
+    "caption": "Разбор YAML-файла уровня",
+    "code": "const data = yaml.load(content) as Record<string, unknown>;\nconst objects = data.objects.filter(o => validateObject(o));\nreturn { id: data.id, name: data.name, robot: data.robot, objects, ... };\n"
+  },
+  {
+    "num": 16,
+    "label": "lst:lexer_keyword",
+    "caption": "Распознавание ключевых слов в лексическом анализаторе",
+    "code": "const value = this.source.substring(start, this.position);\nconst keywordType = KEYWORDS[value.toLowerCase()];\nconst type = keywordType ?? TokenType.Identifier;\nthis.tokens.push({ type, value, line: this.line, column: startCol });\n"
+  },
+  {
+    "num": 17,
+    "label": "lst:parse_motor",
+    "caption": "Разбор команды motor в синтаксическом анализаторе",
+    "code": "return { type: NodeType.MotorCall, motor: motorToken.value.toLowerCase(),\n  speed: this.parseExpression(), duration, line: token.line };\n"
+  },
+  {
+    "num": 18,
+    "label": "lst:parse_repeat",
+    "caption": "Разбор цикла repeat в синтаксическом анализаторе",
+    "code": "return { type: NodeType.RepeatLoop, count: this.parseExpression(),\n  body: this.parseBlock(), line: token.line };\n"
+  },
+  {
+    "num": 19,
+    "label": "lst:parse_if",
+    "caption": "Разбор условного оператора с поддержкой else-if",
+    "code": "alternate = this.check(TokenType.If)\n  ? [this.parseIfStatement()] : this.parseBlock();\n"
+  },
+  {
+    "num": 20,
+    "label": "lst:vm_limits",
+    "caption": "Проверка лимитов и передача управления",
+    "code": "if (this.aborted) throw new AbortError();\nif (++this.iterationCount > MAX_ITERATIONS) throw Error(\"Infinite loop\");\nif (this.iterationCount % 10 === 0) await new Promise(r => setTimeout(r, 0));\n"
+  },
+  {
+    "num": 21,
+    "label": "lst:validator",
+    "caption": "Рекурсивная валидация AST против ограничений уровня",
+    "code": "function walk(node: ASTNode): boolean {\n  const commandName = NODE_TYPE_TO_COMMAND[node.type];\n  if (commandName && forbiddenCommands?.includes(commandName)) return false;\n  if (commandName && allowedCommands && !allowedCommands.includes(commandName)) return false;\n  // ... рекурсивный обход дочерних узлов: body, consequent, alternate\n  return true;\n}\n"
+  },
+  {
+    "num": 22,
+    "label": "lst:interpreter_run",
+    "caption": "Конвейер выполнения программы в интерпретаторе",
+    "code": "const { ast, errors } = this.parse(source);\nif (errors.length > 0) return { success: false, error: errors[0] };\nif (constraints) { const v = validateScript(ast, constraints); if (!v.success) return { success: false, error: v.error }; }\nreturn await new VM(this.robot, { onOutput: this.onOutput }).execute(ast);\n"
+  },
+  {
+    "num": 23,
+    "label": "lst:zustand_action",
+    "caption": "Действие setLevel хранилища Zustand",
+    "code": "setLevel: (level) => {\n  set({\n    currentLevel: level,\n    robotPosition: level.robot.position,\n    robotRotation: level.robot.rotation,\n    robotPitch: 0, robotRoll: 0,\n    robotTrail: [], isCompleted: false, consoleOutput: [],\n  });\n},\n"
+  }
+]

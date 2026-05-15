@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  13 MAY 2026 00:04
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  15 MAY 2026 15:13
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2084,6 +2084,11 @@ Overfull \hbox (20.76404pt too wide) in paragraph at lines 16--17
  []
 
 
+Underfull \hbox (badness 1762) in paragraph at lines 21--22
+\TU/TimesNewRoman(1)/m/n/14.4 кроссплатформенный образовательный симулятор, обеспечиваю-
+ []
+
+
 
 [6.6
 
@@ -2167,259 +2172,38 @@ Underfull \hbox (badness 10000) in paragraph at lines 53--54
 
 
 [12.12]
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-[]|\TU/TimesNewRoman(1)/b/n/14.4 Конкурентные
+Underfull \hbox (badness 10000) in paragraph at lines 69--70
+[]\TU/TimesNewRoman(1)/m/n/14.4 В последующие десятилетия были разработаны многочислен-
  []
 
 
-Underfull \hbox (badness 3568) in paragraph at lines 81--81
-[]|\TU/TimesNewRoman(1)/b/n/14.4 Недостатки для
+Underfull \hbox (badness 3701) in paragraph at lines 69--70
+\TU/TimesNewRoman(1)/m/n/14.4 ные модификации и альтернативы MVC: MVP (Model-View-Presenter),
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-[]|\TU/TimesNewRoman(1)/m/n/14.4 Высокая физи-
+Underfull \hbox (badness 2662) in paragraph at lines 69--70
+\TU/TimesNewRoman(1)/m/n/14.4 симуляционных систем получил распространение паттерн ECS (Entity-
  []
 
 
-Underfull \hbox (badness 5022) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 ческая точность,
+Underfull \hbox (badness 4713) in paragraph at lines 69--70
+\TU/TimesNewRoman(1)/m/n/14.4 производительность. Для образовательного симулятора наиболее целе-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 поддержка
+Underfull \hbox (badness 4967) in paragraph at lines 69--70
+\TU/TimesNewRoman(1)/m/n/14.4 сообразно использование классического паттерна MVC, поскольку он
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 реальных ин-
+Underfull \hbox (badness 1655) in paragraph at lines 69--70
+\TU/TimesNewRoman(1)/m/n/14.4 предоставляет естественную для понимания модель разделения данных
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 терфейсов,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 профессио-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 нальные языки
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 программирова-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-[]|\TU/TimesNewRoman(1)/m/n/14.4 Критический
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 перегруженный
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 интерфейс, вы-
- []
-
-
-Underfull \hbox (badness 1424) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 сокие системные
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-[]|\TU/TimesNewRoman(1)/m/n/14.4 Низкое потреб-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 ление ресурсов,
- []
-
-
-Underfull \hbox (badness 2671) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 прямая работа с
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 контроллерами
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-[]|\TU/TimesNewRoman(1)/m/n/14.4 Устаревание
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 архитектуры,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 только ОС
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 Windows, жест-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 кая аппаратная
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-[]|\TU/TimesNewRoman(1)/m/n/14.4 Оптимально
- []
-
-
-Underfull \hbox (badness 4832) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 для первых ша-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 гов, предельно
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 низкий порог
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 вхождения,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 наглядность ло-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-[]|\TU/TimesNewRoman(1)/m/n/14.4 Трудность
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 перехода на
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 текстовый код,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 громоздкость
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 больших мас-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 штабируемых
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 алгоритмов,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 ограниченность
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-[]|\TU/TimesNewRoman(1)/m/n/14.4 Полное отсут-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 ствие проблем
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 с установ-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 кой, высокая
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 кроссплатфор-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-[]|\TU/TimesNewRoman(1)/m/n/14.4 Острая зави-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 симость от
- []
-
-
-Underfull \hbox (badness 1810) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 широкого канала
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 сети Интернет,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 деградация про-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 изводительности
- []
-
-
-Underfull \hbox (badness 2221) in paragraph at lines 81--81
-\TU/TimesNewRoman(1)/m/n/14.4 (FPS) при слож-
- []
-
-
-LaTeX Warning: Float too large for page by 69.16171pt on input line 82.
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 92--93
-[]\TU/TimesNewRoman(1)/m/n/14.4 На основании проведенного в предыдущем подразделе обзора
+Underfull \hbox (badness 10000) in paragraph at lines 73--74
+[]\TU/TimesNewRoman(1)/m/n/14.4 Предметно-ориентированные языки программирования (Domain-
  []
 
 
@@ -2427,119 +2211,365 @@ Underfull \hbox (badness 10000) in paragraph at lines 92--93
 [13.13]
 
 [14.14]
-Underfull \hbox (badness 1478) in paragraph at lines 130--131
-\TU/TimesNewRoman(1)/m/n/14.4 трехмерной графики многопоточные игровые движки, такие как Unreal
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+[]|\TU/TimesNewRoman(1)/b/n/14.4 Конкурентные
  []
 
 
-Underfull \hbox (badness 2343) in paragraph at lines 130--131
-\TU/TimesNewRoman(1)/m/n/14.4 Engine и Unity, де-факто занимают лидирующие позиции. Они предо-
+Underfull \hbox (badness 3568) in paragraph at lines 111--111
+[]|\TU/TimesNewRoman(1)/b/n/14.4 Недостатки для
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+[]|\TU/TimesNewRoman(1)/m/n/14.4 Высокая физи-
+ []
+
+
+Underfull \hbox (badness 5022) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 ческая точность,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 поддержка
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 реальных ин-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 терфейсов,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 профессио-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 нальные языки
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 программирова-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+[]|\TU/TimesNewRoman(1)/m/n/14.4 Критический
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 перегруженный
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 интерфейс, вы-
+ []
+
+
+Underfull \hbox (badness 1424) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 сокие системные
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+[]|\TU/TimesNewRoman(1)/m/n/14.4 Низкое потреб-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 ление ресурсов,
+ []
+
+
+Underfull \hbox (badness 2671) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 прямая работа с
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 контроллерами
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+[]|\TU/TimesNewRoman(1)/m/n/14.4 Устаревание
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 архитектуры,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 только ОС
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 Windows, жест-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 кая аппаратная
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+[]|\TU/TimesNewRoman(1)/m/n/14.4 Оптимально
+ []
+
+
+Underfull \hbox (badness 4832) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 для первых ша-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 гов, предельно
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 низкий порог
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 вхождения,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 наглядность ло-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+[]|\TU/TimesNewRoman(1)/m/n/14.4 Трудность
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 перехода на
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 текстовый код,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 громоздкость
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 больших мас-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 штабируемых
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 алгоритмов,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 ограниченность
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+[]|\TU/TimesNewRoman(1)/m/n/14.4 Полное отсут-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 ствие проблем
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 с установ-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 кой, высокая
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 кроссплатфор-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+[]|\TU/TimesNewRoman(1)/m/n/14.4 Острая зави-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 симость от
+ []
+
+
+Underfull \hbox (badness 1810) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 широкого канала
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 сети Интернет,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 деградация про-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 изводительности
+ []
+
+
+Underfull \hbox (badness 2221) in paragraph at lines 111--111
+\TU/TimesNewRoman(1)/m/n/14.4 (FPS) при слож-
+ []
+
+
+LaTeX Warning: Float too large for page by 69.16171pt on input line 112.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--122
+[]\TU/TimesNewRoman(1)/m/n/14.4 На основании проведенного в предыдущем подразделе обзора
  []
 
 
 
 [15.15]
-Underfull \hbox (badness 2556) in paragraph at lines 136--137
+
+[16.16]
+
+[17.17]
+Underfull \hbox (badness 1478) in paragraph at lines 159--160
+\TU/TimesNewRoman(1)/m/n/14.4 трехмерной графики многопоточные игровые движки, такие как Unreal
+ []
+
+
+Underfull \hbox (badness 2343) in paragraph at lines 159--160
+\TU/TimesNewRoman(1)/m/n/14.4 Engine и Unity, де-факто занимают лидирующие позиции. Они предо-
+ []
+
+
+Underfull \hbox (badness 2556) in paragraph at lines 165--166
 \TU/TimesNewRoman(1)/m/n/14.4 конвейеры, рассчитывающие глобальное освещение и вычисли-
  []
 
 
-Underfull \hbox (badness 4378) in paragraph at lines 137--138
+Underfull \hbox (badness 4378) in paragraph at lines 166--167
 []\TU/TimesNewRoman(1)/b/n/14.4 архитектурная сложность изоляции пользовательского кода
  []
 
 
-Underfull \hbox (badness 1721) in paragraph at lines 137--138
+Underfull \hbox (badness 1721) in paragraph at lines 166--167
 \TU/TimesNewRoman(1)/m/n/14.4 игрового движка сопряжено с высокими рисками несанкциони-
  []
 
 
 
-[16.16]
-Underfull \hbox (badness 1688) in paragraph at lines 144--144
+[18.18]
+Underfull \hbox (badness 1688) in paragraph at lines 173--173
 []\TU/TimesNewRoman(1)/b/n/14 Анализ и выбор технологического стека разработки (Tauri,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 147--148
+Underfull \hbox (badness 10000) in paragraph at lines 176--177
 []\TU/TimesNewRoman(1)/m/n/14.4 Выбор технологического стека при создании 3D-симулятора
  []
 
 
-Underfull \hbox (badness 5417) in paragraph at lines 147--148
+Underfull \hbox (badness 5417) in paragraph at lines 176--177
 \TU/TimesNewRoman(1)/m/n/14.4 «EduRoboSim» обусловлен необходимостью обеспечения оптимального
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 149--150
+Underfull \hbox (badness 10000) in paragraph at lines 178--179
 []\TU/TimesNewRoman(1)/m/n/14.4 Ключевым архитектурным решением стал выбор фреймворка
  []
 
 
-Underfull \hbox (badness 1577) in paragraph at lines 151--153
+Underfull \hbox (badness 1577) in paragraph at lines 180--182
 \TU/TimesNewRoman(1)/m/n/14.4 модействия используется библиотека React [[][]19[][]]. Декларативный подход
  []
 
 
 
-[17.17]
-Underfull \hbox (badness 1540) in paragraph at lines 165--166
+[19.19]
+Underfull \hbox (badness 1540) in paragraph at lines 194--195
 \TU/TimesNewRoman(1)/m/n/14.4 воляет реализовать 3D-симулятор, который сочетает в себе надежность
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 165--166
+Underfull \hbox (badness 10000) in paragraph at lines 194--195
 \TU/TimesNewRoman(1)/m/n/14.4 системного уровня (Rust/Tauri), современные интерфейсные решения
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 169--170
+Underfull \hbox (badness 10000) in paragraph at lines 198--199
 []\TU/TimesNewRoman(1)/m/n/14.4 Для эффективного функционирования симулятора необходимо
  []
 
 
-Underfull \hbox (badness 2359) in paragraph at lines 169--170
+Underfull \hbox (badness 2359) in paragraph at lines 198--199
 \TU/TimesNewRoman(1)/m/n/14.4 формализовать структуру данных, которыми обмениваются подсистемы
  []
 
 
 
-[18.18])
+[20.20])
 
-[19.19]
+[21.21]
 
-[20.20]
+[22.22]
 \openout2 = `Dissertation/part2.aux'.
 
  (Dissertation/part2.tex
 Глава 2.
 
-Underfull \hbox (badness 3343) in paragraph at lines 6--7
-\TU/TimesNewRoman(1)/m/n/14.4 граммного комплекса на четыре относительно независимых, но тесно
- []
-
-
-Underfull \hbox (badness 5548) in paragraph at lines 6--7
-\TU/TimesNewRoman(1)/m/n/14.4 новений), языковой (спецификация предметно-ориентированного языка
- []
-
-
-
-[21.21
-
-
-
-
-]
-
-[22.22]
-Underfull \hbox (badness 2269) in paragraph at lines 21--22
+Underfull \hbox (badness 2269) in paragraph at lines 13--14
 []\TU/TimesNewRoman(1)/m/n/14.4 Выбор архитектурного паттерна для образовательного симулятора
  []
 
 
 
-[23.23]
+[23.23
+
+
+
+
+]
 
 [24.24]
 
@@ -2561,27 +2591,31 @@ Underfull \hbox (badness 2269) in paragraph at lines 21--22
 
 [33.33]
 
+LaTeX Warning: Reference `eq:euler_explicit' on page 34 undefined on input line 266.
+
+
+
 [34.34]
-Underfull \hbox (badness 2689) in paragraph at lines 329--330
+Underfull \hbox (badness 2689) in paragraph at lines 316--317
 []\TU/TimesNewRoman(1)/m/n/14.4 Образовательный симулятор робототехники должен предоставлять
  []
 
 
 
 [35.35]
-Overfull \hbox (127.8612pt too wide) detected at line 382
+Overfull \hbox (127.8612pt too wide) detected at line 369
 [][][][]\OML/cmm/m/it/14.4 R[]\OT1/cmr/m/n/14.4 (\U/eur/m/n/14.4 ^^R\OT1/cmr/m/n/14.4 ) = [] \OML/cmm/m/it/14.4 ; R[]\OT1/cmr/m/n/14.4 (\U/eur/m/n/14.4  \OT1/cmr/m/n/14.4 ) = [] \OML/cmm/m/it/14.4 ; R[]\OT1/cmr/m/n/14.4 (\U/eur/m/n/14.4 '\OT1/cmr/m/n/14.4 ) = [] \OML/cmm/m/it/14.4 :
  []
 
 
-Underfull \hbox (badness 1622) in paragraph at lines 395--396
+Underfull \hbox (badness 1622) in paragraph at lines 382--383
 []\TU/TimesNewRoman(1)/m/n/14.4 С теоретической точки зрения, описанная модель ультразвукового
  []
 
 
 
 [36.36]
-Underfull \hbox (badness 3668) in paragraph at lines 403--404
+Underfull \hbox (badness 3668) in paragraph at lines 390--391
 []\TU/TimesNewRoman(1)/m/n/14.4 Для преобразования цвета поверхности, заданного в виде RGB-
  []
 
@@ -2590,24 +2624,24 @@ Underfull \hbox (badness 3668) in paragraph at lines 403--404
 [37.37]
 
 [38.38]
-Underfull \hbox (badness 10000) in paragraph at lines 462--463
+Underfull \hbox (badness 10000) in paragraph at lines 449--450
 []\TU/TimesNewRoman(1)/m/n/14.4 Одним из ключевых решений, определяющих образовательную
  []
 
 
-Underfull \hbox (badness 2205) in paragraph at lines 462--463
+Underfull \hbox (badness 2205) in paragraph at lines 449--450
 \TU/TimesNewRoman(1)/m/n/14.4 как минималистичный императивный предметно-ориентированный язык
  []
 
 
-Underfull \hbox (badness 2671) in paragraph at lines 462--463
+Underfull \hbox (badness 2671) in paragraph at lines 449--450
 \TU/TimesNewRoman(1)/m/n/14.4 управления. В данном разделе рассматриваются теоретические основы
  []
 
 
 
 [39.39]
-Underfull \hbox (badness 2057) in paragraph at lines 470--471
+Underfull \hbox (badness 2057) in paragraph at lines 457--458
 []\TU/TimesNewRoman(1)/m/n/14.4 Выбор в пользу внешнего DSL для образовательного симулятора
  []
 
@@ -2616,21 +2650,21 @@ Underfull \hbox (badness 2057) in paragraph at lines 470--471
 [40.40]
 
 [41.41]
-Overfull \hbox (137.44334pt too wide) detected at line 499
+Overfull \hbox (137.44334pt too wide) detected at line 486
 [][][][][] \OT1/cmr/m/n/14.4 : [] \OMS/cmsy/m/n/14.4 ! []\OML/cmm/m/it/14.4 ;  [] \OT1/cmr/m/n/14.4 : [] \OMS/cmsy/m/n/14.4 ! []\OML/cmm/m/it/14.4 ;  [] \OT1/cmr/m/n/14.4 : [] \OMS/cmsy/m/n/14.4 ^^B [] ! f[]\OML/cmm/m/it/14.4 ; []\OMS/cmsy/m/n/14.4 g\OML/cmm/m/it/14.4 :
  []
 
 
 
 [42.42]
-Underfull \hbox (badness 4832) in paragraph at lines 517--518
+Underfull \hbox (badness 4832) in paragraph at lines 504--505
 []\TU/TimesNewRoman(1)/m/n/14.4 Дополнительно реализуется механизм кооперативной многозадач-
  []
 
 
 
 [43.43]
-Underfull \hbox (badness 2818) in paragraph at lines 542--543
+Underfull \hbox (badness 2818) in paragraph at lines 529--530
 []\TU/TimesNewRoman(1)/m/n/14.4 Структура описания уровня может быть представлена как набор
  []
 
@@ -3179,10 +3213,6 @@ Underfull \hbox (badness 2401) in paragraph at lines 41--41
 
 ]
 
-Package caption Warning: Unused \captionsetup[figure] on input line 39.
-See the caption package documentation for explanation.
-
-
 Package caption Warning: Unused \captionsetup[subfloat] on input line 62.
 See the caption package documentation for explanation.
 
@@ -3195,19 +3225,23 @@ No complaints by nag.
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `Diplom.out' has not changed.
-(rerunfilecheck)             Checksum: 379FB38486AC1730E530C2B3B323D510;31266.
+(rerunfilecheck)             Checksum: 62BD842C7382F74317EAD4F8DFD0039F;32897.
 Package logreq Info: Writing requests to 'Diplom.run.xml'.
 \openout1 = `Diplom.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 81671 strings out of 403246
- 1982782 string characters out of 5466163
- 3805345 words of memory out of 5000000
- 108894 multiletter control sequences out of 15000+600000
+ 81676 strings out of 403246
+ 1982892 string characters out of 5466163
+ 3807035 words of memory out of 5000000
+ 108899 multiletter control sequences out of 15000+600000
  633351 words of font info for 111 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 94i,12n,98p,1232b,8177s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 94i,12n,98p,1249b,8177s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (89 pages, 1709680 bytes).
+Output written on Diplom.xdv (89 pages, 1719516 bytes).
