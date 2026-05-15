@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  15 MAY 2026 15:13
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  15 MAY 2026 16:35
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2053,9 +2053,11 @@ Overfull \hbox (160.21567pt too wide) in paragraph at lines 26--38
 
 [3.3]
 
-[4.4] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)))
+[4.4]
 
-[5.5]
+[5.5] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)))
+
+[6.6]
 \openout2 = `Dissertation/introduction.aux'.
 
  (Dissertation/introduction.tex
@@ -2090,7 +2092,7 @@ Underfull \hbox (badness 1762) in paragraph at lines 21--22
 
 
 
-[6.6
+[7.7
 
 
 
@@ -2112,7 +2114,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 30--31
 
 
 
-[7.7]
+[8.8]
 \@c=\count717
 \@last=\count718
 \@pnul=\count719
@@ -2133,7 +2135,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 30--31
 \@pnul=\count734
 )
 
-[8.8]
+[9.9]
 \openout2 = `Dissertation/part1.aux'.
 
  (Dissertation/part1.tex
@@ -2145,7 +2147,7 @@ Underfull \hbox (badness 2189) in paragraph at lines 13--14
 
 
 
-[9.9
+[10.10
 
 
 
@@ -2157,419 +2159,402 @@ Underfull \hbox (badness 10000) in paragraph at lines 19--20
 
 
 
-[10.10]
+[11.11]
 Underfull \hbox (badness 1609) in paragraph at lines 43--46
 \TU/TimesNewRoman(1)/m/n/14.4 ционному образованию (например, в исследовании И.В. Петрова [[][]11[][]]),
  []
 
 
 
-[11.11]
+[12.12]
 Underfull \hbox (badness 10000) in paragraph at lines 53--54
 []\TU/TimesNewRoman(1)/m/n/14.4 Помимо анализа готовых программных продуктов, необходимо
  []
 
 
 
-[12.12]
-Underfull \hbox (badness 10000) in paragraph at lines 69--70
+[13.13]
+Underfull \hbox (badness 10000) in paragraph at lines 67--68
 []\TU/TimesNewRoman(1)/m/n/14.4 В последующие десятилетия были разработаны многочислен-
  []
 
 
-Underfull \hbox (badness 3701) in paragraph at lines 69--70
+Underfull \hbox (badness 3701) in paragraph at lines 67--68
 \TU/TimesNewRoman(1)/m/n/14.4 ные модификации и альтернативы MVC: MVP (Model-View-Presenter),
  []
 
 
-Underfull \hbox (badness 2662) in paragraph at lines 69--70
+Underfull \hbox (badness 2662) in paragraph at lines 67--68
 \TU/TimesNewRoman(1)/m/n/14.4 симуляционных систем получил распространение паттерн ECS (Entity-
  []
 
 
-Underfull \hbox (badness 4713) in paragraph at lines 69--70
+Underfull \hbox (badness 4713) in paragraph at lines 67--68
 \TU/TimesNewRoman(1)/m/n/14.4 производительность. Для образовательного симулятора наиболее целе-
  []
 
 
-Underfull \hbox (badness 4967) in paragraph at lines 69--70
+Underfull \hbox (badness 4967) in paragraph at lines 67--68
 \TU/TimesNewRoman(1)/m/n/14.4 сообразно использование классического паттерна MVC, поскольку он
  []
 
 
-Underfull \hbox (badness 1655) in paragraph at lines 69--70
+Underfull \hbox (badness 1655) in paragraph at lines 67--68
 \TU/TimesNewRoman(1)/m/n/14.4 предоставляет естественную для понимания модель разделения данных
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 73--74
+
+[14.14]
+
+[15.15]
+
+[16.16]
+Underfull \hbox (badness 10000) in paragraph at lines 102--103
 []\TU/TimesNewRoman(1)/m/n/14.4 Предметно-ориентированные языки программирования (Domain-
  []
 
 
 
-[13.13]
-
-[14.14]
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+[17.17]
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 []|\TU/TimesNewRoman(1)/b/n/14.4 Конкурентные
  []
 
 
-Underfull \hbox (badness 3568) in paragraph at lines 111--111
+Underfull \hbox (badness 3568) in paragraph at lines 140--140
 []|\TU/TimesNewRoman(1)/b/n/14.4 Недостатки для
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 []|\TU/TimesNewRoman(1)/m/n/14.4 Высокая физи-
  []
 
 
-Underfull \hbox (badness 5022) in paragraph at lines 111--111
+Underfull \hbox (badness 5022) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 ческая точность,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 поддержка
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 реальных ин-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 терфейсов,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 профессио-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 нальные языки
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 программирова-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 []|\TU/TimesNewRoman(1)/m/n/14.4 Критический
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 перегруженный
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 интерфейс, вы-
  []
 
 
-Underfull \hbox (badness 1424) in paragraph at lines 111--111
+Underfull \hbox (badness 1424) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 сокие системные
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 []|\TU/TimesNewRoman(1)/m/n/14.4 Низкое потреб-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 ление ресурсов,
  []
 
 
-Underfull \hbox (badness 2671) in paragraph at lines 111--111
+Underfull \hbox (badness 2671) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 прямая работа с
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 контроллерами
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 []|\TU/TimesNewRoman(1)/m/n/14.4 Устаревание
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 архитектуры,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 только ОС
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 Windows, жест-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 кая аппаратная
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 []|\TU/TimesNewRoman(1)/m/n/14.4 Оптимально
  []
 
 
-Underfull \hbox (badness 4832) in paragraph at lines 111--111
+Underfull \hbox (badness 4832) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 для первых ша-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 гов, предельно
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 низкий порог
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 вхождения,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 наглядность ло-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 []|\TU/TimesNewRoman(1)/m/n/14.4 Трудность
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 перехода на
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 текстовый код,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 громоздкость
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 больших мас-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 штабируемых
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 алгоритмов,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 ограниченность
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 []|\TU/TimesNewRoman(1)/m/n/14.4 Полное отсут-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 ствие проблем
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 с установ-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 кой, высокая
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 кроссплатфор-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 []|\TU/TimesNewRoman(1)/m/n/14.4 Острая зави-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 симость от
  []
 
 
-Underfull \hbox (badness 1810) in paragraph at lines 111--111
+Underfull \hbox (badness 1810) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 широкого канала
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 сети Интернет,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 деградация про-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 изводительности
  []
 
 
-Underfull \hbox (badness 2221) in paragraph at lines 111--111
+Underfull \hbox (badness 2221) in paragraph at lines 140--140
 \TU/TimesNewRoman(1)/m/n/14.4 (FPS) при слож-
  []
 
 
-LaTeX Warning: Float too large for page by 69.16171pt on input line 112.
+LaTeX Warning: Float too large for page by 69.16171pt on input line 141.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 121--122
+
+[18.18]
+Underfull \hbox (badness 10000) in paragraph at lines 150--151
 []\TU/TimesNewRoman(1)/m/n/14.4 На основании проведенного в предыдущем подразделе обзора
  []
 
 
 
-[15.15]
+[19.19]
 
-[16.16]
-
-[17.17]
-Underfull \hbox (badness 1478) in paragraph at lines 159--160
+[20.20]
+Underfull \hbox (badness 1478) in paragraph at lines 188--189
 \TU/TimesNewRoman(1)/m/n/14.4 трехмерной графики многопоточные игровые движки, такие как Unreal
  []
 
 
-Underfull \hbox (badness 2343) in paragraph at lines 159--160
+Underfull \hbox (badness 2343) in paragraph at lines 188--189
 \TU/TimesNewRoman(1)/m/n/14.4 Engine и Unity, де-факто занимают лидирующие позиции. Они предо-
  []
 
 
-Underfull \hbox (badness 2556) in paragraph at lines 165--166
+Underfull \hbox (badness 2556) in paragraph at lines 194--195
 \TU/TimesNewRoman(1)/m/n/14.4 конвейеры, рассчитывающие глобальное освещение и вычисли-
  []
 
 
-Underfull \hbox (badness 4378) in paragraph at lines 166--167
+
+[21.21]
+Underfull \hbox (badness 4378) in paragraph at lines 195--196
 []\TU/TimesNewRoman(1)/b/n/14.4 архитектурная сложность изоляции пользовательского кода
  []
 
 
-Underfull \hbox (badness 1721) in paragraph at lines 166--167
+Underfull \hbox (badness 1721) in paragraph at lines 195--196
 \TU/TimesNewRoman(1)/m/n/14.4 игрового движка сопряжено с высокими рисками несанкциони-
  []
 
 
-
-[18.18]
-Underfull \hbox (badness 1688) in paragraph at lines 173--173
+Underfull \hbox (badness 1688) in paragraph at lines 202--202
 []\TU/TimesNewRoman(1)/b/n/14 Анализ и выбор технологического стека разработки (Tauri,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 176--177
+Underfull \hbox (badness 10000) in paragraph at lines 205--206
 []\TU/TimesNewRoman(1)/m/n/14.4 Выбор технологического стека при создании 3D-симулятора
  []
 
 
-Underfull \hbox (badness 5417) in paragraph at lines 176--177
+Underfull \hbox (badness 5417) in paragraph at lines 205--206
 \TU/TimesNewRoman(1)/m/n/14.4 «EduRoboSim» обусловлен необходимостью обеспечения оптимального
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 178--179
+Underfull \hbox (badness 10000) in paragraph at lines 207--208
 []\TU/TimesNewRoman(1)/m/n/14.4 Ключевым архитектурным решением стал выбор фреймворка
  []
 
 
-Underfull \hbox (badness 1577) in paragraph at lines 180--182
+
+[22.22]
+Underfull \hbox (badness 1577) in paragraph at lines 209--211
 \TU/TimesNewRoman(1)/m/n/14.4 модействия используется библиотека React [[][]19[][]]. Декларативный подход
  []
 
 
-
-[19.19]
-Underfull \hbox (badness 1540) in paragraph at lines 194--195
+Underfull \hbox (badness 1540) in paragraph at lines 223--224
 \TU/TimesNewRoman(1)/m/n/14.4 воляет реализовать 3D-симулятор, который сочетает в себе надежность
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 194--195
+Underfull \hbox (badness 10000) in paragraph at lines 223--224
 \TU/TimesNewRoman(1)/m/n/14.4 системного уровня (Rust/Tauri), современные интерфейсные решения
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 198--199
+
+[23.23]
+Underfull \hbox (badness 10000) in paragraph at lines 227--228
 []\TU/TimesNewRoman(1)/m/n/14.4 Для эффективного функционирования симулятора необходимо
  []
 
 
-Underfull \hbox (badness 2359) in paragraph at lines 198--199
+Underfull \hbox (badness 2359) in paragraph at lines 227--228
 \TU/TimesNewRoman(1)/m/n/14.4 формализовать структуру данных, которыми обмениваются подсистемы
  []
 
 
-
-[20.20])
-
-[21.21]
-
-[22.22]
-\openout2 = `Dissertation/part2.aux'.
-
- (Dissertation/part2.tex
-Глава 2.
-
-Underfull \hbox (badness 2269) in paragraph at lines 13--14
-[]\TU/TimesNewRoman(1)/m/n/14.4 Выбор архитектурного паттерна для образовательного симулятора
- []
-
-
-
-[23.23
-
-
-
-
-]
 
 [24.24]
 
@@ -2590,81 +2575,87 @@ Underfull \hbox (badness 2269) in paragraph at lines 13--14
 [32.32]
 
 [33.33]
-
-LaTeX Warning: Reference `eq:euler_explicit' on page 34 undefined on input line 266.
-
-
-
-[34.34]
-Underfull \hbox (badness 2689) in paragraph at lines 316--317
+Underfull \hbox (badness 2689) in paragraph at lines 537--538
 []\TU/TimesNewRoman(1)/m/n/14.4 Образовательный симулятор робототехники должен предоставлять
  []
 
 
 
-[35.35]
-Overfull \hbox (127.8612pt too wide) detected at line 369
+[34.34]
+Overfull \hbox (127.8612pt too wide) detected at line 590
 [][][][]\OML/cmm/m/it/14.4 R[]\OT1/cmr/m/n/14.4 (\U/eur/m/n/14.4 ^^R\OT1/cmr/m/n/14.4 ) = [] \OML/cmm/m/it/14.4 ; R[]\OT1/cmr/m/n/14.4 (\U/eur/m/n/14.4  \OT1/cmr/m/n/14.4 ) = [] \OML/cmm/m/it/14.4 ; R[]\OT1/cmr/m/n/14.4 (\U/eur/m/n/14.4 '\OT1/cmr/m/n/14.4 ) = [] \OML/cmm/m/it/14.4 :
  []
 
 
-Underfull \hbox (badness 1622) in paragraph at lines 382--383
+Underfull \hbox (badness 1622) in paragraph at lines 603--604
 []\TU/TimesNewRoman(1)/m/n/14.4 С теоретической точки зрения, описанная модель ультразвукового
  []
 
 
 
-[36.36]
-Underfull \hbox (badness 3668) in paragraph at lines 390--391
+[35.35]
+Underfull \hbox (badness 3668) in paragraph at lines 611--612
 []\TU/TimesNewRoman(1)/m/n/14.4 Для преобразования цвета поверхности, заданного в виде RGB-
  []
 
 
 
-[37.37]
+[36.36]
+
+[37.37])
 
 [38.38]
-Underfull \hbox (badness 10000) in paragraph at lines 449--450
+
+[39.39]
+\openout2 = `Dissertation/part2.aux'.
+
+ (Dissertation/part2.tex
+Глава 2.
+
+Underfull \hbox (badness 2269) in paragraph at lines 13--14
+[]\TU/TimesNewRoman(1)/m/n/14.4 Выбор архитектурного паттерна для образовательного симулятора
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 20--21
 []\TU/TimesNewRoman(1)/m/n/14.4 Одним из ключевых решений, определяющих образовательную
  []
 
 
-Underfull \hbox (badness 2205) in paragraph at lines 449--450
+Underfull \hbox (badness 2205) in paragraph at lines 20--21
 \TU/TimesNewRoman(1)/m/n/14.4 как минималистичный императивный предметно-ориентированный язык
  []
 
 
-Underfull \hbox (badness 2671) in paragraph at lines 449--450
-\TU/TimesNewRoman(1)/m/n/14.4 управления. В данном разделе рассматриваются теоретические основы
+Underfull \hbox (badness 2103) in paragraph at lines 20--21
+\TU/TimesNewRoman(1)/m/n/14.4 (Domain-Specific Language, DSL), предоставляющий учащемуся ограни-
  []
 
 
 
-[39.39]
-Underfull \hbox (badness 2057) in paragraph at lines 457--458
-[]\TU/TimesNewRoman(1)/m/n/14.4 Выбор в пользу внешнего DSL для образовательного симулятора
- []
+[40.40
 
 
 
-[40.40]
+
+]
 
 [41.41]
-Overfull \hbox (137.44334pt too wide) detected at line 486
+Overfull \hbox (137.44334pt too wide) detected at line 37
 [][][][][] \OT1/cmr/m/n/14.4 : [] \OMS/cmsy/m/n/14.4 ! []\OML/cmm/m/it/14.4 ;  [] \OT1/cmr/m/n/14.4 : [] \OMS/cmsy/m/n/14.4 ! []\OML/cmm/m/it/14.4 ;  [] \OT1/cmr/m/n/14.4 : [] \OMS/cmsy/m/n/14.4 ^^B [] ! f[]\OML/cmm/m/it/14.4 ; []\OMS/cmsy/m/n/14.4 g\OML/cmm/m/it/14.4 :
  []
 
 
 
 [42.42]
-Underfull \hbox (badness 4832) in paragraph at lines 504--505
+Underfull \hbox (badness 4832) in paragraph at lines 55--56
 []\TU/TimesNewRoman(1)/m/n/14.4 Дополнительно реализуется механизм кооперативной многозадач-
  []
 
 
 
 [43.43]
-Underfull \hbox (badness 2818) in paragraph at lines 529--530
+Underfull \hbox (badness 2818) in paragraph at lines 80--81
 []\TU/TimesNewRoman(1)/m/n/14.4 Структура описания уровня может быть представлена как набор
  []
 
@@ -2672,414 +2663,419 @@ Underfull \hbox (badness 2818) in paragraph at lines 529--530
 
 [44.44]
 
-[45.45])
+[45.45]
+Underfull \hbox (badness 10000) in paragraph at lines 106--107
+[]\TU/TimesNewRoman(1)/m/n/14.4 Разработанный образовательный симулятор «EduRoboSim» спро-
+ []
+
+
+Underfull \hbox (badness 7397) in paragraph at lines 106--107
+\TU/TimesNewRoman(1)/m/n/14.4 ектирован с учетом возможности бесшовной интеграции в учебный
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 112--113
+[]\TU/TimesNewRoman(1)/b/n/14.4 «Моделирование робототехнических комплексов»\TU/TimesNewRoman(1)/m/n/14.4 . Исполь-
+ []
+
+
+Underfull \hbox (badness 5077) in paragraph at lines 112--113
+\TU/TimesNewRoman(1)/m/n/14.4 зование платформы позволяет изучать кинематические модели
+ []
+
+
+Underfull \hbox (badness 2073) in paragraph at lines 112--113
+\TU/TimesNewRoman(1)/m/n/14.4 дифференциального привода, влияние ограничений по скорости
+ []
+
+)
 
 [46.46]
+
+[47.47]
 \openout2 = `Dissertation/part3.aux'.
 
  (Dissertation/part3.tex
 Глава 3.
 
 
-[47.47
+[48.48
 
 
 
 
 ]
-Underfull \hbox (badness 1661) in paragraph at lines 30--31
+
+LaTeX Warning: Reference `lst:app_routing' on page 49 undefined on input line 29.
+
+
+Underfull \hbox (badness 1661) in paragraph at lines 29--30
 []\TU/TimesNewRoman(1)/m/n/14.4 Переключение между экранами осуществляется вызовом действия
  []
 
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 32.
 
-Overfull \hbox (36.87498pt too wide) in paragraph at lines 45--46
-[]\TU/TimesNewRoman(1)/m/n/14.4 Стартовый экран \TU/CourierNew(1)/m/n/14.4 StartPage \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/CourierNew(1)/m/n/14.4 src/components/StartPage.tsx\TU/TimesNewRoman(1)/m/n/14.4 )
+Underfull \hbox (badness 5548) in paragraph at lines 29--30
+\TU/TimesNewRoman(1)/m/it/14.4 setActiveView\TU/TimesNewRoman(1)/m/n/14.4 , которое обновляет соответствующее поле в глобальном
  []
 
 
-
-[48.48]
-Overfull \hbox (45.72264pt too wide) in paragraph at lines 49--50
-[]\TU/TimesNewRoman(1)/m/n/14.4 Экран главного меню \TU/CourierNew(1)/m/n/14.4 MainMenu \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/CourierNew(1)/m/n/14.4 src/components/MainMenu.tsx\TU/TimesNewRoman(1)/m/n/14.4 )
- []
-
-
-Overfull \hbox (169.45149pt too wide) in paragraph at lines 61--62
-[]\TU/TimesNewRoman(1)/m/n/14.4 Основной экран симуляции \TU/CourierNew(1)/m/n/14.4 SimulatorView \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/CourierNew(1)/m/n/14.4 src/components/SimulatorView.tsx\TU/TimesNewRoman(1)/m/n/14.4 )
- []
-
-
-Underfull \hbox (badness 2990) in paragraph at lines 61--62
-\TU/TimesNewRoman(1)/m/n/14.4 является наиболее сложным компонентом пользовательского интерфей-
- []
-
-
-Underfull \hbox (badness 4229) in paragraph at lines 61--62
-\TU/TimesNewRoman(1)/m/n/14.4 нена по принципу горизонтального разделения: левая часть занимает
+Underfull \hbox (badness 3954) in paragraph at lines 33--34
+\TU/TimesNewRoman(1)/m/n/14.4 ставляет собой лендинг с наименованием приложения «EduRoboSim»,
  []
 
 
 
 [49.49]
-Missing character: There is no ◀ in font Courier New/OT:script=latn;language=dflt;!
-Missing character: There is no 📘 in font Courier New/OT:script=latn;language=dflt;!
+Overfull \hbox (62.02812pt too wide) in paragraph at lines 49--50
+[]\TU/TimesNewRoman(1)/m/n/14.4 Основной экран симуляции \TU/TimesNewRoman(1)/m/it/14.4 SimulatorView \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/TimesNewRoman(1)/m/it/14.4 src/components/SimulatorView.tsx\TU/TimesNewRoman(1)/m/n/14.4 )
+ []
 
-Underfull \hbox (badness 10000) in paragraph at lines 74--75
-\TU/TimesNewRoman(1)/m/n/14.4 ляется через глобальное хранилище и механизм обратных вызовов.
+
+Underfull \hbox (badness 2990) in paragraph at lines 49--50
+\TU/TimesNewRoman(1)/m/n/14.4 является наиболее сложным компонентом пользовательского интерфей-
+ []
+
+
+Underfull \hbox (badness 4229) in paragraph at lines 49--50
+\TU/TimesNewRoman(1)/m/n/14.4 нена по принципу горизонтального разделения: левая часть занимает
  []
 
 
 
 [50.50]
-Overfull \hbox (35.72652pt too wide) in paragraph at lines 92--93
-[]\TU/TimesNewRoman(1)/m/n/14.4 Компонент \TU/CourierNew(1)/m/n/14.4 SensorPanel \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/CourierNew(1)/m/n/14.4 src/components/SensorPanel.tsx\TU/TimesNewRoman(1)/m/n/14.4 )
+Missing character: There is no ◀ in font Times New Roman Italic/OT:script=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 📘 in font Times New Roman Italic/OT:script=latn;language=dflt;mapping=tex-text;!
+
+Underfull \hbox (badness 10000) in paragraph at lines 62--63
+\TU/TimesNewRoman(1)/m/n/14.4 ляется через глобальное хранилище и механизм обратных вызовов.
  []
+
+
+LaTeX Warning: Reference `lst:wasd' on page 51 undefined on input line 64.
 
 
 
 [51.51]
-Overfull \hbox (156.70616pt too wide) in paragraph at lines 114--115
-[]\TU/TimesNewRoman(1)/m/n/14.4 Компонент \TU/CourierNew(1)/m/n/14.4 InstructionsViewer \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/CourierNew(1)/m/n/14.4 src/components/InstructionsViewer.tsx\TU/TimesNewRoman(1)/m/n/14.4 )
+Underfull \hbox (badness 4060) in paragraph at lines 86--87
+\TU/TimesNewRoman(1)/m/n/14.4 стовую консоль для вывода результатов работы программы на языке
  []
 
 
-Underfull \hbox (badness 4859) in paragraph at lines 114--115
+Underfull \hbox (badness 6725) in paragraph at lines 86--87
+\TU/TimesNewRoman(1)/m/n/14.4 EduScript. Консоль отображает строки, передаваемые через функцию
+ []
+
+
+Overfull \hbox (10.54762pt too wide) in paragraph at lines 92--93
+[]\TU/TimesNewRoman(1)/m/n/14.4 Компонент \TU/TimesNewRoman(1)/m/it/14.4 InstructionsViewer \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/TimesNewRoman(1)/m/it/14.4 src/components/InstructionsViewer.tsx\TU/TimesNewRoman(1)/m/n/14.4 )
+ []
+
+
+Underfull \hbox (badness 4859) in paragraph at lines 92--93
 \TU/TimesNewRoman(1)/m/n/14.4 обеспечивает отображение учебных инструкций к уровню в формате
- []
-
-
-Underfull \hbox (badness 1831) in paragraph at lines 114--115
-\TU/TimesNewRoman(1)/m/n/14.4 зованием библиотеки \TU/CourierNew(1)/m/n/14.4 react-markdown\TU/TimesNewRoman(1)/m/n/14.4 . Данный компонент позволяет
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 120--121
-[]\TU/TimesNewRoman(1)/m/n/14.4 Компонент \TU/CourierNew(1)/m/n/14.4 Scene3D \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/CourierNew(1)/m/n/14.4 src/components/Scene3D.tsx\TU/TimesNewRoman(1)/m/n/14.4 )
- []
-
-
-Underfull \hbox (badness 1688) in paragraph at lines 120--121
-\TU/TimesNewRoman(1)/m/n/14.4 является центральным компонентом визуализации. Он создаёт контекст
- []
-
-
-Underfull \hbox (badness 1655) in paragraph at lines 120--121
-\TU/TimesNewRoman(1)/m/n/14.4 физический цикл обновления состояния робота. Общий объём данного
  []
 
 
 
 [52.52]
-Underfull \hbox (badness 10000) in paragraph at lines 124--125
-[]\TU/TimesNewRoman(1)/m/n/14.4 небесный свод (компонент \TU/CourierNew(1)/m/n/14.4 Sky \TU/TimesNewRoman(1)/m/n/14.4 из библиотеки \TU/CourierNew(1)/m/n/14.4 @react-
+Overfull \hbox (35.58598pt too wide) in paragraph at lines 111--112
+[]\TU/TimesNewRoman(1)/m/n/14.4 Рендеринг объектов уровня реализован через компонент \TU/TimesNewRoman(1)/m/it/14.4 LevelObjectRenderer\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
 
 
-Overfull \hbox (77.16174pt too wide) in paragraph at lines 133--134
-[]\TU/TimesNewRoman(1)/m/n/14.4 Рендеринг объектов уровня реализован через компонент \TU/CourierNew(1)/m/n/14.4 LevelObjectRenderer\TU/TimesNewRoman(1)/m/n/14.4 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 133--134
-\TU/TimesNewRoman(1)/m/n/14.4 который выбирает соответствующий подкомпонент на основе ти-
- []
-
-
-Underfull \hbox (badness 4193) in paragraph at lines 133--134
-\TU/TimesNewRoman(1)/m/n/14.4 па объекта. Для каждого типа объекта создан отдельный компонент:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 133--134
-\TU/CourierNew(1)/m/n/14.4 FloorObject\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 WallObject\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 RampObject\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 TriggerObject\TU/TimesNewRoman(1)/m/n/14.4 ,
- []
+LaTeX Warning: Reference `lst:ramp_render' on page 53 undefined on input line 113.
 
 
 
 [53.53]
 
+LaTeX Warning: Reference `lst:kinematics' on page 54 undefined on input line 127.
+
+
+LaTeX Warning: Reference `lst:position_update' on page 54 undefined on input line 129.
+
+
+
 [54.54]
 
+LaTeX Warning: Reference `lst:tilt_lerp' on page 55 undefined on input line 133.
+
+
+
 [55.55]
-Underfull \hbox (badness 6300) in paragraph at lines 211--211
+Underfull \hbox (badness 6300) in paragraph at lines 170--170
 []\TU/TimesNewRoman(1)/b/n/14 Программная реализация физического ядра и контроллера
- []
-
-
-Underfull \hbox (badness 3930) in paragraph at lines 214--215
-[]\TU/TimesNewRoman(1)/m/n/14.4 Физическое ядро симулятора реализовано в модуле \TU/CourierNew(1)/m/n/14.4 src/core/
- []
-
-
-Underfull \hbox (badness 4899) in paragraph at lines 214--215
-\TU/TimesNewRoman(1)/m/n/14.4 и включает три основных файла: \TU/CourierNew(1)/m/n/14.4 collision.ts \TU/TimesNewRoman(1)/m/n/14.4 — система обна-
- []
-
-
-Underfull \hbox (badness 3930) in paragraph at lines 214--215
-\TU/TimesNewRoman(1)/m/n/14.4 ружения и разрешения столкновений, \TU/CourierNew(1)/m/n/14.4 math3d.ts \TU/TimesNewRoman(1)/m/n/14.4 — математические
- []
-
-
-Underfull \hbox (badness 6910) in paragraph at lines 214--215
-\TU/TimesNewRoman(1)/m/n/14.4 утилиты для трёхмерных вычислений, и \TU/CourierNew(1)/m/n/14.4 robotController.ts \TU/TimesNewRoman(1)/m/n/14.4 —
- []
-
-
-Underfull \hbox (badness 2318) in paragraph at lines 214--215
-\TU/TimesNewRoman(1)/m/n/14.4 языка EduScript и физической моделью. Дополнительно модуль содер-
- []
-
-
-Underfull \hbox (badness 3039) in paragraph at lines 214--215
-\TU/TimesNewRoman(1)/m/n/14.4 жит файлы \TU/CourierNew(1)/m/n/14.4 sensorConfig.ts \TU/TimesNewRoman(1)/m/n/14.4 (конфигурация сенсорной системы) и
  []
 
 
 
 [56.56]
-Overfull \hbox (57.2281pt too wide) in paragraph at lines 226--227
-[]\TU/TimesNewRoman(1)/m/n/14.4 генерация треугольной сетки для рамп (функция \TU/CourierNew(1)/m/n/14.4 generateRampTriangles
+Overfull \hbox (14.14766pt too wide) in paragraph at lines 185--186
+[]\TU/TimesNewRoman(1)/m/n/14.4 генерация треугольной сетки для рамп (функция \TU/TimesNewRoman(1)/m/it/14.4 generateRampTriangles
  []
+
+
+Underfull \hbox (badness 3568) in paragraph at lines 188--189
+[]\TU/TimesNewRoman(1)/m/n/14.4 Функция \TU/TimesNewRoman(1)/m/it/14.4 levelObjectsToTriggers \TU/TimesNewRoman(1)/m/n/14.4 аналогичным образом преобразует
+ []
+
+
+LaTeX Warning: Reference `lst:local_transform' on page 57 undefined on input line 198.
+
+
+LaTeX Warning: Reference `lst:robot_projection' on page 57 undefined on input line 200.
 
 
 
 [57.57]
-Overfull \hbox (53.24371pt too wide) in paragraph at lines 237--239
-[]\TU/TimesNewRoman(1)/m/n/14.4 Разрешение отдельного столкновения (функция \TU/CourierNew(1)/m/n/14.4 resolveSingleCollision\TU/TimesNewRoman(1)/m/n/14.4 )
- []
+
+LaTeX Warning: Reference `lst:overlap_test' on page 58 undefined on input line 202.
+
+
+LaTeX Warning: Reference `lst:ramp_triangles' on page 58 undefined on input line 211.
+
+
+LaTeX Warning: Reference `lst:ray_triangle' on page 58 undefined on input line 215.
 
 
 
 [58.58]
 
+LaTeX Warning: Reference `lst:sensor_rays' on page 59 undefined on input line 225.
+
+
+Underfull \hbox (badness 1484) in paragraph at lines 233--234
+[]\TU/TimesNewRoman(1)/m/n/14.4 Контроллер робота \TU/TimesNewRoman(1)/m/it/14.4 RobotController \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/TimesNewRoman(1)/m/it/14.4 src/core/robotController.ts\TU/TimesNewRoman(1)/m/n/14.4 )
+ []
+
+
+Underfull \hbox (badness 4217) in paragraph at lines 233--234
+\TU/TimesNewRoman(1)/m/n/14.4 реализует интерфейс \TU/TimesNewRoman(1)/m/it/14.4 RobotAPI\TU/TimesNewRoman(1)/m/n/14.4 , предоставляемый виртуальной машине
+ []
+
+
+
 [59.59]
-Underfull \hbox (badness 2582) in paragraph at lines 287--288
-[]\TU/TimesNewRoman(1)/m/n/14.4 Луч пускается из точки расположения датчика в горизонтальной
- []
+
+LaTeX Warning: Reference `lst:get_sensor' on page 60 undefined on input line 242.
 
 
-Overfull \hbox (92.87183pt too wide) in paragraph at lines 299--300
-[]\TU/TimesNewRoman(1)/m/n/14.4 Контроллер робота \TU/CourierNew(1)/m/n/14.4 RobotController \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/CourierNew(1)/m/n/14.4 src/core/robotController.ts\TU/TimesNewRoman(1)/m/n/14.4 )
+LaTeX Warning: Reference `lst:set_motor' on page 60 undefined on input line 246.
+
+
+Overfull \hbox (10.68831pt too wide) in paragraph at lines 246--247
+[]\TU/TimesNewRoman(1)/m/n/14.4 Контроллер также реализует механизм обратного вызова \TU/TimesNewRoman(1)/m/it/14.4 onMotorChange\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
+
+Missing character: There is no 两 in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 层 in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
+
+LaTeX Warning: Reference `lst:parse_yaml' on page 60 undefined on input line 254.
 
 
 
 [60.60]
-Underfull \hbox (badness 5592) in paragraph at lines 308--309
-\TU/TimesNewRoman(1)/m/n/14.4 нилища, которые обновляются физическим циклом на каждом кадре
- []
-
-
-Overfull \hbox (27.83049pt too wide) in paragraph at lines 316--317
-[]\TU/TimesNewRoman(1)/m/n/14.4 Контроллер также реализует механизм обратного вызова \TU/CourierNew(1)/m/n/14.4 onMotorChange\TU/TimesNewRoman(1)/m/n/14.4 ,
- []
-
-
 
 [61.61]
-Missing character: There is no 两 in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 层 in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
-
-Underfull \hbox (badness 10000) in paragraph at lines 355--356
-[]\TU/TimesNewRoman(1)/m/n/14.4 Лексический анализатор (файл \TU/CourierNew(1)/m/n/14.4 src/interpreter/lexer.ts\TU/TimesNewRoman(1)/m/n/14.4 )
+Underfull \hbox (badness 1735) in paragraph at lines 290--291
+[]\TU/TimesNewRoman(1)/b/n/14.4 Разделители: \TU/TimesNewRoman(1)/m/it/14.4 LParen\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 RParen\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 LBrace\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 RBrace\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 Comma\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 Semicolon\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--301
+[]\TU/TimesNewRoman(1)/m/n/14.4 Распознавание строковых литералов с поддержкой escape-
+ []
+
+
+LaTeX Warning: Reference `lst:lexer_keyword' on page 62 undefined on input line 306.
 
 
 
 [62.62]
-Underfull \hbox (badness 10000) in paragraph at lines 367--368
-[]\TU/TimesNewRoman(1)/b/n/14.4 Разделители: \TU/CourierNew(1)/m/n/14.4 LParen\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 RParen\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 LBrace\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 RBrace\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 Comma\TU/TimesNewRoman(1)/m/n/14.4 ,
+Underfull \hbox (badness 1721) in paragraph at lines 337--338
+\TU/TimesNewRoman(1)/m/n/14.4 следовательно вызывает \TU/TimesNewRoman(1)/m/it/14.4 parseStatement() \TU/TimesNewRoman(1)/m/n/14.4 для каждого оператора. Метод
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 377--378
-[]\TU/TimesNewRoman(1)/m/n/14.4 Распознавание строковых литералов с поддержкой escape-
+Underfull \hbox (badness 2165) in paragraph at lines 337--338
+\TU/TimesNewRoman(1)/m/it/14.4 parseStatement() \TU/TimesNewRoman(1)/m/n/14.4 делегирует обработку специализированным методам на
  []
 
 
 
 [63.63]
 
-[64.64]
-Overfull \hbox (47.36926pt too wide) in paragraph at lines 412--413
-[]\TU/CourierNew(1)/m/n/14.4 Identifier\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 NumberLiteral\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 StringLiteral\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 BooleanLiteral \TU/TimesNewRoman(1)/m/n/14.4 —
- []
+LaTeX Warning: Reference `lst:parse_motor' on page 64 undefined on input line 341.
 
 
+LaTeX Warning: Reference `lst:parse_repeat' on page 64 undefined on input line 345.
 
-[65.65]
-Underfull \hbox (badness 4266) in paragraph at lines 452--453
+
+LaTeX Warning: Reference `lst:parse_if' on page 64 undefined on input line 349.
+
+
+Underfull \hbox (badness 4266) in paragraph at lines 361--362
 []\TU/TimesNewRoman(1)/b/n/14.4 Первый проход: \TU/TimesNewRoman(1)/m/n/14.4 сбор определений функций. Все узлы типа
  []
 
 
 
-[66.66]
-Underfull \hbox (badness 10000) in paragraph at lines 476--477
-[]\TU/TimesNewRoman(1)/m/n/14.4 Прерывание выполнения программы пользователем (кнопка
+[64.64]
+
+LaTeX Warning: Reference `lst:vm_limits' on page 65 undefined on input line 375.
+
+
+
+[65.65]
+
+LaTeX Warning: Reference `lst:validator' on page 66 undefined on input line 393.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 393--394
+[]\TU/TimesNewRoman(1)/m/n/14.4 Модуль валидации (файл \TU/TimesNewRoman(1)/m/it/14.4 src/interpreter/validator.ts\TU/TimesNewRoman(1)/m/n/14.4 ) обеспечивает
  []
 
 
-Underfull \hbox (badness 2799) in paragraph at lines 476--477
-\TU/CourierNew(1)/m/n/14.4 checkLimits() \TU/TimesNewRoman(1)/m/n/14.4 генерирует исключение \TU/CourierNew(1)/m/n/14.4 AbortError\TU/TimesNewRoman(1)/m/n/14.4 , которое пере-
+LaTeX Warning: Reference `lst:interpreter_run' on page 66 undefined on input line 403.
+
+
+
+[66.66]
+Underfull \hbox (badness 6876) in paragraph at lines 420--421
+[]\TU/TimesNewRoman(1)/m/n/14.4 возможность определения пользовательских языков через API
  []
 
 
 
 [67.67]
-Underfull \hbox (badness 10000) in paragraph at lines 488--489
-[]\TU/TimesNewRoman(1)/m/n/14.4 Модуль валидации (файл \TU/CourierNew(1)/m/n/14.4 src/interpreter/validator.ts\TU/TimesNewRoman(1)/m/n/14.4 )
+Underfull \hbox (badness 10000) in paragraph at lines 440--441
+[]\TU/TimesNewRoman(1)/m/n/14.4 Для обеспечения подсветки синтаксиса и автодополнения язы-
  []
 
 
-Underfull \hbox (badness 3449) in paragraph at lines 488--489
-\TU/TimesNewRoman(1)/m/n/14.4 выполняет рекурсивный обход AST и проверяет каждый узел на со-
+Underfull \hbox (badness 4036) in paragraph at lines 440--441
+\TU/TimesNewRoman(1)/m/n/14.4 ка EduScript в Monaco Editor зарегистрирован пользовательский язык
  []
 
 
-Underfull \hbox (badness 3815) in paragraph at lines 488--489
-\TU/TimesNewRoman(1)/m/n/14.4 ответствие списку разрешённых (\TU/CourierNew(1)/m/n/14.4 allowedCommands\TU/TimesNewRoman(1)/m/n/14.4 ) и запрещённых
+Underfull \hbox (badness 10000) in paragraph at lines 440--441
+\TU/TimesNewRoman(1)/m/n/14.4 с идентификатором \TU/TimesNewRoman(1)/m/it/14.4 eduscript\TU/TimesNewRoman(1)/m/n/14.4 . Регистрация выполняется в функции
+ []
+
+
+Underfull \hbox (badness 2318) in paragraph at lines 445--446
+[]\TU/TimesNewRoman(1)/m/n/14.4 числовые литералы (целые и десятичные, включая отрицатель-
+ []
+
+
+Underfull \hbox (badness 4120) in paragraph at lines 447--448
+[]\TU/TimesNewRoman(1)/m/n/14.4 комментарии (строки, начинающиеся с \TU/TimesNewRoman(1)/m/it/14.4 #\TU/TimesNewRoman(1)/m/n/14.4 ) — выделяются как
  []
 
 
 
 [68.68]
+Underfull \hbox (badness 1584) in paragraph at lines 469--470
+[]\TU/TimesNewRoman(1)/m/n/14.4 Каждый вариант автодополнения содержит документацию на рус-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 486--487
+\TU/TimesNewRoman(1)/m/it/14.4 src/components/EditorScene3D.tsx\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 src/components/EditorSidebar.tsx\TU/TimesNewRoman(1)/m/n/14.4 ) предо-
+ []
+
+
+Underfull \hbox (badness 4048) in paragraph at lines 486--487
+\TU/TimesNewRoman(1)/m/n/14.4 ставляет преподавателю или учащемуся возможность конструирования
+ []
+
+
 
 [69.69]
-Underfull \hbox (badness 6876) in paragraph at lines 528--529
-[]\TU/TimesNewRoman(1)/m/n/14.4 возможность определения пользовательских языков через API
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 548--549
-[]\TU/TimesNewRoman(1)/m/n/14.4 Для обеспечения подсветки синтаксиса и автодополнения язы-
- []
-
-
-Underfull \hbox (badness 4036) in paragraph at lines 548--549
-\TU/TimesNewRoman(1)/m/n/14.4 ка EduScript в Monaco Editor зарегистрирован пользовательский язык
- []
-
-
-Underfull \hbox (badness 3364) in paragraph at lines 548--549
-\TU/TimesNewRoman(1)/m/n/14.4 с идентификатором \TU/CourierNew(1)/m/n/14.4 eduscript\TU/TimesNewRoman(1)/m/n/14.4 . Регистрация выполняется в функции
- []
-
-
-Underfull \hbox (badness 4765) in paragraph at lines 552--553
-\TU/CourierNew(1)/m/n/14.4 repeat\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 function\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 return\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 print\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 and\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 or\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 not\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 true\TU/TimesNewRoman(1)/m/n/14.4 ,
- []
-
-
-Underfull \hbox (badness 2318) in paragraph at lines 553--554
-[]\TU/TimesNewRoman(1)/m/n/14.4 числовые литералы (целые и десятичные, включая отрицатель-
+Underfull \hbox (badness 1796) in paragraph at lines 492--493
+[]\TU/TimesNewRoman(1)/m/it/14.4 MapEditorView \TU/TimesNewRoman(1)/m/n/14.4 — контейнерный компонент, объединяющий 3D-
  []
 
 
 
 [70.70]
-Underfull \hbox (badness 3861) in paragraph at lines 555--556
-[]\TU/TimesNewRoman(1)/m/n/14.4 комментарии (строки, начинающиеся с \TU/CourierNew(1)/m/n/14.4 #\TU/TimesNewRoman(1)/m/n/14.4 ) — выделяются как
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 557--558
-[]\TU/TimesNewRoman(1)/m/n/14.4 операторы и разделители — выделяются как \TU/CourierNew(1)/m/n/14.4 operator \TU/TimesNewRoman(1)/m/n/14.4 и
- []
-
-
-Underfull \hbox (badness 1584) in paragraph at lines 577--578
-[]\TU/TimesNewRoman(1)/m/n/14.4 Каждый вариант автодополнения содержит документацию на рус-
- []
-
-
 
 [71.71]
-Overfull \hbox (56.87183pt too wide) in paragraph at lines 594--595
-[]\TU/TimesNewRoman(1)/m/n/14.4 Визуальный редактор карт (файлы \TU/CourierNew(1)/m/n/14.4 src/components/MapEditorView.tsx\TU/TimesNewRoman(1)/m/n/14.4 ,
+Overfull \hbox (8.06697pt too wide) in paragraph at lines 552--553
+[]\TU/TimesNewRoman(1)/b/n/14.4 Состояние интерфейса: \TU/TimesNewRoman(1)/m/it/14.4 activeView\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 showInstructions\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 showSensorRays\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
 
 
-Overfull \hbox (94.37578pt too wide) in paragraph at lines 594--595
-\TU/CourierNew(1)/m/n/14.4 src/components/EditorScene3D.tsx\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 src/components/EditorSidebar.tsx\TU/TimesNewRoman(1)/m/n/14.4 )
+LaTeX Warning: Reference `lst:zustand_action' on page 72 undefined on input line 556.
+
+
+Underfull \hbox (badness 1622) in paragraph at lines 562--562
+[]\TU/TimesNewRoman(1)/b/n/14 Конфигурация кроссплатформенного настольного приложе-
  []
 
 
 
 [72.72]
-Underfull \hbox (badness 4013) in paragraph at lines 626--627
-[]\TU/TimesNewRoman(1)/m/n/14.4 Компонент \TU/CourierNew(1)/m/n/14.4 EditorSidebar \TU/TimesNewRoman(1)/m/n/14.4 содержит три вкладки: «Объекты»,
- []
-
-
-
-[73.73]
-Overfull \hbox (1.53027pt too wide) in paragraph at lines 657--658
-[]\TU/TimesNewRoman(1)/b/n/14.4 Состояние симуляции: \TU/CourierNew(1)/m/n/14.4 isRunning\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 isPaused\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 isCompleted \TU/TimesNewRoman(1)/m/n/14.4 —
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 658--659
-[]\TU/TimesNewRoman(1)/b/n/14.4 Состояние робота: \TU/CourierNew(1)/m/n/14.4 robotPosition\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 robotRotation\TU/TimesNewRoman(1)/m/n/14.4 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 658--659
-\TU/CourierNew(1)/m/n/14.4 robotPitch\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 robotRoll\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 robotTrail\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 sensorData\TU/TimesNewRoman(1)/m/n/14.4 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 660--661
-[]\TU/TimesNewRoman(1)/b/n/14.4 Состояние интерфейса: \TU/CourierNew(1)/m/n/14.4 activeView\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 showInstructions\TU/TimesNewRoman(1)/m/n/14.4 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 660--661
-\TU/CourierNew(1)/m/n/14.4 showSensorRays\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 showColliders\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 manualControl\TU/TimesNewRoman(1)/m/n/14.4 ,
- []
-
-
-Overfull \hbox (65.4923pt too wide) in paragraph at lines 661--662
-[]\TU/TimesNewRoman(1)/b/n/14.4 Состояние редактора карт: \TU/CourierNew(1)/m/n/14.4 activeLevelEditor\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 selectedObjectId \TU/TimesNewRoman(1)/m/n/14.4 —
- []
-
-
-
-[74.74]
-Underfull \hbox (badness 6461) in paragraph at lines 682--684
-[]\TU/TimesNewRoman(1)/m/n/14.4 Настольное приложение на базе Tauri конфигурируется файлом
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 687--688
-[]\TU/TimesNewRoman(1)/m/n/14.4 политика безопасности содержимого (CSP): \TU/CourierNew(1)/m/n/14.4 default-src
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 687--688
-\TU/CourierNew(1)/m/n/14.4 'self'; style-src 'self' 'unsafe-inline';
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 689--690
+Underfull \hbox (badness 10000) in paragraph at lines 571--572
 []\TU/TimesNewRoman(1)/m/n/14.4 цели сборки: все поддерживаемые платформы (Windows —
  []
 
 
 
-[75.75]
+[73.73]
 
-[76.76]
-Overfull \hbox (161.8179pt too wide) in paragraph at lines 779--780
-[]\TU/TimesNewRoman(1)/m/n/14.4 Тестирование транслятора (файл \TU/CourierNew(1)/m/n/14.4 src/interpreter/__tests__/interpreter.test.ts\TU/TimesNewRoman(1)/m/n/14.4 )
+[74.74]
+Underfull \hbox (badness 4132) in paragraph at lines 636--637
+[]\TU/TimesNewRoman(1)/b/n/14.4 Теоретическая часть. \TU/TimesNewRoman(1)/m/n/14.4 Робот оснащён восемью ультразвуковыми
+ []
+
+
+Underfull \hbox (badness 1515) in paragraph at lines 636--637
+\TU/TimesNewRoman(1)/m/n/14.4 возвращает расстояние до ближайшего препятствия в метрах. Функция
+ []
+
+
+Underfull \hbox (badness 7944) in paragraph at lines 636--637
+\TU/TimesNewRoman(1)/m/it/14.4 sensor(direction) \TU/TimesNewRoman(1)/m/n/14.4 позволяет получить показания датчика по направле-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 636--637
+\TU/TimesNewRoman(1)/m/n/14.4 нию: \TU/CourierNew(1)/m/n/14.4 "front"\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 "front-left"\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 "left"\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 "back-left"\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(1)/m/n/14.4 "back"\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
 
 
 
+[75.75]
+Overfull \hbox (28.41039pt too wide) detected at line 688
+[] \OT1/cmr/m/n/14.4 = [] \OMS/cmsy/m/n/14.4 ^^@ []\OML/cmm/m/it/14.4 ;  u[] \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 v[] \OMS/cmsy/m/n/14.4 ^^@ \OML/cmm/m/it/14.4 K[] \OMS/cmsy/m/n/14.4 ^^A []\OML/cmm/m/it/14.4 ;  u[] \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 v[] \OT1/cmr/m/n/14.4 + \OML/cmm/m/it/14.4 K[] \OMS/cmsy/m/n/14.4 ^^A []\OML/cmm/m/it/14.4 :
+ []
+
+
+
+[76.76]
+
 [77.77]
-Underfull \hbox (badness 3271) in paragraph at lines 784--785
+Underfull \hbox (badness 1448) in paragraph at lines 744--745
+[]\TU/TimesNewRoman(1)/m/n/14.4 Модуль обнаружения столкновений (\TU/TimesNewRoman(1)/m/it/14.4 collision.ts\TU/TimesNewRoman(1)/m/n/14.4 ) является наиболее
+ []
+
+
+Underfull \hbox (badness 1946) in paragraph at lines 744--745
+\TU/TimesNewRoman(1)/m/n/14.4 критичным компонентом симулятора, от корректности работы которого
+ []
+
+
+
+[78.78]
+Overfull \hbox (15.33592pt too wide) in paragraph at lines 812--813
+[]\TU/TimesNewRoman(1)/m/n/14.4 Тестирование транслятора (файл \TU/TimesNewRoman(1)/m/it/14.4 src/interpreter/__tests__/interpreter.test.ts\TU/TimesNewRoman(1)/m/n/14.4 )
+ []
+
+
+
+[79.79]
+Underfull \hbox (badness 3271) in paragraph at lines 817--818
 []\TU/TimesNewRoman(1)/m/n/14.4 корректная токенизация строковых литералов с учётом escape-
  []
 
@@ -3087,26 +3083,21 @@ Underfull \hbox (badness 3271) in paragraph at lines 784--785
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
-Overfull \hbox (144.78352pt too wide) in paragraph at lines 857--858
-[]\TU/TimesNewRoman(1)/m/n/14.4 Тестирование загрузчика уровней (файл \TU/CourierNew(1)/m/n/14.4 src/core/__tests__/levelLoader.test.ts\TU/TimesNewRoman(1)/m/n/14.4 )
+Overfull \hbox (28.9156pt too wide) in paragraph at lines 890--891
+[]\TU/TimesNewRoman(1)/m/n/14.4 Тестирование загрузчика уровней (файл \TU/TimesNewRoman(1)/m/it/14.4 src/core/__tests__/levelLoader.test.ts\TU/TimesNewRoman(1)/m/n/14.4 )
  []
 
 
 
-[78.78]
-Overfull \hbox (107.03278pt too wide) in paragraph at lines 868--870
-[]\TU/TimesNewRoman(1)/m/n/14.4 Тестирование модуля \TU/CourierNew(1)/m/n/14.4 math3d.ts \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/CourierNew(1)/m/n/14.4 src/core/__tests__/math3d.test.ts\TU/TimesNewRoman(1)/m/n/14.4 )
- []
+[80.80]
 
-
-
-[79.79]
-Underfull \hbox (badness 2662) in paragraph at lines 896--897
+[81.81]
+Underfull \hbox (badness 2662) in paragraph at lines 929--930
 \TU/TimesNewRoman(1)/m/n/14.4 ем встроенных инструментов разработчика браузера Chrome (DevTools
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 922--922
+Underfull \hbox (badness 10000) in paragraph at lines 955--955
 []|\TU/TimesNewRoman(1)/m/n/14.4 Размер установочного файла
  []
 
@@ -3115,53 +3106,36 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 
-[80.80]
-Underfull \hbox (badness 1803) in paragraph at lines 929--931
-[]\TU/TimesNewRoman(1)/m/n/14.4 Сборка дистрибутива выполняется командой \TU/CourierNew(1)/m/n/14.4 npm run tauri
+[82.82]
+Underfull \hbox (badness 3128) in paragraph at lines 969--970
+[]\TU/TimesNewRoman(1)/m/n/14.4 Конфигурация сборки определена в файле \TU/TimesNewRoman(1)/m/it/14.4 src-tauri/tauri.conf.json\TU/TimesNewRoman(1)/m/n/14.4 .
  []
 
 
-Overfull \hbox (43.79608pt too wide) in paragraph at lines 936--937
-[]\TU/TimesNewRoman(1)/m/n/14.4 Конфигурация сборки определена в файле \TU/CourierNew(1)/m/n/14.4 src-tauri/tauri.conf.json\TU/TimesNewRoman(1)/m/n/14.4 .
+Underfull \hbox (badness 10000) in paragraph at lines 969--970
+\TU/TimesNewRoman(1)/m/n/14.4 Параметр \TU/TimesNewRoman(1)/m/it/14.4 targets: ”all” \TU/TimesNewRoman(1)/m/n/14.4 обеспечивает создание установочных фай-
  []
 
 
-Underfull \hbox (badness 4569) in paragraph at lines 936--937
+Underfull \hbox (badness 4569) in paragraph at lines 969--970
 \TU/TimesNewRoman(1)/m/n/14.4 лов для всех поддерживаемых платформ. Идентификатор приложения
  []
 
 
-Underfull \hbox (badness 6396) in paragraph at lines 936--937
-\TU/CourierNew(1)/m/n/14.4 com.edurobosim.app \TU/TimesNewRoman(1)/m/n/14.4 используется для уникальной идентификации
- []
 
-
-
-[81.81]
-Overfull \hbox (62.83087pt too wide) in alignment at lines 960--960
+[83.83]
+Overfull \hbox (62.83087pt too wide) in alignment at lines 993--993
 [][][][] 
- []
-
-
-Underfull \hbox (badness 6559) in paragraph at lines 970--971
-[]\TU/TimesNewRoman(1)/m/n/14.4 Реализован пользовательский интерфейс, включающий четыре
- []
-
-
-
-[82.82]
-Underfull \hbox (badness 10000) in paragraph at lines 976--977
-[]\TU/TimesNewRoman(1)/m/n/14.4 Реализован транслятор предметно-ориентированного языка
  []
 
 )
 
-[83.83]
+[84.84]
 \openout2 = `Dissertation/conclusion.aux'.
 
  (Dissertation/conclusion.tex)
 
-[84.84
+[85.85
 
 
 
@@ -3171,7 +3145,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 976--977
 
  (Dissertation/references.tex)
 
-[85.85
+[86.86
 
 
 
@@ -3193,25 +3167,84 @@ Underfull \hbox (badness 2401) in paragraph at lines 41--41
 
 (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 
-[86.86
+[87.87
 
 ] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 
-[87.87]
-
 [88.88]
+
+[89.89]
 \openout2 = `Dissertation/appendix.aux'.
 
  (Dissertation/appendix.tex
 Приложение A.
-)
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 27.
 
-[89.89
+
+[1.90
 
 
 
 
 ]
+
+[2.91]
+
+[3.92]
+
+[4.93]
+
+[5.94]
+
+[6.95]
+
+[7.96]
+
+[8.97]
+
+[9.98]
+
+[10.99]
+
+[11.100]
+
+[12.101]
+
+[13.102]
+
+[14.103]
+
+Package hyperref Warning: Difference (2) between bookmark levels is greater 
+(hyperref)                than one, level fixed on input line 682.
+
+
+Overfull \hbox (53.14839pt too wide) in paragraph at lines 690--691
+[]\TU/TimesNewRoman(1)/b/n/14.4 Windows: \TU/TimesNewRoman(1)/m/n/14.4 запустите файл \TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0_x64-setup.exe
+ []
+
+
+Overfull \hbox (9.52658pt too wide) in paragraph at lines 692--693
+[]\TU/TimesNewRoman(1)/b/n/14.4 Linux: \TU/TimesNewRoman(1)/m/n/14.4 установите пакет \TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0_amd64.deb
+ []
+
+
+
+[15.104]
+Underfull \hbox (badness 10000) in paragraph at lines 718--719
+[]\TU/TimesNewRoman(1)/m/n/14.4 Для управления роботом используется язык программирования
+ []
+
+Missing character: There is no ▶ in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
+
+Underfull \hbox (badness 3713) in paragraph at lines 731--732
+[]\TU/TimesNewRoman(1)/m/n/14.4 После завершения программы в консоли появится сообщение
+ []
+
+
+
+[16.105])
+
+[17.106]
 
 Package caption Warning: Unused \captionsetup[subfloat] on input line 62.
 See the caption package documentation for explanation.
@@ -3230,18 +3263,18 @@ L3 programming layer <2020/03/25>
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `Diplom.out' has not changed.
-(rerunfilecheck)             Checksum: 62BD842C7382F74317EAD4F8DFD0039F;32897.
+(rerunfilecheck)             Checksum: DD3CBE085121834CF6D19006EDDB97F3;47184.
 Package logreq Info: Writing requests to 'Diplom.run.xml'.
 \openout1 = `Diplom.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 81676 strings out of 403246
- 1982892 string characters out of 5466163
- 3807035 words of memory out of 5000000
- 108899 multiletter control sequences out of 15000+600000
- 633351 words of font info for 111 fonts, out of 8000000 for 9000
+ 82051 strings out of 403246
+ 1988847 string characters out of 5466163
+ 3836096 words of memory out of 5000000
+ 109273 multiletter control sequences out of 15000+600000
+ 633359 words of font info for 112 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  94i,12n,98p,1249b,8177s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (89 pages, 1719516 bytes).
+Output written on Diplom.xdv (106 pages, 2091840 bytes).
