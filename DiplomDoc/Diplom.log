@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  20 MAY 2026 17:59
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  20 MAY 2026 19:02
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2468,10 +2468,6 @@ Underfull \hbox (badness 7397) in paragraph at lines 157--158
 
 
 ]
-
-LaTeX Warning: Reference `lst:A1' on page 51 undefined on input line 27.
-
-
 Underfull \hbox (badness 1661) in paragraph at lines 27--28
 []\TU/TimesNewRoman(1)/m/n/14.4 Переключение между экранами осуществляется вызовом действия
  []
@@ -2513,9 +2509,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 60--61
  []
 
 
-LaTeX Warning: Reference `lst:A2' on page 53 undefined on input line 62.
-
-
 
 [53.53]
 Underfull \hbox (badness 4060) in paragraph at lines 84--85
@@ -2545,19 +2538,11 @@ Overfull \hbox (35.58598pt too wide) in paragraph at lines 109--110
  []
 
 
-LaTeX Warning: Reference `lst:A3' on page 55 undefined on input line 111.
-
-
 
 [55.55]
-
-LaTeX Warning: Reference `lst:A4' on page 56 undefined on input line 125.
-
-
-LaTeX Warning: Reference `lst:A5' on page 56 undefined on input line 127.
-
-
-LaTeX Warning: Reference `lst:A6' on page 56 undefined on input line 131.
+Underfull \hbox (badness 1454) in paragraph at lines 125--127
+\TU/TimesNewRoman(1)/m/n/14.4 выражениям, выведенным в главе 2, и использует масштабные
+ []
 
 
 
@@ -2581,30 +2566,10 @@ Underfull \hbox (badness 3568) in paragraph at lines 186--187
  []
 
 
-LaTeX Warning: Reference `lst:A7' on page 59 undefined on input line 196.
-
-
-LaTeX Warning: Reference `lst:A8' on page 59 undefined on input line 198.
-
-
-LaTeX Warning: Reference `lst:A9' on page 59 undefined on input line 200.
-
-
 
 [59.59]
 
-LaTeX Warning: Reference `lst:A10' on page 60 undefined on input line 209.
-
-
-LaTeX Warning: Reference `lst:A11' on page 60 undefined on input line 213.
-
-
-
 [60.60]
-
-LaTeX Warning: Reference `lst:A12' on page 61 undefined on input line 223.
-
-
 Underfull \hbox (badness 1484) in paragraph at lines 231--232
 []\TU/TimesNewRoman(1)/m/n/14.4 Контроллер робота \TU/TimesNewRoman(1)/m/it/14.4 RobotController \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/TimesNewRoman(1)/m/it/14.4 src/core/robotController.ts\TU/TimesNewRoman(1)/m/n/14.4 )
  []
@@ -2615,24 +2580,14 @@ Underfull \hbox (badness 4217) in paragraph at lines 231--232
  []
 
 
-LaTeX Warning: Reference `lst:A13' on page 61 undefined on input line 240.
-
-
 
 [61.61]
-
-LaTeX Warning: Reference `lst:A14' on page 62 undefined on input line 244.
-
-
 Overfull \hbox (10.68831pt too wide) in paragraph at lines 244--245
 []\TU/TimesNewRoman(1)/m/n/14.4 Контроллер также реализует механизм обратного вызова \TU/TimesNewRoman(1)/m/it/14.4 onMotorChange\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
 
 Missing character: There is no 两 in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no 层 in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
-
-LaTeX Warning: Reference `lst:A15' on page 62 undefined on input line 252.
-
 
 
 [62.62]
@@ -2648,9 +2603,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 298--299
  []
 
 
-LaTeX Warning: Reference `lst:A16' on page 64 undefined on input line 304.
-
-
 
 [64.64]
 Underfull \hbox (badness 1721) in paragraph at lines 335--336
@@ -2663,18 +2615,8 @@ Underfull \hbox (badness 2165) in paragraph at lines 335--336
  []
 
 
-LaTeX Warning: Reference `lst:A17' on page 65 undefined on input line 339.
-
-
 
 [65.65]
-
-LaTeX Warning: Reference `lst:A18' on page 66 undefined on input line 343.
-
-
-LaTeX Warning: Reference `lst:A19' on page 66 undefined on input line 347.
-
-
 Underfull \hbox (badness 7012) in paragraph at lines 359--360
 []\TU/TimesNewRoman(1)/m/it/14.4 Первый проход: \TU/TimesNewRoman(1)/m/n/14.4 сбор определений функций. Все узлы типа
  []
@@ -2682,24 +2624,13 @@ Underfull \hbox (badness 7012) in paragraph at lines 359--360
 
 
 [66.66]
-
-LaTeX Warning: Reference `lst:A20' on page 67 undefined on input line 373.
-
-
-
-[67.67]
-
-LaTeX Warning: Reference `lst:A21' on page 68 undefined on input line 391.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 391--392
 []\TU/TimesNewRoman(1)/m/n/14.4 Модуль валидации (файл \TU/TimesNewRoman(1)/m/it/14.4 src/interpreter/validator.ts\TU/TimesNewRoman(1)/m/n/14.4 ) обеспечивает
  []
 
 
-LaTeX Warning: Reference `lst:A22' on page 68 undefined on input line 401.
 
-
+[67.67]
 
 [68.68]
 Underfull \hbox (badness 6876) in paragraph at lines 418--419
@@ -2707,8 +2638,6 @@ Underfull \hbox (badness 6876) in paragraph at lines 418--419
  []
 
 
-
-[69.69]
 Underfull \hbox (badness 10000) in paragraph at lines 438--439
 []\TU/TimesNewRoman(1)/m/n/14.4 Для обеспечения подсветки синтаксиса и автодополнения язы-
  []
@@ -2729,18 +2658,20 @@ Underfull \hbox (badness 2318) in paragraph at lines 443--444
  []
 
 
+
+[69.69]
 Underfull \hbox (badness 4120) in paragraph at lines 445--446
 []\TU/TimesNewRoman(1)/m/n/14.4 комментарии (строки, начинающиеся с \TU/TimesNewRoman(1)/m/it/14.4 #\TU/TimesNewRoman(1)/m/n/14.4 ) — выделяются как
  []
 
 
-
-[70.70]
 Underfull \hbox (badness 1584) in paragraph at lines 467--468
 []\TU/TimesNewRoman(1)/m/n/14.4 Каждый вариант автодополнения содержит документацию на рус-
  []
 
 
+
+[70.70]
 Underfull \hbox (badness 10000) in paragraph at lines 484--485
 \TU/TimesNewRoman(1)/m/it/14.4 src/components/EditorScene3D.tsx\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 src/components/EditorSidebar.tsx\TU/TimesNewRoman(1)/m/n/14.4 ) предо-
  []
@@ -2772,10 +2703,6 @@ Overfull \hbox (6.50603pt too wide) in paragraph at lines 550--551
 
 
 [73.73]
-
-LaTeX Warning: Reference `lst:A23' on page 74 undefined on input line 554.
-
-
 Underfull \hbox (badness 1622) in paragraph at lines 560--560
 []\TU/TimesNewRoman(1)/b/n/14 Конфигурация кроссплатформенного настольного приложе-
  []
@@ -2821,8 +2748,6 @@ Overfull \hbox (28.41039pt too wide) detected at line 686
 
 
 [78.78]
-
-[79.79]
 Underfull \hbox (badness 1448) in paragraph at lines 742--743
 []\TU/TimesNewRoman(1)/m/n/14.4 Модуль обнаружения столкновений (\TU/TimesNewRoman(1)/m/it/14.4 collision.ts\TU/TimesNewRoman(1)/m/n/14.4 ) является наиболее
  []
@@ -2834,7 +2759,11 @@ Underfull \hbox (badness 1946) in paragraph at lines 742--743
 
 
 
-[80.80]
+[79.79]
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
 Overfull \hbox (15.33592pt too wide) in paragraph at lines 810--811
 []\TU/TimesNewRoman(1)/m/n/14.4 Тестирование транслятора (файл \TU/TimesNewRoman(1)/m/it/14.4 src/interpreter/__tests__/interpreter.test.ts\TU/TimesNewRoman(1)/m/n/14.4 )
  []
@@ -2846,11 +2775,9 @@ Underfull \hbox (badness 3271) in paragraph at lines 815--816
 
 
 
+[80.80]
+
 [81.81]
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-
 Overfull \hbox (28.9156pt too wide) in paragraph at lines 888--889
 []\TU/TimesNewRoman(1)/m/n/14.4 Тестирование загрузчика уровней (файл \TU/TimesNewRoman(1)/m/it/14.4 src/core/__tests__/levelLoader.test.ts\TU/TimesNewRoman(1)/m/n/14.4 )
  []
@@ -2858,19 +2785,16 @@ Overfull \hbox (28.9156pt too wide) in paragraph at lines 888--889
 
 
 [82.82]
-
-[83.83]
 Underfull \hbox (badness 2662) in paragraph at lines 927--928
 \TU/TimesNewRoman(1)/m/n/14.4 ем встроенных инструментов разработчика браузера Chrome (DevTools
  []
 
 
+
+[83.83]
 Underfull \hbox (badness 10000) in paragraph at lines 953--953
 []|\TU/TimesNewRoman(1)/m/n/14.4 Размер установочного файла
  []
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 
@@ -2894,16 +2818,14 @@ Overfull \hbox (62.83087pt too wide) in alignment at lines 991--991
 [][][][] 
  []
 
+)
 
-
-[85.85])
-
-[86.86]
+[85.85]
 \openout2 = `Dissertation/conclusion.aux'.
 
  (Dissertation/conclusion.tex)
 
-[87.87
+[86.86
 
 
 
@@ -2913,7 +2835,7 @@ Overfull \hbox (62.83087pt too wide) in alignment at lines 991--991
 
  (Dissertation/references.tex)
 
-[88.88
+[87.87
 
 
 
@@ -2935,13 +2857,13 @@ Underfull \hbox (badness 2401) in paragraph at lines 41--41
 
 (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 
-[89.89
+[88.88
 
 ] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 
-[90.90]
+[89.89]
 
-[91.91]
+[90.90]
 \openout2 = `Dissertation/appendix.aux'.
 
  (Dissertation/appendix.tex
@@ -2949,70 +2871,70 @@ Underfull \hbox (badness 2401) in paragraph at lines 41--41
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 27.
 
 
-[1.92
+[1.91
 
 
 
 
 ]
 
-[2.93]
+[2.92]
 
-[3.94]
+[3.93]
 
-[4.95]
+[4.94]
 
-[5.96]
+[5.95]
 
-[6.97]
+[6.96]
 
-[7.98]
+[7.97]
 
-[8.99]
+[8.98]
 
-[9.100]
+[9.99]
 
-[10.101]
+[10.100]
 
-[11.102]
+[11.101]
 
-[12.103]
+[12.102]
 
-[13.104]
-
-[14.105]
+[13.103]
 
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 682.
+(hyperref)                than one, level fixed on input line 659.
 
 
-Overfull \hbox (47.79762pt too wide) in paragraph at lines 690--691
+Overfull \hbox (47.79762pt too wide) in paragraph at lines 667--668
 []\TU/TimesNewRoman(0)/m/it/14.4 Windows: \TU/TimesNewRoman(1)/m/n/14.4 запустите файл \TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0_x64-setup.exe
  []
 
 
-Overfull \hbox (5.50471pt too wide) in paragraph at lines 692--693
+
+[14.104]
+Overfull \hbox (5.50471pt too wide) in paragraph at lines 669--670
 []\TU/TimesNewRoman(0)/m/it/14.4 Linux: \TU/TimesNewRoman(1)/m/n/14.4 установите пакет \TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0_amd64.deb
  []
 
 
-
-[15.106]
-Underfull \hbox (badness 10000) in paragraph at lines 718--719
+Underfull \hbox (badness 10000) in paragraph at lines 695--696
 []\TU/TimesNewRoman(1)/m/n/14.4 Для управления роботом используется язык программирования
  []
 
 Missing character: There is no ▶ in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
 
-Underfull \hbox (badness 3713) in paragraph at lines 731--732
+
+[15.105]
+Underfull \hbox (badness 3713) in paragraph at lines 708--709
 []\TU/TimesNewRoman(1)/m/n/14.4 После завершения программы в консоли появится сообщение
  []
 
 
 
-[16.107])
+[16.106])
 
-[17.108]
+[17.107]
 
 Package caption Warning: Unused \captionsetup[subfloat] on input line 62.
 See the caption package documentation for explanation.
@@ -3026,10 +2948,6 @@ No complaints by nag.
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `Diplom.out' has not changed.
 (rerunfilecheck)             Checksum: C2B3F208AF2D02F84AE4C2A586A6DAB4;44046.
 Package logreq Info: Writing requests to 'Diplom.run.xml'.
@@ -3037,12 +2955,12 @@ Package logreq Info: Writing requests to 'Diplom.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 82276 strings out of 403246
- 1992479 string characters out of 5466163
- 3831528 words of memory out of 5000000
- 109488 multiletter control sequences out of 15000+600000
+ 82274 strings out of 403246
+ 1992599 string characters out of 5466163
+ 3841221 words of memory out of 5000000
+ 109486 multiletter control sequences out of 15000+600000
  643506 words of font info for 152 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  94i,12n,98p,1250b,8177s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (108 pages, 2166768 bytes).
+Output written on Diplom.xdv (107 pages, 2159724 bytes).

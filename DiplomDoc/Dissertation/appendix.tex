@@ -24,8 +24,7 @@
 В настоящем приложении приведены фрагменты исходного кода симулятора «EduRoboSim», на которые даются ссылки в тексте диссертации. Нумерация листингов соответствует ссылкам из главы~3.
 
 % Листинг 1
-\begin{lstlisting}[caption={App.tsx --- корневой компонент маршрутизации экранов}]
-label={lst:A1}
+\begin{lstlisting}[caption={App.tsx --- корневой компонент маршрутизации экранов}, label={lst:A1}]
 // ==========================================
 // EduRoboSim --- App Root Component
 // ==========================================
@@ -56,8 +55,7 @@ export default App;
 \end{lstlisting}
 
 % Листинг 2
-\begin{lstlisting}[caption={SimulatorView.tsx --- обработка WASD-управления}]
-label={lst:A2}
+\begin{lstlisting}[caption={SimulatorView.tsx --- обработка WASD-управления}, label={lst:A2}]
 // Обработчики клавиатурного управления роботом
 useEffect(() => {
   const handleKeyDown = (e: KeyboardEvent) => {
@@ -95,8 +93,7 @@ useEffect(() => {
 \end{lstlisting}
 
 % Листинг 3
-\begin{lstlisting}[caption={Scene3D.tsx --- визуализация рампы (RampObject)}]
-label={lst:A3}
+\begin{lstlisting}[caption={Scene3D.tsx --- визуализация рампы (RampObject)}, label={lst:A3}]
 // RampObject --- визуализация треугольной призмы
 const RampObject: React.FC<{ object: LevelObject }> = ({ object }) => {
   const { position, size, rotation } = object;
@@ -130,8 +127,7 @@ const RampObject: React.FC<{ object: LevelObject }> = ({ object }) => {
 \end{lstlisting}
 
 % Листинг 4
-\begin{lstlisting}[caption={useRobotPhysics --- вычисление кинематики дифференциального привода}]
-label={lst:A4}
+\begin{lstlisting}[caption={useRobotPhysics --- вычисление кинематики дифференциального привода}, label={lst:A4}]
 // Вычисление линейной и угловой скоростей
 const k_v = 3.0; // масштабный коэффициент скорости, м/с
 const L = 0.5;   // колёсная база, м
@@ -141,8 +137,7 @@ const omega = (k_v / L) * (motorSpeeds.right - motorSpeeds.left);
 \end{lstlisting}
 
 % Листинг 5
-\begin{lstlisting}[caption={useRobotPhysics --- обновление позиции робота}]
-label={lst:A5}
+\begin{lstlisting}[caption={useRobotPhysics --- обновление позиции робота}, label={lst:A5}]
 // Обновление угла поворота и желаемой позиции
 const deltaTheta = omega * dt;
 const newAngle = robotRotation + deltaTheta;
@@ -160,8 +155,7 @@ const desiredPos: [number, number, number] = [
 \end{lstlisting}
 
 % Листинг 6
-\begin{lstlisting}[caption={useRobotPhysics --- интерполяция наклона робота}]
-label={lst:A6}
+\begin{lstlisting}[caption={useRobotPhysics --- интерполяция наклона робота}, label={lst:A6}]
 // Плавная интерполяция углов наклона
 const LERP_ALPHA = 0.2;
 
@@ -170,8 +164,7 @@ const newRoll = robotRoll + (computedRoll - robotRoll) * LERP_ALPHA;
 \end{lstlisting}
 
 % Листинг 7
-\begin{lstlisting}[caption={collision.ts --- преобразование в локальную систему координат}]
-label={lst:A7}
+\begin{lstlisting}[caption={collision.ts --- преобразование в локальную систему координат}, label={lst:A7}]
 // Преобразование позиции робота в локальную СК препятствия
 function resolveSingleCollision(
   pos: [number, number, number],
@@ -191,8 +184,7 @@ function resolveSingleCollision(
 \end{lstlisting}
 
 % Листинг 8
-\begin{lstlisting}[caption={collision.ts --- проекция робота на оси локальной СК}]
-label={lst:A8}
+\begin{lstlisting}[caption={collision.ts --- проекция робота на оси локальной СК}, label={lst:A8}]
 // Вычисление проекции робота с учётом ориентации
 const alpha = angle - obs.rotation[1];
 const cosA = Math.abs(Math.cos(alpha));
@@ -205,8 +197,7 @@ const projZ = w * sinA + d * cosA;
 \end{lstlisting}
 
 % Листинг 9
-\begin{lstlisting}[caption={collision.ts --- тест пересечения AABB}]
-label={lst:A9}
+\begin{lstlisting}[caption={collision.ts --- тест пересечения AABB}, label={lst:A9}]
 // Проверка пересечения по всем трём осям
 const ox = obs.halfSize[0] - Math.abs(localX) - projX;
 const oz = obs.halfSize[2] - Math.abs(localZ) - projZ;
@@ -224,8 +215,7 @@ if (ox < oz) {
 \end{lstlisting}
 
 % Листинг 10
-\begin{lstlisting}[caption={math3d.ts --- генерация треугольной сетки рампы}]
-label={lst:A10}
+\begin{lstlisting}[caption={math3d.ts --- генерация треугольной сетки рампы}, label={lst:A10}]
 // Генерация треугольников для коллизионной формы рампы
 function generateRampTriangles(
   size: [number, number, number]
@@ -246,8 +236,7 @@ function generateRampTriangles(
 \end{lstlisting}
 
 % Листинг 11
-\begin{lstlisting}[caption={math3d.ts --- алгоритм Мёллера-Трумбора}]
-label={lst:A11}
+\begin{lstlisting}[caption={math3d.ts --- алгоритм Мёллера-Трумбора}, label={lst:A11}]
 // Пересечение луча с треугольником (алгоритм Мёллера-Трумбора)
 function rayTriangleIntersection(
   origin: THREE.Vector3,
@@ -278,8 +267,7 @@ function rayTriangleIntersection(
 \end{lstlisting}
 
 % Листинг 12
-\begin{lstlisting}[caption={collision.ts --- вычисление сенсорных лучей}]
-label={lst:A12}
+\begin{lstlisting}[caption={collision.ts --- вычисление сенсорных лучей}, label={lst:A12}]
 // Вычисление расстояний до препятствий по восьми направлениям
 function computeSensorRays(
   pos: [number, number, number],
@@ -316,8 +304,7 @@ function computeSensorRays(
 \end{lstlisting}
 
 % Листинг 13
-\begin{lstlisting}[caption={robotController.ts --- получение показаний датчика}]
-label={lst:A13}
+\begin{lstlisting}[caption={robotController.ts --- получение показаний датчика}, label={lst:A13}]
 // Получение показания датчика из глобального хранилища
 getSensor(sensor: string | number): number {
   const data = useGameStore.getState().sensorData;
@@ -340,8 +327,7 @@ getSensor(sensor: string | number): number {
 \end{lstlisting}
 
 % Листинг 14
-\begin{lstlisting}[caption={robotController.ts --- установка скорости мотора}]
-label={lst:A14}
+\begin{lstlisting}[caption={robotController.ts --- установка скорости мотора}, label={lst:A14}]
 // Установка скорости мотора и уведомление об изменении
 setMotorSpeed(motor: string, speed: number): void {
   const clamped = Math.max(-1, Math.min(1, speed));
@@ -364,8 +350,7 @@ setMotorSpeed(motor: string, speed: number): void {
 \end{lstlisting}
 
 % Листинг 15
-\begin{lstlisting}[caption={levelLoader.ts --- разбор YAML-документа}]
-label={lst:A15}
+\begin{lstlisting}[caption={levelLoader.ts --- разбор YAML-документа}, label={lst:A15}]
 // Парсинг и валидация YAML-файла уровня
 function parseLevelYaml(yaml: string): Level {
   const doc = yaml.load(yaml) as LevelYaml;
@@ -397,8 +382,7 @@ function parseLevelYaml(yaml: string): Level {
 \end{lstlisting}
 
 % Листинг 16
-\begin{lstlisting}[caption={lexer.ts --- токенизация с учётом регистра ключевых слов}]
-label={lst:A16}
+\begin{lstlisting}[caption={lexer.ts --- токенизация с учётом регистра ключевых слов}, label={lst:A16}]
 // Распознавание ключевых слов (без учёта регистра)
 private readonly keywords: Map<string, TokenType> = new Map([
   ["motor", TokenType.Motor],
@@ -433,8 +417,7 @@ private readIdentifier(): Token {
 \end{lstlisting}
 
 % Листинг 17
-\begin{lstlisting}[caption={parser.ts --- разбор команды motor}]
-label={lst:A17}
+\begin{lstlisting}[caption={parser.ts --- разбор команды motor}, label={lst:A17}]
 // Разбор вызова команды управления мотором
 parseMotorCall(): MotorCallNode {
   this.expect(TokenType.Motor);
@@ -465,8 +448,7 @@ parseMotorCall(): MotorCallNode {
 \end{lstlisting}
 
 % Листинг 18
-\begin{lstlisting}[caption={parser.ts --- разбор цикла repeat}]
-label={lst:A18}
+\begin{lstlisting}[caption={parser.ts --- разбор цикла repeat}, label={lst:A18}]
 // Разбор цикла repeat-N
 parseRepeatLoop(): RepeatLoopNode {
   this.expect(TokenType.Repeat);
@@ -493,8 +475,7 @@ parseRepeatLoop(): RepeatLoopNode {
 \end{lstlisting}
 
 % Листинг 19
-\begin{lstlisting}[caption={parser.ts --- разбор условного оператора if}]
-label={lst:A19}
+\begin{lstlisting}[caption={parser.ts --- разбор условного оператора if}, label={lst:A19}]
 // Разбор условного оператора с поддержкой else-if
 parseIfStatement(): IfStatementNode {
   this.expect(TokenType.If);
@@ -526,8 +507,7 @@ parseIfStatement(): IfStatementNode {
 \end{lstlisting}
 
 % Листинг 20
-\begin{lstlisting}[caption={vm.ts --- защита от бесконечных циклов}]
-label={lst:A20}
+\begin{lstlisting}[caption={vm.ts --- защита от бесконечных циклов}, label={lst:A20}]
 // Проверка лимитов выполнения и передача управления
 private readonly MAX_ITERATIONS = 999_999;
 private readonly YIELD_INTERVAL = 10;
@@ -554,8 +534,7 @@ async executeNode(node: ASTNode): Promise<RuntimeValue> {
 \end{lstlisting}
 
 % Листинг 21
-\begin{lstlisting}[caption={validator.ts --- проверка ограничений уровня}]
-label={lst:A21}
+\begin{lstlisting}[caption={validator.ts --- проверка ограничений уровня}, label={lst:A21}]
 // Рекурсивная проверка AST на соответствие ограничениям
 function validateScript(
   node: ASTNode,
@@ -589,8 +568,7 @@ function validateScript(
 \end{lstlisting}
 
 % Листинг 22
-\begin{lstlisting}[caption={interpreter/index.ts --- конвейер обработки программы}]
-label={lst:A22}
+\begin{lstlisting}[caption={interpreter/index.ts --- конвейер обработки программы}, label={lst:A22}]
 // Полный конвейер обработки: токенизация → парсинг → выполнение
 class Interpreter {
   async run(
@@ -638,8 +616,7 @@ class Interpreter {
 \end{lstlisting}
 
 % Листинг 23
-\begin{lstlisting}[caption={gameStore.ts --- действия хранилища Zustand}]
-label={lst:A23}
+\begin{lstlisting}[caption={gameStore.ts --- действия хранилища Zustand}, label={lst:A23}]
 // Действия глобального хранилища состояния
 interface GameStore {
   // Состояние уровня
