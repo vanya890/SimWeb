@@ -157,10 +157,10 @@
 \xpg@aux {babelshorthands=true}{russian}
 \xpg@aux {}{english}
 \xpg@aux {babelshorthands=true}{russian}
-\contentsline {appendix}{\chapternumberline {A}ПРИЛОЖЕНИЕ А}{A}{appendix.A}%
-\contentsline {subsection}{\numberline {A.0.1}Установка и запуск}{N}{subsection.A.0.1}%
-\contentsline {subsection}{\numberline {A.0.2}Интерфейс приложения}{O}{subsection.A.0.2}%
-\contentsline {subsection}{\numberline {A.0.3}Написание первой программы}{O}{subsection.A.0.3}%
-\contentsline {subsection}{\numberline {A.0.4}Основные команды языка EduScript}{P}{subsection.A.0.4}%
-\contentsline {subsection}{\numberline {A.0.5}Создание пользовательских уровней}{P}{subsection.A.0.5}%
-\contentsline {subsection}{\numberline {A.0.6}Учебные сценарии}{P}{subsection.A.0.6}%
+\contentsline {appendix}{\chapternumberline {A}ПРИЛОЖЕНИЕ А}{91}{appendix.A}%
+\contentsline {subsection}{\numberline {A.0.1}Установка и запуск}{104}{subsection.A.0.1}%
+\contentsline {subsection}{\numberline {A.0.2}Интерфейс приложения}{105}{subsection.A.0.2}%
+\contentsline {subsection}{\numberline {A.0.3}Написание первой программы}{105}{subsection.A.0.3}%
+\contentsline {subsection}{\numberline {A.0.4}Основные команды языка EduScript}{106}{subsection.A.0.4}%
+\contentsline {subsection}{\numberline {A.0.5}Создание пользовательских уровней}{106}{subsection.A.0.5}%
+\contentsline {subsection}{\numberline {A.0.6}Учебные сценарии}{106}{subsection.A.0.6}%
