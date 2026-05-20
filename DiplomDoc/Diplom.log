@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  15 MAY 2026 16:35
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  20 MAY 2026 16:16
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2061,26 +2061,6 @@ Overfull \hbox (160.21567pt too wide) in paragraph at lines 26--38
 \openout2 = `Dissertation/introduction.aux'.
 
  (Dissertation/introduction.tex
-Underfull \hbox (badness 1755) in paragraph at lines 4--5
-\TU/TimesNewRoman(1)/m/n/14.4 обучение ее основам становится неотъемлемой частью образовательно-
- []
-
-
-Underfull \hbox (badness 4378) in paragraph at lines 4--5
-\TU/TimesNewRoman(1)/m/n/14.4 значительных вычислительных мощностей, или же ориентированы на
- []
-
-
-Underfull \hbox (badness 3579) in paragraph at lines 4--5
-\TU/TimesNewRoman(1)/m/n/14.4 промышленную робототехнику, излишне усложняя процесс начального
- []
-
-
-Underfull \hbox (badness 2726) in paragraph at lines 4--5
-\TU/TimesNewRoman(1)/m/n/14.4 обучения. Возникает противоречие между возрастающей потребностью
- []
-
-
 Overfull \hbox (20.76404pt too wide) in paragraph at lines 16--17
 []\TU/TimesNewRoman(1)/m/n/14.4 интегрировать специально разработанный предметно-ориентированный
  []
@@ -2489,15 +2469,10 @@ Underfull \hbox (badness 2343) in paragraph at lines 188--189
  []
 
 
-Underfull \hbox (badness 2556) in paragraph at lines 194--195
-\TU/TimesNewRoman(1)/m/n/14.4 конвейеры, рассчитывающие глобальное освещение и вычисли-
- []
-
-
 
 [21.21]
-Underfull \hbox (badness 4378) in paragraph at lines 195--196
-[]\TU/TimesNewRoman(1)/b/n/14.4 архитектурная сложность изоляции пользовательского кода
+Underfull \hbox (badness 10000) in paragraph at lines 195--196
+[]\TU/TimesNewRoman(1)/m/it/14.4 архитектурная сложность изоляции пользовательского кода
  []
 
 
@@ -2575,26 +2550,26 @@ Underfull \hbox (badness 2359) in paragraph at lines 227--228
 [32.32]
 
 [33.33]
-Underfull \hbox (badness 2689) in paragraph at lines 537--538
+Underfull \hbox (badness 2689) in paragraph at lines 553--554
 []\TU/TimesNewRoman(1)/m/n/14.4 Образовательный симулятор робототехники должен предоставлять
  []
 
 
 
 [34.34]
-Overfull \hbox (127.8612pt too wide) detected at line 590
+Overfull \hbox (127.8612pt too wide) detected at line 606
 [][][][]\OML/cmm/m/it/14.4 R[]\OT1/cmr/m/n/14.4 (\U/eur/m/n/14.4 ^^R\OT1/cmr/m/n/14.4 ) = [] \OML/cmm/m/it/14.4 ; R[]\OT1/cmr/m/n/14.4 (\U/eur/m/n/14.4  \OT1/cmr/m/n/14.4 ) = [] \OML/cmm/m/it/14.4 ; R[]\OT1/cmr/m/n/14.4 (\U/eur/m/n/14.4 '\OT1/cmr/m/n/14.4 ) = [] \OML/cmm/m/it/14.4 :
  []
 
 
-Underfull \hbox (badness 1622) in paragraph at lines 603--604
+Underfull \hbox (badness 1622) in paragraph at lines 619--620
 []\TU/TimesNewRoman(1)/m/n/14.4 С теоретической точки зрения, описанная модель ультразвукового
  []
 
 
 
 [35.35]
-Underfull \hbox (badness 3668) in paragraph at lines 611--612
+Underfull \hbox (badness 3668) in paragraph at lines 627--628
 []\TU/TimesNewRoman(1)/m/n/14.4 Для преобразования цвета поверхности, заданного в виде RGB-
  []
 
@@ -2673,21 +2648,6 @@ Underfull \hbox (badness 7397) in paragraph at lines 106--107
 \TU/TimesNewRoman(1)/m/n/14.4 ектирован с учетом возможности бесшовной интеграции в учебный
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 112--113
-[]\TU/TimesNewRoman(1)/b/n/14.4 «Моделирование робототехнических комплексов»\TU/TimesNewRoman(1)/m/n/14.4 . Исполь-
- []
-
-
-Underfull \hbox (badness 5077) in paragraph at lines 112--113
-\TU/TimesNewRoman(1)/m/n/14.4 зование платформы позволяет изучать кинематические модели
- []
-
-
-Underfull \hbox (badness 2073) in paragraph at lines 112--113
-\TU/TimesNewRoman(1)/m/n/14.4 дифференциального привода, влияние ограничений по скорости
- []
-
 )
 
 [46.46]
@@ -2706,7 +2666,7 @@ Underfull \hbox (badness 2073) in paragraph at lines 112--113
 
 ]
 
-LaTeX Warning: Reference `lst:app_routing' on page 49 undefined on input line 29.
+LaTeX Warning: Reference `lst:A1' on page 49 undefined on input line 29.
 
 
 Underfull \hbox (badness 1661) in paragraph at lines 29--30
@@ -2751,7 +2711,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 62--63
  []
 
 
-LaTeX Warning: Reference `lst:wasd' on page 51 undefined on input line 64.
+LaTeX Warning: Reference `lst:A2' on page 51 undefined on input line 64.
 
 
 
@@ -2783,22 +2743,22 @@ Overfull \hbox (35.58598pt too wide) in paragraph at lines 111--112
  []
 
 
-LaTeX Warning: Reference `lst:ramp_render' on page 53 undefined on input line 113.
+LaTeX Warning: Reference `lst:A3' on page 53 undefined on input line 113.
 
 
 
 [53.53]
 
-LaTeX Warning: Reference `lst:kinematics' on page 54 undefined on input line 127.
+LaTeX Warning: Reference `lst:A4' on page 54 undefined on input line 127.
 
 
-LaTeX Warning: Reference `lst:position_update' on page 54 undefined on input line 129.
+LaTeX Warning: Reference `lst:A5' on page 54 undefined on input line 129.
 
 
 
 [54.54]
 
-LaTeX Warning: Reference `lst:tilt_lerp' on page 55 undefined on input line 133.
+LaTeX Warning: Reference `lst:A6' on page 55 undefined on input line 133.
 
 
 
@@ -2820,28 +2780,28 @@ Underfull \hbox (badness 3568) in paragraph at lines 188--189
  []
 
 
-LaTeX Warning: Reference `lst:local_transform' on page 57 undefined on input line 198.
+LaTeX Warning: Reference `lst:A7' on page 57 undefined on input line 198.
 
 
-LaTeX Warning: Reference `lst:robot_projection' on page 57 undefined on input line 200.
+LaTeX Warning: Reference `lst:A8' on page 57 undefined on input line 200.
 
 
 
 [57.57]
 
-LaTeX Warning: Reference `lst:overlap_test' on page 58 undefined on input line 202.
+LaTeX Warning: Reference `lst:A9' on page 58 undefined on input line 202.
 
 
-LaTeX Warning: Reference `lst:ramp_triangles' on page 58 undefined on input line 211.
+LaTeX Warning: Reference `lst:A10' on page 58 undefined on input line 211.
 
 
-LaTeX Warning: Reference `lst:ray_triangle' on page 58 undefined on input line 215.
+LaTeX Warning: Reference `lst:A11' on page 58 undefined on input line 215.
 
 
 
 [58.58]
 
-LaTeX Warning: Reference `lst:sensor_rays' on page 59 undefined on input line 225.
+LaTeX Warning: Reference `lst:A12' on page 59 undefined on input line 225.
 
 
 Underfull \hbox (badness 1484) in paragraph at lines 233--234
@@ -2857,10 +2817,10 @@ Underfull \hbox (badness 4217) in paragraph at lines 233--234
 
 [59.59]
 
-LaTeX Warning: Reference `lst:get_sensor' on page 60 undefined on input line 242.
+LaTeX Warning: Reference `lst:A13' on page 60 undefined on input line 242.
 
 
-LaTeX Warning: Reference `lst:set_motor' on page 60 undefined on input line 246.
+LaTeX Warning: Reference `lst:A14' on page 60 undefined on input line 246.
 
 
 Overfull \hbox (10.68831pt too wide) in paragraph at lines 246--247
@@ -2870,15 +2830,15 @@ Overfull \hbox (10.68831pt too wide) in paragraph at lines 246--247
 Missing character: There is no 两 in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no 层 in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
 
-LaTeX Warning: Reference `lst:parse_yaml' on page 60 undefined on input line 254.
+LaTeX Warning: Reference `lst:A15' on page 60 undefined on input line 254.
 
 
 
 [60.60]
 
 [61.61]
-Underfull \hbox (badness 1735) in paragraph at lines 290--291
-[]\TU/TimesNewRoman(1)/b/n/14.4 Разделители: \TU/TimesNewRoman(1)/m/it/14.4 LParen\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 RParen\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 LBrace\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 RBrace\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 Comma\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 Semicolon\TU/TimesNewRoman(1)/m/n/14.4 ,
+Underfull \hbox (badness 2503) in paragraph at lines 290--291
+[]\TU/TimesNewRoman(1)/m/it/14.4 Разделители: LParen\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 RParen\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 LBrace\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 RBrace\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 Comma\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 Semicolon\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
 
 
@@ -2887,7 +2847,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 300--301
  []
 
 
-LaTeX Warning: Reference `lst:lexer_keyword' on page 62 undefined on input line 306.
+LaTeX Warning: Reference `lst:A16' on page 62 undefined on input line 306.
 
 
 
@@ -2905,30 +2865,30 @@ Underfull \hbox (badness 2165) in paragraph at lines 337--338
 
 [63.63]
 
-LaTeX Warning: Reference `lst:parse_motor' on page 64 undefined on input line 341.
+LaTeX Warning: Reference `lst:A17' on page 64 undefined on input line 341.
 
 
-LaTeX Warning: Reference `lst:parse_repeat' on page 64 undefined on input line 345.
+LaTeX Warning: Reference `lst:A18' on page 64 undefined on input line 345.
 
 
-LaTeX Warning: Reference `lst:parse_if' on page 64 undefined on input line 349.
+LaTeX Warning: Reference `lst:A19' on page 64 undefined on input line 349.
 
 
-Underfull \hbox (badness 4266) in paragraph at lines 361--362
-[]\TU/TimesNewRoman(1)/b/n/14.4 Первый проход: \TU/TimesNewRoman(1)/m/n/14.4 сбор определений функций. Все узлы типа
+Underfull \hbox (badness 7012) in paragraph at lines 361--362
+[]\TU/TimesNewRoman(1)/m/it/14.4 Первый проход: \TU/TimesNewRoman(1)/m/n/14.4 сбор определений функций. Все узлы типа
  []
 
 
 
 [64.64]
 
-LaTeX Warning: Reference `lst:vm_limits' on page 65 undefined on input line 375.
+LaTeX Warning: Reference `lst:A20' on page 65 undefined on input line 375.
 
 
 
 [65.65]
 
-LaTeX Warning: Reference `lst:validator' on page 66 undefined on input line 393.
+LaTeX Warning: Reference `lst:A21' on page 66 undefined on input line 393.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 393--394
@@ -2936,7 +2896,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 393--394
  []
 
 
-LaTeX Warning: Reference `lst:interpreter_run' on page 66 undefined on input line 403.
+LaTeX Warning: Reference `lst:A22' on page 66 undefined on input line 403.
 
 
 
@@ -3001,12 +2961,17 @@ Underfull \hbox (badness 1796) in paragraph at lines 492--493
 [70.70]
 
 [71.71]
-Overfull \hbox (8.06697pt too wide) in paragraph at lines 552--553
-[]\TU/TimesNewRoman(1)/b/n/14.4 Состояние интерфейса: \TU/TimesNewRoman(1)/m/it/14.4 activeView\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 showInstructions\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 showSensorRays\TU/TimesNewRoman(1)/m/n/14.4 ,
+Underfull \hbox (badness 10000) in paragraph at lines 550--551
+[]\TU/TimesNewRoman(1)/m/it/14.4 Состояние робота: robotPosition\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 robotRotation\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 robotPitch\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
 
 
-LaTeX Warning: Reference `lst:zustand_action' on page 72 undefined on input line 556.
+Overfull \hbox (6.50603pt too wide) in paragraph at lines 552--553
+[]\TU/TimesNewRoman(1)/m/it/14.4 Состояние интерфейса: activeView\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 showInstructions\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 showSensorRays\TU/TimesNewRoman(1)/m/n/14.4 ,
+ []
+
+
+LaTeX Warning: Reference `lst:A23' on page 72 undefined on input line 556.
 
 
 Underfull \hbox (badness 1622) in paragraph at lines 562--562
@@ -3218,13 +3183,13 @@ Package hyperref Warning: Difference (2) between bookmark levels is greater
 (hyperref)                than one, level fixed on input line 682.
 
 
-Overfull \hbox (53.14839pt too wide) in paragraph at lines 690--691
-[]\TU/TimesNewRoman(1)/b/n/14.4 Windows: \TU/TimesNewRoman(1)/m/n/14.4 запустите файл \TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0_x64-setup.exe
+Overfull \hbox (47.79762pt too wide) in paragraph at lines 690--691
+[]\TU/TimesNewRoman(0)/m/it/14.4 Windows: \TU/TimesNewRoman(1)/m/n/14.4 запустите файл \TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0_x64-setup.exe
  []
 
 
-Overfull \hbox (9.52658pt too wide) in paragraph at lines 692--693
-[]\TU/TimesNewRoman(1)/b/n/14.4 Linux: \TU/TimesNewRoman(1)/m/n/14.4 установите пакет \TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0_amd64.deb
+Overfull \hbox (5.50471pt too wide) in paragraph at lines 692--693
+[]\TU/TimesNewRoman(0)/m/it/14.4 Linux: \TU/TimesNewRoman(1)/m/n/14.4 установите пакет \TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0_amd64.deb
  []
 
 
@@ -3263,18 +3228,18 @@ L3 programming layer <2020/03/25>
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `Diplom.out' has not changed.
-(rerunfilecheck)             Checksum: DD3CBE085121834CF6D19006EDDB97F3;47184.
+(rerunfilecheck)             Checksum: 3115461F37EF4CDB723D3428E45C7C41;46584.
 Package logreq Info: Writing requests to 'Diplom.run.xml'.
 \openout1 = `Diplom.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 82051 strings out of 403246
- 1988847 string characters out of 5466163
- 3836096 words of memory out of 5000000
- 109273 multiletter control sequences out of 15000+600000
+ 82058 strings out of 403246
+ 1988762 string characters out of 5466163
+ 3835421 words of memory out of 5000000
+ 109280 multiletter control sequences out of 15000+600000
  633359 words of font info for 112 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 94i,12n,98p,1249b,8177s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 94i,12n,98p,1250b,8177s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (106 pages, 2091840 bytes).
+Output written on Diplom.xdv (106 pages, 2090884 bytes).

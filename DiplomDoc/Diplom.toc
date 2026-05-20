@@ -25,16 +25,16 @@
 \contentsline {subsection}{\numberline {1.4.2}Вывод уравнений дифференциального привода}{25}{subsection.1.4.2}%
 \contentsline {subsection}{\numberline {1.4.3}Метод численного интегрирования уравнений движения}{26}{subsection.1.4.3}%
 \contentsline {subsection}{\numberline {1.4.4}Выбор шага интегрирования и проблема туннелирования}{28}{subsection.1.4.4}%
-\contentsline {subsection}{\numberline {1.4.5}Разработка алгоритма обработки столкновений на основе ориентированных ограничивающих параллелепипедов и лучевых тестов}{29}{subsection.1.4.5}%
+\contentsline {subsection}{\numberline {1.4.5}Разработка алгоритма обработки столкновений}{28}{subsection.1.4.5}%
 \contentsline {subsection}{\numberline {1.4.6}Теорема о разделяющих осях как основа коллизионных тестов}{29}{subsection.1.4.6}%
-\contentsline {subsection}{\numberline {1.4.7}Ориентированные ограничивающие параллелепипеды}{30}{subsection.1.4.7}%
+\contentsline {subsection}{\numberline {1.4.7}Ориентированные ограничивающие параллелепипеды}{29}{subsection.1.4.7}%
 \contentsline {subsection}{\numberline {1.4.8}Метод плоских срезов (Slab Method) для пересечения луча с OBB}{30}{subsection.1.4.8}%
 \contentsline {subsection}{\numberline {1.4.9}Алгоритм Мёллера---Трумбора для пересечения луча с треугольником}{31}{subsection.1.4.9}%
 \contentsline {subsection}{\numberline {1.4.10}Разрешение коллизий и вектор выталкивания}{32}{subsection.1.4.10}%
 \contentsline {subsection}{\numberline {1.4.11}Моделирование работы сенсорных систем}{34}{subsection.1.4.11}%
 \contentsline {subsection}{\numberline {1.4.12}Физические принципы ультразвуковой локации}{34}{subsection.1.4.12}%
 \contentsline {subsection}{\numberline {1.4.13}Модели оптического датчика линии}{36}{subsection.1.4.13}%
-\contentsline {subsection}{\numberline {1.4.14}Модели инерциальных датчиков}{37}{subsection.1.4.14}%
+\contentsline {subsection}{\numberline {1.4.14}Модели инерциальных датчиков}{36}{subsection.1.4.14}%
 \contentsline {subsection}{\numberline {1.4.15}Теория триггерных зон и условий завершения заданий}{37}{subsection.1.4.15}%
 \contentsline {chapter}{\chapternumberline {2}ПРОЕКТИРОВАНИЕ АРХИТЕКТУРЫ ПРОГРАММНОГО КОМПЛЕКСА}{40}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Разработка общей архитектуры программного комплекса на основе паттерна MVC}{40}{section.2.1}%
