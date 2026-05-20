@@ -163,4 +163,4 @@
 \contentsline {subsection}{\numberline {A.0.3}Написание первой программы}{O}{subsection.A.0.3}%
 \contentsline {subsection}{\numberline {A.0.4}Основные команды языка EduScript}{P}{subsection.A.0.4}%
 \contentsline {subsection}{\numberline {A.0.5}Создание пользовательских уровней}{P}{subsection.A.0.5}%
-\contentsline {subsection}{\numberline {A.0.6}Учебные сценарии}{Q}{subsection.A.0.6}%
+\contentsline {subsection}{\numberline {A.0.6}Учебные сценарии}{P}{subsection.A.0.6}%

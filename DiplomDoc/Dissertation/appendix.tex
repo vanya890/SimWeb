@@ -19,6 +19,19 @@
     tabsize=2
 }
 
+% Настройка подписей листингов: абзацный отступ, единообразно с таблицами
+\captionsetup[lstlisting]{
+    format=plain,
+    font=normal,
+    skip=0pt,
+    parskip=0pt,
+    position=above,
+    justification=justified,
+    indent=1.25cm,
+    labelsep=tabsep,
+    singlelinecheck=false,
+}
+
 \section*{Листинги исходного кода}
 
 В настоящем приложении приведены фрагменты исходного кода симулятора «EduRoboSim», на которые даются ссылки в тексте диссертации. Нумерация листингов соответствует ссылкам из главы~3.
