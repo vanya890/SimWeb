@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  20 MAY 2026 16:43
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  20 MAY 2026 16:54
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2553,12 +2553,12 @@ Overfull \hbox (0.70207pt too wide) in paragraph at lines 441--442
 [31.31]
 
 [32.32]
-Underfull \hbox (badness 1642) in paragraph at lines 504--505
+Underfull \hbox (badness 1642) in paragraph at lines 503--504
 []\TU/TimesNewRoman(1)/b/n/14.4 Барицентрическая валидация координат\TU/TimesNewRoman(1)/m/n/14.4 . Если точка пересе-
  []
 
 
-Underfull \hbox (badness 2012) in paragraph at lines 504--505
+Underfull \hbox (badness 2012) in paragraph at lines 503--504
 \TU/TimesNewRoman(1)/m/n/14.4 попадает ли эта точка внутрь самого треугольника. Для этого
  []
 
@@ -2569,7 +2569,7 @@ Underfull \hbox (badness 2012) in paragraph at lines 504--505
 [34.34]
 
 [35.35]
-Underfull \hbox (badness 2689) in paragraph at lines 572--573
+Underfull \hbox (badness 2689) in paragraph at lines 571--572
 []\TU/TimesNewRoman(1)/m/n/14.4 Образовательный симулятор робототехники должен предоставлять
  []
 
@@ -2578,7 +2578,7 @@ Underfull \hbox (badness 2689) in paragraph at lines 572--573
 [36.36]
 
 [37.37]
-Underfull \hbox (badness 3668) in paragraph at lines 611--612
+Underfull \hbox (badness 3668) in paragraph at lines 610--611
 []\TU/TimesNewRoman(1)/m/n/14.4 Для преобразования цвета поверхности, заданного в виде RGB-
  []
 
@@ -3241,12 +3241,12 @@ Package logreq Info: Writing requests to 'Diplom.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 82151 strings out of 403246
- 1990276 string characters out of 5466163
+ 82150 strings out of 403246
+ 1990255 string characters out of 5466163
  3834223 words of memory out of 5000000
- 109373 multiletter control sequences out of 15000+600000
+ 109372 multiletter control sequences out of 15000+600000
  633359 words of font info for 112 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  94i,12n,98p,1250b,8177s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (107 pages, 2140840 bytes).
+Output written on Diplom.xdv (107 pages, 2140860 bytes).

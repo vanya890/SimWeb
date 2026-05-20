@@ -452,44 +452,43 @@
         \tikzstyle{process} = [draw, thick, fill=blue!10, minimum width=3.2cm, minimum height=0.8cm, align=center]
         \tikzstyle{decision} = [draw, thick, diamond, aspect=2, fill=orange!10, minimum width=3.8cm, minimum height=1.0cm, align=center]
         \tikzstyle{arrow} = [thick, ->]
-        
+
         % Блоки
         \node (start) [startstop] {Начало: Луч и OBB};
         \node (init) [process, below=0.5cm of start] {Инициализация:\\ $t_{\min} = 0, \ t_{\max} = \infty$};
         \node (loop) [process, below=0.5cm of init] {Для каждой оси $i \in \{X, Y, Z\}$};
-        
+
         \node (calc) [process, below=0.6cm of loop] {Вычисление входа и выхода\\ луча для пары плоскостей $t_1, t_2$};
         \node (update) [process, below=0.6cm of calc] {Обновление интервала:\\ $t_{\min} = \max(t_{\min}, \min(t_1, t_2))$\\ $t_{\max} = \min(t_{\max}, \max(t_1, t_2))$};
-        
+
         \node (check1) [decision, below=0.6cm of update] {$t_{\min} > t_{\max}$?};
         \node (nocollision) [startstop, right=1.2cm of check1] {Пересечения нет\\ (Выход: False)};
-        
+
         \node (loop_end) [decision, below=0.8cm of check1] {Все оси проверены?};
         \node (check2) [decision, below=0.8cm of loop_end] {$t_{\max} \ge 0$?};
-        
+
         \node (collision) [startstop, below=0.8cm of check2] {Пересечение найдено\\ (Выход: True, $t_{\text{hit}} = t_{\min}$)};
-        
+
         % Связи
         \draw [arrow] (start) -- (init);
         \draw [arrow] (init) -- (loop);
         \draw [arrow] (loop) -- (calc);
         \draw [arrow] (calc) -- (update);
         \draw [arrow] (update) -- (check1);
-        
+
         \draw [arrow] (check1) -- node[above] {Да} (nocollision);
         \draw [arrow] (check1) -- node[left] {Нет} (loop_end);
-        
+
         \draw [arrow] (loop_end) -- node[left] {Да} (check2);
-        \draw [arrow] (loop_end.west) -- node[above, yshift=0.1cm] {Нет} ++(-1.6cm, 0) |- (loop.west);
-        
+        \draw [arrow] (loop_end.west) -- node[above, yshift=0.1cm] {Нет} ++(-1.6cm,0) |- (loop.west);
+
         \draw [arrow] (check2) -- node[left] {Да} (collision);
-        \draw [arrow] (check2.east) -- node[above] {Нет} (nocollision.south);
-        
+        \draw [arrow] (check2.east) -| node[above, pos=0.1] {Нет} (nocollision.south);
+
     \end{tikzpicture}
     \caption{Блок-схема алгоритма метода плоских срезов (Slab Method)}
     \label{fig:slab_method}
 \end{figure}
-
 Метод плоских срезов является предпочтительным для образовательного симулятора, поскольку он обеспечивает высокую вычислительную эффективность (требуется небольшое количество арифметических операций) и не требует трудоёмкого развёртывания многогранников, что было бы характерно для универсальных алгоритмов пересечения произвольных выпуклых многогранников.
 
 \subsection{Алгоритм Мёллера---Трумбора для пересечения луча с треугольником}
