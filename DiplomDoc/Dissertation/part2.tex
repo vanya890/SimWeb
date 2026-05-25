@@ -1,20 +1,247 @@
-\chapter{ПРОЕКТИРОВАНИЕ ПРОГРАММНОГО КОМПЛЕКСА}
+\chapter{ПРОЕКТИРОВАНИЕ ПРОГРАММНОГО КОМПЛЕКСА И МАТЕМАТИЧЕСКОЕ МОДЕЛИРОВАНИЕ}
 \label{ch:design}
 
-На основании требований, сформулированных в главе 1, в данном разделе описывается детальное проектирование архитектуры образовательного симулятора «EduRoboSim». Программный комплекс разделен на три проектных слоя: архитектурный (организация модулей и потоков данных на основе паттерна MVC), языковой (спецификация и логика трансляции предметно-ориентированного языка EduScript) и информационный (структура данных для декларативного хранения виртуальных полигонов).
+В данной главе формулируется постановка задачи, описывается математическое моделирование физических процессов и детальное проектирование архитектуры образовательного симулятора «EduRoboSim». Программный комплекс разделен на математический, архитектурный (организация модулей и потоков данных на основе паттерна MVC), языковой (спецификация и логика трансляции предметно-ориентированного языка EduScript) и информационный (структура данных для декларативного хранения виртуальных полигонов) слои.
+
+\section{Постановка задачи}
+\label{sec:req}
+
+На основании проведенного в первой главе анализа обоснована проблема отсутствия доступного и оптимизированного инструментального средства для обучения алгоритмизации в 3D-пространстве. Цель работы — разработка легковесного кроссплатформенного образовательного 3D-симулятора с интегрированным предметно-ориентированным языком программирования и независимой физической моделью.
+
+\textit{Функциональные требования:}
+\begin{itemize}
+    \item встроенный редактор программного кода с поддержкой разрабатываемого предметно-ориентированного языка;
+    \item защищенный интерпретатор, транслирующий скрипты автономно от потока визуализации;
+    \item математический модуль обработки физики твердых тел на плоскости с использованием ориентированных ограничивающих рамок (OBB);
+    \item модуль 3D-визуализации в режиме реального времени;
+    \item система виртуальных датчиков (дальномеры, датчики линии, энкодеры).
+\end{itemize}
+
+\textit{Нефункциональные требования:}
+\begin{itemize}
+    \item кроссплатформенность из единой кодовой базы;
+    \item низкие требования к аппаратному обеспечению и минимальный размер исполняемого файла;
+    \item полная автономность от интернет-соединения.
+\end{itemize}
+
+\section{Математическое моделирование физических процессов}
+\label{sec:math}
+
+В данном разделе описываются математические модели, обеспечивающие функционирование физического ядра симулятора.
+
+\subsection{Кинематическая модель и численное интегрирование}
+\label{subsec:kinematics}
+
+В качестве базовой модели принята кинематика дифференциального привода. Управляющими параметрами служат нормализованные команды $u_L$ и $u_R$. Линейные скорости левого и правого колёс составляют $v_L = k\, u_L$ и $v_R = k\, u_R$. Полная система кинематических уравнений движения робота в плоскости имеет вид:
+
+\begin{equation}
+    \begin{cases}
+        \dot{x} = \displaystyle\frac{k}{2}(u_L + u_R) \sin\theta, \\[6pt]
+        \dot{z} = \displaystyle\frac{k}{2}(u_L + u_R) \cos\theta, \\[6pt]
+        \dot{\theta} = \displaystyle\frac{k}{L}(u_R - u_L).
+    \end{cases}
+    \label{eq:kinematic_system}
+\end{equation}
+
+Для получения траектории движения применяется метод численного интегрирования по явной схеме Эйлера, обеспечивающий необходимую производительность. Структурная схема алгоритма приведена на рисунке~\ref{fig:euler_diagram}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[node distance=0.5cm, auto, >=stealth, scale=0.7, every node/.style={transform shape}]
+        \usetikzlibrary{positioning, shapes.geometric}
+        
+        \tikzstyle{block} = [rectangle, draw=blue!70, fill=blue!5, text centered, rounded corners, minimum height=1.5em, minimum width=2.5cm, thick, align=center]
+        \tikzstyle{io} = [trapezium, trapezium left angle=70, trapezium right angle=110, draw=green!70, fill=green!5, text centered, minimum height=1.5em, minimum width=2cm, thick, align=center]
+        \tikzstyle{decision} = [diamond, draw=orange!70, fill=orange!5, text centered, aspect=2, minimum height=1.5em, minimum width=2cm, thick, inner sep=0pt, align=center]
+        \tikzstyle{arrow} = [thick, ->]
+
+        \node [io] (init) {Инициализация: $q_0,\ \Delta t$};
+        \node [block, below=0.5cm of init] (read) {Чтение $u_L, u_R$};
+        \node [block, below=0.5cm of read] (compute) {Вычисление $v,\ \omega$};
+        \node [block, below=0.5cm of compute] (update) {Обновление $q_{n+1}$};
+        \node [decision, below=0.5cm of update] (check) {Коллизия?};
+        
+        \node [block, right=0.8cm of check] (resolve) {Разрешение\\столкновения};
+        \node [block, below=0.6cm of check] (sensors) {Обновление датчиков};
+        
+        \node [io, below=0.5cm of sensors] (output) {Вывод состояния};
+        \node [decision, below=0.5cm of output] (continue) {Продолжить?};
+        \node [block, right=0.8cm of continue] (stop) {Остановка};
+
+        \draw [arrow] (init) -- (read);
+        \draw [arrow] (read) -- (compute);
+        \draw [arrow] (compute) -- (update);
+        \draw [arrow] (update) -- (check);
+        
+        \draw [arrow] (check) -- node [left, pos=0.4] {\textit{Нет}} (sensors);
+        \draw [arrow] (check) -- node [above] {\textit{Да}} (resolve);
+        \draw [arrow] (resolve.south) |- (sensors.east);
+        
+        \draw [arrow] (sensors) -- (output);
+        \draw [arrow] (output) -- (continue);
+        
+        \draw [arrow] (continue) -- node [above] {\textit{Нет}} (stop);
+        \draw [arrow] (continue.west) -- node [above, xshift=-0.1cm] {\textit{Да}} ++(-1.0cm,0) |- (read.west);
+        
+    \end{tikzpicture}
+    \caption{Алгоритм численного интегрирования кинематики}
+    \label{fig:euler_diagram}
+\end{figure}
+
+Для предотвращения эффекта туннелирования (прохождения сквозь препятствия) шаг интегрирования $\Delta t$ ограничивается условием $v_{\max} \Delta t \le s$, где $s$ --- характерный размер робота.
+
+\subsection{Алгоритмы обнаружения и разрешения столкновений}
+\label{subsec:collision}
+
+Основой коллизионных тестов выступает теорема о разделяющих осях (SAT). Два выпуклых многогранника не пересекаются, если существует ось $a$, проекции на которую не перекрываются:
+
+\begin{equation}
+    \min \operatorname{proj}_{a}(A) > \max \operatorname{proj}_{a}(B)
+    \quad \text{или} \quad
+    \min \operatorname{proj}_{a}(B) > \max \operatorname{proj}_{a}(A).
+    \label{eq:sat_condition}
+\end{equation}
+
+Для аппроксимации объектов выбран ориентированный ограничивающий параллелепипед (OBB). В отличие от AABB, OBB учитывает угол поворота объекта, исключая ложные коллизии. Множество точек OBB описывается как:
+
+\begin{equation}
+    \text{OBB} = \{ c + \alpha u + \beta v + \gamma w
+    \;|\; |\alpha| \le h_u,\; |\beta| \le h_v,\; |\gamma| \le h_w \}.
+    \label{eq:obb_definition}
+\end{equation}
+
+Для вычисления пересечения луча с OBB применяется метод плоских срезов (Slab Method), логика которого представлена на рисунке~\ref{fig:slab_method}. Для сложных полигональных сеток (пандусы, рельеф) используется алгоритм Мёллера---Трумбора, позволяющий находить пересечение луча с треугольником без вычисления уравнения плоскости.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=0.7, >=stealth, every node/.style={transform shape}]
+        \tikzstyle{startstop} = [draw, thick, rounded corners, fill=red!10, minimum width=2.5cm, minimum height=0.6cm, align=center]
+        \tikzstyle{process} = [draw, thick, fill=blue!10, minimum width=2.5cm, minimum height=0.6cm, align=center]
+        \tikzstyle{decision} = [draw, thick, diamond, aspect=2, fill=orange!10, minimum width=3cm, minimum height=0.8cm, align=center]
+        \tikzstyle{arrow} = [thick, ->]
+
+        \node (start) [startstop] {Начало: Луч и OBB};
+        \node (init) [process, below=0.4cm of start] {Инициализация:\\ $t_{\min} = 0, \ t_{\max} = \infty$};
+        \node (loop) [process, below=0.4cm of init] {Для каждой оси $i \in \{X, Y, Z\}$};
+
+        \node (calc) [process, below=0.4cm of loop] {Вычисление входа и выхода\\ луча для пары плоскостей $t_1, t_2$};
+        \node (update) [process, below=0.4cm of calc] {Обновление интервала:\\ $t_{\min} = \max(t_{\min}, \min(t_1, t_2))$\\ $t_{\max} = \min(t_{\max}, \max(t_1, t_2))$};
+
+        \node (check1) [decision, below=0.4cm of update] {$t_{\min} > t_{\max}$?};
+        \node (nocollision) [startstop, right=0.8cm of check1] {Пересечения нет\\ (Выход: False)};
+
+        \node (loop_end) [decision, below=0.5cm of check1] {Все оси проверены?};
+        \node (check2) [decision, below=0.5cm of loop_end] {$t_{\max} \ge 0$?};
+
+        \node (collision) [startstop, below=0.5cm of check2] {Пересечение найдено\\ (Выход: True, $t_{\text{hit}} = t_{\min}$)};
+
+        \draw [arrow] (start) -- (init);
+        \draw [arrow] (init) -- (loop);
+        \draw [arrow] (loop) -- (calc);
+        \draw [arrow] (calc) -- (update);
+        \draw [arrow] (update) -- (check1);
+
+        \draw [arrow] (check1) -- node[above] {\textit{Да}} (nocollision);
+        \draw [arrow] (check1) -- node[left] {\textit{Нет}} (loop_end);
+
+        \draw [arrow] (loop_end) -- node[left] {\textit{Да}} (check2);
+        \draw [arrow] (loop_end.west) -- node[above, yshift=0.1cm] {\textit{Нет}} ++(-1.2cm,0) |- (loop.west);
+
+        \draw [arrow] (check2) -- node[left] {\textit{Да}} (collision);
+        \draw [arrow] (check2.east) -| node[above, pos=0.1] {\textit{Нет}} (nocollision.south);
+
+    \end{tikzpicture}
+    \caption{Блок-схема алгоритма метода плоских срезов (Slab Method)}
+    \label{fig:slab_method}
+\end{figure}
+
+Разрешение коллизий осуществляется путем перевода координат робота в локальную систему препятствия, вычисления минимальной глубины проникновения и применения корректирующего вектора выталкивания (рисунок~\ref{fig:collision_resolution}).
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=0.7, >=stealth, every node/.style={transform shape}]
+        \tikzstyle{startstop} = [draw, thick, rounded corners, fill=red!10, minimum width=2.5cm, minimum height=0.6cm, align=center]
+        \tikzstyle{process} = [draw, thick, fill=blue!10, minimum width=2.8cm, minimum height=0.6cm, align=center]
+        \tikzstyle{decision} = [draw, thick, diamond, aspect=2, fill=orange!10, minimum width=3cm, minimum height=0.8cm, align=center]
+        \tikzstyle{arrow} = [thick, ->]
+        
+        \node (start) [startstop] {Коллизия обнаружена};
+        \node (local) [process, below=0.4cm of start] {Перевод центра робота\\ в локальную систему\\ координат препятствия (OBB)};
+        \node (overlap) [process, below=0.4cm of local] {Расчёт величин проникновения\\ по осям X и Y:\\ $d_x = h_x - |x_{\text{лок}}|$\\ $d_y = h_y - |y_{\text{лок}}|$};
+        
+        \node (check) [decision, below=0.4cm of overlap] {Какой сдвиг меньше:\\ $d_x < d_y$?};
+        
+        \node (shift_x) [process, below left=0.5cm and 0.3cm of check] {Выталкивание по оси X:\\ $p_x = \text{sign}(x_{\text{лок}}) \cdot d_x$\\ $p_y = 0$};
+        \node (shift_y) [process, below right=0.5cm and 0.3cm of check] {Выталкивание по оси Y:\\ $p_x = 0$\\ $p_y = \text{sign}(y_{\text{лок}}) \cdot d_y$};
+        
+        \node (merge) [process, below=2.2cm of check] {Перевод вектора сдвига $(p_x, p_y)$\\ обратно в мировую систему\\ координат препятствия};
+        \node (apply) [process, below=0.4cm of merge] {Корректировка позиции робота:\\ $r = r + p$};
+        
+        \node (end) [startstop, below=0.4cm of apply] {Конец итерации};
+        
+        \draw [arrow] (start) -- (local);
+        \draw [arrow] (local) -- (overlap);
+        \draw [arrow] (overlap) -- (check);
+        
+        \draw [arrow] (check.west) -| node[above, xshift=-0.3cm] {\textit{Да}} (shift_x.north);
+        \draw [arrow] (check.east) -| node[above, xshift=0.3cm] {\textit{Нет}} (shift_y.north);
+        
+        \draw [arrow] (shift_x.south) |- (merge.west);
+        \draw [arrow] (shift_y.south) |- (merge.east);
+        
+        \draw [arrow] (merge) -- (apply);
+        \draw [arrow] (apply) -- (end);
+        
+    \end{tikzpicture}
+    \caption{Блок-схема алгоритма разрешения коллизий и вычисления вектора выталкивания}
+    \label{fig:collision_resolution}
+\end{figure}
+
+\subsection{Математические модели сенсорных систем}
+\label{subsec:sensors}
+
+\textit{Ультразвуковой дальномер} моделируется направленным лучом трассировки. Итоговое расстояние $d_i$ определяется как минимальное расстояние до пересечений луча с объектами сцены, ограниченное пределом чувствительности $D_{\max}$:
+\begin{equation}
+    d_i = \min\left\{ D_{\max},\; \min_{j} t_{ij} \right\}.
+    \label{eq:sensor_distance}
+\end{equation}
+
+\textit{Оптический датчик линии} преобразует цвет поверхности $(R, G, B)$ в скалярную яркость.
+
+\textit{Инерциальные датчики} (гироскоп и энкодеры) моделируются прямым считыванием параметров состояния. Показания гироскопа $G$ линейно связаны с углом рыскания $\theta$. Приращение показаний энкодеров $\Delta n$ пропорционально линейным скоростям колёс:
+\begin{equation}
+    \Delta n_L = \frac{v_L \Delta t}{2\pi R}, \qquad
+    \Delta n_R = \frac{v_R \Delta t}{2\pi R}.
+    \label{eq:encoders_general}
+\end{equation}
+
+\textit{Триггерные зоны} завершения заданий проверяются по условию пересечения круга робота и целевой зоны:
+\begin{equation}
+    \| p_{\text{роб}} - p_{\text{зона}} \| \le r_{\text{роб}} + r_{\text{зона}}.
+    \label{eq:trigger_intersection}
+\end{equation}
 
 \section{Разработка архитектуры на основе паттерна MVC}
 \label{sec:mvc}
 
 Архитектура программного обеспечения симулятора спроектирована с возможностью обеспечения детерминизма физических расчётов, изоляции пользовательского кода от графического потока и поддержки расширяемости учебных сценариев.
 
-\subsection{Проектирование архитектуры образовательного симулятора}
-
 Для реализации разделения ответственности между расчетными, визуальными и управляющими модулями спроектирована архитектурная схема на основе паттерна «Модель~--- Представление~--- Контроллер» (MVC). Выбор данного паттерна обусловлен необходимостью независимого функционирования физического движка и графического интерфейса. 
+
+Математически разделение ответственности описывается композицией трёх отображений. Пусть $M$ --- пространство состояний модели, $V$ --- пространство состояний представления, $C$ --- пространство команд управления:
+
+\begin{equation}
+    f_{\text{update}} : M \times C \to M, \qquad
+    f_{\text{render}} : M \to V, \qquad
+    f_{\text{control}} : \text{Input} \to C,
+    \label{eq:mvc_functions}
+\end{equation}
+
+где $f_{\text{update}}$ обновляет модель, $f_{\text{render}}$ преобразует состояние в визуальное представление, а $f_{\text{control}}$ транслирует пользовательский код в команды.
 
 Спецификация разработанных слоев системы «EduRoboSim» определяет следующие роли для каждого компонента:
 \begin{itemize}
-    \item \textit{Модель (Model)} --- структура данных, хранящая текущее состояние симуляции в абсолютных единицах. Содержит координаты робота $\mathbf{q} = (x, z, \theta)^T$, геометрические параметры препятствий (OBB), массивы триггерных зон, а также аккумулированные значения виртуальных датчиков (дистанция сонаров, яркость датчиков линии, шаги энкодеров). Модель не содержит методов рендеринга и не зависит от графического API.
+    \item \textit{Модель (Model)} --- структура данных, хранящая текущее состояние симуляции в абсолютных единицах. Содержит координаты робота $q = (x, z, \theta)^T$, геометрические параметры препятствий (OBB), массивы триггерных зон, а также аккумулированные значения виртуальных датчиков (дистанция сонаров, яркость датчиков линии, шаги энкодеров). Модель не содержит методов рендеринга и не зависит от графического API.
     \item \textit{Представление (View)} --- отвечает за визуализацию состояния модели. Графическая сцена строится на базе Three.js (React Three Fiber) и обновляется декларативно при изменении данных модели. Текстовое представление кода учащегося визуализируется в окне Monaco Editor. Представление не имеет прямого доступа к модификации координат и лишь транслирует графический вывод.
     \item \textit{Контроллер (Controller)} --- связующее звено, содержащее планировщик физического времени (Physics Loop), разрешающий коллизии, и интерпретатор языка EduScript. Он обрабатывает команды запуска симуляции, считывает код из представления, транслирует его и пошагово обновляет состояние модели.
 \end{itemize}
@@ -23,24 +250,20 @@
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[node distance=0.8cm, auto, >=stealth]
+    \begin{tikzpicture}[node distance=0.6cm, auto, >=stealth, scale=0.75, every node/.style={transform shape}]
         \usetikzlibrary{positioning}
         
-        % Стили уменьшены и оптимизированы по высоте
-        \tikzstyle{box} = [rectangle, draw=blue!80, fill=blue!5, text centered, rounded corners=3pt, minimum height=2.2em, minimum width=3.4cm, thick, font=\footnotesize, align=center]
+        \tikzstyle{box} = [rectangle, draw=blue!80, fill=blue!5, text centered, rounded corners=3pt, minimum height=2em, minimum width=3cm, thick, font=\footnotesize, align=center]
         \tikzstyle{arrow} = [thick, ->]
         
-        % Горизонтальное расположение узлов в одну линию
         \node [box] (controller) {Контроллер (Controller) \\ \scriptsize Физика и интерпретатор};
-        \node [box, right=1.0cm of controller] (model) {Модель (Model) \\ \scriptsize Состояние и датчики};
-        \node [box, right=1.0cm of model] (view) {Представление (View) \\ \scriptsize 3D-сцена и интерфейс};
+        \node [box, right=0.8cm of controller] (model) {Модель (Model) \\ \scriptsize Состояние и датчики};
+        \node [box, right=0.8cm of model] (view) {Представление (View) \\ \scriptsize 3D-сцена и интерфейс};
         
-        % Компактные прямые связи
         \draw [arrow] (controller) -- node[above, font=\scriptsize] { } (model);
         \draw [arrow] (model) -- node[above, font=\scriptsize] { } (view);
         
-        % Обратная связь снизу в виде плавной дуги
-        \draw [arrow] (view.south) .. controls +(0,-0.7) and +(0,-0.7) .. node[below, font=\scriptsize] {Ввод пользователя / Код} (controller.south);
+        \draw [arrow] (view.south) .. controls +(0,-0.6) and +(0,-0.6) .. node[below, font=\scriptsize] {Ввод пользователя / Код} (controller.south);
         
     \end{tikzpicture}
     \caption{Схема взаимодействия компонентов MVC}
@@ -56,8 +279,8 @@
 
 Конвейер обработки пользовательского кода в симуляторе состоит из трех последовательно соединенных программных модулей:
 \begin{enumerate}
-    \item \textit{Лексический анализатор (Lexer)}. Преобразует текстовый поток в типизированный массив токенов. Спроектирована поддержка следующих категорий токенов: ключевые слова (\texttt{while}, \texttt{if}, \texttt{else}), операторы движения (\texttt{forward}, \texttt{backward}, \texttt{left}, \texttt{right}, \texttt{stop}), числовые константы, логические операторы сравнения и идентификаторы переменных.
-    \item \textit{Синтаксический анализатор (Parser)}. Построен на базе метода рекурсивного спуска. Парсер преобразует плоский массив токенов в древовидное абстрактное синтаксическое дерево (AST). Спроектированы следующие базовые классы узлов дерева: \texttt{ProgramNode} (корень программы), \texttt{CommandStatementNode} (вызовы команд привода), \texttt{WhileStatementNode} (условные циклы), \texttt{IfStatementNode} (ветвления) и \texttt{BinaryExpressionNode} (вычисление показаний датчиков в логических условиях).
+    \item \textit{Лексический анализатор (Lexer)}. Преобразует текстовый поток в типизированный массив токенов. Спроектирована поддержка следующих категорий токенов: ключевые слова (\textit{while}, \textit{if}, \textit{else}), операторы движения (\textit{forward}, \textit{backward}, \textit{left}, \textit{right}, \textit{stop}), числовые константы, логические операторы сравнения и идентификаторы переменных.
+    \item \textit{Синтаксический анализатор (Parser)}. Построен на базе метода рекурсивного спуска. Парсер преобразует плоский массив токенов в древовидное абстрактное синтаксическое дерево (AST). Спроектированы следующие базовые классы узлов дерева: \textit{ProgramNode} (корень программы), \textit{CommandStatementNode} (вызовы команд привода), \textit{WhileStatementNode} (условные циклы), \textit{IfStatementNode} (ветвления) и \textit{BinaryExpressionNode} (вычисление показаний датчиков в логических условиях).
     \item \textit{Семантический валидатор (Validator)}. Обходит полученное AST до начала его исполнения и сопоставляет типы узлов со списком ограничений активного сценария. Модуль блокирует выполнение программы, если в коде обнаружены недопустимые структуры.
 \end{enumerate}
 
@@ -65,9 +288,9 @@
 
 Исполнение AST-дерева в разработанной среде осуществляется модулем прямого интерпретирования (AST-walking interpreter). Для интеграции интерпретатора в общий цикл работы симулятора спроектированы следующие механизмы:
 \begin{itemize}
-    \item \textit{Таблица символов (Environment)} --- структура данных, отвечающая за хранение текущих значений переменных, объявленных пользователем в коде. Спроектирована поддержка вложенных областей видимости (scopes) для корректной изоляции переменных внутри блоков \texttt{if} и \texttt{while}.
-    \item \textit{Модуль прерывания по таймауту} --- для исключения блокировки основного потока приложения при запуске бесконечных циклов, в интерпретатор интегрирован счетчик выполненных операций. Если количество выполненных узлов превышает лимит $N_{\max}$ за один квант времени, выполнение приостанавливается с выводом ошибки \texttt{Runtime Limit Exceeded}.
-    \item \textit{Асинхронный мост (Async Bridge) на основе промисов} --- команды перемещения робота (например, \texttt{forward(50)}) требуют физического времени для их завершения на полигоне. Для этого выполнение команд спроектировано как асинхронное: интерпретатор приостанавливает обход текущей ветви AST, возвращая \texttt{Promise}. Разрешение \texttt{Promise} происходит от контроллера симулятора только после того, как физический шаг обновления модели зафиксирует прохождение роботом заданного расстояния. Это сохраняет плавность рендеринга графики во время выполнения пользовательского кода.
+    \item \textit{Таблица символов (Environment)} --- структура данных, отвечающая за хранение текущих значений переменных, объявленных пользователем в коде. Спроектирована поддержка вложенных областей видимости (scopes) для корректной изоляции переменных внутри блоков \textit{if} и \textit{while}.
+    \item \textit{Модуль прерывания по таймауту} --- для исключения блокировки основного потока приложения при запуске бесконечных циклов, в интерпретатор интегрирован счетчик выполненных операций. Если количество выполненных узлов превышает лимит $N_{\max}$ за один квант времени, выполнение приостанавливается с выводом ошибки \textit{Runtime Limit Exceeded}.
+    \item \textit{Асинхронный мост (Async Bridge) на основе промисов} --- команды перемещения робота (например, \textit{forward(50)}) требуют физического времени для их завершения на полигоне. Для этого выполнение команд спроектировано как асинхронное: интерпретатор приостанавливает обход текущей ветви AST, возвращая \textit{Promise}. Разрешение \textit{Promise} происходит от контроллера симулятора только после того, как физический шаг обновления модели зафиксирует прохождение роботом заданного расстояния. Это сохраняет плавность рендеринга графики во время выполнения пользовательского кода.
 \end{itemize}
 
 \section{Проектирование структуры данных}
@@ -80,32 +303,32 @@
 Разработанная схема YAML-файла уровня строго структурирована и включает четыре обязательных блока данных. Проектом определена следующая спецификация полей:
 
 \begin{itemize}
-    \item \texttt{meta} --- метаданные сценария:
+    \item \textit{meta} --- метаданные сценария:
         \begin{itemize}
-            \item \texttt{id} (строка) --- уникальный идентификатор уровня;
-            \item \texttt{title} (строка) --- название задачи для отображения в меню;
-            \item \texttt{task\_description} (строка) --- текст задания и подсказки для учащегося.
+            \item \textit{id} (строка) --- уникальный идентификатор уровня;
+            \item \textit{title} (строка) --- название задачи для отображения в меню;
+            \item \textit{task\_description} (строка) --- текст задания и подсказки для учащегося.
         \end{itemize}
-    \item \texttt{robot} --- начальные физические параметры робота:
+    \item \textit{robot} --- начальные физические параметры робота:
         \begin{itemize}
-            \item \texttt{chassis\_type} (\texttt{round} | \texttt{square}) --- геометрическая форма корпуса;
-            \item \texttt{start\_position} (\texttt{[x, y, z]}) --- массив начальных координат центра масс;
-            \item \texttt{start\_rotation} (число) --- начальный угол рыскания $\theta_0$ в градусах;
-            \item \texttt{sensor\_layout} (список) --- конфигурация установленных датчиков с углами смещения $\alpha_i$ относительно продольной оси.
+            \item \textit{chassis\_type} (\textit{round} | \textit{square}) --- геометрическая форма корпуса;
+            \item \textit{start\_position} (\textit{[x, y, z]}) --- массив начальных координат центра масс;
+            \item \textit{start\_rotation} (число) --- начальный угол рыскания $\theta_0$ в градусах;
+            \item \textit{sensor\_layout} (список) --- конфигурация установленных датчиков с углами смещения $\alpha_i$ относительно продольной оси.
         \end{itemize}
-    \item \texttt{scene} --- массив трехмерных физических тел, формирующих полигон:
+    \item \textit{scene} --- массив трехмерных физических тел, формирующих полигон:
         \begin{itemize}
-            \item \texttt{type} (\texttt{wall} | \texttt{ramp} | \texttt{floor}) --- физический тип объекта;
-            \texttt{position} (\texttt{[x, y, z]}) --- мировые координаты центра OBB;
-            \item \texttt{size} (\texttt{[width, height, depth]}) --- габаритные размеры;
-            \item \texttt{rotation} (число) --- угол поворота объекта вокруг оси $Y$;
-            \item \texttt{color} (строка) --- цветовой шестнадцатеричный код поверхности (используется как для рендеринга, так и для считывания датчиками линии).
+            \item \textit{type} (\textit{wall} | \textit{ramp} | \textit{floor}) --- физический тип объекта;
+            \item \textit{position} (\textit{[x, y, z]}) --- мировые координаты центра OBB;
+            \item \textit{size} (\textit{[width, height, depth]}) --- габаритные размеры;
+            \item \textit{rotation} (число) --- угол поворота объекта вокруг оси $Y$;
+            \item \textit{color} (строка) --- цветовой шестнадцатеричный код поверхности (используется как для рендеринга, так и для считывания датчиками линии).
         \end{itemize}
-    \item \texttt{rules} --- правила прохождения уровня и ограничения:
+    \item \textit{rules} --- правила прохождения уровня и ограничения:
         \begin{itemize}
-            \item \texttt{target\_zone} (\texttt{\{position: [x,z], radius: r\}}) --- координаты и радиус кругового триггера финиша;
-            \item \texttt{hold\_time} (число) --- время фиксации робота в целевой зоне в секундах;
-            \item \texttt{restricted\_nodes} (массив строк) --- список заблокированных конструкций AST для данного уровня.
+            \item \textit{target\_zone} (\textit{\{position: [x,z], radius: r\}}) --- координаты и радиус кругового триггера финиша;
+            \item \textit{hold\_time} (число) --- время фиксации робота в целевой зоне в секундах;
+            \item \textit{restricted\_nodes} (массив строк) --- список заблокированных конструкций AST для данного уровня.
         \end{itemize}
 \end{itemize}
 
@@ -115,25 +338,22 @@
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[scale=0.9, >=stealth]
-        % Оптимизированные стили: уменьшена высота и ширина
-        \tikzstyle{startstop} = [draw, thick, rounded corners=3pt, fill=red!5, minimum width=2.8cm, minimum height=0.5cm, font=\footnotesize, align=center]
-        \tikzstyle{process} = [draw, thick, fill=blue!5, minimum width=3.0cm, minimum height=0.5cm, font=\footnotesize, align=center]
-        \tikzstyle{decision} = [draw, thick, diamond, aspect=1.8, fill=orange!5, minimum width=3.0cm, minimum height=0.8cm, font=\footnotesize, align=center]
+    \begin{tikzpicture}[scale=0.75, >=stealth, every node/.style={transform shape}]
+        \tikzstyle{startstop} = [draw, thick, rounded corners=3pt, fill=red!5, minimum width=2.5cm, minimum height=0.5cm, font=\footnotesize, align=center]
+        \tikzstyle{process} = [draw, thick, fill=blue!5, minimum width=2.8cm, minimum height=0.5cm, font=\footnotesize, align=center]
+        \tikzstyle{decision} = [draw, thick, diamond, aspect=1.8, fill=orange!5, minimum width=2.8cm, minimum height=0.8cm, font=\footnotesize, align=center]
         \tikzstyle{arrow} = [thick, ->]
         
-        % Компактное вертикальное позиционирование (интервал 0.35-0.4cm)
         \node (start) [startstop] {AST построено};
-        \node (load) [process, below=0.35cm of start] {Загрузка ограничений\\ \texttt{restricted\_nodes}};
-        \node (traverse) [process, below=0.35cm of load] {Обход узла $N_i$};
-        \node (check) [decision, below=0.4cm of traverse] {Узел $N_i$ запрещен?};
+        \node (load) [process, below=0.3cm of start] {Загрузка ограничений\\ \textit{restricted\_nodes}};
+        \node (traverse) [process, below=0.3cm of load] {Обход узла $N_i$};
+        \node (check) [decision, below=0.3cm of traverse] {Узел $N_i$ запрещен?};
         
-        \node (error) [startstop, right=0.8cm of check] {Ошибка:\\ Блокировка запуска};
-        \node (check_end) [decision, below=0.4cm of check] {Обход завершен?};
+        \node (error) [startstop, right=0.6cm of check] {Ошибка:\\ Блокировка запуска};
+        \node (check_end) [decision, below=0.3cm of check] {Обход завершен?};
         
-        \node (success) [startstop, below=0.4cm of check_end] {Успех:\\ Передача в VM};
+        \node (success) [startstop, below=0.3cm of check_end] {Успех:\\ Передача в VM};
         
-        % Связи с компактными отступами
         \draw [arrow] (start) -- (load);
         \draw [arrow] (load) -- (traverse);
         \draw [arrow] (traverse) -- (check);
@@ -141,15 +361,14 @@
         \draw [arrow] (check) -- node [left, font=\scriptsize] {Нет} (check_end);
         \draw [arrow] (check_end) -- node [left, font=\scriptsize] {Да} (success);
         
-        % Оптимизированная обратная петля цикла
-        \draw [arrow] (check_end.west) -- node [above, xshift=-0.05cm, font=\scriptsize] {Нет} ++(-0.9cm,0) |- (traverse.west);
+        \draw [arrow] (check_end.west) -- node [above, xshift=-0.05cm, font=\scriptsize] {Нет} ++(-0.7cm,0) |- (traverse.west);
         
     \end{tikzpicture}
     \caption{Блок-схема алгоритма валидации ограничений на основе AST}
     \label{fig:validator_flow}
 \end{figure}
 
-Такой подход обеспечивает гибкое разделение ответственности: преподаватель может создавать новые учебные кейсы с точечными ограничениями (например, запретить использование ветвлений \texttt{IfStatement} для демонстрации алгоритма следования по линии на основе регулятора), изменяя только декларативный файл уровня, без перекомпиляции ядра системы.
+Такой подход обеспечивает гибкое разделение ответственности: преподаватель может создавать новые учебные кейсы с точечными ограничениями (например, запретить использование ветвлений \textit{IfStatement} для демонстрации алгоритма следования по линии на основе регулятора), изменяя только декларативный файл уровня, без перекомпиляции ядра системы.
 
 \section{Перечень учебных модулей для интеграции симулятора}
 \label{sec:modules}
@@ -158,7 +377,7 @@
 
 В частности, образовательный симулятор может быть использован в рамках следующих учебных дисциплин и модулей:
 \begin{itemize}
-    \item \textit{«Основы алгоритмизации и программирования»}. Целевое применение симулятора заключается в изучении базовых управляющих конструкций (условия, циклы), работы с переменными и функциями на наглядном примере управления мобильным роботом.
+    \item \textit{«Основы алгоритмизации и программирования»}. Целевое применение симулятора заключается в изучении базовых управляющих конструкций (условия, циклы), работы с переменными и функций на наглядном примере управления мобильным роботом.
     \item \textit{«Программирование киберфизических систем»}. В рамках этой дисциплины симулятор выступает инструментом прототипирования алгоритмов обхода препятствий, обработки сигналов с виртуальных датчиков (дальномеров и датчиков линии) и реализации конечных автоматов.
     \item \textit{«Моделирование робототехнических комплексов»}. Использование платформы позволяет изучать кинематические модели дифференциального привода, влияние ограничений по скорости и особенности навигации в замкнутых пространствах.
 \end{itemize}
