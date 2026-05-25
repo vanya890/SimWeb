@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  20 MAY 2026 22:42
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  20 MAY 2026 23:04
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2867,8 +2867,7 @@ Underfull \hbox (badness 2401) in paragraph at lines 41--41
 \openout2 = `Dissertation/appendix.aux'.
 
  (Dissertation/appendix.tex
-Приложение A.
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 39.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 35.
 
 
 [91.91
@@ -2903,38 +2902,36 @@ Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on in
 [103.103]
 
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 671.
+(hyperref)                than one, level fixed on input line 667.
 
 
-Overfull \hbox (47.79762pt too wide) in paragraph at lines 679--680
+Overfull \hbox (47.79762pt too wide) in paragraph at lines 675--676
 []\TU/TimesNewRoman(0)/m/it/14.4 Windows: \TU/TimesNewRoman(1)/m/n/14.4 запустите файл \TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0_x64-setup.exe
  []
 
 
-Overfull \hbox (5.50471pt too wide) in paragraph at lines 681--682
+Overfull \hbox (5.50471pt too wide) in paragraph at lines 677--678
 []\TU/TimesNewRoman(0)/m/it/14.4 Linux: \TU/TimesNewRoman(1)/m/n/14.4 установите пакет \TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0_amd64.deb
  []
 
 
 
 [104.104]
-Underfull \hbox (badness 10000) in paragraph at lines 707--708
+Underfull \hbox (badness 10000) in paragraph at lines 703--704
 []\TU/TimesNewRoman(1)/m/n/14.4 Для управления роботом используется язык программирования
  []
 
 Missing character: There is no ▶ in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
 
-Underfull \hbox (badness 3713) in paragraph at lines 720--721
+Underfull \hbox (badness 3713) in paragraph at lines 716--717
 []\TU/TimesNewRoman(1)/m/n/14.4 После завершения программы в консоли появится сообщение
  []
 
 
 
-[105.105]
+[105.105])
 
-[106.106])
-
-[107.107]
+[106.106]
 
 Package caption Warning: Unused \captionsetup[subfloat] on input line 62.
 See the caption package documentation for explanation.
@@ -2949,18 +2946,18 @@ LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `Diplom.out' has not changed.
-(rerunfilecheck)             Checksum: C2B3F208AF2D02F84AE4C2A586A6DAB4;44046.
+(rerunfilecheck)             Checksum: C326A750C429B2FAFBD891C7FE6A8801;43960.
 Package logreq Info: Writing requests to 'Diplom.run.xml'.
 \openout1 = `Diplom.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
  82275 strings out of 403246
- 1992628 string characters out of 5466163
- 3840250 words of memory out of 5000000
+ 1992634 string characters out of 5466163
+ 3835226 words of memory out of 5000000
  109487 multiletter control sequences out of 15000+600000
  643506 words of font info for 152 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  94i,12n,98p,1250b,8177s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (107 pages, 2161576 bytes).
+Output written on Diplom.xdv (106 pages, 2160456 bytes).

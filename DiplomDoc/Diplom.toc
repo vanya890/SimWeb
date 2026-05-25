@@ -157,10 +157,9 @@
 \xpg@aux {babelshorthands=true}{russian}
 \xpg@aux {}{english}
 \xpg@aux {babelshorthands=true}{russian}
-\contentsline {appendix}{\chapternumberline {A}ПРИЛОЖЕНИЕ А}{91}{appendix.A}%
-\contentsline {subsection}{\numberline {A.0.1}Установка и запуск}{104}{subsection.A.0.1}%
-\contentsline {subsection}{\numberline {A.0.2}Интерфейс приложения}{105}{subsection.A.0.2}%
-\contentsline {subsection}{\numberline {A.0.3}Написание первой программы}{105}{subsection.A.0.3}%
-\contentsline {subsection}{\numberline {A.0.4}Основные команды языка EduScript}{106}{subsection.A.0.4}%
-\contentsline {subsection}{\numberline {A.0.5}Создание пользовательских уровней}{106}{subsection.A.0.5}%
-\contentsline {subsection}{\numberline {A.0.6}Учебные сценарии}{106}{subsection.A.0.6}%
+\contentsline {subsection}{\numberline {.0.10}Установка и запуск}{104}{subsection.Alph0.0.10}%
+\contentsline {subsection}{\numberline {.0.11}Интерфейс приложения}{104}{subsection.Alph0.0.11}%
+\contentsline {subsection}{\numberline {.0.12}Написание первой программы}{105}{subsection.Alph0.0.12}%
+\contentsline {subsection}{\numberline {.0.13}Основные команды языка EduScript}{105}{subsection.Alph0.0.13}%
+\contentsline {subsection}{\numberline {.0.14}Создание пользовательских уровней}{106}{subsection.Alph0.0.14}%
+\contentsline {subsection}{\numberline {.0.15}Учебные сценарии}{106}{subsection.Alph0.0.15}%
