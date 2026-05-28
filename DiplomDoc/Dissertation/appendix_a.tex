@@ -1,0 +1,663 @@
+\chapter*{\textbf{ПРИЛОЖЕНИЕ А}}
+\label{app:code}
+
+\renewcommand{\thelstlisting}{\arabic{lstlisting}}
+
+% --- Вспомогательная команда для оформления листинга ---
+\lstset{
+    basicstyle=\footnotesize\ttfamily,
+    numbers=none,
+    xleftmargin=0pt,
+    frame=none,
+    aboveskip=0.6em,
+    belowskip=0.6em,
+    backgroundcolor=\color{white},
+    breaklines=true,
+    breakatwhitespace=true,
+    showstringspaces=false,
+    tabsize=2
+}
+
+% Настройка подписей листингов: абзацный отступ, единообразно с таблицами
+\captionsetup[lstlisting]{
+    format=plain,
+    font=normal,
+    skip=0pt,
+    parskip=0pt,
+    position=above,
+    justification=justified,
+    indent=1.25cm,
+    labelsep=tabsep,
+    singlelinecheck=false,
+}
+
+% Листинг 1
+\begin{lstlisting}[caption={App.tsx --- корневой компонент маршрутизации экранов}, label={lst:A1}]
+// ==========================================
+// EduRoboSim --- App Root Component
+// ==========================================
+
+import { StartPage, MainMenu, SimulatorView, MapEditorView }
+  from "./components";
+import { useGameStore } from "./store/gameStore";
+import "./App.css";
+
+function App() {
+  const { activeView } = useGameStore();
+
+  switch (activeView) {
+    case "start":
+      return <StartPage />;
+    case "menu":
+      return <MainMenu />;
+    case "simulator":
+      return <SimulatorView />;
+    case "editor":
+      return <MapEditorView />;
+    default:
+      return <StartPage />;
+  }
+}
+
+export default App;
+\end{lstlisting}
+
+% Листинг 2
+\begin{lstlisting}[caption={SimulatorView.tsx --- обработка WASD-управления}, label={lst:A2}]
+// Обработчики клавиатурного управления роботом
+useEffect(() => {
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (!manualControl) return;
+    const key = e.key.toLowerCase();
+    const { left, right } = computeMotors(key, pressedKeys);
+    setMotorSpeeds({ left, right });
+    pressedKeys.add(key);
+  };
+  const handleKeyUp = (e: KeyboardEvent) => {
+    const key = e.key.toLowerCase();
+    pressedKeys.delete(key);
+    if (!manualControl) return;
+    if (pressedKeys.size === 0) {
+      setMotorSpeeds({ left: 0, right: 0 });
+    } else {
+      const { left, right } = computeMotors("", pressedKeys);
+      setMotorSpeeds({ left, right });
+    }
+  };
+  const handleBlur = () => {
+    pressedKeys.clear();
+    setMotorSpeeds({ left: 0, right: 0 });
+  };
+
+  window.addEventListener("keydown", handleKeyDown);
+  window.addEventListener("keyup", handleKeyUp);
+  window.addEventListener("blur", handleBlur);
+  return () => {
+    window.removeEventListener("keydown", handleKeyDown);
+    window.removeEventListener("keyup", handleKeyUp);
+    window.removeEventListener("blur", handleBlur);
+  };
+}, [manualControl]);
+\end{lstlisting}
+
+% Листинг 3
+\begin{lstlisting}[caption={Scene3D.tsx --- визуализация рампы (RampObject)}, label={lst:A3}]
+// RampObject --- визуализация треугольной призмы
+const RampObject: React.FC<{ object: LevelObject }> = ({ object }) => {
+  const { position, size, rotation } = object;
+  const shape = new THREE.Shape();
+  const w = size[0] / 2;
+  const h = size[1];
+  const d = size[2];
+
+  shape.moveTo(-w, 0);
+  shape.lineTo(w, 0);
+  shape.lineTo(-w, h);
+  shape.closePath();
+
+  const extrudeSettings = {
+    depth: d,
+    bevelEnabled: false,
+  };
+  const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+  geometry.center();
+
+  return (
+    <mesh
+      position={[position[0], position[1] + h / 2, position[2]]}
+      rotation={[0, rotation[1], 0]}
+      geometry={geometry}
+    >
+      <meshStandardMaterial color={object.color} />
+    </mesh>
+  );
+};
+\end{lstlisting}
+
+% Листинг 4
+\begin{lstlisting}[caption={useRobotPhysics --- вычисление кинематики дифференциального привода}, label={lst:A4}]
+// Вычисление линейной и угловой скоростей
+const k_v = 3.0; // масштабный коэффициент скорости, м/с
+const L = 0.5;   // колёсная база, м
+
+const v = (k_v / 2) * (motorSpeeds.left + motorSpeeds.right);
+const omega = (k_v / L) * (motorSpeeds.right - motorSpeeds.left);
+\end{lstlisting}
+
+% Листинг 5
+\begin{lstlisting}[caption={useRobotPhysics --- обновление позиции робота}, label={lst:A5}]
+// Обновление угла поворота и желаемой позиции
+const deltaTheta = omega * dt;
+const newAngle = robotRotation + deltaTheta;
+
+const sinA = Math.sin(newAngle);
+const cosA = Math.cos(newAngle);
+const dx = v * sinA * dt;
+const dz = v * cosA * dt;
+
+const desiredPos: [number, number, number] = [
+  robotPosition[0] + dx,
+  robotPosition[1],
+  robotPosition[2] + dz,
+];
+\end{lstlisting}
+
+% Листинг 6
+\begin{lstlisting}[caption={useRobotPhysics --- интерполяция наклона робота}, label={lst:A6}]
+// Плавная интерполяция углов наклона
+const LERP_ALPHA = 0.2;
+
+const newPitch = robotPitch + (computedPitch - robotPitch) * LERP_ALPHA;
+const newRoll = robotRoll + (computedRoll - robotRoll) * LERP_ALPHA;
+\end{lstlisting}
+
+% Листинг 7
+\begin{lstlisting}[caption={collision.ts --- преобразование в локальную систему координат}, label={lst:A7}]
+// Преобразование позиции робота в локальную СК препятствия
+function resolveSingleCollision(
+  pos: [number, number, number],
+  angle: number,
+  halfHeight: number,
+  obs: CollisionObstacle
+): [number, number, number] | null {
+  const dx = pos[0] - obs.center[0];
+  const dz = pos[2] - obs.center[2];
+  const cosPhi = Math.cos(-obs.rotation[1]);
+  const sinPhi = Math.sin(-obs.rotation[1]);
+
+  const localX = dx * cosPhi - dz * sinPhi;
+  const localZ = dx * sinPhi + dz * cosPhi;
+  // ...
+}
+\end{lstlisting}
+
+% Листинг 8
+\begin{lstlisting}[caption={collision.ts --- проекция робота на оси локальной СК}, label={lst:A8}]
+// Вычисление проекции робота с учётом ориентации
+const alpha = angle - obs.rotation[1];
+const cosA = Math.abs(Math.cos(alpha));
+const sinA = Math.abs(Math.sin(alpha));
+const w = 0.3; // полуширина робота, м
+const d = 0.4; // полуглубина робота, м
+
+const projX = w * cosA + d * sinA;
+const projZ = w * sinA + d * cosA;
+\end{lstlisting}
+
+% Листинг 9
+\begin{lstlisting}[caption={collision.ts --- тест пересечения AABB}, label={lst:A9}]
+// Проверка пересечения по всем трём осям
+const ox = obs.halfSize[0] - Math.abs(localX) - projX;
+const oz = obs.halfSize[2] - Math.abs(localZ) - projZ;
+const oy = obs.halfSize[1] + pos[1] - robotBase;
+
+if (ox <= 0 || oz <= 0 || oy <= 0) {
+  return null; // столкновения нет
+}
+// Выбор оси минимального проникновения
+if (ox < oz) {
+  localX += Math.sign(localX) * ox;
+} else {
+  localZ += Math.sign(localZ) * oz;
+}
+\end{lstlisting}
+
+% Листинг 10
+\begin{lstlisting}[caption={math3d.ts --- генерация треугольной сетки рампы}, label={lst:A10}]
+// Генерация треугольников для коллизионной формы рампы
+function generateRampTriangles(
+  size: [number, number, number]
+): [number, number, number][] {
+  const [w, h, d] = size;
+  const hw = w / 2, hd = d / 2;
+
+  return [
+    // Передняя грань
+    [-hw, 0, -hd], [hw, 0, -hd], [-hw, h, -hd],
+    [hw, 0, -hd], [hw, h, -hd], [-hw, h, -hd],
+    // Задняя грань
+    [-hw, 0, hd], [hw, 0, hd], [-hw, h, hd],
+    [hw, 0, hd], [hw, h, hd], [-hw, h, hd],
+    // Боковые грани, пол и наклонная поверхность...
+  ];
+}
+\end{lstlisting}
+
+% Листинг 11
+\begin{lstlisting}[caption={math3d.ts --- алгоритм Пересечение луча с треугольником}, label={lst:A11}]
+// Пересечение луча с треугольником (алгоритм Мёллера-Трумбора)
+function rayTriangleIntersection(
+  origin: THREE.Vector3,
+  dir: THREE.Vector3,
+  v0: THREE.Vector3,
+  v1: THREE.Vector3,
+  v2: THREE.Vector3
+): number | null {
+  const e1 = new THREE.Vector3().subVectors(v1, v0);
+  const e2 = new THREE.Vector3().subVectors(v2, v0);
+  const p = new THREE.Vector3().crossVectors(dir, e2);
+  const det = e1.dot(p);
+
+  if (Math.abs(det) < 1e-10) return null;
+
+  const invDet = 1 / det;
+  const tVec = new THREE.Vector3().subVectors(origin, v0);
+  const u = tVec.dot(p) * invDet;
+  if (u < 0 || u > 1) return null;
+
+  const q = new THREE.Vector3().crossVectors(tVec, e1);
+  const v = dir.dot(q) * invDet;
+  if (v < 0 || u + v > 1) return null;
+
+  const t = e2.dot(q) * invDet;
+  return t >= 0 ? t : null;
+}
+\end{lstlisting}
+
+% Листинг 12
+\begin{lstlisting}[caption={collision.ts --- вычисление сенсорных лучей}, label={lst:A12}]
+// Вычисление расстояний до препятствий по восьми направлениям
+function computeSensorRays(
+  pos: [number, number, number],
+  angle: number,
+  obstacles: CollisionObstacle[]
+): number[] {
+  const SENSOR_RADIUS = 0.28;
+  const MAX_RANGE = 4.0;
+  const directions = [0, 45, 90, 135, 180, 225, 270, 315];
+  const results: number[] = [];
+
+  for (const deg of directions) {
+    const rad = (deg * Math.PI) / 180 + angle;
+    const originX = pos[0] + SENSOR_RADIUS * Math.sin(rad);
+    const originZ = pos[2] + SENSOR_RADIUS * Math.cos(rad);
+    const dirX = Math.sin(rad);
+    const dirZ = Math.cos(rad);
+
+    let minDist = MAX_RANGE;
+    for (const obs of obstacles) {
+      const dist = rayVsOrientedBox3D(
+        [originX, pos[1] + 0.1, originZ],
+        [dirX, 0, dirZ],
+        obs
+      );
+      if (dist !== null && dist < minDist) {
+        minDist = dist;
+      }
+    }
+    results.push(minDist);
+  }
+  return results;
+}
+\end{lstlisting}
+
+% Листинг 13
+\begin{lstlisting}[caption={robotController.ts --- получение показаний датчика}, label={lst:A13}]
+// Получение показания датчика из глобального хранилища
+getSensor(sensor: string | number): number {
+  const data = useGameStore.getState().sensorData;
+  if (typeof sensor === "number") {
+    return data.distances[sensor] ?? 0;
+  }
+  switch (sensor) {
+    case "distance":
+      return data.distances[0];
+    case "encoder":
+      return data.encoders[0];
+    case "gyro":
+      return data.gyro;
+    case "line":
+      return data.lineValues[0];
+    default:
+      return 0;
+  }
+}
+\end{lstlisting}
+
+% Листинг 14
+\begin{lstlisting}[caption={robotController.ts --- установка скорости мотора}, label={lst:A14}]
+// Установка скорости мотора и уведомление об изменении
+setMotorSpeed(motor: string, speed: number): void {
+  const clamped = Math.max(-1, Math.min(1, speed));
+  const store = useGameStore.getState();
+
+  if (motor === "left" || motor === "both") {
+    store.setMotorSpeeds({ left: clamped });
+  }
+  if (motor === "right" || motor === "both") {
+    store.setMotorSpeeds({ right: clamped });
+  }
+
+  if (this.onMotorChange) {
+    this.onMotorChange(
+      store.motorSpeeds.left,
+      store.motorSpeeds.right
+    );
+  }
+}
+\end{lstlisting}
+
+% Листинг 15
+\begin{lstlisting}[caption={levelLoader.ts --- разбор YAML-документа}, label={lst:A15}]
+// Парсинг и валидация YAML-файла уровня
+function parseLevelYaml(yaml: string): Level {
+  const doc = yaml.load(yaml) as LevelYaml;
+
+  if (!doc.id || !doc.name || !doc.objects) {
+    throw new Error("Invalid level file: missing required fields");
+  }
+
+  const objects: LevelObject[] = doc.objects.map(
+    (obj: LevelObjectYaml) => ({
+      type: obj.type,
+      position: obj.position ?? [0, 0, 0],
+      size: obj.size ?? [1, 1, 1],
+      rotation: obj.rotation ?? [0, 0, 0],
+      color: obj.color ?? "#808080",
+    })
+  );
+
+  return {
+    id: doc.id,
+    name: doc.name,
+    description: doc.description ?? "",
+    robot: doc.robot ?? { position: [0, 0, 0], rotation: 0 },
+    objects,
+    winCondition: doc.winCondition ?? { type: "trigger" },
+    constraints: doc.constraints ?? { allowed: [], forbidden: [] },
+  };
+}
+\end{lstlisting}
+
+% Листинг 16
+\begin{lstlisting}[caption={lexer.ts --- токенизация с учётом регистра ключевых слов}, label={lst:A16}]
+// Распознавание ключевых слов (без учёта регистра)
+private readonly keywords: Map<string, TokenType> = new Map([
+  ["motor", TokenType.Motor],
+  ["sensor", TokenType.Sensor],
+  ["wait", TokenType.Wait],
+  ["if", TokenType.If],
+  ["else", TokenType.Else],
+  ["while", TokenType.While],
+  ["for", TokenType.For],
+  ["repeat", TokenType.Repeat],
+  ["function", TokenType.Function],
+  ["return", TokenType.Return],
+  ["print", TokenType.Print],
+  ["and", TokenType.And],
+  ["or", TokenType.Or],
+  ["not", TokenType.Not],
+  ["true", TokenType.True],
+  ["false", TokenType.False],
+]);
+
+private readIdentifier(): Token {
+  let value = "";
+  while (this.pos < this.source.length &&
+         /[a-zA-Z0-9_]/.test(this.source[this.pos])) {
+    value += this.source[this.pos];
+    this.pos++;
+  }
+  const lower = value.toLowerCase();
+  const type = this.keywords.get(lower) ?? TokenType.Identifier;
+  return { type, value, line: this.line, col: this.col };
+}
+\end{lstlisting}
+
+% Листинг 17
+\begin{lstlisting}[caption={parser.ts --- разбор команды motor}, label={lst:A17}]
+// Разбор вызова команды управления мотором
+parseMotorCall(): MotorCallNode {
+  this.expect(TokenType.Motor);
+  this.expect(TokenType.LParen);
+
+  const motorToken = this.expect(TokenType.Identifier);
+  const motorId = motorToken.value;
+
+  this.expect(TokenType.Comma);
+  const speedExpr = this.parseExpression();
+
+  let duration: ASTNode | null = null;
+  if (this.match(TokenType.Comma)) {
+    duration = this.parseExpression();
+  }
+
+  this.expect(TokenType.RParen);
+  this.consumeNewlines();
+
+  return {
+    type: NodeType.MotorCall,
+    motor: motorId,
+    speed: speedExpr,
+    duration,
+    line: motorToken.line,
+  };
+}
+\end{lstlisting}
+
+% Листинг 18
+\begin{lstlisting}[caption={parser.ts --- разбор цикла repeat}, label={lst:A18}]
+// Разбор цикла repeat-N
+parseRepeatLoop(): RepeatLoopNode {
+  this.expect(TokenType.Repeat);
+  const countExpr = this.parseExpression();
+  this.consumeNewlines();
+
+  const body: ASTNode[] = [];
+  this.expect(TokenType.LBrace);
+  this.consumeNewlines();
+
+  while (!this.check(TokenType.RBrace) &&
+         !this.check(TokenType.EOF)) {
+    body.push(this.parseStatement());
+  }
+
+  this.expect(TokenType.RBrace);
+  return {
+    type: NodeType.RepeatLoop,
+    count: countExpr,
+    body,
+    line: countExpr.line,
+  };
+}
+\end{lstlisting}
+
+% Листинг 19
+\begin{lstlisting}[caption={parser.ts --- разбор условного оператора if}, label={lst:A19}]
+// Разбор условного оператора с поддержкой else-if
+parseIfStatement(): IfStatementNode {
+  this.expect(TokenType.If);
+  this.expect(TokenType.LParen);
+  const condition = this.parseExpression();
+  this.expect(TokenType.RParen);
+  this.consumeNewlines();
+
+  const consequent = this.parseBlock();
+
+  let alternate: ASTNode[] | null = null;
+  if (this.match(TokenType.Else)) {
+    if (this.match(TokenType.If)) {
+      const nestedIf = this.parseIfStatement();
+      alternate = [nestedIf];
+    } else {
+      alternate = this.parseBlock();
+    }
+  }
+
+  return {
+    type: NodeType.IfStatement,
+    condition,
+    consequent,
+    alternate,
+    line: condition.line,
+  };
+}
+\end{lstlisting}
+
+% Листинг 20
+\begin{lstlisting}[caption={vm.ts --- защита от бесконечных циклов}, label={lst:A20}]
+// Проверка лимитов выполнения и передача управления
+private readonly MAX_ITERATIONS = 999_999;
+private readonly YIELD_INTERVAL = 10;
+
+private async checkLimits(): Promise<void> {
+  this.iterationCount++;
+  if (this.aborted) {
+    throw new AbortError("Program aborted by user");
+  }
+  if (this.iterationCount > this.MAX_ITERATIONS) {
+    throw new Error(
+      "Execution limit exceeded: possible infinite loop"
+    );
+  }
+  if (this.iterationCount % this.YIELD_INTERVAL === 0) {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+}
+
+async executeNode(node: ASTNode): Promise<RuntimeValue> {
+  await this.checkLimits();
+  // диспетчеризация по типу узла...
+}
+\end{lstlisting}
+
+% Листинг 21
+\begin{lstlisting}[caption={validator.ts --- проверка ограничений уровня}, label={lst:A21}]
+// Рекурсивная проверка AST на соответствие ограничениям
+function validateScript(
+  node: ASTNode,
+  allowed: string[],
+  forbidden: string[]
+): { valid: boolean; error?: string } {
+  const command = NODE_TYPE_TO_COMMAND[node.type];
+
+  if (command) {
+    if (forbidden.includes(command)) {
+      return {
+        valid: false,
+        error: `Command '${command}' is forbidden on this level`,
+      };
+    }
+    if (allowed.length > 0 && !allowed.includes(command)) {
+      return {
+        valid: false,
+        error: `Command '${command}' is not allowed on this level`,
+      };
+    }
+  }
+
+  for (const child of getChildNodes(node)) {
+    const result = validateScript(child, allowed, forbidden);
+    if (!result.valid) return result;
+  }
+
+  return { valid: true };
+}
+\end{lstlisting}
+
+% Листинг 22
+\begin{lstlisting}[caption={interpreter/index.ts --- конвейер обработки программы}, label={lst:A22}]
+// Полный конвейер обработки: токенизация → парсинг → выполнение
+class Interpreter {
+  async run(
+    code: string,
+    api: RobotAPI,
+    constraints?: { allowed?: string[]; forbidden?: string[] }
+  ): Promise<ExecutionResult> {
+    try {
+      // 1. Лексический анализ
+      const lexer = new Lexer(code);
+      const tokens = lexer.tokenize();
+
+      // 2. Синтаксический анализ
+      const parser = new Parser(tokens);
+      const ast = parser.parse();
+
+      // 3. Семантический анализ / валидация
+      if (constraints) {
+        const validation = validateScript(
+          ast,
+          constraints.allowed ?? [],
+          constraints.forbidden ?? []
+        );
+        if (!validation.valid) {
+          return { success: false, error: validation.error };
+        }
+      }
+
+      // 4. Исполнение
+      const vm = new VM(api);
+      const result = await vm.execute(ast);
+      return result;
+    } catch (e) {
+      return {
+        success: false,
+        error: (e as Error).message,
+      };
+    }
+  }
+
+  stop(): void {
+    VM.getInstance()?.abort();
+  }
+}
+\end{lstlisting}
+
+% Листинг 23
+\begin{lstlisting}[caption={gameStore.ts --- действия хранилища Zustand}, label={lst:A23}]
+// Действия глобального хранилища состояния
+interface GameStore {
+  // Состояние уровня
+  currentLevel: Level | null;
+  levels: Level[];
+
+  // Состояние симуляции
+  isRunning: boolean;
+  isPaused: boolean;
+  isCompleted: boolean;
+
+  // Состояние робота
+  robotPosition: [number, number, number];
+  robotRotation: number;
+  robotPitch: number;
+  robotRoll: number;
+  robotTrail: [number, number, number][];
+  sensorData: SensorData;
+  motorSpeeds: { left: number; right: number };
+
+  // Состояние редактора
+  editorCode: string;
+  consoleOutput: ConsoleEntry[];
+
+  // Состояние UI
+  activeView: ViewType;
+
+  // Действия
+  setLevel: (level: Level) => void;
+  resetSimulation: () => void;
+  setMotorSpeeds: (speeds: Partial<{ left: number; right: number }>) => void;
+  appendConsoleOutput: (text: string) => void;
+  setActiveView: (view: ViewType) => void;
+  // ...
+}
+\end{lstlisting}
