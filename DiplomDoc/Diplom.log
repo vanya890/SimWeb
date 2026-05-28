@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  25 MAY 2026 13:54
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  28 MAY 2026 06:43
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2051,9 +2051,9 @@ Overfull \hbox (160.21567pt too wide) in paragraph at lines 26--38
 
 ]
 
-[3.3]
+[3.3] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 
-[4.4] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)))
+[4.4]))
 
 [5.5]
 \openout2 = `Dissertation/introduction.aux'.
@@ -2596,14 +2596,7 @@ Underfull \hbox (badness 4569) in paragraph at lines 959--960
 ]
 \openout2 = `Dissertation/references.aux'.
 
- (Dissertation/references.tex)
-
-[61.61
-
-
-
-
-] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+ (Dissertation/references.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 Underfull \hbox (badness 3098) in paragraph at lines 41--41
 \TU/TimesNewRoman(1)/m/n/14.4 high-quality graphics [Электронный ресурс] / Open Source Robotics
  []
@@ -2620,7 +2613,10 @@ Underfull \hbox (badness 1874) in paragraph at lines 41--41
 
 (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 
-[62.62
+[61.61
+
+
+
 
 ]
 \openout2 = `Dissertation/appendix.aux'.
@@ -2629,12 +2625,14 @@ Underfull \hbox (badness 1874) in paragraph at lines 41--41
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 35.
 
 
-[63.63
+[62.62
 
 
 
 
 ]
+
+[63.63]
 
 [64.64]
 
@@ -2658,8 +2656,6 @@ Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on in
 
 [74.74]
 
-[75.75]
-
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
 (hyperref)                than one, level fixed on input line 667.
 
@@ -2675,7 +2671,7 @@ Overfull \hbox (5.50471pt too wide) in paragraph at lines 677--678
 
 
 
-[76.76]
+[75.75]
 Underfull \hbox (badness 10000) in paragraph at lines 703--704
 []\TU/TimesNewRoman(1)/m/n/14.4 Для управления роботом используется язык программирования
  []
@@ -2688,9 +2684,9 @@ Underfull \hbox (badness 3713) in paragraph at lines 716--717
 
 
 
-[77.77])
+[76.76])
 
-[78.78]
+[77.77]
 
 Package caption Warning: Unused \captionsetup[subfloat] on input line 62.
 See the caption package documentation for explanation.
@@ -2705,7 +2701,7 @@ LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `Diplom.out' has not changed.
-(rerunfilecheck)             Checksum: 4D514214C042E394EB7C70604D2EE13B;32891.
+(rerunfilecheck)             Checksum: 25F39A7E95D9F486B8FC16BDE1B02798;32709.
 Package logreq Info: Writing requests to 'Diplom.run.xml'.
 \openout1 = `Diplom.run.xml'.
 
@@ -2713,10 +2709,10 @@ Package logreq Info: Writing requests to 'Diplom.run.xml'.
 Here is how much of TeX's memory you used:
  82047 strings out of 403246
  1986785 string characters out of 5466163
- 3821541 words of memory out of 5000000
+ 3821338 words of memory out of 5000000
  109391 multiletter control sequences out of 15000+600000
  641660 words of font info for 147 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  94i,12n,98p,1250b,7576s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (78 pages, 1612876 bytes).
+Output written on Diplom.xdv (77 pages, 1610900 bytes).

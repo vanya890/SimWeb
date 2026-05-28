@@ -84,8 +84,7 @@
 \contentsline {subsection}{\numberline {3.6.8}Сборка дистрибутива}{58}{subsection.3.6.8}%
 \contentsline {subsection}{\numberline {3.6.9}Сравнительный анализ производительности с аналогами}{59}{subsection.3.6.9}%
 \contentsline {chapter}{ЗАКЛЮЧЕНИЕ}{60}{chapter*.15}%
-\contentsline {chapter}{СПИСОК ЛИТЕРАТУРЫ}{61}{chapter*.17}%
-\contentsline {chapter}{Список литературы}{62}{section*.20}%
+\contentsline {chapter}{Список литературы}{61}{section*.18}%
 \xpg@aux {}{russian}
 \xpg@aux {babelshorthands=true}{russian}
 \xpg@aux {}{russian}
@@ -104,9 +103,9 @@
 \xpg@aux {babelshorthands=true}{russian}
 \xpg@aux {}{english}
 \xpg@aux {babelshorthands=true}{russian}
-\contentsline {subsection}{\numberline {.0.10}Установка и запуск}{76}{subsection.Alph0.0.10}%
-\contentsline {subsection}{\numberline {.0.11}Интерфейс приложения}{76}{subsection.Alph0.0.11}%
-\contentsline {subsection}{\numberline {.0.12}Написание первой программы}{77}{subsection.Alph0.0.12}%
-\contentsline {subsection}{\numberline {.0.13}Основные команды языка EduScript}{77}{subsection.Alph0.0.13}%
-\contentsline {subsection}{\numberline {.0.14}Создание пользовательских уровней}{78}{subsection.Alph0.0.14}%
-\contentsline {subsection}{\numberline {.0.15}Учебные сценарии}{78}{subsection.Alph0.0.15}%
+\contentsline {subsection}{\numberline {.0.10}Установка и запуск}{75}{subsection.Alph0.0.10}%
+\contentsline {subsection}{\numberline {.0.11}Интерфейс приложения}{75}{subsection.Alph0.0.11}%
+\contentsline {subsection}{\numberline {.0.12}Написание первой программы}{76}{subsection.Alph0.0.12}%
+\contentsline {subsection}{\numberline {.0.13}Основные команды языка EduScript}{76}{subsection.Alph0.0.13}%
+\contentsline {subsection}{\numberline {.0.14}Создание пользовательских уровней}{77}{subsection.Alph0.0.14}%
+\contentsline {subsection}{\numberline {.0.15}Учебные сценарии}{77}{subsection.Alph0.0.15}%
