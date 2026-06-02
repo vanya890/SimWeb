@@ -190,15 +190,15 @@ export function RobotColliderDebug() {
     // Collision center at y = 0.16 relative to group origin
     return (
       <group rotation={new THREE.Euler(pitch, robotRotation, roll, "YXZ")} position={[position.x, position.y, position.z]}>
-        {/* Disc body + dome — collective center at 0.16 */}
+        {/* Disc body — center at 0.10 matching DISC_Y */}
         <primitive
           object={new THREE.LineSegments(cylinderGeom, material)}
-          position={[0, 0.16, 0]}
+          position={[0, 0.10, 0]}
         />
         {/* Dome visualization match */}
         <primitive
           object={new THREE.LineSegments(hemisphereGeom, material)}
-          position={[0, 0.26, 0]}
+          position={[0, 0.20, 0]}
         />
       </group>
     );
