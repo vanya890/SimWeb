@@ -10,7 +10,6 @@ import {
   computeSensorRays,
   checkTriggerOverlap,
   levelObjectsToObstacles,
-  levelObjectsToTriggers,
   clampDelta,
 } from "../collision";
 import { ObjectType } from "../../types";

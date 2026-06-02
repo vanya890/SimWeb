@@ -69,7 +69,7 @@ export function SimulatorView() {
     lastResetTime,
   } = useGameStore();
 
-  const [showInstructions, setShowInstructionsInternal] = useState(false);
+  const [, setShowInstructionsInternal] = useState(false);
   const robotRef = useRef<RobotController | null>(null);
   const interpreterRef = useRef<Interpreter | null>(null);
 
