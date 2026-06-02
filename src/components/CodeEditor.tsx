@@ -2,23 +2,23 @@
 // EduRoboSim — Code Editor Component
 // ==========================================
 
-import { useCallback, useRef, useEffect } from "react";
+import { useCallback, useRef } from "react";
 import Editor, { type OnMount, loader } from "@monaco-editor/react";
 import { useGameStore } from "../store/gameStore";
 import { logger } from "../utils/logger";
 
-// Configure Monaco to load from local node_modules instead of CDN
-// This is required for Tauri desktop apps where external CDN may be blocked by CSP
-let monacoConfigured = false;
-function ensureMonacoConfigured() {
-  if (monacoConfigured) return;
-  monacoConfigured = true;
-  loader.config({
-    paths: {
-      vs: "monaco-editor/vs",
-    },
-  });
-}
+// IMPORTANT: Configure Monaco BEFORE any Editor component is rendered.
+// @monaco-editor/react starts loading Monaco immediately when the <Editor>
+// component mounts. If we configure in a useEffect, it's too late — the
+// loader may have already tried to fetch from CDN.
+//
+// In production (Tauri build), files are served from dist/monaco-editor/vs/
+// (copied from public/). The leading "/" makes the path absolute from site root.
+loader.config({
+  paths: {
+    vs: "/monaco-editor/vs",
+  },
+});
 
 // EduScript language definition for Monaco
 const EDUSCRIPT_LANGUAGE_ID = "eduscript";
@@ -175,11 +175,6 @@ function registerEduScriptLanguage(monaco: typeof import("monaco-editor")) {
 export function CodeEditor() {
   const { editorCode, setEditorCode } = useGameStore();
   const editorRef = useRef<import("monaco-editor").editor.IStandaloneCodeEditor | null>(null);
-
-  // Configure Monaco loader before rendering the Editor
-  useEffect(() => {
-    ensureMonacoConfigured();
-  }, []);
 
   const handleMount: OnMount = useCallback((editor, monaco) => {
     editorRef.current = editor;
