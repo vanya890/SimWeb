@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  28 MAY 2026 07:19
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  28 MAY 2026 07:28
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2692,22 +2692,12 @@ Underfull \hbox (badness 1515) in paragraph at lines 59--60
  []
 
 
-Underfull \hbox (badness 7944) in paragraph at lines 59--60
-\TU/TimesNewRoman(0)/m/it/14.4 sensor(direction) \TU/TimesNewRoman(1)/m/n/14.4 позволяет получить показания датчика по направле-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 59--60
-\TU/TimesNewRoman(1)/m/n/14.4 нию: \TU/CourierNew(0)/m/n/14.4 "front"\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(0)/m/n/14.4 "front-left"\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(0)/m/n/14.4 "left"\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(0)/m/n/14.4 "back-left"\TU/TimesNewRoman(1)/m/n/14.4 , \TU/CourierNew(0)/m/n/14.4 "back"\TU/TimesNewRoman(1)/m/n/14.4 ,
- []
-
-
 
 [78.78]
 
 [79.79]
-Overfull \hbox (32.6185pt too wide) detected at line 109
-\OML/cmm/m/it/14.4 error \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 leftSensor \OMS/cmsy/m/n/14.4 ^^@ \OML/cmm/m/it/14.4 rightSensor; u[] \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 v[] \OMS/cmsy/m/n/14.4 ^^@ \OML/cmm/m/it/14.4 K[] \OMS/cmsy/m/n/14.4 ^^A \OML/cmm/m/it/14.4 error; u[] \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 v[] \OT1/cmr/m/n/14.4 + \OML/cmm/m/it/14.4 K[] \OMS/cmsy/m/n/14.4 ^^A \OML/cmm/m/it/14.4 error:
+Overfull \hbox (3.81851pt too wide) detected at line 109
+[] \OML/cmm/m/it/14.4 error \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 leftSensor \OMS/cmsy/m/n/14.4 ^^@ \OML/cmm/m/it/14.4 rightSensor;[] u[] \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 v[] \OMS/cmsy/m/n/14.4 ^^@ \OML/cmm/m/it/14.4 K[] \OMS/cmsy/m/n/14.4 ^^A \OML/cmm/m/it/14.4 error;[] u[] \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 v[] \OT1/cmr/m/n/14.4 + \OML/cmm/m/it/14.4 K[] \OMS/cmsy/m/n/14.4 ^^A \OML/cmm/m/it/14.4 error:
  []
 
 
@@ -2718,21 +2708,6 @@ Overfull \hbox (32.6185pt too wide) detected at line 109
 \openout2 = `Dissertation/appendix_c.aux'.
 
  (Dissertation/appendix_c.tex
-Underfull \hbox (badness 2368) in paragraph at lines 4--5
-[]\TU/TimesNewRoman(1)/m/n/14.4 Для установки образовательного симулятора «EduRoboSim» необ-
- []
-
-
-Underfull \hbox (badness 2922) in paragraph at lines 4--5
-\TU/TimesNewRoman(1)/m/n/14.4 файл \TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0_x64-setup.exe \TU/TimesNewRoman(1)/m/n/14.4 и следуйте инструкциям
- []
-
-
-Overfull \hbox (64.51057pt too wide) in paragraph at lines 4--5
-\TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0_amd64.deb \TU/TimesNewRoman(1)/m/n/14.4 или запустите \TU/CourierNew(0)/m/n/14.4 EduRoboSim_1.0.0.AppImage\TU/TimesNewRoman(1)/m/n/14.4 .
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 10--11
 []\TU/TimesNewRoman(1)/m/n/14.4 Для управления роботом используется язык программирования
  []
@@ -2768,12 +2743,12 @@ Package logreq Info: Writing requests to 'Diplom.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 82133 strings out of 403246
- 1989202 string characters out of 5466163
+ 82135 strings out of 403246
+ 1989303 string characters out of 5466163
  3830882 words of memory out of 5000000
- 109462 multiletter control sequences out of 15000+600000
- 641660 words of font info for 147 fonts, out of 8000000 for 9000
+ 109463 multiletter control sequences out of 15000+600000
+ 641668 words of font info for 148 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  94i,12n,98p,1250b,7576s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (83 pages, 1701120 bytes).
+Output written on Diplom.xdv (83 pages, 1698436 bytes).
