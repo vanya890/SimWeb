@@ -115,13 +115,16 @@
 
 % ИСПРАВЛЕНО: Настройка подразделов (Section, Subsection)
 % Убран \newline, так как перенос теперь делает положительный \setaftersecskip
-\setsecheadstyle{\basegostsectionfont}
+% ИСПРАВЛЕНО: section (2-й уровень) без жирного шрифта
+\setsecheadstyle{\fontsize{14pt}{16pt}\selectfont}
 \setsecindent{\otstuplen}
 
-\setsubsecheadstyle{\basegostsectionfont}
+% ИСПРАВЛЕНО: подразделы без жирного шрифта (нормоконтроль)
+\setsubsecheadstyle{\fontsize{14pt}{16pt}\selectfont}
 \setsubsecindent{\otstuplen}
 
-\setsubsubsecheadstyle{\basegostsectionfont}
+% ИСПРАВЛЕНО: подподразделы без жирного шрифта (нормоконтроль)
+\setsubsubsecheadstyle{\fontsize{14pt}{16pt}\selectfont}
 \setsubsubsecindent{\otstuplen}
 
 \ifnumequal{\value{chapstyle}}{1}{%
