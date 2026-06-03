@@ -31,7 +31,7 @@
     [
         base,
         ellipse,
-        fill = red!5,
+        fill = gray!5,
         node distance = 3cm,
         minimum height = 2em
     ]
@@ -40,7 +40,7 @@
         base,
         diamond,
         aspect=2,
-        fill = green!10,
+        fill = gray!10,
         node distance = 2cm,
         inner sep = 0pt
     ]
@@ -48,7 +48,7 @@
     [
         rectangle,
         base,
-        fill = blue!3,
+        fill = gray!3,
         rounded corners,
         minimum height = 2em
     ]
@@ -57,7 +57,7 @@
         base,
         tape,
         tape bend top=none,
-        fill = yellow!10
+        fill = gray!10
     ]
 \tikzstyle{io} =
     [
@@ -65,7 +65,7 @@
         trapezium,
         trapezium left angle = 70,
         trapezium right angle = 110,
-        fill = blue!5
+        fill = gray!5
     ]
 \makeatletter
 \pgfkeys{/pgf/.cd,
@@ -151,25 +151,25 @@
     [
         base,
         subrtshape,
-        fill = green!25
+        fill = gray!25
     ]
 \tikzstyle{cyclebegin} =
     [
         base,
         cyclebegshape,
-        fill = blue!25
+        fill = gray!25
     ]
 \tikzstyle{cycleend} =
     [
         base,
         cycleendshape,
-        fill = blue!25
+        fill = gray!25
     ]
 \tikzstyle{connector} =
     [
         base,
         circle,
-        fill = red!25
+        fill = gray!25
     ]
 
 \begin{tikzpicture}[%
@@ -178,8 +178,8 @@
         ]
         \node [cloud] (start) {Начало};
         \node [block, join] (phase1) {Этап 1};
-        \node [cyclebegin, join=by red] (phase2) {Этап 2};
-        \node [block, join=by green] (phase3) {Этап 3};
+        \node [cyclebegin, join=by black] (phase2) {Этап 2};
+        \node [block, join=by black] (phase3) {Этап 3};
         \node [cycleend, join] (phase4) {Этап 4};
         \node [subroutine, join, subrtshape w = 3mm, fxd] (phase5) {Этап 5 1 2 3 4 5 6 7 8 9 0};
         \node [io, join, fxd] (input) {Этап 6 "--- ввод данных};
@@ -188,8 +188,8 @@
         \node [connector] (finish) {Конец};
         \node [block, left of = phase4, node distance = 4cm] (correction) {Коррекция};
         \node [print_block, right of = phase4, node distance = 4cm] (print) {Print};
-        \path [line, red] (condition) -| node [u,near start] {Нет} (correction);
+        \path [line] (condition) -| node [u,near start] {Нет} (correction);
         \path [line] (correction) |- (phase1);
         \path [line] (phase2) -| node [r,near end] {Печать} (print);
-        \path [line, green] (condition) to node [r] {Да}(finish);
+        \path [line] (condition) to node [r] {Да}(finish);
 \end{tikzpicture}

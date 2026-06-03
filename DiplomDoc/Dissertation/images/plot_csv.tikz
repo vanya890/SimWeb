@@ -14,13 +14,13 @@
 		legend style={at={(1,0)},anchor=south east},
 		x tick label style={rotate=90,anchor=east}
 		]
-		\addplot[color=red,mark={},thick]
+		\addplot[color=black,mark={},thick]
 		table[header=false,x index=0,y index=1,col sep=comma] {Dissertation/images/plot_csv.csv};
 		\addlegendentry{sin}
-		\addplot[color=blue,mark={},dotted,thick]
+		\addplot[color=black,mark={},dotted,thick]
 		table[header=false,x index=0,y index=2,col sep=comma] {Dissertation/images/plot_csv.csv};
 		\addlegendentry{cos}
-		\addlegendimage{color=brown,mark={},dashdotted,thick}
+		\addlegendimage{color=black,mark={},dashdotted,thick}
 		\addlegendentry{lin}
 	\end{axis}
 	\begin{semilogyaxis}[
@@ -31,7 +31,7 @@
 		axis y line=right,
 		axis x line=none,
 		]
-		\addplot[color=brown,mark={},dashdotted,thick]
+		\addplot[color=black,mark={},dashdotted,thick]
 		table[header=false,x index=0,y index=0,col sep=comma] {Dissertation/images/plot_csv.csv};
 	\end{semilogyaxis}
 \end{tikzpicture}

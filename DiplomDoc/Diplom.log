@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  3 JUN 2026 21:24
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  3 JUN 2026 21:32
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2905,12 +2905,12 @@ Package logreq Info: Writing requests to 'Diplom.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 82157 strings out of 403246
- 1990283 string characters out of 5466163
+ 82143 strings out of 403246
+ 1990092 string characters out of 5466163
  3833690 words of memory out of 5000000
- 109480 multiletter control sequences out of 15000+600000
+ 109466 multiletter control sequences out of 15000+600000
  641660 words of font info for 147 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  94i,12n,98p,1713b,7580s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (97 pages, 2081316 bytes).
+Output written on Diplom.xdv (97 pages, 2080412 bytes).

@@ -51,9 +51,9 @@
     \begin{tikzpicture}[node distance=0.5cm, auto, >=stealth, scale=0.7, every node/.style={transform shape}]
         \usetikzlibrary{positioning, shapes.geometric}
         
-        \tikzstyle{block} = [rectangle, draw=blue!70, fill=blue!5, text centered, rounded corners, minimum height=1.5em, minimum width=2.5cm, thick, align=center]
-        \tikzstyle{io} = [trapezium, trapezium left angle=70, trapezium right angle=110, draw=green!70, fill=green!5, text centered, minimum height=1.5em, minimum width=2cm, thick, align=center]
-        \tikzstyle{decision} = [diamond, draw=orange!70, fill=orange!5, text centered, aspect=2, minimum height=1.5em, minimum width=2cm, thick, inner sep=0pt, align=center]
+        \tikzstyle{block} = [rectangle, draw=black!70, fill=gray!5, text centered, rounded corners, minimum height=1.5em, minimum width=2.5cm, thick, align=center]
+        \tikzstyle{io} = [trapezium, trapezium left angle=70, trapezium right angle=110, draw=black!70, fill=gray!5, text centered, minimum height=1.5em, minimum width=2cm, thick, align=center]
+        \tikzstyle{decision} = [diamond, draw=black!70, fill=gray!5, text centered, aspect=2, minimum height=1.5em, minimum width=2cm, thick, inner sep=0pt, align=center]
         \tikzstyle{arrow} = [thick, ->]
 
         \node [io] (init) {Инициализация: $q_0,\ \Delta t$};
@@ -111,9 +111,9 @@
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=0.7, >=stealth, every node/.style={transform shape}]
-        \tikzstyle{startstop} = [draw, thick, rounded corners, fill=red!10, minimum width=2.5cm, minimum height=0.6cm, align=center]
-        \tikzstyle{process} = [draw, thick, fill=blue!10, minimum width=2.5cm, minimum height=0.6cm, align=center]
-        \tikzstyle{decision} = [draw, thick, diamond, aspect=2, fill=orange!10, minimum width=3cm, minimum height=0.8cm, align=center]
+        \tikzstyle{startstop} = [draw, thick, rounded corners, fill=gray!10, minimum width=2.5cm, minimum height=0.6cm, align=center]
+        \tikzstyle{process} = [draw, thick, fill=gray!10, minimum width=2.5cm, minimum height=0.6cm, align=center]
+        \tikzstyle{decision} = [draw, thick, diamond, aspect=2, fill=gray!10, minimum width=3cm, minimum height=0.8cm, align=center]
         \tikzstyle{arrow} = [thick, ->]
 
         \node (start) [startstop] {Начало: Луч и OBB};
@@ -148,9 +148,9 @@
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=0.7, >=stealth, every node/.style={transform shape}]
-        \tikzstyle{startstop} = [draw, thick, rounded corners, fill=red!10, minimum width=2.5cm, minimum height=0.6cm, align=center]
-        \tikzstyle{process} = [draw, thick, fill=blue!10, minimum width=2.8cm, minimum height=0.6cm, align=center]
-        \tikzstyle{decision} = [draw, thick, diamond, aspect=2, fill=orange!10, minimum width=3cm, minimum height=0.8cm, align=center]
+        \tikzstyle{startstop} = [draw, thick, rounded corners, fill=gray!10, minimum width=2.5cm, minimum height=0.6cm, align=center]
+        \tikzstyle{process} = [draw, thick, fill=gray!10, minimum width=2.8cm, minimum height=0.6cm, align=center]
+        \tikzstyle{decision} = [draw, thick, diamond, aspect=2, fill=gray!10, minimum width=3cm, minimum height=0.8cm, align=center]
         \tikzstyle{arrow} = [thick, ->]
         
         \node (start) [startstop] {Коллизия обнаружена};
@@ -224,7 +224,7 @@
     \centering
     \begin{tikzpicture}[node distance=0.6cm, auto, >=stealth, scale=0.75, every node/.style={transform shape}]
         \usetikzlibrary{positioning}
-        \tikzstyle{box} = [rectangle, draw=blue!80, fill=blue!5, text centered, rounded corners=3pt, minimum height=2em, minimum width=3cm, thick, font=\footnotesize, align=center]
+        \tikzstyle{box} = [rectangle, draw=black!80, fill=gray!5, text centered, rounded corners=3pt, minimum height=2em, minimum width=3cm, thick, font=\footnotesize, align=center]
         \tikzstyle{arrow} = [thick, ->]
         
         \node [box] (controller) {Контроллер (Controller) \\ \scriptsize Физика и интерпретатор};
@@ -282,7 +282,7 @@
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=0.7, >=stealth]
-        \tikzstyle{block} = [rectangle, draw=blue!70, fill=blue!5, rounded corners, minimum width=3cm, minimum height=0.6cm, align=center, font=\footnotesize]
+        \tikzstyle{block} = [rectangle, draw=black!70, fill=gray!5, rounded corners, minimum width=3cm, minimum height=0.6cm, align=center, font=\footnotesize]
         \tikzstyle{arrow} = [thick, ->]
         
         \node[block] (vm) {Виртуальная машина};
@@ -348,9 +348,9 @@ YAML-файл уровня состоит из четырёх функциона
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=0.75, >=stealth, every node/.style={transform shape}]
-        \tikzstyle{startstop} = [draw, thick, rounded corners=3pt, fill=red!5, minimum width=2.5cm, minimum height=0.5cm, font=\footnotesize, align=center]
-        \tikzstyle{process} = [draw, thick, fill=blue!5, minimum width=2.8cm, minimum height=0.5cm, font=\footnotesize, align=center]
-        \tikzstyle{decision} = [draw, thick, diamond, aspect=1.8, fill=orange!5, minimum width=2.8cm, minimum height=0.8cm, font=\footnotesize, align=center]
+        \tikzstyle{startstop} = [draw, thick, rounded corners=3pt, fill=gray!5, minimum width=2.5cm, minimum height=0.5cm, font=\footnotesize, align=center]
+        \tikzstyle{process} = [draw, thick, fill=gray!5, minimum width=2.8cm, minimum height=0.5cm, font=\footnotesize, align=center]
+        \tikzstyle{decision} = [draw, thick, diamond, aspect=1.8, fill=gray!5, minimum width=2.8cm, minimum height=0.8cm, font=\footnotesize, align=center]
         \tikzstyle{arrow} = [thick, ->]
         
         \node (start) [startstop] {AST построено};
