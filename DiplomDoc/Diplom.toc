@@ -1,96 +1,89 @@
 \changetocdepth {2}
 \xpg@aux {babelshorthands=true}{russian}
-\contentsline {chapter}{ВВЕДЕНИЕ}{7}{chapter*.5}%
-\contentsline {chapter}{\chapternumberline {1}АНАЛИЗ ПРЕДМЕТНОЙ ОБЛАСТИ}{10}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Анализ существующих программных решений и математических моделей симуляции}{10}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Анализ архитектурных паттернов и проблемы детерминизма симуляции}{13}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Анализ методов трансляции, изоляции и выполнения пользовательского кода}{14}{section.1.3}%
+\contentsline {chapter}{ВВЕДЕНИЕ}{6}{chapter*.5}%
+\contentsline {chapter}{\chapternumberline {1}АНАЛИЗ ПРЕДМЕТНОЙ ОБЛАСТИ}{9}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Анализ существующих программных решений}{9}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Анализ архитектурных паттернов}{12}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Анализ методов трансляции, изоляции и выполнения кода}{14}{section.1.3}%
 \contentsline {section}{\numberline {1.4}Анализ форматов сериализации данных и конфигурации уровней}{16}{section.1.4}%
-\contentsline {section}{\numberline {1.5}Анализ физических моделей и алгоритмов обнаружения столкновений}{17}{section.1.5}%
-\contentsline {section}{\numberline {1.6}Анализ и выбор технологического стека}{18}{section.1.6}%
-\contentsline {chapter}{\chapternumberline {2}ПРОЕКТИРОВАНИЕ ПРОГРАММНОГО КОМПЛЕКСА И МАТЕМАТИЧЕСКОЕ МОДЕЛИРОВАНИЕ}{20}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Постановка задачи}{20}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Алгоритмы работы подсистемы физического моделирования}{21}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Кинематическая модель дифференциального привода}{21}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Алгоритмы обнаружения и разрешения столкновений}{21}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.2.3}Математические модели сенсорных систем}{24}{subsection.2.2.3}%
-\contentsline {subsection}{\numberline {2.2.4}Условия устойчивости и предотвращение туннелирования}{24}{subsection.2.2.4}%
-\contentsline {subsection}{\numberline {2.2.5}Выбор OBB вместо AABB}{25}{subsection.2.2.5}%
-\contentsline {subsection}{\numberline {2.2.6}Моделирование наклонных поверхностей}{25}{subsection.2.2.6}%
-\contentsline {section}{\numberline {2.3}Разработка архитектуры на основе паттерна MVC}{25}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Система типов данных}{26}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Потоки данных и синхронизация}{27}{subsection.2.3.2}%
-\contentsline {section}{\numberline {2.4}Проектирование предметно-ориентированного языка}{28}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Конвейер обработки кода}{28}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Стратегия исполнения}{28}{subsection.2.4.2}%
-\contentsline {subsection}{\numberline {2.4.3}Формальная грамматика языка}{29}{subsection.2.4.3}%
-\contentsline {subsection}{\numberline {2.4.4}Обработка ошибок}{29}{subsection.2.4.4}%
-\contentsline {subsection}{\numberline {2.4.5}Защита от зависания}{29}{subsection.2.4.5}%
-\contentsline {section}{\numberline {2.5}Проектирование структуры данных}{30}{section.2.5}%
-\contentsline {subsection}{\numberline {2.5.1}Спецификация YAML-схемы}{30}{subsection.2.5.1}%
-\contentsline {subsection}{\numberline {2.5.2}Валидация ограничений}{30}{subsection.2.5.2}%
-\contentsline {subsection}{\numberline {2.5.3}Проектирование глобального хранилища}{31}{subsection.2.5.3}%
-\contentsline {subsection}{\numberline {2.5.4}Цикл потоков данных}{31}{subsection.2.5.4}%
-\contentsline {section}{\numberline {2.6}Перечень учебных модулей для интеграции симулятора}{31}{section.2.6}%
-\contentsline {chapter}{\chapternumberline {3}ПРОГРАММНАЯ РЕАЛИЗАЦИЯ И ТЕСТИРОВАНИЕ КОМПЛЕКСА}{33}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Визуализация пользовательского интерфейса и сцены}{33}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Архитектура навигации и маршрутизация экранов}{33}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Реализация главного меню и системы выбора уровней}{34}{subsection.3.1.2}%
-\contentsline {subsection}{\numberline {3.1.3}Организация экрана симуляции и взаимодействие модулей}{35}{subsection.3.1.3}%
-\contentsline {subsection}{\numberline {3.1.4}Панель датчиков и мониторинг состояния робота}{36}{subsection.3.1.4}%
-\contentsline {subsection}{\numberline {3.1.5}Консоль вывода и система информирования пользователя}{37}{subsection.3.1.5}%
-\contentsline {subsection}{\numberline {3.1.6}Просмотрщик инструкций}{37}{subsection.3.1.6}%
-\contentsline {subsection}{\numberline {3.1.7}Реализация трёхмерной визуализации сцены}{37}{subsection.3.1.7}%
-\contentsline {subsection}{\numberline {3.1.8}Физический цикл обновления и визуализация}{38}{subsection.3.1.8}%
-\contentsline {subsection}{\numberline {3.1.9}Визуализация модели робота}{40}{subsection.3.1.9}%
-\contentsline {subsection}{\numberline {3.1.10}Отладочная визуализация коллайдеров и сенсорных лучей}{40}{subsection.3.1.10}%
-\contentsline {section}{\numberline {3.2}Ядро физического моделирования и контроллера управления роботом}{40}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Реализация системы обнаружения и разрешения столкновений}{41}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Преобразование объектов уровня в данные столкновений}{41}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Алгоритм разрешения столкновений}{41}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}Обработка рамп и наклонных поверхностей}{42}{subsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Вычисление показаний сенсорных систем}{43}{subsection.3.2.5}%
-\contentsline {subsection}{\numberline {3.2.6}Реализация контроллера робота}{43}{subsection.3.2.6}%
-\contentsline {subsection}{\numberline {3.2.7}Реализация загрузчика уровней}{44}{subsection.3.2.7}%
-\contentsline {section}{\numberline {3.3}Разработка транслятора языка}{45}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Лексический анализатор}{45}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Система токенов языка EduScript}{45}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Алгоритм лексического анализа}{46}{subsection.3.3.3}%
-\contentsline {subsection}{\numberline {3.3.4}Синтаксический анализатор}{46}{subsection.3.3.4}%
-\contentsline {subsection}{\numberline {3.3.5}Структура AST}{47}{subsection.3.3.5}%
-\contentsline {subsection}{\numberline {3.3.6}Алгоритм синтаксического анализа}{47}{subsection.3.3.6}%
-\contentsline {subsection}{\numberline {3.3.7}Виртуальная машина}{48}{subsection.3.3.7}%
-\contentsline {subsection}{\numberline {3.3.8}Механизм выполнения}{48}{subsection.3.3.8}%
-\contentsline {subsection}{\numberline {3.3.9}Защита от бесконечных циклов и переполнения стека}{48}{subsection.3.3.9}%
-\contentsline {subsection}{\numberline {3.3.10}Механизм прерывания выполнения}{49}{subsection.3.3.10}%
-\contentsline {subsection}{\numberline {3.3.11}Область видимости переменных и вызов функций}{49}{subsection.3.3.11}%
-\contentsline {subsection}{\numberline {3.3.12}Валидатор скриптов}{50}{subsection.3.3.12}%
-\contentsline {subsection}{\numberline {3.3.13}Интеграция компонентов транслятора}{50}{subsection.3.3.13}%
-\contentsline {section}{\numberline {3.4}Интеграция редактора кода и модуля визуального конструирования уровней}{50}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Реализация редактора кода на базе Monaco Editor}{51}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Конфигурация загрузки Monaco Editor}{51}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Определение языка EduScript для Monaco Editor}{51}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.4.4}Система автоматического завершения ввода}{52}{subsection.3.4.4}%
-\contentsline {subsection}{\numberline {3.4.5}Параметры редактора}{52}{subsection.3.4.5}%
-\contentsline {subsection}{\numberline {3.4.6}Реализация визуального редактора карт}{52}{subsection.3.4.6}%
-\contentsline {subsection}{\numberline {3.4.7}Архитектура редактора карт}{52}{subsection.3.4.7}%
-\contentsline {subsection}{\numberline {3.4.8}Интерактивная 3D-сцена редактора}{53}{subsection.3.4.8}%
-\contentsline {subsection}{\numberline {3.4.9}Боковая панель с инспектором свойств}{53}{subsection.3.4.9}%
-\contentsline {subsection}{\numberline {3.4.10}Управление состоянием приложения}{53}{subsection.3.4.10}%
-\contentsline {subsection}{\numberline {3.4.11}Конфигурация настольного приложения}{54}{subsection.3.4.11}%
-\contentsline {section}{\numberline {3.5}Учебные сценарии и лабораторные работы}{55}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Тестирование функциональных модулей, сборка и профилирование дистрибутива}{55}{section.3.6}%
-\contentsline {subsection}{\numberline {3.6.1}Методика тестирования}{56}{subsection.3.6.1}%
-\contentsline {subsection}{\numberline {3.6.2}Тестирование модуля обнаружения столкновений}{56}{subsection.3.6.2}%
-\contentsline {subsection}{\numberline {3.6.3}Тестирование транслятора языка EduScript}{57}{subsection.3.6.3}%
-\contentsline {subsection}{\numberline {3.6.4}Тестирование загрузчика уровней}{58}{subsection.3.6.4}%
-\contentsline {subsection}{\numberline {3.6.5}Тестирование математических утилит}{59}{subsection.3.6.5}%
-\contentsline {subsection}{\numberline {3.6.6}Интеграционное тестирование}{59}{subsection.3.6.6}%
-\contentsline {subsection}{\numberline {3.6.7}Профилирование производительности}{60}{subsection.3.6.7}%
-\contentsline {subsection}{\numberline {3.6.8}Сборка дистрибутива}{61}{subsection.3.6.8}%
-\contentsline {subsection}{\numberline {3.6.9}Сравнительный анализ производительности с аналогами}{61}{subsection.3.6.9}%
-\contentsline {chapter}{ЗАКЛЮЧЕНИЕ}{62}{chapter*.18}%
-\contentsline {chapter}{СПИСОК ЛИТЕРАТУРЫ}{65}{section*.21}%
+\contentsline {section}{\numberline {1.5}Анализ физических моделей столкновений и симуляции сенсоров}{17}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Анализ и выбор технологического стека}{19}{section.1.6}%
+\contentsline {chapter}{\chapternumberline {2}ПРОЕКТИРОВАНИЕ И ТЕХНИЧЕСКАЯ РЕАЛИЗАЦИЯ}{21}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Постановка задачи}{21}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Алгоритмы работы подсистемы физического моделирования}{22}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Кинематическая модель дифференциального привода}{22}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Алгоритмы обнаружения и разрешения столкновений}{22}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Математические модели сенсорных систем}{25}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Условия устойчивости и предотвращение туннелирования}{25}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.2.5}Выбор OBB вместо AABB}{26}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.2.6}Моделирование наклонных поверхностей}{26}{subsection.2.2.6}%
+\contentsline {section}{\numberline {2.3}Разработка архитектуры на основе паттерна MVC}{26}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Система типов данных}{27}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Потоки данных и синхронизация}{28}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Проектирование предметно-ориентированного языка}{29}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Конвейер обработки кода}{29}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Стратегия исполнения}{29}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Формальная грамматика языка}{30}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.4}Обработка ошибок}{30}{subsection.2.4.4}%
+\contentsline {subsection}{\numberline {2.4.5}Защита от зависания}{30}{subsection.2.4.5}%
+\contentsline {section}{\numberline {2.5}Проектирование структуры данных}{31}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Валидация ограничений}{31}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Проектирование глобального хранилища}{32}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Цикл потоков данных}{32}{subsection.2.5.3}%
+\contentsline {section}{\numberline {2.6}Перечень учебных модулей для интеграции симулятора}{32}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Визуализация пользовательского интерфейса и сцены}{33}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Архитектура навигации и маршрутизация экранов}{33}{subsection.2.7.1}%
+\contentsline {subsection}{\numberline {2.7.2}Реализация главного меню и системы выбора уровней}{34}{subsection.2.7.2}%
+\contentsline {subsection}{\numberline {2.7.3}Организация экрана симуляции и взаимодействие модулей}{35}{subsection.2.7.3}%
+\contentsline {subsection}{\numberline {2.7.4}Панель датчиков и мониторинг состояния робота}{36}{subsection.2.7.4}%
+\contentsline {subsection}{\numberline {2.7.5}Консоль вывода и система информирования пользователя}{37}{subsection.2.7.5}%
+\contentsline {subsection}{\numberline {2.7.6}Просмотрщик инструкций}{37}{subsection.2.7.6}%
+\contentsline {subsection}{\numberline {2.7.7}Реализация трёхмерной визуализации сцены}{38}{subsection.2.7.7}%
+\contentsline {subsection}{\numberline {2.7.8}Физический цикл обновления и визуализация}{39}{subsection.2.7.8}%
+\contentsline {subsection}{\numberline {2.7.9}Визуализация модели робота}{40}{subsection.2.7.9}%
+\contentsline {subsection}{\numberline {2.7.10}Отладочная визуализация коллайдеров и сенсорных лучей}{40}{subsection.2.7.10}%
+\contentsline {section}{\numberline {2.8}Ядро физического моделирования и контроллера}{41}{section.2.8}%
+\contentsline {subsection}{\numberline {2.8.1}Преобразование объектов уровня в данные столкновений}{41}{subsection.2.8.1}%
+\contentsline {subsection}{\numberline {2.8.2}Алгоритм разрешения столкновений}{42}{subsection.2.8.2}%
+\contentsline {subsection}{\numberline {2.8.3}Обработка рамп и наклонных поверхностей}{42}{subsection.2.8.3}%
+\contentsline {subsection}{\numberline {2.8.4}Вычисление показаний сенсорных систем}{43}{subsection.2.8.4}%
+\contentsline {subsection}{\numberline {2.8.5}Реализация контроллера робота}{44}{subsection.2.8.5}%
+\contentsline {subsection}{\numberline {2.8.6}Реализация загрузчика уровней}{44}{subsection.2.8.6}%
+\contentsline {section}{\numberline {2.9}Разработка транслятора языка}{45}{section.2.9}%
+\contentsline {subsection}{\numberline {2.9.1}Система токенов языка EduScript}{45}{subsection.2.9.1}%
+\contentsline {subsection}{\numberline {2.9.2}Алгоритм лексического анализа}{46}{subsection.2.9.2}%
+\contentsline {subsection}{\numberline {2.9.3}Синтаксический анализатор}{47}{subsection.2.9.3}%
+\contentsline {subsection}{\numberline {2.9.4}Структура AST}{47}{subsection.2.9.4}%
+\contentsline {subsection}{\numberline {2.9.5}Алгоритм синтаксического анализа}{47}{subsection.2.9.5}%
+\contentsline {subsection}{\numberline {2.9.6}Виртуальная машина}{48}{subsection.2.9.6}%
+\contentsline {subsection}{\numberline {2.9.7}Механизм выполнения}{48}{subsection.2.9.7}%
+\contentsline {subsection}{\numberline {2.9.8}Защита от бесконечных циклов и переполнения стека}{49}{subsection.2.9.8}%
+\contentsline {subsection}{\numberline {2.9.9}Механизм прерывания выполнения}{49}{subsection.2.9.9}%
+\contentsline {subsection}{\numberline {2.9.10}Область видимости переменных и вызов функций}{49}{subsection.2.9.10}%
+\contentsline {subsection}{\numberline {2.9.11}Валидатор скриптов}{50}{subsection.2.9.11}%
+\contentsline {subsection}{\numberline {2.9.12}Интеграция компонентов транслятора}{50}{subsection.2.9.12}%
+\contentsline {section}{\numberline {2.10}Интеграция редактора кода и модуля визуального конструирования уровней}{51}{section.2.10}%
+\contentsline {subsection}{\numberline {2.10.1}Реализация редактора кода на базе Monaco Editor}{51}{subsection.2.10.1}%
+\contentsline {subsection}{\numberline {2.10.2}Определение языка EduScript для Monaco Editor}{51}{subsection.2.10.2}%
+\contentsline {subsection}{\numberline {2.10.3}Реализация визуального редактора карт}{52}{subsection.2.10.3}%
+\contentsline {subsection}{\numberline {2.10.4}Интерактивная 3D-сцена редактора}{53}{subsection.2.10.4}%
+\contentsline {subsection}{\numberline {2.10.5}Боковая панель с инспектором свойств}{53}{subsection.2.10.5}%
+\contentsline {subsection}{\numberline {2.10.6}Управление состоянием приложения}{53}{subsection.2.10.6}%
+\contentsline {subsection}{\numberline {2.10.7}Конфигурация настольного приложения}{54}{subsection.2.10.7}%
+\contentsline {chapter}{\chapternumberline {3}ВНЕДРЕНИЕ И ЭКСПЛУАТАЦИЯ}{56}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Тестирование функциональных модулей и сборка дистрибутива}{56}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Методика тестирования}{56}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Тестирование модуля обнаружения столкновений}{56}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Тестирование транслятора языка EduScript}{57}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Тестирование загрузчика уровней}{58}{subsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.1.5}Тестирование математических утилит}{59}{subsection.3.1.5}%
+\contentsline {subsection}{\numberline {3.1.6}Интеграционное тестирование}{59}{subsection.3.1.6}%
+\contentsline {subsection}{\numberline {3.1.7}Профилирование производительности}{60}{subsection.3.1.7}%
+\contentsline {subsection}{\numberline {3.1.8}Сборка дистрибутива}{60}{subsection.3.1.8}%
+\contentsline {subsection}{\numberline {3.1.9}Сравнительный анализ производительности с аналогами}{61}{subsection.3.1.9}%
+\contentsline {section}{\numberline {3.2}Учебные сценарии и лабораторные работы}{62}{section.3.2}%
+\contentsline {chapter}{ЗАКЛЮЧЕНИЕ}{63}{chapter*.18}%
+\contentsline {chapter}{СПИСОК ЛИТЕРАТУРЫ}{66}{section*.21}%
 \xpg@aux {}{russian}
 \xpg@aux {babelshorthands=true}{russian}
 \xpg@aux {}{russian}
@@ -109,5 +102,5 @@
 \xpg@aux {babelshorthands=true}{russian}
 \xpg@aux {}{english}
 \xpg@aux {babelshorthands=true}{russian}
-\contentsline {chapter}{ПРИЛОЖЕНИЕ А}{66}{chapter*.23}%
-\contentsline {chapter}{ПРИЛОЖЕНИЕ Б}{80}{chapter*.25}%
+\contentsline {chapter}{ПРИЛОЖЕНИЕ А}{67}{chapter*.23}%
+\contentsline {chapter}{ПРИЛОЖЕНИЕ Б}{81}{chapter*.25}%
