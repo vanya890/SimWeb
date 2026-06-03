@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  3 JUN 2026 14:39
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  3 JUN 2026 15:01
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2415,26 +2415,19 @@ Underfull \hbox (badness 2165) in paragraph at lines 312--313
  []
 
 
-
-[42.42]
 Underfull \hbox (badness 10000) in paragraph at lines 336--337
 []\TU/TimesNewRoman(1)/m/it/14.4 Первый проход: \TU/TimesNewRoman(1)/m/n/14.4 сбор определений функций. Все узлы типа
  []
 
 
 
+[42.42]
+
 [43.43]
-Underfull \hbox (badness 10000) in paragraph at lines 368--369
-[]\TU/TimesNewRoman(1)/m/n/14.4 Модуль валидации (файл \TU/TimesNewRoman(1)/m/it/14.4 src/interpreter/validator.ts\TU/TimesNewRoman(1)/m/n/14.4 ) обеспечивает
- []
-
-
 
 [44.44]
 
 [45.45]
-
-[46.46]
 Underfull \hbox (badness 4913) in paragraph at lines 411--412
 []\TU/TimesNewRoman(1)/m/n/14.4 Редактор сконфигурирован со следующими параметрами: размер
  []
@@ -2450,6 +2443,8 @@ Underfull \hbox (badness 4048) in paragraph at lines 415--416
  []
 
 
+
+[46.46]
 Underfull \hbox (badness 10000) in paragraph at lines 419--420
 []\TU/TimesNewRoman(1)/m/n/14.4 Редактор карт состоит из трёх взаимосвязанных компонентов.
  []
@@ -2467,8 +2462,6 @@ Underfull \hbox (badness 5711) in paragraph at lines 423--424
 
 
 [47.47]
-
-[48.48]
 Underfull \hbox (badness 10000) in paragraph at lines 439--440
 []\TU/TimesNewRoman(1)/m/it/14.4 Состояние робота: robotPosition\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 robotRotation\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 robotPitch\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
@@ -2479,6 +2472,8 @@ Overfull \hbox (6.50603pt too wide) in paragraph at lines 441--442
  []
 
 
+
+[48.48]
 
 [49.49]
 
@@ -2493,43 +2488,36 @@ Underfull \hbox (badness 1946) in paragraph at lines 487--488
  []
 
 
-
-[51.51]
-Underfull \hbox (badness 4416) in paragraph at lines 550--550
+Underfull \hbox (badness 4416) in paragraph at lines 527--527
 []|\TU/TimesNewRoman(1)/m/n/14.4 Коррекция положения вдоль оси X (лобовое
  []
 
 
-Underfull \hbox (badness 5548) in paragraph at lines 550--550
+Underfull \hbox (badness 5548) in paragraph at lines 527--527
 []|\TU/TimesNewRoman(1)/m/n/14.4 Коррекция положения вдоль оси Z (боковое
- []
-
-
-Underfull \hbox (badness 4391) in paragraph at lines 555--556
-[]\TU/TimesNewRoman(1)/m/n/14.4 Тестирование транслятора (файл \TU/TimesNewRoman(1)/m/it/14.4 src/interpreter/__tests__/interpreter.
- []
-
-
-
-[52.52]
-Underfull \hbox (badness 3271) in paragraph at lines 560--561
-[]\TU/TimesNewRoman(1)/m/n/14.4 корректная токенизация строковых литералов с учётом escape-
  []
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
+Underfull \hbox (badness 4391) in paragraph at lines 532--533
+[]\TU/TimesNewRoman(1)/m/n/14.4 Тестирование транслятора (файл \TU/TimesNewRoman(1)/m/it/14.4 src/interpreter/__tests__/interpreter.
+ []
+
+
+
+[51.51]
+
+[52.52]
 
 [53.53]
-
-[54.54]
-Underfull \hbox (badness 2662) in paragraph at lines 660--661
+Underfull \hbox (badness 2662) in paragraph at lines 606--607
 \TU/TimesNewRoman(1)/m/n/14.4 ем встроенных инструментов разработчика браузера Chrome (DevTools
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 686--686
+Underfull \hbox (badness 10000) in paragraph at lines 632--632
 []|\TU/TimesNewRoman(1)/m/n/14.4 Размер установочного файла
  []
 
@@ -2538,15 +2526,11 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 
-[55.55]
+[54.54]
 
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-)
+[55.55])
 
 [56.56]
-
-[57.57]
 \openout2 = `Dissertation/conclusion.aux'.
 
  (Dissertation/conclusion.tex
@@ -2581,7 +2565,7 @@ Underfull \hbox (badness 2065) in paragraph at lines 14--15
 
 
 
-[58.58
+[57.57
 
 
 
@@ -2598,9 +2582,9 @@ Underfull \hbox (badness 4940) in paragraph at lines 18--19
 
 
 
-[59.59])
+[58.58])
 
-[60.60]
+[59.59]
 \openout2 = `Dissertation/references.aux'.
 
  (Dissertation/references.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
@@ -2620,7 +2604,7 @@ Underfull \hbox (badness 1874) in paragraph at lines 41--41
 
 (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 
-[61.61
+[60.60
 
 
 
@@ -2632,12 +2616,14 @@ Underfull \hbox (badness 1874) in paragraph at lines 41--41
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 35.
 
 
-[62.62
+[61.61
 
 
 
 
 ]
+
+[62.62]
 
 [63.63]
 
@@ -2659,16 +2645,14 @@ Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on in
 
 [72.72]
 
-[73.73]
+[73.73])
 
-[74.74])
-
-[75.75]
+[74.74]
 \openout2 = `Dissertation/appendix_b.aux'.
 
  (Dissertation/appendix_b.tex
 
-[76.76
+[75.75
 
 
 
@@ -2685,18 +2669,18 @@ Underfull \hbox (badness 1515) in paragraph at lines 59--60
 
 
 
-[77.77]
+[76.76]
 
-[78.78]
+[77.77]
 Overfull \hbox (3.81851pt too wide) detected at line 109
 [] \OML/cmm/m/it/14.4 error \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 leftSensor \OMS/cmsy/m/n/14.4 ^^@ \OML/cmm/m/it/14.4 rightSensor;[] u[] \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 v[] \OMS/cmsy/m/n/14.4 ^^@ \OML/cmm/m/it/14.4 K[] \OMS/cmsy/m/n/14.4 ^^A \OML/cmm/m/it/14.4 error;[] u[] \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 v[] \OT1/cmr/m/n/14.4 + \OML/cmm/m/it/14.4 K[] \OMS/cmsy/m/n/14.4 ^^A \OML/cmm/m/it/14.4 error:
  []
 
 
 
-[79.79])
+[78.78])
 
-[80.80]
+[79.79]
 \openout2 = `Dissertation/appendix_c.aux'.
 
  (Dissertation/appendix_c.tex
@@ -2707,14 +2691,14 @@ Underfull \hbox (badness 10000) in paragraph at lines 10--11
 Missing character: There is no ▶ in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
 
 
-[81.81
+[80.80
 
 
 
 
 ])
 
-[82.82]
+[81.81]
 
 Package caption Warning: Unused \captionsetup[subfloat] on input line 62.
 See the caption package documentation for explanation.
@@ -2743,4 +2727,4 @@ Here is how much of TeX's memory you used:
  1348 hyphenation exceptions out of 8191
  94i,12n,98p,1250b,7576s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (82 pages, 1715244 bytes).
+Output written on Diplom.xdv (81 pages, 1707500 bytes).
