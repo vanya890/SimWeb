@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  3 JUN 2026 18:11
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  3 JUN 2026 18:48
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2380,13 +2380,13 @@ Overfull \hbox (10.68831pt too wide) in paragraph at lines 201--202
 
 
 [39.39]
-
-[40.40]
 Underfull \hbox (badness 2503) in paragraph at lines 241--242
 []\TU/TimesNewRoman(1)/m/it/14.4 Разделители: LParen\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 RParen\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 LBrace\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 RBrace\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 Comma\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 Semicolon\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
 
 
+
+[40.40]
 Underfull \hbox (badness 10000) in paragraph at lines 251--252
 []\TU/TimesNewRoman(1)/m/n/14.4 Распознавание строковых литералов с поддержкой escape-
  []
@@ -2439,8 +2439,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 381--382
  []
 
 
-
-[47.47]
 Underfull \hbox (badness 2035) in paragraph at lines 385--386
 \TU/TimesNewRoman(1)/m/n/14.4 и масштабировать их с помощью гизмо (графических манипуляторов).
  []
@@ -2451,6 +2449,8 @@ Underfull \hbox (badness 5711) in paragraph at lines 385--386
  []
 
 
+
+[47.47]
 
 [48.48]
 Underfull \hbox (badness 10000) in paragraph at lines 401--402
@@ -2497,10 +2497,6 @@ Underfull \hbox (badness 4391) in paragraph at lines 492--493
 
 [52.52]
 
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-
-
 [53.53]
 
 [54.54]
@@ -2514,15 +2510,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 592--592
  []
 
 
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-
 
 [55.55])
 
 [56.56]
-
-[57.57]
 \openout2 = `Dissertation/conclusion.aux'.
 
  (Dissertation/conclusion.tex
@@ -2557,7 +2548,7 @@ Underfull \hbox (badness 2065) in paragraph at lines 14--15
 
 
 
-[58.58
+[57.57
 
 
 
@@ -2574,9 +2565,9 @@ Underfull \hbox (badness 4940) in paragraph at lines 18--19
 
 
 
-[59.59])
+[58.58])
 
-[60.60]
+[59.59]
 \openout2 = `Dissertation/references.aux'.
 
  (Dissertation/references.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
@@ -2596,7 +2587,7 @@ Underfull \hbox (badness 1874) in paragraph at lines 42--42
 
 (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 
-[61.61
+[60.60
 
 
 
@@ -2608,12 +2599,14 @@ Underfull \hbox (badness 1874) in paragraph at lines 42--42
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 36.
 
 
-[62.62
+[61.61
 
 
 
 
 ]
+
+[62.62]
 
 [63.63]
 
@@ -2635,16 +2628,14 @@ Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on in
 
 [72.72]
 
-[73.73]
+[73.73])
 
-[74.74])
-
-[75.75]
+[74.74]
 \openout2 = `Dissertation/appendix_b.aux'.
 
  (Dissertation/appendix_b.tex
 
-[76.76
+[75.75
 
 
 
@@ -2661,18 +2652,18 @@ Underfull \hbox (badness 1515) in paragraph at lines 60--61
 
 
 
-[77.77]
+[76.76]
 
-[78.78]
+[77.77]
 Overfull \hbox (3.81851pt too wide) detected at line 110
 [] \OML/cmm/m/it/14.4 error \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 leftSensor \OMS/cmsy/m/n/14.4 ^^@ \OML/cmm/m/it/14.4 rightSensor;[] u[] \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 v[] \OMS/cmsy/m/n/14.4 ^^@ \OML/cmm/m/it/14.4 K[] \OMS/cmsy/m/n/14.4 ^^A \OML/cmm/m/it/14.4 error;[] u[] \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 v[] \OT1/cmr/m/n/14.4 + \OML/cmm/m/it/14.4 K[] \OMS/cmsy/m/n/14.4 ^^A \OML/cmm/m/it/14.4 error:
  []
 
 
 
-[79.79])
+[78.78])
 
-[80.80]
+[79.79]
 \openout2 = `Dissertation/appendix_c.aux'.
 
  (Dissertation/appendix_c.tex
@@ -2683,14 +2674,14 @@ Underfull \hbox (badness 10000) in paragraph at lines 10--11
 Missing character: There is no ▶ in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
 
 
-[81.81
+[80.80
 
 
 
 
 ])
 
-[82.82]
+[81.81]
 
 Package caption Warning: Unused \captionsetup[subfloat] on input line 62.
 See the caption package documentation for explanation.
@@ -2705,7 +2696,7 @@ LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `Diplom.out' has not changed.
-(rerunfilecheck)             Checksum: 0A2CA29D3A53DD73189D56A34FB00D3A;32099.
+(rerunfilecheck)             Checksum: 5FB7073020E78F5F5002DC63760115CD;31436.
 Package logreq Info: Writing requests to 'Diplom.run.xml'.
 \openout1 = `Diplom.run.xml'.
 
@@ -2713,10 +2704,10 @@ Package logreq Info: Writing requests to 'Diplom.run.xml'.
 Here is how much of TeX's memory you used:
  82154 strings out of 403246
  1990074 string characters out of 5466163
- 3836525 words of memory out of 5000000
+ 3835775 words of memory out of 5000000
  109477 multiletter control sequences out of 15000+600000
  641660 words of font info for 147 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  94i,12n,98p,1250b,7576s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (82 pages, 1706284 bytes).
+Output written on Diplom.xdv (81 pages, 1703956 bytes).
