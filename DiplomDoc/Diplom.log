@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  3 JUN 2026 17:38
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  3 JUN 2026 18:02
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2044,6 +2044,20 @@ Overfull \hbox (160.21567pt too wide) in paragraph at lines 26--38
 \openout2 = `Dissertation/annotation.aux'.
 
  (Dissertation/annotation.tex
+Underfull \hbox (badness 7116) in paragraph at lines 8--9
+[]\TU/TimesNewRoman(1)/m/it/14.4 Задачи для достижения цели: \TU/TimesNewRoman(1)/m/n/14.4 анализ существующих решений;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 8--9
+\TU/TimesNewRoman(1)/m/n/14.4 проектирование архитектуры; разработка интерпретатора предметно-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 8--9
+\TU/TimesNewRoman(1)/m/n/14.4 ориентированного языка; реализация ядра симуляции; создание 3D-
+ []
+
 \@c=\count717
 \@last=\count718
 \@pnul=\count719
@@ -2060,35 +2074,38 @@ Overfull \hbox (160.21567pt too wide) in paragraph at lines 26--38
 \@last=\count730
 \@pnul=\count731
 
+Underfull \hbox (badness 1577) in paragraph at lines 18--19
+[]\TU/TimesNewRoman(1)/m/n/14.4 Во \TU/TimesNewRoman(1)/m/it/14.4 Второй главе \TU/TimesNewRoman(1)/m/n/14.4 представлена разработка архитектуры симулято-
+ []
+
+)
 
 [2.2
 
 
 
 
-])
-
-[3.3]
+]
 \openout2 = `Dissertation/contents.aux'.
 
  (Dissertation/contents.tex (Diplom.toc (common/renames.tex) (Dissertation/renames.tex)
 
-[4.4
+[3.3
 
 
 
 ]
 
-[5.5]
+[4.4]
 
-[6.6] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)))
+[5.5] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)))
 
-[7.7]
+[6.6]
 \openout2 = `Dissertation/introduction.aux'.
 
  (Dissertation/introduction.tex
 
-[8.8
+[7.7
 
 
 
@@ -2105,9 +2122,9 @@ Underfull \hbox (badness 1755) in paragraph at lines 38--39
 
 
 
-[9.9])
+[8.8])
 
-[10.10]
+[9.9]
 \openout2 = `Dissertation/part1.aux'.
 
  (Dissertation/part1.tex
@@ -2129,7 +2146,7 @@ Underfull \hbox (badness 1831) in paragraph at lines 17--18
 
 
 
-[11.11
+[10.10
 
 
 
@@ -2161,7 +2178,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 39--39
 
 
 
-[12.12]
+[11.11]
 Underfull \hbox (badness 1895) in paragraph at lines 56--57
 []\TU/TimesNewRoman(1)/m/n/14.4 Конвейер обработки внешнего DSL включает лексический анализ
  []
@@ -2173,9 +2190,9 @@ Underfull \hbox (badness 1424) in paragraph at lines 65--66
 
 
 
-[13.13]
+[12.12]
 
-[14.14]
+[13.13]
 Underfull \hbox (badness 10000) in paragraph at lines 86--87
 []\TU/TimesNewRoman(1)/m/it/14.4 Анализ библиотек 3D-визуализации: \TU/TimesNewRoman(1)/m/n/14.4 Полнофункциональные веб-
  []
@@ -2197,43 +2214,43 @@ Underfull \hbox (badness 2088) in paragraph at lines 86--87
 
 )
 
-[15.15]
+[14.14]
 \openout2 = `Dissertation/part2.aux'.
 
  (Dissertation/part2.tex
 Глава 2.
 
 
-[16.16
+[15.15
 
 
 
 
 ]
 
+[16.16]
+
 [17.17]
 
 [18.18]
 
 [19.19]
-
-[20.20]
 Underfull \hbox (badness 4205) in paragraph at lines 203--204
 []\TU/TimesNewRoman(1)/m/n/14.4 Для наклонных поверхностей (рамп) применяется сетка из тре-
  []
 
 
 
-[21.21]
+[20.20]
 Underfull \hbox (badness 2941) in paragraph at lines 260--261
 []\TU/TimesNewRoman(1)/m/it/14.4 RuntimeValue \TU/TimesNewRoman(1)/m/n/14.4 — значение, возвращаемое виртуальной машиной
  []
 
 
 
-[22.22]
+[21.21]
 
-[23.23]
+[22.22]
 Underfull \hbox (badness 2096) in paragraph at lines 326--327
 []\TU/TimesNewRoman(1)/m/n/14.4 Для однозначной спецификации синтаксиса EduScript разработана
  []
@@ -2245,20 +2262,20 @@ Underfull \hbox (badness 2653) in paragraph at lines 326--327
 
 
 
+[23.23]
+
 [24.24]
 
 [25.25]
-
-[26.26]
 Underfull \hbox (badness 5245) in paragraph at lines 400--401
 []\TU/TimesNewRoman(1)/m/n/14.4 VM вызывает RobotAPI.setMotorSpeed(), записывая значения в
  []
 
 )
 
-[27.27]
+[26.26]
 
-[28.28]
+[27.27]
 \openout2 = `Dissertation/part3.aux'.
 
  (Dissertation/part3.tex
@@ -2275,7 +2292,7 @@ Underfull \hbox (badness 1661) in paragraph at lines 20--21
 
 
 
-[29.29
+[28.28
 
 
 
@@ -2287,7 +2304,7 @@ Underfull \hbox (badness 3954) in paragraph at lines 22--23
 
 
 
-[30.30]
+[29.29]
 Underfull \hbox (badness 10000) in paragraph at lines 38--39
 []\TU/TimesNewRoman(1)/m/n/14.4 Основной экран симуляции \TU/TimesNewRoman(1)/m/it/14.4 SimulatorView \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/TimesNewRoman(1)/m/it/14.4 src/components/
  []
@@ -2299,9 +2316,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 51--52
 
 
 
-[31.31]
+[30.30]
 
-[32.32]
+[31.31]
 Underfull \hbox (badness 4060) in paragraph at lines 73--74
 \TU/TimesNewRoman(1)/m/n/14.4 стовую консоль для вывода результатов работы программы на языке
  []
@@ -2313,7 +2330,7 @@ Underfull \hbox (badness 6725) in paragraph at lines 73--74
 
 
 
-[33.33]
+[32.32]
 Underfull \hbox (badness 1968) in paragraph at lines 98--99
 \TU/TimesNewRoman(1)/m/it/14.4 Renderer\TU/TimesNewRoman(1)/m/n/14.4 , который выбирает соответствующий подкомпонент на основе
  []
@@ -2325,11 +2342,11 @@ Underfull \hbox (badness 1565) in paragraph at lines 98--99
 
 
 
+[33.33]
+
 [34.34]
 
 [35.35]
-
-[36.36]
 Underfull \hbox (badness 2865) in paragraph at lines 151--152
 []\TU/TimesNewRoman(1)/m/n/14.4 генерация треугольной сетки для рамп (функция \TU/TimesNewRoman(1)/m/it/14.4 generateRamp
  []
@@ -2341,9 +2358,9 @@ Underfull \hbox (badness 3568) in paragraph at lines 154--155
 
 
 
-[37.37]
+[36.36]
 
-[38.38]
+[37.37]
 Underfull \hbox (badness 1484) in paragraph at lines 190--191
 []\TU/TimesNewRoman(1)/m/n/14.4 Контроллер робота \TU/TimesNewRoman(1)/m/it/14.4 RobotController \TU/TimesNewRoman(1)/m/n/14.4 (файл \TU/TimesNewRoman(1)/m/it/14.4 src/core/robotController.ts\TU/TimesNewRoman(1)/m/n/14.4 )
  []
@@ -2355,16 +2372,16 @@ Underfull \hbox (badness 4217) in paragraph at lines 190--191
 
 
 
-[39.39]
+[38.38]
 Overfull \hbox (10.68831pt too wide) in paragraph at lines 201--202
 []\TU/TimesNewRoman(1)/m/n/14.4 Контроллер также реализует механизм обратного вызова \TU/TimesNewRoman(1)/m/it/14.4 onMotorChange\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
 
 
 
-[40.40]
+[39.39]
 
-[41.41]
+[40.40]
 Underfull \hbox (badness 2503) in paragraph at lines 241--242
 []\TU/TimesNewRoman(1)/m/it/14.4 Разделители: LParen\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 RParen\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 LBrace\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 RBrace\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 Comma\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 Semicolon\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
@@ -2376,7 +2393,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 251--252
 
 
 
-[42.42]
+[41.41]
 Underfull \hbox (badness 1721) in paragraph at lines 286--287
 \TU/TimesNewRoman(1)/m/n/14.4 следовательно вызывает \TU/TimesNewRoman(1)/m/it/14.4 parseStatement() \TU/TimesNewRoman(1)/m/n/14.4 для каждого оператора. Метод
  []
@@ -2388,20 +2405,20 @@ Underfull \hbox (badness 2165) in paragraph at lines 286--287
 
 
 
-[43.43]
+[42.42]
 Underfull \hbox (badness 10000) in paragraph at lines 304--305
 []\TU/TimesNewRoman(1)/m/it/14.4 Первый проход: \TU/TimesNewRoman(1)/m/n/14.4 сбор определений функций. Все узлы типа
  []
 
 
 
+[43.43]
+
 [44.44]
 
 [45.45]
 
 [46.46]
-
-[47.47]
 Underfull \hbox (badness 4913) in paragraph at lines 373--374
 []\TU/TimesNewRoman(1)/m/n/14.4 Редактор сконфигурирован со следующими параметрами: размер
  []
@@ -2423,7 +2440,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 381--382
 
 
 
-[48.48]
+[47.47]
 Underfull \hbox (badness 2035) in paragraph at lines 385--386
 \TU/TimesNewRoman(1)/m/n/14.4 и масштабировать их с помощью гизмо (графических манипуляторов).
  []
@@ -2435,7 +2452,7 @@ Underfull \hbox (badness 5711) in paragraph at lines 385--386
 
 
 
-[49.49]
+[48.48]
 Underfull \hbox (badness 10000) in paragraph at lines 401--402
 []\TU/TimesNewRoman(1)/m/it/14.4 Состояние робота: robotPosition\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 robotRotation\TU/TimesNewRoman(1)/m/n/14.4 , \TU/TimesNewRoman(1)/m/it/14.4 robotPitch\TU/TimesNewRoman(1)/m/n/14.4 ,
  []
@@ -2447,9 +2464,9 @@ Overfull \hbox (6.50603pt too wide) in paragraph at lines 403--404
 
 
 
-[50.50]
+[49.49]
 
-[51.51]
+[50.50]
 Underfull \hbox (badness 1448) in paragraph at lines 447--448
 []\TU/TimesNewRoman(1)/m/n/14.4 Модуль обнаружения столкновений (\TU/TimesNewRoman(1)/m/it/14.4 collision.ts\TU/TimesNewRoman(1)/m/n/14.4 ) является наиболее
  []
@@ -2461,7 +2478,7 @@ Underfull \hbox (badness 1946) in paragraph at lines 447--448
 
 
 
-[52.52]
+[51.51]
 Underfull \hbox (badness 4416) in paragraph at lines 487--487
 []|\TU/TimesNewRoman(1)/m/n/14.4 Коррекция положения вдоль оси X (лобовое
  []
@@ -2478,15 +2495,15 @@ Underfull \hbox (badness 4391) in paragraph at lines 492--493
 
 
 
-[53.53]
+[52.52]
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 
-[54.54]
+[53.53]
 
-[55.55]
+[54.54]
 Underfull \hbox (badness 2662) in paragraph at lines 566--567
 \TU/TimesNewRoman(1)/m/n/14.4 ем встроенных инструментов разработчика браузера Chrome (DevTools
  []
@@ -2501,11 +2518,11 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 
-[56.56])
+[55.55])
+
+[56.56]
 
 [57.57]
-
-[58.58]
 \openout2 = `Dissertation/conclusion.aux'.
 
  (Dissertation/conclusion.tex
@@ -2540,7 +2557,7 @@ Underfull \hbox (badness 2065) in paragraph at lines 14--15
 
 
 
-[59.59
+[58.58
 
 
 
@@ -2557,9 +2574,9 @@ Underfull \hbox (badness 4940) in paragraph at lines 18--19
 
 
 
-[60.60])
+[59.59])
 
-[61.61]
+[60.60]
 \openout2 = `Dissertation/references.aux'.
 
  (Dissertation/references.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
@@ -2579,7 +2596,7 @@ Underfull \hbox (badness 1874) in paragraph at lines 42--42
 
 (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 
-[62.62
+[61.61
 
 
 
@@ -2588,15 +2605,17 @@ Underfull \hbox (badness 1874) in paragraph at lines 42--42
 \openout2 = `Dissertation/appendix_a.aux'.
 
  (Dissertation/appendix_a.tex
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 35.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 36.
 
 
-[63.63
+[62.62
 
 
 
 
 ]
+
+[63.63]
 
 [64.64]
 
@@ -2618,44 +2637,42 @@ Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on in
 
 [73.73]
 
-[74.74]
+[74.74])
 
-[75.75])
-
-[76.76]
+[75.75]
 \openout2 = `Dissertation/appendix_b.aux'.
 
  (Dissertation/appendix_b.tex
 
-[77.77
+[76.76
 
 
 
 
 ]
-Underfull \hbox (badness 5908) in paragraph at lines 59--60
+Underfull \hbox (badness 5908) in paragraph at lines 60--61
 []\TU/TimesNewRoman(0)/m/it/14.4 Теоретическая часть. \TU/TimesNewRoman(1)/m/n/14.4 Робот оснащён восемью ультразвуковыми
  []
 
 
-Underfull \hbox (badness 1515) in paragraph at lines 59--60
+Underfull \hbox (badness 1515) in paragraph at lines 60--61
 \TU/TimesNewRoman(1)/m/n/14.4 возвращает расстояние до ближайшего препятствия в метрах. Функция
  []
 
 
 
-[78.78]
+[77.77]
 
-[79.79]
-Overfull \hbox (3.81851pt too wide) detected at line 109
+[78.78]
+Overfull \hbox (3.81851pt too wide) detected at line 110
 [] \OML/cmm/m/it/14.4 error \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 leftSensor \OMS/cmsy/m/n/14.4 ^^@ \OML/cmm/m/it/14.4 rightSensor;[] u[] \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 v[] \OMS/cmsy/m/n/14.4 ^^@ \OML/cmm/m/it/14.4 K[] \OMS/cmsy/m/n/14.4 ^^A \OML/cmm/m/it/14.4 error;[] u[] \OT1/cmr/m/n/14.4 = \OML/cmm/m/it/14.4 v[] \OT1/cmr/m/n/14.4 + \OML/cmm/m/it/14.4 K[] \OMS/cmsy/m/n/14.4 ^^A \OML/cmm/m/it/14.4 error:
  []
 
 
 
-[80.80])
+[79.79])
 
-[81.81]
+[80.80]
 \openout2 = `Dissertation/appendix_c.aux'.
 
  (Dissertation/appendix_c.tex
@@ -2666,14 +2683,14 @@ Underfull \hbox (badness 10000) in paragraph at lines 10--11
 Missing character: There is no ▶ in font Times New Roman/OT:script=latn;language=dflt;mapping=tex-text;!
 
 
-[82.82
+[81.81
 
 
 
 
 ])
 
-[83.83]
+[82.82]
 
 Package caption Warning: Unused \captionsetup[subfloat] on input line 62.
 See the caption package documentation for explanation.
@@ -2688,7 +2705,7 @@ LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `Diplom.out' has not changed.
-(rerunfilecheck)             Checksum: 6000971D22A9A5808DCFCDE50FBE172E;31815.
+(rerunfilecheck)             Checksum: 0A2CA29D3A53DD73189D56A34FB00D3A;32099.
 Package logreq Info: Writing requests to 'Diplom.run.xml'.
 \openout1 = `Diplom.run.xml'.
 
@@ -2696,10 +2713,10 @@ Package logreq Info: Writing requests to 'Diplom.run.xml'.
 Here is how much of TeX's memory you used:
  82154 strings out of 403246
  1990074 string characters out of 5466163
- 3836235 words of memory out of 5000000
+ 3836525 words of memory out of 5000000
  109477 multiletter control sequences out of 15000+600000
  641660 words of font info for 147 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  94i,12n,98p,1250b,7576s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (83 pages, 1714316 bytes).
+Output written on Diplom.xdv (82 pages, 1706336 bytes).
