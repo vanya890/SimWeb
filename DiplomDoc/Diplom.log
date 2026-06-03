@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  3 JUN 2026 18:02
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  3 JUN 2026 18:11
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2044,17 +2044,17 @@ Overfull \hbox (160.21567pt too wide) in paragraph at lines 26--38
 \openout2 = `Dissertation/annotation.aux'.
 
  (Dissertation/annotation.tex
-Underfull \hbox (badness 7116) in paragraph at lines 8--9
+Underfull \hbox (badness 7116) in paragraph at lines 9--10
 []\TU/TimesNewRoman(1)/m/it/14.4 Задачи для достижения цели: \TU/TimesNewRoman(1)/m/n/14.4 анализ существующих решений;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 8--9
+Underfull \hbox (badness 10000) in paragraph at lines 9--10
 \TU/TimesNewRoman(1)/m/n/14.4 проектирование архитектуры; разработка интерпретатора предметно-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 8--9
+Underfull \hbox (badness 10000) in paragraph at lines 9--10
 \TU/TimesNewRoman(1)/m/n/14.4 ориентированного языка; реализация ядра симуляции; создание 3D-
  []
 
@@ -2074,7 +2074,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 8--9
 \@last=\count730
 \@pnul=\count731
 
-Underfull \hbox (badness 1577) in paragraph at lines 18--19
+Underfull \hbox (badness 1577) in paragraph at lines 19--20
 []\TU/TimesNewRoman(1)/m/n/14.4 Во \TU/TimesNewRoman(1)/m/it/14.4 Второй главе \TU/TimesNewRoman(1)/m/n/14.4 представлена разработка архитектуры симулято-
  []
 
@@ -2719,4 +2719,4 @@ Here is how much of TeX's memory you used:
  1348 hyphenation exceptions out of 8191
  94i,12n,98p,1250b,7576s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (82 pages, 1706336 bytes).
+Output written on Diplom.xdv (82 pages, 1706284 bytes).
