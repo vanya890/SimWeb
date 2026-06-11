@@ -831,6 +831,8 @@ INPUT common\renames.tex
 INPUT Dissertation\renames.tex
 INPUT common\renames.tex
 INPUT Dissertation\renames.tex
+INPUT common\renames.tex
+INPUT Dissertation\renames.tex
 INPUT .\Dissertation\introduction.tex
 INPUT .\Dissertation\introduction.tex
 OUTPUT Dissertation\introduction.aux
@@ -924,6 +926,8 @@ OUTPUT Dissertation\references.aux
 INPUT .\Dissertation\references.tex
 INPUT .\Dissertation\references.tex
 INPUT Dissertation\references.tex
+INPUT common\renames.tex
+INPUT Dissertation\renames.tex
 INPUT common\renames.tex
 INPUT Dissertation\renames.tex
 INPUT common\renames.tex

@@ -1000,6 +1000,50 @@
       \endverb
       \keyw{,biblioexternal,bibliofull}
     \endentry
+    \entry{astar}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=f210c04d519abdd9f97057d95d1fa766}{%
+           family={Hart},
+           familyi={H\bibinitperiod},
+           given={P.\bibnamedelimi E.},
+           giveni={P\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=00850136f20ccc86ac9dd7f4a868a473}{%
+           family={Nilsson},
+           familyi={N\bibinitperiod},
+           given={N.\bibnamedelimi J.},
+           giveni={N\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=fdf2c6202fb3e9f2979a9659749448e0}{%
+           family={Raphael},
+           familyi={R\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{516cd2cabe04e0d9ea5a520ec4d91619}
+      \strng{fullhash}{516cd2cabe04e0d9ea5a520ec4d91619}
+      \strng{fullhashraw}{516cd2cabe04e0d9ea5a520ec4d91619}
+      \strng{bibnamehash}{516cd2cabe04e0d9ea5a520ec4d91619}
+      \strng{authorbibnamehash}{516cd2cabe04e0d9ea5a520ec4d91619}
+      \strng{authornamehash}{516cd2cabe04e0d9ea5a520ec4d91619}
+      \strng{authorfullhash}{516cd2cabe04e0d9ea5a520ec4d91619}
+      \strng{authorfullhashraw}{516cd2cabe04e0d9ea5a520ec4d91619}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{internalsortvolume}{4}
+      \field{journaltitle}{IEEE Transactions on Systems Science and Cybernetics}
+      \field{langid}{english}
+      \field{media}{text}
+      \field{title}{A Formal Basis for the Heuristic Determination of Minimum Cost Paths}
+      \field{year}{1968}
+      \field{number}{2}
+      \range{number}{1}
+      \field{pages}{100\bibrangedash 107}
+      \range{pages}{8}
+      \field{volume}{4}
+      \range{volume}{1}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
     \entry{komarov_robotics}{article}{}{}
       \name{author}{2}{}{%
         {{hash=acad0050b5a7e931132ca25665be590b}{%
@@ -1073,7 +1117,6 @@
       \keyw{,biblioexternal,bibliofull}
     \endentry
   \enddatalist
-  \missing{astar}
 \endrefsection
 \endinput
 

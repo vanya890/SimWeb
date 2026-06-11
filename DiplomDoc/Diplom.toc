@@ -140,6 +140,8 @@
 \xpg@aux {babelshorthands=true}{russian}
 \xpg@aux {}{english}
 \xpg@aux {babelshorthands=true}{russian}
+\xpg@aux {}{english}
+\xpg@aux {babelshorthands=true}{russian}
 \xpg@aux {}{russian}
 \xpg@aux {babelshorthands=true}{russian}
 \xpg@aux {}{russian}
