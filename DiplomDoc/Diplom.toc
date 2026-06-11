@@ -83,7 +83,7 @@
 \contentsline {section}{\numberline {3.2}Профилирование производительности}{74}{section.3.2}%
 \contentsline {section}{\numberline {3.3}Методология внедрения в учебный процесс}{76}{section.3.3}%
 \contentsline {chapter}{ЗАКЛЮЧЕНИЕ}{78}{chapter*.26}%
-\contentsline {chapter}{СПИСОК ЛИТЕРАТУРЫ}{81}{section*.29}%
+\contentsline {chapter}{СПИСОК ИСТОЧНИКОВ}{81}{section*.29}%
 \xpg@aux {}{russian}
 \xpg@aux {babelshorthands=true}{russian}
 \xpg@aux {}{russian}

@@ -973,21 +973,21 @@
     \endentry
     \entry{react}{online}{}{}
       \name{author}{1}{}{%
-        {{hash=8be4bc579e714ed92aa654e9ef52d376}{%
-           family={{Meta Platforms Inc.}},
-           familyi={M\bibinitperiod}}}%
+        {{hash=9619f6dfa17e48aa146634c210a2adc2}{%
+           family={{Platforms Inc.}},
+           familyi={P\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {english}%
       }
-      \strng{namehash}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{fullhash}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{fullhashraw}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{bibnamehash}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{authorbibnamehash}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{authornamehash}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{authorfullhash}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{authorfullhashraw}{8be4bc579e714ed92aa654e9ef52d376}
+      \strng{namehash}{9619f6dfa17e48aa146634c210a2adc2}
+      \strng{fullhash}{9619f6dfa17e48aa146634c210a2adc2}
+      \strng{fullhashraw}{9619f6dfa17e48aa146634c210a2adc2}
+      \strng{bibnamehash}{9619f6dfa17e48aa146634c210a2adc2}
+      \strng{authorbibnamehash}{9619f6dfa17e48aa146634c210a2adc2}
+      \strng{authornamehash}{9619f6dfa17e48aa146634c210a2adc2}
+      \strng{authorfullhash}{9619f6dfa17e48aa146634c210a2adc2}
+      \strng{authorfullhashraw}{9619f6dfa17e48aa146634c210a2adc2}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
