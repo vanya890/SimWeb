@@ -30,6 +30,21 @@ sorting=none,% настройка сортировки списка литера
 }
 \makeatother
 
+%--- Исправление начертания в списке литературы: обычный TNR ---
+\urlstyle{same}              % URL обычным шрифтом, не моноширинным
+\DeclareFieldFormat{title}{\normalfont{#1}}        % названия книг/статей — обычный шрифт
+\DeclareFieldFormat{journaltitle}{\normalfont{#1}} % названия журналов — обычный шрифт
+\DeclareFieldFormat{booktitle}{\normalfont{#1}}    % названия книг в сборниках — обычный шрифт
+\DeclareFieldFormat{url}{\normalfont{#1}}          % URL — обычный шрифт
+
+%--- Исправление даты обращения: "visited on" / "дата обр." → полное "дата обращения" ---
+\DefineBibliographyStrings{english}{%
+    urlseen = {дата обращения}%
+}
+\DefineBibliographyStrings{russian}{%
+    urlseen = {дата обращения}%
+}
+
 \providebool{blxmc} % biblatex version needs and has MakeCapital workaround
 \boolfalse{blxmc} % setting our new boolean flag to default false
 \ifxetexorluatex
@@ -136,6 +151,9 @@ sorting=none,% настройка сортировки списка литера
 %This command will copy the language field into the langid field and will then delete the contents of the language field. The language field will only be deleted if it was successfully copied into the langid field.
 \DeclareSourcemap{ %модификация bib файла перед тем, как им займётся biblatex
     \maps{
+        \map[overwrite]{% ПРИНУДИТЕЛЬНО устанавливаем русский язык для всех источников
+            \step[fieldset=langid, fieldvalue=russian]
+        }
         \map{% перекидываем значения полей language в поля langid, которыми пользуется biblatex
             \step[fieldsource=language, fieldset=langid, origfieldval, final]
             \step[fieldset=language, null]
@@ -241,7 +259,6 @@ sorting=none,% настройка сортировки списка литера
         }
     }
 }
-
 \ifnumequal{\value{mediadisplay}}{1}{
     \DeclareSourcemap{
         \maps{%
@@ -280,6 +297,10 @@ sorting=none,% настройка сортировки списка литера
         }
     }
 }{}
+
+%--- Переопределение формата вывода типа носителя [Текст] и [Электронный ресурс] на русский ---
+\DeclareFieldFormat{mediastring}{%
+  \ifstrequal{#1}{text}{[Текст]}{\ifstrequal{#1}{eresource}{[Электронный ресурс]}{#1}}}
 
 \ifsynopsis
 \else
@@ -420,10 +441,23 @@ sorting=none,% настройка сортировки списка литера
 %}
 %\DeclareFieldFormat{url}{\bibstring{urlfrom}\addcolon\space\url{#1}}
 
-%%% В списке литературы обозначение одной буквой диапазона страниц англоязычного источника %%%
+%%% Локализация англоязычных bibstrings на русский язык %%%
+% Названия и авторы остаются на английском, служебные элементы — на русском
 \DefineBibliographyStrings{english}{%
-    pages = {p\adddot} %заглавность буквы затем по месту определяется работой самого biblatex
+    pages     = {С\adddot},      % страницы: вместо "p." → "С."
+    page      = {С\adddot},      % одиночная страница
+    volume    = {Т\adddot},      % том: вместо "Vol." → "Т."
+    number    = {№},             % номер: вместо "no." → "№"
 }
+%%%% Переопределяем формат полей volume, number, pages для единообразного русского вывода %%%
+\DeclareFieldFormat{volume}{\bibstring{volume}\addspace{#1}}   % Т. 22
+\DeclareFieldFormat{number}{\bibstring{number}\addspace{#1}}   % № 4
+\DeclareFieldFormat{pages}{%
+  \ifstrequal{#1}{}{}{С.\addspace{#1}}%               % С. 412–420
+}
+%%%% Для английских источников нет отдельных bibstrings text/eresource,
+%%%% поэтому [Текст] и [Электронный ресурс] берутся из russian.lbx/russian-gost.lbx автоматически.
+%%%% Для английских источников media выводится через format mediastring из biblatex-gost.
 
 %%% В ссылке на источник в основном тексте с указанием конкретной страницы обозначение одной большой буквой %%%
 %\DefineBibliographyStrings{russian}{%
@@ -451,8 +485,8 @@ sorting=none,% настройка сортировки списка литера
 \setcounter{lownamepenalty}{10000}
 
 %%% Set low penalties for breaks at uppercase letters and lowercase letters
-%\setcounter{biburllcpenalty}{500} %управляет разрывами ссылок после маленьких букв RTFM biburllcpenalty
-%\setcounter{biburlucpenalty}{3000} %управляет разрывами ссылок после больших букв, RTFM biburlucpenalty
+\setcounter{biburllcpenalty}{500} %управляет разрывами ссылок после маленьких букв
+\setcounter{biburlucpenalty}{50} %управляет разрывами ссылок после больших букв, исправлено для переноса длинных URL
 
 %%% Список литературы с красной строки (без висячего отступа) %%%
 %\defbibenvironment{bibliography} % переопределяем окружение библиографии из gost-numeric.bbx пакета biblatex-gost

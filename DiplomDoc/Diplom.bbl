@@ -32,6 +32,9 @@
            given={А.\bibnamedelimi И.},
            giveni={А\bibinitperiod\bibinitdelim И\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {russian}%
+      }
       \list{location}{1}{%
         {М.}%
       }
@@ -70,6 +73,9 @@
            given={С.\bibnamedelimi А.},
            giveni={С\bibinitperiod\bibinitdelim А\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {russian}%
+      }
       \list{location}{1}{%
         {М.}%
       }
@@ -100,6 +106,9 @@
         {{hash=ee129c16ea7bb397a736406a9ec55a1e}{%
            family={{Open Source Robotics Foundation}},
            familyi={O\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {russian}%
       }
       \strng{namehash}{ee129c16ea7bb397a736406a9ec55a1e}
       \strng{fullhash}{ee129c16ea7bb397a736406a9ec55a1e}
@@ -136,6 +145,9 @@
            family={{Open Source Robotics Foundation}},
            familyi={O\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {russian}%
+      }
       \strng{namehash}{ee129c16ea7bb397a736406a9ec55a1e}
       \strng{fullhash}{ee129c16ea7bb397a736406a9ec55a1e}
       \strng{fullhashraw}{ee129c16ea7bb397a736406a9ec55a1e}
@@ -171,6 +183,9 @@
            family={{Cyberbotics}},
            familyi={C\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{f0349df14e3bb1f1e190d27541d7303a}
       \strng{fullhash}{f0349df14e3bb1f1e190d27541d7303a}
       \strng{fullhashraw}{f0349df14e3bb1f1e190d27541d7303a}
@@ -183,7 +198,7 @@
       \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{eresource}
       \field{title}{Webots. Robot Simulator}
       \field{urlday}{15}
@@ -205,6 +220,9 @@
            family={{Coppelia Robotics}},
            familyi={C\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{d0a08affc2ffbda3cb539391daa8f954}
       \strng{fullhash}{d0a08affc2ffbda3cb539391daa8f954}
       \strng{fullhashraw}{d0a08affc2ffbda3cb539391daa8f954}
@@ -217,7 +235,7 @@
       \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{eresource}
       \field{title}{CoppeliaSim. The robotics simulator}
       \field{urlday}{15}
@@ -239,6 +257,9 @@
            family={{Carnegie Mellon Robotics Academy}},
            familyi={C\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{3cd14f341635554aa8982666f5656c3a}
       \strng{fullhash}{3cd14f341635554aa8982666f5656c3a}
       \strng{fullhashraw}{3cd14f341635554aa8982666f5656c3a}
@@ -251,7 +272,7 @@
       \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{eresource}
       \field{title}{RobotC. A C-based programming language for robotics}
       \field{urlday}{15}
@@ -272,6 +293,9 @@
         {{hash=3e604c9e6787139143c8632f2d7fb610}{%
            family={{ООО «КиберТех»}},
            familyi={О\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {russian}%
       }
       \strng{namehash}{3e604c9e6787139143c8632f2d7fb610}
       \strng{fullhash}{3e604c9e6787139143c8632f2d7fb610}
@@ -307,6 +331,9 @@
            family={{LEGO Group}},
            familyi={L\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{d8bc33d35872e25a14217c38e91b86ec}
       \strng{fullhash}{d8bc33d35872e25a14217c38e91b86ec}
       \strng{fullhashraw}{d8bc33d35872e25a14217c38e91b86ec}
@@ -319,7 +346,7 @@
       \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{eresource}
       \field{title}{LEGO Mindstorms Education}
       \field{urlday}{15}
@@ -341,6 +368,9 @@
            family={{VEX Robotics}},
            familyi={V\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{39badfa7cc160441653738112274c704}
       \strng{fullhash}{39badfa7cc160441653738112274c704}
       \strng{fullhashraw}{39badfa7cc160441653738112274c704}
@@ -353,7 +383,7 @@
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{eresource}
       \field{title}{VEXcode VR. Virtual Robot Simulator}
       \field{urlday}{15}
@@ -375,6 +405,9 @@
            family={{Autodesk Inc.}},
            familyi={A\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{9c7306886f3a8ddfba1be85aa9257ff7}
       \strng{fullhash}{9c7306886f3a8ddfba1be85aa9257ff7}
       \strng{fullhashraw}{9c7306886f3a8ddfba1be85aa9257ff7}
@@ -387,7 +420,7 @@
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{eresource}
       \field{title}{Tinkercad Circuits. Online Arduino Simulator}
       \field{urlday}{15}
@@ -416,6 +449,9 @@
            given={R.},
            giveni={R\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{1cbc4b87bb96ec4173b6f90e575dd37c}
       \strng{fullhash}{1cbc4b87bb96ec4173b6f90e575dd37c}
       \strng{fullhashraw}{1cbc4b87bb96ec4173b6f90e575dd37c}
@@ -430,7 +466,7 @@
       \field{labeltitlesource}{title}
       \field{internalsortvolume}{22}
       \field{journaltitle}{Journal of Real-Time Image Processing}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{text}
       \field{title}{An Efficient Separating Axis Theorem Implementation for Arbitrary Oriented Bounding Boxes}
       \field{year}{2025}
@@ -449,6 +485,9 @@
            familyi={М\bibinitperiod},
            given={С.\bibnamedelimi В.},
            giveni={С\bibinitperiod\bibinitdelim В\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {russian}%
       }
       \list{location}{1}{%
         {М.}%
@@ -483,6 +522,9 @@
            given={G.},
            giveni={G\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \list{location}{1}{%
         {Berlin}%
       }
@@ -501,7 +543,7 @@
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{text}
       \field{pagetotal}{340}
       \field{title}{Interactive Physics Simulation for Web-based Systems}
@@ -520,6 +562,9 @@
            familyi={С\bibinitperiod},
            given={К.\bibnamedelimi Д.},
            giveni={К\bibinitperiod\bibinitdelim Д\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {russian}%
       }
       \strng{namehash}{59afeb57372adf24d0ab83d284f67bf4}
       \strng{fullhash}{59afeb57372adf24d0ab83d284f67bf4}
@@ -557,6 +602,9 @@
            given={А.\bibnamedelimi Г.},
            giveni={А\bibinitperiod\bibinitdelim Г\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {russian}%
+      }
       \strng{namehash}{648c6b625a96f6db155d77c6ac7f432f}
       \strng{fullhash}{648c6b625a96f6db155d77c6ac7f432f}
       \strng{fullhashraw}{648c6b625a96f6db155d77c6ac7f432f}
@@ -586,6 +634,9 @@
            family={{Rust Core Team}},
            familyi={R\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{7f3ec95e51869c43193e496ee488973f}
       \strng{fullhash}{7f3ec95e51869c43193e496ee488973f}
       \strng{fullhashraw}{7f3ec95e51869c43193e496ee488973f}
@@ -598,7 +649,7 @@
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{eresource}
       \field{title}{Rust Programming Language: Fast, secure, and productive development}
       \field{urlday}{10}
@@ -621,6 +672,9 @@
            familyi={И\bibinitperiod},
            given={Е.\bibnamedelimi С.},
            giveni={Е\bibinitperiod\bibinitdelim С\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {russian}%
       }
       \strng{namehash}{851b73311521735b13e16fd4cfef265f}
       \strng{fullhash}{851b73311521735b13e16fd4cfef265f}
@@ -651,6 +705,9 @@
            family={{WebGL Working Group}},
            familyi={W\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{193c6a3ce17d008028bbdd11e085508c}
       \strng{fullhash}{193c6a3ce17d008028bbdd11e085508c}
       \strng{fullhashraw}{193c6a3ce17d008028bbdd11e085508c}
@@ -663,7 +720,7 @@
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{eresource}
       \field{title}{WebGL 2.0 Specification}
       \field{urlday}{20}
@@ -672,10 +729,10 @@
       \field{year}{2025}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://registry.khronos.org/webgl/specs/latest/2.0/
+      \verb https://registry.khronos.org/webgl/specs/
       \endverb
       \verb{url}
-      \verb https://registry.khronos.org/webgl/specs/latest/2.0/
+      \verb https://registry.khronos.org/webgl/specs/
       \endverb
       \keyw{,biblioexternal,bibliofull}
     \endentry
@@ -691,6 +748,9 @@
            familyi={В\bibinitperiod},
            given={С.\bibnamedelimi П.},
            giveni={С\bibinitperiod\bibinitdelim П\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {russian}%
       }
       \strng{namehash}{deafee9d68136c3e3c52fb002ece079b}
       \strng{fullhash}{deafee9d68136c3e3c52fb002ece079b}
@@ -723,6 +783,9 @@
            given={D.\bibnamedelimi H.},
            giveni={D\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \list{location}{1}{%
         {San Francisco}%
       }
@@ -741,7 +804,7 @@
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{text}
       \field{pagetotal}{1040}
       \field{title}{3D Game Engine Design: A Practical Approach to Real-Time Computer Graphics}
@@ -755,6 +818,9 @@
            familyi={G\bibinitperiod},
            given={J.},
            giveni={J\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
       }
       \list{location}{1}{%
         {Boca Raton}%
@@ -774,7 +840,7 @@
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{text}
       \field{pagetotal}{1234}
       \field{title}{Game Engine Architecture}
@@ -804,6 +870,9 @@
            given={J.\bibnamedelimi D.},
            giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \list{location}{1}{%
         {Boston}%
       }
@@ -817,7 +886,7 @@
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{text}
       \field{pagetotal}{1009}
       \field{title}{Compilers: Principles, Techniques, and Tools}
@@ -837,6 +906,9 @@
            given={L.},
            giveni={L\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{64a2ee220b846de2b0a7eb16c70f4801}
       \strng{fullhash}{64a2ee220b846de2b0a7eb16c70f4801}
       \strng{fullhashraw}{64a2ee220b846de2b0a7eb16c70f4801}
@@ -851,7 +923,7 @@
       \field{labeltitlesource}{title}
       \field{internalsortvolume}{25}
       \field{journaltitle}{ACM Transactions on Computing Education}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{text}
       \field{title}{AST-walking Interpretation vs Bytecode VMs in Sandboxed Educational Environments}
       \field{year}{2025}
@@ -870,6 +942,9 @@
            familyi={П\bibinitperiod},
            given={К.\bibnamedelimi Ю.},
            giveni={К\bibinitperiod\bibinitdelim Ю\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {russian}%
       }
       \list{location}{1}{%
         {СПб.}%
@@ -902,6 +977,9 @@
            family={{Meta Platforms Inc.}},
            familyi={M\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{8be4bc579e714ed92aa654e9ef52d376}
       \strng{fullhash}{8be4bc579e714ed92aa654e9ef52d376}
       \strng{fullhashraw}{8be4bc579e714ed92aa654e9ef52d376}
@@ -914,7 +992,7 @@
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{eresource}
       \field{title}{React. A JavaScript library for building user interfaces}
       \field{urlday}{15}
@@ -938,6 +1016,9 @@
            given={R.},
            giveni={R\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{0a248c93f45c6f0517db16cc5022065b}
       \strng{fullhash}{0a248c93f45c6f0517db16cc5022065b}
       \strng{fullhashraw}{0a248c93f45c6f0517db16cc5022065b}
@@ -950,7 +1031,7 @@
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{eresource}
       \field{title}{Three.js. JavaScript 3D Library}
       \field{urlday}{15}
@@ -972,6 +1053,9 @@
            family={{Tauri Team}},
            familyi={T\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{c063ad8a44d09997a139bbae67f25e27}
       \strng{fullhash}{c063ad8a44d09997a139bbae67f25e27}
       \strng{fullhashraw}{c063ad8a44d09997a139bbae67f25e27}
@@ -984,7 +1068,7 @@
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{eresource}
       \field{title}{Tauri. Build an optimized, secure, and frontend-independent application for multi-platform deployment}
       \field{urlday}{15}
@@ -1018,6 +1102,9 @@
            given={B.},
            giveni={B\bibinitperiod}}}%
       }
+      \list{language}{1}{%
+        {english}%
+      }
       \strng{namehash}{516cd2cabe04e0d9ea5a520ec4d91619}
       \strng{fullhash}{516cd2cabe04e0d9ea5a520ec4d91619}
       \strng{fullhashraw}{516cd2cabe04e0d9ea5a520ec4d91619}
@@ -1032,7 +1119,7 @@
       \field{labeltitlesource}{title}
       \field{internalsortvolume}{4}
       \field{journaltitle}{IEEE Transactions on Systems Science and Cybernetics}
-      \field{langid}{english}
+      \field{langid}{russian}
       \field{media}{text}
       \field{title}{A Formal Basis for the Heuristic Determination of Minimum Cost Paths}
       \field{year}{1968}
@@ -1056,6 +1143,9 @@
            familyi={С\bibinitperiod},
            given={А.\bibnamedelimi П.},
            giveni={А\bibinitperiod\bibinitdelim П\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {russian}%
       }
       \strng{namehash}{fa0238c9761bc581ef2ee1ffec97289f}
       \strng{fullhash}{fa0238c9761bc581ef2ee1ffec97289f}
@@ -1092,6 +1182,9 @@
            familyi={М\bibinitperiod},
            given={И.\bibnamedelimi И.},
            giveni={И\bibinitperiod\bibinitdelim И\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {russian}%
       }
       \strng{namehash}{1616b566d21029e8cd29988624684eb3}
       \strng{fullhash}{1616b566d21029e8cd29988624684eb3}

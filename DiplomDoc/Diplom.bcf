@@ -1673,6 +1673,9 @@
   <!-- SOURCEMAP -->
   <bcf:sourcemap>
     <bcf:maps datatype="bibtex" level="user">
+      <bcf:map map_overwrite="1">
+        <bcf:map_step map_field_set="langid" map_field_value="russian"/>
+      </bcf:map>
       <bcf:map>
         <bcf:map_step map_field_source="language" map_field_set="langid" map_origfieldval="1" map_final="1"/>
         <bcf:map_step map_field_set="language" map_null="1"/>
