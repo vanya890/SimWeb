@@ -1,6 +1,15 @@
 %&preformat-disser
 \RequirePackage[l2tabu,orthodox]{nag}
-\documentclass[a4paper,14pt,oneside,openany]{memoir}
+\documentclass[a4paper,oneside,openany]{memoir}
+
+% Точный размер шрифта 14pt
+\usepackage{fix-cm} % если используете Computer Modern / Latin Modern
+\usepackage{microtype} % улучшает типографику
+
+\makeatletter
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize{14pt}{17pt}% 14pt шрифт, baselineskip = 21pt (ровно 1.5)
+}
 
 \input{common/setup}            % общие настройки шаблона
 \input{common/packages}         % Пакеты общие 
@@ -15,6 +24,7 @@
 \input{common/styles}           % Стили общие
 \input{Dissertation/disstyles}  % Стили для диссертации
 \input{Dissertation/userstyles} % Стили для специфических задач
+
 
 %%% Библиография %%%
 \ifnumequal{\value{bibliosel}}{0}{%
@@ -31,8 +41,6 @@
 \input{Dissertation/renames}
 
 %%% Структура диплома
-\include{Dissertation/title}
-\include{Dissertation/title} 
 \include{Dissertation/title}           % Титульный лист
 \include{Dissertation/annotation}      % Аннотация
 \include{Dissertation/contents}        % Оглавление

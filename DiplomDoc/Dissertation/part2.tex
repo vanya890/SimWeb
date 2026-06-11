@@ -222,7 +222,7 @@
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[node distance=0.6cm, auto, >=stealth, scale=0.75, every node/.style={transform shape}]
+    \begin{tikzpicture}[node distance=0.6cm, auto, >=stealth, scale=1, every node/.style={transform shape}]
         \usetikzlibrary{positioning}
         \tikzstyle{box} = [rectangle, draw=black!80, fill=gray!5, text centered, rounded corners=3pt, minimum height=2em, minimum width=3cm, thick, font=\footnotesize, align=center]
         \tikzstyle{arrow} = [thick, ->]
@@ -281,7 +281,7 @@
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[scale=0.7, >=stealth]
+    \begin{tikzpicture}[scale=0.9, >=stealth]
         \tikzstyle{block} = [rectangle, draw=black!70, fill=gray!5, rounded corners, minimum width=3cm, minimum height=0.6cm, align=center, font=\footnotesize]
         \tikzstyle{arrow} = [thick, ->]
         
@@ -347,7 +347,7 @@ YAML-файл уровня состоит из четырёх функциона
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[scale=0.75, >=stealth, every node/.style={transform shape}]
+    \begin{tikzpicture}[scale=0.9, >=stealth, every node/.style={transform shape}]
         \tikzstyle{startstop} = [draw, thick, rounded corners=3pt, fill=gray!5, minimum width=2.5cm, minimum height=0.5cm, font=\footnotesize, align=center]
         \tikzstyle{process} = [draw, thick, fill=gray!5, minimum width=2.8cm, minimum height=0.5cm, font=\footnotesize, align=center]
         \tikzstyle{decision} = [draw, thick, diamond, aspect=1.8, fill=gray!5, minimum width=2.8cm, minimum height=0.8cm, font=\footnotesize, align=center]
@@ -673,7 +673,7 @@ YAML-файл уровня состоит из четырёх функциона
     \item Обработка комментариев: символ \textit{\#} инициирует пропуск всех символов до конца строки.
     \item Распознавание перевода строки (с учётом соглашений Windows \textit{\textbackslash r\textbackslash n} и Unix \textit{\textbackslash n}).
     \item Распознавание числовых литералов, включая отрицательные значения и десятичную дробную часть.
-    \item Распознавание строковых литералов с поддержкой escape-последовательностей (\textit{\textbackslash n}, \textit{\textbackslash t}, \textit{\textbackslash\textbackslash}, экранирование кавычек).
+    \item Распознавание строковых литералов с поддержкой escape - последовательностей (\textit{\textbackslash n}, \textit{\textbackslash t}, \textit{\textbackslash\textbackslash}, экранирование кавычек).
     \item Распознавание идентификаторов и ключевых слов. Идентификатор начинается с буквы или символа подчёркивания и может содержать буквы, цифры и подчёркивания. После чтения идентификатора выполняется поиск в таблице ключевых слов; при обнаружении совпадения генерируется токен соответствующего ключевого слова, иначе~--- токен идентификатора.
     \item Распознавание двухсимвольных операторов (\textit{==}, \textit{!=}, \textit{<=}, \textit{>=}) с приоритетом над односимвольными.
     \item Распознавание односимвольных токенов.
