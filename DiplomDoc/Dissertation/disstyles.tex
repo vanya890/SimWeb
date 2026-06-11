@@ -44,6 +44,12 @@
 \renewcommand{\cftchapterpagefont}{\normalfont}        % нежирные номера страниц
 \renewcommand{\cftchapterleader}{\cftdotfill{\cftchapterdotsep}} % нежирные точки
 
+% Дополнительные вертикальные отступы ПЕРЕД каждым элементом обнуляются,
+% чтобы не превышать 12 пт (реальная высота строки при 14pt + 1.5 = ~21pt)
+\setlength{\cftbeforechapterskip}{0pt}                % отступ перед главой в TOC
+\setlength{\cftbeforesectionskip}{0pt}                % отступ перед разделом в TOC
+\setlength{\cftbeforesubsectionskip}{0pt}             % отступ перед подразделом в TOC
+
 \ifnumgreater{\value{headingdelim}}{0}{%
     \renewcommand\cftchapteraftersnum{.\space}       
 }{}

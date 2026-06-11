@@ -1,15 +1,23 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'Diplom.blg'
-[97] biber-MSWIN64:342> INFO - === 
-[130] Biber.pm:421> INFO - Reading 'Diplom.bcf'
-[281] Biber.pm:1002> INFO - Found 9 citekeys in bib section 0
-[295] Biber.pm:4487> INFO - Processing section 0
-[316] Biber.pm:4678> INFO - Looking for bibtex file 'biblio/external.bib' for section 0
-[378] bibtex.pm:1713> INFO - LaTeX decoding ...
-[457] bibtex.pm:1519> INFO - Found BibTeX data source 'biblio/external.bib'
-[569] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'variable = shifted' with 'variable = non-ignorable'
-[570] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[570] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'ru-RU'
-[570] Biber.pm:4313> INFO - No sort tailoring available for locale 'ru-RU'
-[619] bbl.pm:676> INFO - Writing 'Diplom.bbl' with encoding 'UTF-8'
-[623] bbl.pm:779> INFO - Output to Diplom.bbl
+[85] biber-MSWIN64:342> INFO - === 
+[115] Biber.pm:421> INFO - Reading 'Diplom.bcf'
+[251] Biber.pm:1002> INFO - Found 31 citekeys in bib section 0
+[265] Biber.pm:4487> INFO - Processing section 0
+[274] Biber.pm:4678> INFO - Looking for bibtex file 'biblio/external.bib' for section 0
+[315] bibtex.pm:1713> INFO - LaTeX decoding ...
+[409] bibtex.pm:1519> INFO - Found BibTeX data source 'biblio/external.bib'
+[532] Biber.pm:4678> INFO - Looking for bibtex file 'biblio/author.bib' for section 0
+[566] bibtex.pm:1713> INFO - LaTeX decoding ...
+[593] bibtex.pm:1519> INFO - Found BibTeX data source 'biblio/author.bib'
+[601] Biber.pm:4678> INFO - Looking for bibtex file 'biblio/registered.bib' for section 0
+[643] bibtex.pm:1713> INFO - LaTeX decoding ...
+[655] bibtex.pm:1519> INFO - Found BibTeX data source 'biblio/registered.bib'
+[683] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'variable = shifted' with 'variable = non-ignorable'
+[683] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[683] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'ru-RU'
+[683] Biber.pm:4313> INFO - No sort tailoring available for locale 'ru-RU'
+[706] bbl.pm:676> INFO - Writing 'Diplom.bbl' with encoding 'UTF-8'
+[718] bbl.pm:779> INFO - Output to Diplom.bbl
+[719] Biber.pm:132> WARN - I didn't find a database entry for 'astar' (section 0)
+[719] Biber.pm:134> INFO - WARNINGS: 1
