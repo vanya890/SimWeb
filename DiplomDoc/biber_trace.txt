@@ -1,0 +1,40 @@
+warning: overriding existing definition of macro "aug"
+warning: overriding existing definition of macro "dec"
+warning: overriding existing definition of macro "apr"
+warning: overriding existing definition of macro "sep"
+warning: overriding existing definition of macro "nov"
+warning: overriding existing definition of macro "jun"
+warning: overriding existing definition of macro "may"
+warning: overriding existing definition of macro "jan"
+warning: overriding existing definition of macro "feb"
+warning: overriding existing definition of macro "mar"
+warning: overriding existing definition of macro "jul"
+warning: overriding existing definition of macro "oct"
+Use of uninitialized value $4 in concatenation (.) or string at (eval 415) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 416) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 417) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 418) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 419) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 420) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 421) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 422) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 423) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 425) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 426) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 428) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 429) line 1.
+Use of uninitialized value $4 in concatenation (.) or string at (eval 430) line 1.
+INFO - This is Biber 2.21
+INFO - Logfile is 'Diplom.blg'
+INFO - Reading 'Diplom.bcf'
+INFO - Found 31 citekeys in bib section 0
+INFO - Processing section 0
+INFO - Looking for bibtex file 'biblio/external.bib' for section 0
+INFO - LaTeX decoding ...
+INFO - Found BibTeX data source 'biblio/external.bib'
+INFO - Overriding locale 'ru-RU' defaults 'normalization = NFD' with 'normalization = prenormalized'
+INFO - Overriding locale 'ru-RU' defaults 'variable = shifted' with 'variable = non-ignorable'
+INFO - Sorting list 'ntvy/global//global/global/global' of type 'entry' with template 'ntvy' and locale 'ru-RU'
+INFO - No sort tailoring available for locale 'ru-RU'
+INFO - Writing 'Diplom.bbl' with encoding 'UTF-8'
+INFO - Output to Diplom.bbl

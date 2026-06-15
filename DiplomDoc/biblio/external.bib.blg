@@ -1,0 +1,34 @@
+[0] Config.pm:328> INFO - This is Biber 2.21 running in TOOL mode
+[0] Config.pm:331> INFO - Logfile is 'biblio/external.bib.blg'
+[62] biber-MSWIN64:342> INFO - === 
+[87] Biber.pm:4674> INFO - Looking for bibtex file 'biblio/external.bib'
+[125] bibtex.pm:1713> INFO - LaTeX decoding ...
+[221] bibtex.pm:1519> INFO - Found BibTeX data source 'biblio/external.bib'
+[513] UCollate.pm:68> INFO - Overriding locale 'en_US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[513] UCollate.pm:68> INFO - Overriding locale 'en_US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[513] Biber.pm:4307> INFO - Sorting list 'tool/global//global/global/global' of type 'entry' with template 'tool' and locale 'en_US'
+[513] Biber.pm:4313> INFO - No sort tailoring available for locale 'en_US'
+[555] bibtex.pm:440> INFO - Writing 'biblio/external_bibertool.bib' with encoding 'UTF-8'
+[557] bibtex.pm:481> INFO - Output to biblio/external_bibertool.bib
+[557] Biber.pm:132> WARN - online entry 'rust2026app' (biblio/external.bib): Invalid format '10.04.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'react' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'vex' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'trik' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'medvedev2006jelektronnye' (biblio/external.bib): Invalid format '19.01.2015' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'babylonjs' (biblio/external.bib): Invalid format '27.03.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'rvw' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'coppelia' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'lego' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'tauri' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'monaco' (biblio/external.bib): Invalid format '27.03.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'zustand2026' (biblio/external.bib): Invalid format '20.04.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'tinkercad' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'robotc' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'ros' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[557] Biber.pm:132> WARN - online entry 'vite2026' (biblio/external.bib): Invalid format '20.04.2026' of date field 'urldate' - ignoring
+[558] Biber.pm:132> WARN - online entry 'gost70100' (biblio/external.bib): Invalid format '15.01.2026' of date field 'urldate' - ignoring
+[558] Biber.pm:132> WARN - online entry 'threejs' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[558] Biber.pm:132> WARN - online entry 'gazebo' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[558] Biber.pm:132> WARN - online entry 'w3cwebgl2' (biblio/external.bib): Invalid format '20.02.2026' of date field 'urldate' - ignoring
+[558] Biber.pm:132> WARN - online entry 'webots' (biblio/external.bib): Invalid format '15.03.2026' of date field 'urldate' - ignoring
+[558] Biber.pm:134> INFO - WARNINGS: 21
