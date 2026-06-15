@@ -1,15 +1,15 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'Diplom.blg'
-[86] biber-MSWIN64:342> INFO - === 
-[114] Biber.pm:421> INFO - Reading 'Diplom.bcf'
-[248] Biber.pm:1002> INFO - Found 31 citekeys in bib section 0
-[261] Biber.pm:4487> INFO - Processing section 0
-[270] Biber.pm:4678> INFO - Looking for bibtex file 'biblio/external.bib' for section 0
-[309] bibtex.pm:1713> INFO - LaTeX decoding ...
-[416] bibtex.pm:1519> INFO - Found BibTeX data source 'biblio/external.bib'
-[593] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[593] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'variable = shifted' with 'variable = non-ignorable'
-[593] Biber.pm:4307> INFO - Sorting list 'ntvy/global//global/global/global' of type 'entry' with template 'ntvy' and locale 'ru-RU'
-[593] Biber.pm:4313> INFO - No sort tailoring available for locale 'ru-RU'
-[625] bbl.pm:676> INFO - Writing 'Diplom.bbl' with encoding 'UTF-8'
-[637] bbl.pm:779> INFO - Output to Diplom.bbl
+[82] biber-MSWIN64:342> INFO - === 
+[109] Biber.pm:421> INFO - Reading 'Diplom.bcf'
+[253] Biber.pm:1002> INFO - Found 31 citekeys in bib section 0
+[266] Biber.pm:4487> INFO - Processing section 0
+[275] Biber.pm:4678> INFO - Looking for bibtex file 'biblio/external.bib' for section 0
+[320] bibtex.pm:1713> INFO - LaTeX decoding ...
+[450] bibtex.pm:1519> INFO - Found BibTeX data source 'biblio/external.bib'
+[625] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[625] UCollate.pm:68> INFO - Overriding locale 'ru-RU' defaults 'variable = shifted' with 'variable = non-ignorable'
+[625] Biber.pm:4307> INFO - Sorting list 'ntvy/global//global/global/global' of type 'entry' with template 'ntvy' and locale 'ru-RU'
+[625] Biber.pm:4313> INFO - No sort tailoring available for locale 'ru-RU'
+[656] bbl.pm:676> INFO - Writing 'Diplom.bbl' with encoding 'UTF-8'
+[668] bbl.pm:779> INFO - Output to Diplom.bbl

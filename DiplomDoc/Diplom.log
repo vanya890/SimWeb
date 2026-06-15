@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  11 JUN 2026 20:58
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  15 JUN 2026 13:28
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2322,8 +2322,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 
 ]
-Underfull \hbox (badness 7907) in paragraph at lines 17--18
-[]\TU/TimesNewRoman(1)/m/it/14 Традиционные среды текстового программирования \TU/TimesNewRoman(1)/m/n/14 (RobotC [[][]14[][]],
+Underfull \hbox (badness 10000) in paragraph at lines 17--18
+[]\TU/TimesNewRoman(1)/m/it/14 Традиционные среды текстового программирования \TU/TimesNewRoman(1)/m/n/14 (RobotC [[][]9[][]],
  []
 
 
@@ -3099,7 +3099,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 293--294
 
 
 Underfull \hbox (badness 2547) in paragraph at lines 293--294
-\TU/TimesNewRoman(1)/m/n/14 соким дидактическим потенциалом [[][]5[][]; [][]10[][]] и ориентирован на широкую
+\TU/TimesNewRoman(1)/m/n/14 соким дидактическим потенциалом [[][]5[][]; [][]22[][]] и ориентирован на широкую
  []
 
 
@@ -3173,22 +3173,17 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
  [76.76]
 \openout2 = `Dissertation/references.aux'.
 
- (Dissertation/references.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
-Underfull \hbox (badness 10000) in paragraph at lines 52--52
-[]\TU/TimesNewRoman(1)/m/n/14 Козлов, А. В. Применение концепции строительных лесов
+ (Dissertation/references.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+Underfull \hbox (badness 1515) in paragraph at lines 52--52
+\TU/TimesNewRoman(1)/m/n/14 ных роботов [Текст] / В. А. Евстигнеев, Р. Ш. Мухаметьяров. [] СПб. :
+ []
+
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+Underfull \hbox (badness 2065) in paragraph at lines 52--52
+[]\TU/TimesNewRoman(1)/m/n/14 Костин, В. В. Компиляторы языков программирования [Текст] /
  []
 
 (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
- [77.77
-
-
-
-
-] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 Underfull \hbox (badness 5954) in paragraph at lines 52--52
 \TU/TimesNewRoman(1)/m/n/14 language for robotics [Электронный ресурс] / Carnegie Mellon Robotics
  []
@@ -3198,27 +3193,47 @@ Underfull \hbox (badness 10000) in paragraph at lines 52--52
 []\TU/TimesNewRoman(1)/m/n/14 Cyberbotics. Webots. Robot Simulator [Электронный ресурс] /
  []
 
-(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
-Underfull \hbox (badness 3503) in paragraph at lines 52--52
-[]\TU/TimesNewRoman(1)/m/n/14 Kramer, G. Interactive Physics Simulation for Web-based Systems
- []
-
-(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [78.78] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+ [77.77
+
+
+
+
+] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+Underfull \hbox (badness 2495) in paragraph at lines 52--52
+[]\TU/TimesNewRoman(1)/m/n/14 Meta Platforms, Inc. React. A JavaScript library for building user
+ []
+
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 Underfull \hbox (badness 7030) in paragraph at lines 52--52
 \TU/TimesNewRoman(1)/m/n/14 [Электронный ресурс] / Open Source Robotics Foundation. [] 2026. []
  []
 
-(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 Underfull \hbox (badness 4403) in paragraph at lines 52--52
 []\TU/TimesNewRoman(1)/m/n/14 Rust Core Team. Rust Programming Language: Fast, secure, and
  []
 
-(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+Underfull \hbox (badness 10000) in paragraph at lines 52--52
+[]\TU/TimesNewRoman(1)/m/n/14 Sebesta, R. W. Concepts of Programming Languages [Текст] /
+ []
+
+
+
+
+Overfull \vbox (5.0pt too high) has occurred while \output is active []
+
+ [78.78] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+Underfull \hbox (badness 1590) in paragraph at lines 52--52
+[]\TU/TimesNewRoman(1)/m/n/14 W3C GPU for the Web Community Group. WebGPU Specification
+ []
+
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
@@ -3380,12 +3395,12 @@ Package logreq Info: Writing requests to 'Diplom.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 84672 strings out of 403246
- 2044207 string characters out of 5466163
- 3913714 words of memory out of 5000000
- 111553 multiletter control sequences out of 15000+600000
+ 84678 strings out of 403246
+ 2044326 string characters out of 5466163
+ 3913689 words of memory out of 5000000
+ 111559 multiletter control sequences out of 15000+600000
  641877 words of font info for 147 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 94i,12n,98p,1720b,7768s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 94i,12n,98p,1720b,8184s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (97 pages, 2075396 bytes).
+Output written on Diplom.xdv (97 pages, 2071272 bytes).

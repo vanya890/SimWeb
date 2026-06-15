@@ -19,271 +19,86 @@
 
 \refsection{0}
   \datalist[entry]{ntvy/global//global/global/global}
-    \entry{vasiliev2025hybrid}{article}{}{}
+    \entry{evstigneev2010mobile}{book}{}{}
       \name{author}{2}{}{%
-        {{hash=a154bbd0d1c9723298b04a4112eda327}{%
-           family={Васильев},
-           familyi={В\bibinitperiod},
-           given={И.\bibnamedelimi И.},
-           giveni={И\bibinitperiod\bibinitdelim И\bibinitperiod}}}%
-        {{hash=d4e61ee20d637e8175ab95bc5f024d9b}{%
-           family={Соколов},
-           familyi={С\bibinitperiod},
-           given={К.\bibnamedelimi Д.},
-           giveni={К\bibinitperiod\bibinitdelim Д\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {russian}%
-      }
-      \strng{namehash}{59afeb57372adf24d0ab83d284f67bf4}
-      \strng{fullhash}{59afeb57372adf24d0ab83d284f67bf4}
-      \strng{fullhashraw}{59afeb57372adf24d0ab83d284f67bf4}
-      \strng{bibnamehash}{59afeb57372adf24d0ab83d284f67bf4}
-      \strng{authorbibnamehash}{59afeb57372adf24d0ab83d284f67bf4}
-      \strng{authornamehash}{59afeb57372adf24d0ab83d284f67bf4}
-      \strng{authorfullhash}{59afeb57372adf24d0ab83d284f67bf4}
-      \strng{authorfullhashraw}{59afeb57372adf24d0ab83d284f67bf4}
-      \field{sortinit}{В}
-      \field{sortinithash}{769561dacf0468c568f33adb4926797c}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Вестник МГТУ им. Н.Э. Баумана. Серия Приборостроение}
-      \field{langid}{russian}
-      \field{media}{text}
-      \field{title}{Гибридные методы детекции коллизий для мобильных систем с ограниченными ресурсами памяти}
-      \field{year}{2025}
-      \field{number}{3}
-      \range{number}{1}
-      \field{pages}{67\bibrangedash 82}
-      \range{pages}{16}
-      \keyw{,biblioexternal,bibliofull}
-    \endentry
-    \entry{ivanova2025web3d}{article}{}{}
-      \name{author}{1}{}{%
-        {{hash=851b73311521735b13e16fd4cfef265f}{%
-           family={Иванова},
-           familyi={И\bibinitperiod},
-           given={Е.\bibnamedelimi С.},
-           giveni={Е\bibinitperiod\bibinitdelim С\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {russian}%
-      }
-      \strng{namehash}{851b73311521735b13e16fd4cfef265f}
-      \strng{fullhash}{851b73311521735b13e16fd4cfef265f}
-      \strng{fullhashraw}{851b73311521735b13e16fd4cfef265f}
-      \strng{bibnamehash}{851b73311521735b13e16fd4cfef265f}
-      \strng{authorbibnamehash}{851b73311521735b13e16fd4cfef265f}
-      \strng{authornamehash}{851b73311521735b13e16fd4cfef265f}
-      \strng{authorfullhash}{851b73311521735b13e16fd4cfef265f}
-      \strng{authorfullhashraw}{851b73311521735b13e16fd4cfef265f}
-      \field{sortinit}{И}
-      \field{sortinithash}{2470d9127fdc7d7ccff0fd8f03da4828}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Программные продукты и системы}
-      \field{langid}{russian}
-      \field{media}{text}
-      \field{title}{Применение веб-технологий для построения распределенных систем трехмерного моделирования}
-      \field{year}{2025}
-      \field{number}{1}
-      \range{number}{1}
-      \field{pages}{15\bibrangedash 22}
-      \range{pages}{8}
-      \keyw{,biblioexternal,bibliofull}
-    \endentry
-    \entry{karpov2025cps}{book}{}{}
-      \name{author}{2}{}{%
-        {{hash=1bdcf22313573ebaf592ce99da5c42ba}{%
-           family={Карпов},
-           familyi={К\bibinitperiod},
-           given={В.\bibnamedelimi Э.},
-           giveni={В\bibinitperiod\bibinitdelim Э\bibinitperiod}}}%
-        {{hash=4b89354186528cb6d432edd59b84ac7c}{%
-           family={Кузнецов},
-           familyi={К\bibinitperiod},
-           given={А.\bibnamedelimi И.},
-           giveni={А\bibinitperiod\bibinitdelim И\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {russian}%
-      }
-      \list{location}{1}{%
-        {М.}%
-      }
-      \list{publisher}{1}{%
-        {Физматлит}%
-      }
-      \strng{namehash}{e22fde88ad48c319c4c4dee0ba52153a}
-      \strng{fullhash}{e22fde88ad48c319c4c4dee0ba52153a}
-      \strng{fullhashraw}{e22fde88ad48c319c4c4dee0ba52153a}
-      \strng{bibnamehash}{e22fde88ad48c319c4c4dee0ba52153a}
-      \strng{authorbibnamehash}{e22fde88ad48c319c4c4dee0ba52153a}
-      \strng{authornamehash}{e22fde88ad48c319c4c4dee0ba52153a}
-      \strng{authorfullhash}{e22fde88ad48c319c4c4dee0ba52153a}
-      \strng{authorfullhashraw}{e22fde88ad48c319c4c4dee0ba52153a}
-      \field{sortinit}{К}
-      \field{sortinithash}{007824ff2af181c6f6762379475efd5a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{langid}{russian}
-      \field{media}{text}
-      \field{pagetotal}{312}
-      \field{title}{Введение в киберфизические системы: учебное пособие}
-      \field{year}{2025}
-      \keyw{,biblioexternal,bibliofull}
-    \endentry
-    \entry{kozlov2026scaffolding}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=7dc923e0cd6f71f664e77d876523ffab}{%
-           family={Козлов},
-           familyi={К\bibinitperiod},
-           given={А.\bibnamedelimi В.},
-           giveni={А\bibinitperiod\bibinitdelim В\bibinitperiod}}}%
-        {{hash=2da18debbb17c75e8707092b28cb04bb}{%
-           family={Морозов},
-           familyi={М\bibinitperiod},
-           given={И.\bibnamedelimi И.},
-           giveni={И\bibinitperiod\bibinitdelim И\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {russian}%
-      }
-      \strng{namehash}{1616b566d21029e8cd29988624684eb3}
-      \strng{fullhash}{1616b566d21029e8cd29988624684eb3}
-      \strng{fullhashraw}{1616b566d21029e8cd29988624684eb3}
-      \strng{bibnamehash}{1616b566d21029e8cd29988624684eb3}
-      \strng{authorbibnamehash}{1616b566d21029e8cd29988624684eb3}
-      \strng{authornamehash}{1616b566d21029e8cd29988624684eb3}
-      \strng{authorfullhash}{1616b566d21029e8cd29988624684eb3}
-      \strng{authorfullhashraw}{1616b566d21029e8cd29988624684eb3}
-      \field{sortinit}{К}
-      \field{sortinithash}{007824ff2af181c6f6762379475efd5a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Педагогическая информатика}
-      \field{langid}{russian}
-      \field{media}{text}
-      \field{title}{Применение концепции строительных лесов (scaffolding) при обучении программированию на основе AST-анализа}
-      \field{year}{2026}
-      \field{number}{2}
-      \range{number}{1}
-      \field{pages}{45\bibrangedash 53}
-      \range{pages}{9}
-      \keyw{,biblioexternal,bibliofull}
-    \endentry
-    \entry{komarov_robotics}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=acad0050b5a7e931132ca25665be590b}{%
-           family={Комаров},
-           familyi={К\bibinitperiod},
-           given={М.\bibnamedelimi А.},
-           giveni={М\bibinitperiod\bibinitdelim А\bibinitperiod}}}%
-        {{hash=438f9cbecc3c447ee2407e6c66384042}{%
-           family={Смирнов},
-           familyi={С\bibinitperiod},
-           given={А.\bibnamedelimi П.},
-           giveni={А\bibinitperiod\bibinitdelim П\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {russian}%
-      }
-      \strng{namehash}{fa0238c9761bc581ef2ee1ffec97289f}
-      \strng{fullhash}{fa0238c9761bc581ef2ee1ffec97289f}
-      \strng{fullhashraw}{fa0238c9761bc581ef2ee1ffec97289f}
-      \strng{bibnamehash}{fa0238c9761bc581ef2ee1ffec97289f}
-      \strng{authorbibnamehash}{fa0238c9761bc581ef2ee1ffec97289f}
-      \strng{authornamehash}{fa0238c9761bc581ef2ee1ffec97289f}
-      \strng{authorfullhash}{fa0238c9761bc581ef2ee1ffec97289f}
-      \strng{authorfullhashraw}{fa0238c9761bc581ef2ee1ffec97289f}
-      \field{sortinit}{К}
-      \field{sortinithash}{007824ff2af181c6f6762379475efd5a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Вестник образования и науки}
-      \field{langid}{russian}
-      \field{media}{text}
-      \field{title}{Проблемы интеграции образовательной робототехники в школьный курс информатики}
-      \field{year}{2020}
-      \field{number}{4}
-      \range{number}{1}
-      \field{pages}{12\bibrangedash 18}
-      \range{pages}{7}
-      \keyw{,biblioexternal,bibliofull}
-    \endentry
-    \entry{mironov2024math}{book}{}{}
-      \name{author}{1}{}{%
-        {{hash=9d023f39d5a0c57b02a7a01da1050bdd}{%
-           family={Миронов},
-           familyi={М\bibinitperiod},
-           given={С.\bibnamedelimi В.},
-           giveni={С\bibinitperiod\bibinitdelim В\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {russian}%
-      }
-      \list{location}{1}{%
-        {М.}%
-      }
-      \list{publisher}{1}{%
-        {ДМК Пресс}%
-      }
-      \strng{namehash}{9d023f39d5a0c57b02a7a01da1050bdd}
-      \strng{fullhash}{9d023f39d5a0c57b02a7a01da1050bdd}
-      \strng{fullhashraw}{9d023f39d5a0c57b02a7a01da1050bdd}
-      \strng{bibnamehash}{9d023f39d5a0c57b02a7a01da1050bdd}
-      \strng{authorbibnamehash}{9d023f39d5a0c57b02a7a01da1050bdd}
-      \strng{authornamehash}{9d023f39d5a0c57b02a7a01da1050bdd}
-      \strng{authorfullhash}{9d023f39d5a0c57b02a7a01da1050bdd}
-      \strng{authorfullhashraw}{9d023f39d5a0c57b02a7a01da1050bdd}
-      \field{sortinit}{М}
-      \field{sortinithash}{3750e8e5bcd54966a663076166442576}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{langid}{russian}
-      \field{media}{text}
-      \field{pagetotal}{256}
-      \field{title}{Математические основы физики твердого тела в компьютерных играх и симуляторах}
-      \field{year}{2024}
-      \keyw{,biblioexternal,bibliofull}
-    \endentry
-    \entry{morozov2025tauri}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=4922551838f1f09d5c63fb193c1e3f04}{%
-           family={Морозов},
-           familyi={М\bibinitperiod},
+        {{hash=b0ea08c1db51a2fe88aebd92b4253efe}{%
+           family={Евстигнеев},
+           familyi={Е\bibinitperiod},
            given={В.\bibnamedelimi А.},
            giveni={В\bibinitperiod\bibinitdelim А\bibinitperiod}}}%
-        {{hash=5a9fd1c7e68a6e1a49319b7e70083ed6}{%
-           family={Семенов},
-           familyi={С\bibinitperiod},
-           given={А.\bibnamedelimi Г.},
-           giveni={А\bibinitperiod\bibinitdelim Г\bibinitperiod}}}%
+        {{hash=68f71aa81ff672ddde9a3c2e7b3de341}{%
+           family={Мухаметьяров},
+           familyi={М\bibinitperiod},
+           given={Р.\bibnamedelimi Ш.},
+           giveni={Р\bibinitperiod\bibinitdelim Ш\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {russian}%
       }
-      \strng{namehash}{648c6b625a96f6db155d77c6ac7f432f}
-      \strng{fullhash}{648c6b625a96f6db155d77c6ac7f432f}
-      \strng{fullhashraw}{648c6b625a96f6db155d77c6ac7f432f}
-      \strng{bibnamehash}{648c6b625a96f6db155d77c6ac7f432f}
-      \strng{authorbibnamehash}{648c6b625a96f6db155d77c6ac7f432f}
-      \strng{authornamehash}{648c6b625a96f6db155d77c6ac7f432f}
-      \strng{authorfullhash}{648c6b625a96f6db155d77c6ac7f432f}
-      \strng{authorfullhashraw}{648c6b625a96f6db155d77c6ac7f432f}
-      \field{sortinit}{М}
-      \field{sortinithash}{3750e8e5bcd54966a663076166442576}
+      \list{location}{1}{%
+        {СПб.}%
+      }
+      \list{publisher}{1}{%
+        {БХВ-Петербург}%
+      }
+      \strng{namehash}{ece38d96f02b83ea94c7664311690fac}
+      \strng{fullhash}{ece38d96f02b83ea94c7664311690fac}
+      \strng{fullhashraw}{ece38d96f02b83ea94c7664311690fac}
+      \strng{bibnamehash}{ece38d96f02b83ea94c7664311690fac}
+      \strng{authorbibnamehash}{ece38d96f02b83ea94c7664311690fac}
+      \strng{authornamehash}{ece38d96f02b83ea94c7664311690fac}
+      \strng{authorfullhash}{ece38d96f02b83ea94c7664311690fac}
+      \strng{authorfullhashraw}{ece38d96f02b83ea94c7664311690fac}
+      \field{sortinit}{Е}
+      \field{sortinithash}{76907b4c1372b2bad4e358ead0d2e675}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Системный администратор}
       \field{langid}{russian}
       \field{media}{text}
-      \field{title}{Использование фреймворка Tauri для кроссплатформенной дистрибуции веб-приложений}
-      \field{year}{2025}
-      \field{number}{5}
-      \range{number}{1}
-      \field{pages}{88\bibrangedash 93}
-      \range{pages}{6}
+      \field{pagetotal}{208}
+      \field{title}{Моделирование и управление движением мобильных роботов}
+      \field{year}{2010}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{kostin2008compiler}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=3535954a3c89e458f4d25954c0dfc579}{%
+           family={Костин},
+           familyi={К\bibinitperiod},
+           given={В.\bibnamedelimi В.},
+           giveni={В\bibinitperiod\bibinitdelim В\bibinitperiod}}}%
+        {{hash=57be8cf190e8dc396610e78d0ea12da6}{%
+           family={Панфилов},
+           familyi={П\bibinitperiod},
+           given={И.\bibnamedelimi В.},
+           giveni={И\bibinitperiod\bibinitdelim В\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {russian}%
+      }
+      \list{location}{1}{%
+        {М.}%
+      }
+      \list{publisher}{1}{%
+        {ФОРУМ-ИНФРА-М}%
+      }
+      \strng{namehash}{d625735cd01247af8617fce6e7a2bf88}
+      \strng{fullhash}{d625735cd01247af8617fce6e7a2bf88}
+      \strng{fullhashraw}{d625735cd01247af8617fce6e7a2bf88}
+      \strng{bibnamehash}{d625735cd01247af8617fce6e7a2bf88}
+      \strng{authorbibnamehash}{d625735cd01247af8617fce6e7a2bf88}
+      \strng{authornamehash}{d625735cd01247af8617fce6e7a2bf88}
+      \strng{authorfullhash}{d625735cd01247af8617fce6e7a2bf88}
+      \strng{authorfullhashraw}{d625735cd01247af8617fce6e7a2bf88}
+      \field{sortinit}{К}
+      \field{sortinithash}{007824ff2af181c6f6762379475efd5a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{russian}
+      \field{media}{text}
+      \field{pagetotal}{288}
+      \field{title}{Компиляторы языков программирования}
+      \field{year}{2008}
       \keyw{,biblioexternal,bibliofull}
     \endentry
     \entry{trik}{online}{}{}
@@ -323,54 +138,18 @@
       \endverb
       \keyw{,biblioexternal,bibliofull}
     \endentry
-    \entry{polyakov2025compilers}{book}{}{}
-      \name{author}{1}{}{%
-        {{hash=41bd0b8578780a08803c12906483e8f7}{%
-           family={Поляков},
-           familyi={П\bibinitperiod},
-           given={К.\bibnamedelimi Ю.},
-           giveni={К\bibinitperiod\bibinitdelim Ю\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {russian}%
-      }
-      \list{location}{1}{%
-        {СПб.}%
-      }
-      \list{publisher}{1}{%
-        {БХВ-Петербург}%
-      }
-      \strng{namehash}{41bd0b8578780a08803c12906483e8f7}
-      \strng{fullhash}{41bd0b8578780a08803c12906483e8f7}
-      \strng{fullhashraw}{41bd0b8578780a08803c12906483e8f7}
-      \strng{bibnamehash}{41bd0b8578780a08803c12906483e8f7}
-      \strng{authorbibnamehash}{41bd0b8578780a08803c12906483e8f7}
-      \strng{authornamehash}{41bd0b8578780a08803c12906483e8f7}
-      \strng{authorfullhash}{41bd0b8578780a08803c12906483e8f7}
-      \strng{authorfullhashraw}{41bd0b8578780a08803c12906483e8f7}
-      \field{sortinit}{П}
-      \field{sortinithash}{b60c3989b0a91e15e157f5b4997c35c7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{langid}{russian}
-      \field{media}{text}
-      \field{pagetotal}{448}
-      \field{title}{Разработка трансляторов и интерпретаторов: теория и практика}
-      \field{year}{2025}
-      \keyw{,biblioexternal,bibliofull}
-    \endentry
-    \entry{smirnova2024robotics}{book}{}{}
+    \entry{rogers1997cg}{book}{}{}
       \name{author}{2}{}{%
-        {{hash=ac63058e5edb8a97b19a5fa691734aef}{%
-           family={Смирнова},
-           familyi={С\bibinitperiod},
-           given={Л.\bibnamedelimi А.},
-           giveni={Л\bibinitperiod\bibinitdelim А\bibinitperiod}}}%
-        {{hash=847ec5ba913ac72128f4103c84b57b70}{%
-           family={Козлов},
-           familyi={К\bibinitperiod},
-           given={С.\bibnamedelimi А.},
-           giveni={С\bibinitperiod\bibinitdelim А\bibinitperiod}}}%
+        {{hash=a76282fc7da37d5ff7a77bb37c478c6a}{%
+           family={Роджерс},
+           familyi={Р\bibinitperiod},
+           given={Д.},
+           giveni={Д\bibinitperiod}}}%
+        {{hash=c42a291e220bc145dfec6906bae9f7cf}{%
+           family={Адамс},
+           familyi={А\bibinitperiod},
+           given={Дж.},
+           giveni={Д\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {russian}%
@@ -379,64 +158,61 @@
         {М.}%
       }
       \list{publisher}{1}{%
-        {Издательство Юрайт}%
+        {Мир}%
       }
-      \strng{namehash}{904746c79c4730d63e0e9329cd4f1012}
-      \strng{fullhash}{904746c79c4730d63e0e9329cd4f1012}
-      \strng{fullhashraw}{904746c79c4730d63e0e9329cd4f1012}
-      \strng{bibnamehash}{904746c79c4730d63e0e9329cd4f1012}
-      \strng{authorbibnamehash}{904746c79c4730d63e0e9329cd4f1012}
-      \strng{authornamehash}{904746c79c4730d63e0e9329cd4f1012}
-      \strng{authorfullhash}{904746c79c4730d63e0e9329cd4f1012}
-      \strng{authorfullhashraw}{904746c79c4730d63e0e9329cd4f1012}
-      \field{sortinit}{С}
-      \field{sortinithash}{e581ee5e052c6c8e9beb0cf2da905808}
+      \strng{namehash}{ccd25d2e485f47aebff71f6d9fe758dd}
+      \strng{fullhash}{ccd25d2e485f47aebff71f6d9fe758dd}
+      \strng{fullhashraw}{ccd25d2e485f47aebff71f6d9fe758dd}
+      \strng{bibnamehash}{ccd25d2e485f47aebff71f6d9fe758dd}
+      \strng{authorbibnamehash}{ccd25d2e485f47aebff71f6d9fe758dd}
+      \strng{authornamehash}{ccd25d2e485f47aebff71f6d9fe758dd}
+      \strng{authorfullhash}{ccd25d2e485f47aebff71f6d9fe758dd}
+      \strng{authorfullhashraw}{ccd25d2e485f47aebff71f6d9fe758dd}
+      \field{sortinit}{Р}
+      \field{sortinithash}{72653a62bb3cb54ced08865870aff9d6}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{langid}{russian}
       \field{media}{text}
-      \field{pagetotal}{188}
-      \field{title}{Образовательная робототехника в вузе: практикум по программированию мобильных роботов}
-      \field{year}{2024}
+      \field{pagetotal}{448}
+      \field{title}{Элементы компьютерной графики}
+      \field{year}{1997}
       \keyw{,biblioexternal,bibliofull}
     \endentry
-    \entry{fedorov2026webgpu}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=fc92d5447f9694f52055d476678ab8aa}{%
-           family={Федоров},
-           familyi={Ф\bibinitperiod},
-           given={Д.\bibnamedelimi В.},
-           giveni={Д\bibinitperiod\bibinitdelim В\bibinitperiod}}}%
-        {{hash=057ebd53700bcb19a46bfbba7ca93f83}{%
-           family={Васильев},
-           familyi={В\bibinitperiod},
-           given={С.\bibnamedelimi П.},
-           giveni={С\bibinitperiod\bibinitdelim П\bibinitperiod}}}%
+    \entry{tikhomirov2019edurobo}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=af001e18b6f6ceca76996ffd7f010eed}{%
+           family={Тихомиров},
+           familyi={Т\bibinitperiod},
+           given={С.\bibnamedelimi С.},
+           giveni={С\bibinitperiod\bibinitdelim С\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {russian}%
       }
-      \strng{namehash}{deafee9d68136c3e3c52fb002ece079b}
-      \strng{fullhash}{deafee9d68136c3e3c52fb002ece079b}
-      \strng{fullhashraw}{deafee9d68136c3e3c52fb002ece079b}
-      \strng{bibnamehash}{deafee9d68136c3e3c52fb002ece079b}
-      \strng{authorbibnamehash}{deafee9d68136c3e3c52fb002ece079b}
-      \strng{authornamehash}{deafee9d68136c3e3c52fb002ece079b}
-      \strng{authorfullhash}{deafee9d68136c3e3c52fb002ece079b}
-      \strng{authorfullhashraw}{deafee9d68136c3e3c52fb002ece079b}
-      \field{sortinit}{Ф}
-      \field{sortinithash}{b428a16bb8d154b256b1e6c39440f4f9}
+      \list{location}{1}{%
+        {М.}%
+      }
+      \list{publisher}{1}{%
+        {ДМК Пресс}%
+      }
+      \strng{namehash}{af001e18b6f6ceca76996ffd7f010eed}
+      \strng{fullhash}{af001e18b6f6ceca76996ffd7f010eed}
+      \strng{fullhashraw}{af001e18b6f6ceca76996ffd7f010eed}
+      \strng{bibnamehash}{af001e18b6f6ceca76996ffd7f010eed}
+      \strng{authorbibnamehash}{af001e18b6f6ceca76996ffd7f010eed}
+      \strng{authornamehash}{af001e18b6f6ceca76996ffd7f010eed}
+      \strng{authorfullhash}{af001e18b6f6ceca76996ffd7f010eed}
+      \strng{authorfullhashraw}{af001e18b6f6ceca76996ffd7f010eed}
+      \field{sortinit}{Т}
+      \field{sortinithash}{f2616f6a7966d80048da61c919aeb3ae}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Компьютерные инструменты в образовании}
       \field{langid}{russian}
       \field{media}{text}
-      \field{title}{Переход от WebGL к WebGPU в высоконагруженных образовательных интерактивных приложениях}
-      \field{year}{2026}
-      \field{number}{1}
-      \range{number}{1}
-      \field{pages}{5\bibrangedash 17}
-      \range{pages}{13}
+      \field{pagetotal}{240}
+      \field{title}{Робототехника в школе: от простого к сложному}
+      \field{year}{2019}
       \keyw{,biblioexternal,bibliofull}
     \endentry
     \entry{tinkercad}{online}{}{}
@@ -474,6 +250,45 @@
       \verb{url}
       \verb https://www.tinkercad.com/circuits
       \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{duboulay1986difficulties}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=2648f848b6cfbe914a383b2af7c88bd9}{%
+           family={Boulay},
+           familyi={B\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod},
+           prefix={du},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{2648f848b6cfbe914a383b2af7c88bd9}
+      \strng{fullhash}{2648f848b6cfbe914a383b2af7c88bd9}
+      \strng{fullhashraw}{2648f848b6cfbe914a383b2af7c88bd9}
+      \strng{bibnamehash}{2648f848b6cfbe914a383b2af7c88bd9}
+      \strng{authorbibnamehash}{2648f848b6cfbe914a383b2af7c88bd9}
+      \strng{authornamehash}{2648f848b6cfbe914a383b2af7c88bd9}
+      \strng{authorfullhash}{2648f848b6cfbe914a383b2af7c88bd9}
+      \strng{authorfullhashraw}{2648f848b6cfbe914a383b2af7c88bd9}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{internalsortvolume}{2}
+      \field{journaltitle}{Journal of Educational Computing Research}
+      \field{langid}{russian}
+      \field{media}{text}
+      \field{title}{Some Difficulties of Learning to Program}
+      \field{year}{1986}
+      \field{number}{1}
+      \range{number}{1}
+      \field{pages}{57\bibrangedash 73}
+      \range{pages}{17}
+      \field{volume}{2}
+      \range{volume}{1}
       \keyw{,biblioexternal,bibliofull}
     \endentry
     \entry{threejs}{online}{}{}
@@ -672,6 +487,43 @@
       \endverb
       \keyw{,biblioexternal,bibliofull}
     \endentry
+    \entry{dirksen2018threejs}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=8e5406f2e850b35455eb50f9d384588e}{%
+           family={Dirksen},
+           familyi={D\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {Birminham}%
+      }
+      \list{publisher}{1}{%
+        {Packt Publishing}%
+      }
+      \strng{namehash}{8e5406f2e850b35455eb50f9d384588e}
+      \strng{fullhash}{8e5406f2e850b35455eb50f9d384588e}
+      \strng{fullhashraw}{8e5406f2e850b35455eb50f9d384588e}
+      \strng{bibnamehash}{8e5406f2e850b35455eb50f9d384588e}
+      \strng{authorbibnamehash}{8e5406f2e850b35455eb50f9d384588e}
+      \strng{authornamehash}{8e5406f2e850b35455eb50f9d384588e}
+      \strng{authorfullhash}{8e5406f2e850b35455eb50f9d384588e}
+      \strng{authorfullhashraw}{8e5406f2e850b35455eb50f9d384588e}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{langid}{russian}
+      \field{media}{text}
+      \field{pagetotal}{440}
+      \field{title}{Learning Three.js: The JavaScript 3D Library for WebGL}
+      \field{year}{2018}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
     \entry{collision_sat}{book}{}{}
       \name{author}{1}{}{%
         {{hash=bdafd263c7e701e81a35e8f64ccc9750}{%
@@ -697,6 +549,7 @@
       \strng{authornamehash}{bdafd263c7e701e81a35e8f64ccc9750}
       \strng{authorfullhash}{bdafd263c7e701e81a35e8f64ccc9750}
       \strng{authorfullhashraw}{bdafd263c7e701e81a35e8f64ccc9750}
+      \field{extraname}{1}
       \field{sortinit}{E}
       \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
       \field{labelnamesource}{author}
@@ -708,46 +561,126 @@
       \field{year}{2006}
       \keyw{,biblioexternal,bibliofull}
     \endentry
-    \entry{garcia2025ast}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=b273f20864cfa43316162e96e285777e}{%
-           family={Garcia},
-           familyi={G\bibinitperiod},
-           given={M.},
-           giveni={M\bibinitperiod}}}%
-        {{hash=23d1fa0953c098d5175f4e13d36e3a08}{%
-           family={Martinez},
-           familyi={M\bibinitperiod},
-           given={L.},
-           giveni={L\bibinitperiod}}}%
+    \entry{eberly2010gp}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=bdafd263c7e701e81a35e8f64ccc9750}{%
+           family={Eberly},
+           familyi={E\bibinitperiod},
+           given={D.\bibnamedelimi H.},
+           giveni={D\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {english}%
       }
-      \strng{namehash}{64a2ee220b846de2b0a7eb16c70f4801}
-      \strng{fullhash}{64a2ee220b846de2b0a7eb16c70f4801}
-      \strng{fullhashraw}{64a2ee220b846de2b0a7eb16c70f4801}
-      \strng{bibnamehash}{64a2ee220b846de2b0a7eb16c70f4801}
-      \strng{authorbibnamehash}{64a2ee220b846de2b0a7eb16c70f4801}
-      \strng{authornamehash}{64a2ee220b846de2b0a7eb16c70f4801}
-      \strng{authorfullhash}{64a2ee220b846de2b0a7eb16c70f4801}
-      \strng{authorfullhashraw}{64a2ee220b846de2b0a7eb16c70f4801}
+      \list{location}{1}{%
+        {Burlington, MA}%
+      }
+      \list{publisher}{1}{%
+        {Morgan Kaufmann}%
+      }
+      \strng{namehash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{fullhash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{fullhashraw}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{bibnamehash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{authorbibnamehash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{authornamehash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{authorfullhash}{bdafd263c7e701e81a35e8f64ccc9750}
+      \strng{authorfullhashraw}{bdafd263c7e701e81a35e8f64ccc9750}
+      \field{extraname}{2}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{langid}{russian}
+      \field{media}{text}
+      \field{pagetotal}{538}
+      \field{title}{Game Physics Engine Development}
+      \field{year}{2010}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{ericson2005rcd}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=41b203af3fc79061c842b891c9c477a6}{%
+           family={Ericson},
+           familyi={E\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {San Francisco}%
+      }
+      \list{publisher}{1}{%
+        {Morgan Kaufmann}%
+      }
+      \strng{namehash}{41b203af3fc79061c842b891c9c477a6}
+      \strng{fullhash}{41b203af3fc79061c842b891c9c477a6}
+      \strng{fullhashraw}{41b203af3fc79061c842b891c9c477a6}
+      \strng{bibnamehash}{41b203af3fc79061c842b891c9c477a6}
+      \strng{authorbibnamehash}{41b203af3fc79061c842b891c9c477a6}
+      \strng{authornamehash}{41b203af3fc79061c842b891c9c477a6}
+      \strng{authorfullhash}{41b203af3fc79061c842b891c9c477a6}
+      \strng{authorfullhashraw}{41b203af3fc79061c842b891c9c477a6}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{russian}
+      \field{media}{text}
+      \field{pagetotal}{550}
+      \field{title}{Real-Time Collision Detection}
+      \field{year}{2005}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{gottschalk1996obbtree}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=4fe004284cf368c64cd021e3a6cc00a1}{%
+           family={Gottschalk},
+           familyi={G\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=5780cf74cfa6e3ad41fa9a1072f76ddd}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={M.\bibnamedelimi C.},
+           giveni={M\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=1f89c3a04d8e0c9525436cae23dfa92d}{%
+           family={Manocha},
+           familyi={M\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {ACM Press}%
+      }
+      \strng{namehash}{b10e98b693bb080e6a4becefd382910f}
+      \strng{fullhash}{b10e98b693bb080e6a4becefd382910f}
+      \strng{fullhashraw}{b10e98b693bb080e6a4becefd382910f}
+      \strng{bibnamehash}{b10e98b693bb080e6a4becefd382910f}
+      \strng{authorbibnamehash}{b10e98b693bb080e6a4becefd382910f}
+      \strng{authornamehash}{b10e98b693bb080e6a4becefd382910f}
+      \strng{authorfullhash}{b10e98b693bb080e6a4becefd382910f}
+      \strng{authorfullhashraw}{b10e98b693bb080e6a4becefd382910f}
       \field{sortinit}{G}
       \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{internalsortvolume}{25}
-      \field{journaltitle}{ACM Transactions on Computing Education}
+      \field{booktitle}{Proceedings of the 23rd Annual Conference on Computer Graphics and Interactive Techniques (SIGGRAPH 96)}
       \field{langid}{russian}
       \field{media}{text}
-      \field{title}{AST-walking Interpretation vs Bytecode VMs in Sandboxed Educational Environments}
-      \field{year}{2025}
-      \field{number}{3}
-      \range{number}{1}
-      \field{pages}{201\bibrangedash 218}
-      \range{pages}{18}
-      \field{volume}{25}
-      \range{volume}{1}
+      \field{title}{OBBTree: A Hierarchical Structure for Rapid Interference Detection}
+      \field{year}{1996}
+      \field{pages}{71\bibrangedash 78}
+      \range{pages}{8}
       \keyw{,biblioexternal,bibliofull}
     \endentry
     \entry{unreal_arch}{book}{}{}
@@ -833,42 +766,6 @@
       \range{volume}{1}
       \keyw{,biblioexternal,bibliofull}
     \endentry
-    \entry{kramer2024phys}{book}{}{}
-      \name{author}{1}{}{%
-        {{hash=d79b80a4fb760aa025a06c08c5a04478}{%
-           family={Kramer},
-           familyi={K\bibinitperiod},
-           given={G.},
-           giveni={G\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {english}%
-      }
-      \list{location}{1}{%
-        {Berlin}%
-      }
-      \list{publisher}{1}{%
-        {Springer Nature}%
-      }
-      \strng{namehash}{d79b80a4fb760aa025a06c08c5a04478}
-      \strng{fullhash}{d79b80a4fb760aa025a06c08c5a04478}
-      \strng{fullhashraw}{d79b80a4fb760aa025a06c08c5a04478}
-      \strng{bibnamehash}{d79b80a4fb760aa025a06c08c5a04478}
-      \strng{authorbibnamehash}{d79b80a4fb760aa025a06c08c5a04478}
-      \strng{authornamehash}{d79b80a4fb760aa025a06c08c5a04478}
-      \strng{authorfullhash}{d79b80a4fb760aa025a06c08c5a04478}
-      \strng{authorfullhashraw}{d79b80a4fb760aa025a06c08c5a04478}
-      \field{sortinit}{K}
-      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{langid}{russian}
-      \field{media}{text}
-      \field{pagetotal}{340}
-      \field{title}{Interactive Physics Simulation for Web-based Systems}
-      \field{year}{2024}
-      \keyw{,biblioexternal,bibliofull}
-    \endentry
     \entry{lego}{online}{}{}
       \name{author}{1}{}{%
         {{hash=d8bc33d35872e25a14217c38e91b86ec}{%
@@ -904,6 +801,102 @@
       \verb{url}
       \verb https://education.lego.com/
       \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{react}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=350a86b0327152e3a50596538f38a5db}{%
+           family={{Meta Platforms, Inc.}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{350a86b0327152e3a50596538f38a5db}
+      \strng{fullhash}{350a86b0327152e3a50596538f38a5db}
+      \strng{fullhashraw}{350a86b0327152e3a50596538f38a5db}
+      \strng{bibnamehash}{350a86b0327152e3a50596538f38a5db}
+      \strng{authorbibnamehash}{350a86b0327152e3a50596538f38a5db}
+      \strng{authornamehash}{350a86b0327152e3a50596538f38a5db}
+      \strng{authorfullhash}{350a86b0327152e3a50596538f38a5db}
+      \strng{authorfullhashraw}{350a86b0327152e3a50596538f38a5db}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{russian}
+      \field{media}{eresource}
+      \field{title}{React. A JavaScript library for building user interfaces}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://react.dev/
+      \endverb
+      \verb{url}
+      \verb https://react.dev/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{miller2016robotics}{incollection}{}{}
+      \name{author}{2}{}{%
+        {{hash=92349977e351690ea4f95117d41b6e16}{%
+           family={Miller},
+           familyi={M\bibinitperiod},
+           given={D.\bibnamedelimi P.},
+           giveni={D\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=f46ed96b8830e392f9f90ab169998121}{%
+           family={Nourbakhsh},
+           familyi={N\bibinitperiod},
+           given={I.},
+           giveni={I\bibinitperiod}}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=a7bf4f019e53a717fdb65fbeb0a0f904}{%
+           family={Siciliano},
+           familyi={S\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+        {{hash=0a9bcb07c557a30beb3c13b8fab1ad99}{%
+           family={Khatib},
+           familyi={K\bibinitperiod},
+           given={O.},
+           giveni={O\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {Berlin}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{10df6aa4e877d8657043f0b11ed67df5}
+      \strng{fullhash}{10df6aa4e877d8657043f0b11ed67df5}
+      \strng{fullhashraw}{10df6aa4e877d8657043f0b11ed67df5}
+      \strng{bibnamehash}{10df6aa4e877d8657043f0b11ed67df5}
+      \strng{authorbibnamehash}{10df6aa4e877d8657043f0b11ed67df5}
+      \strng{authornamehash}{10df6aa4e877d8657043f0b11ed67df5}
+      \strng{authorfullhash}{10df6aa4e877d8657043f0b11ed67df5}
+      \strng{authorfullhashraw}{10df6aa4e877d8657043f0b11ed67df5}
+      \strng{editorbibnamehash}{27004e46c2d78a27ef38bf0771cfe1bb}
+      \strng{editornamehash}{27004e46c2d78a27ef38bf0771cfe1bb}
+      \strng{editorfullhash}{27004e46c2d78a27ef38bf0771cfe1bb}
+      \strng{editorfullhashraw}{27004e46c2d78a27ef38bf0771cfe1bb}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Springer Handbook of Robotics}
+      \field{langid}{russian}
+      \field{media}{text}
+      \field{title}{Robotics for Education}
+      \field{year}{2016}
+      \field{pages}{1685\bibrangedash 1700}
+      \range{pages}{16}
       \keyw{,biblioexternal,bibliofull}
     \endentry
     \entry{gazebo}{online}{}{}
@@ -982,43 +975,6 @@
       \endverb
       \keyw{,biblioexternal,bibliofull}
     \endentry
-    \entry{react}{online}{}{}
-      \name{author}{1}{}{%
-        {{hash=9619f6dfa17e48aa146634c210a2adc2}{%
-           family={{Platforms Inc.}},
-           familyi={P\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {english}%
-      }
-      \strng{namehash}{9619f6dfa17e48aa146634c210a2adc2}
-      \strng{fullhash}{9619f6dfa17e48aa146634c210a2adc2}
-      \strng{fullhashraw}{9619f6dfa17e48aa146634c210a2adc2}
-      \strng{bibnamehash}{9619f6dfa17e48aa146634c210a2adc2}
-      \strng{authorbibnamehash}{9619f6dfa17e48aa146634c210a2adc2}
-      \strng{authornamehash}{9619f6dfa17e48aa146634c210a2adc2}
-      \strng{authorfullhash}{9619f6dfa17e48aa146634c210a2adc2}
-      \strng{authorfullhashraw}{9619f6dfa17e48aa146634c210a2adc2}
-      \field{sortinit}{P}
-      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{langid}{russian}
-      \field{media}{eresource}
-      \field{title}{React. A JavaScript library for building user interfaces}
-      \field{urlday}{15}
-      \field{urlmonth}{3}
-      \field{urlyear}{2026}
-      \field{year}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://react.dev/
-      \endverb
-      \verb{url}
-      \verb https://react.dev/
-      \endverb
-      \keyw{,biblioexternal,bibliofull}
-    \endentry
     \entry{rust2026app}{online}{}{}
       \name{author}{1}{}{%
         {{hash=7f3ec95e51869c43193e496ee488973f}{%
@@ -1056,46 +1012,41 @@
       \endverb
       \keyw{,biblioexternal,bibliofull}
     \endentry
-    \entry{smith2025collision}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=b18f02a97cf23823923df8c18784f5df}{%
-           family={Smith},
+    \entry{sebesta2019col}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=69b3d5439d5ffd98bbaf4794d2ff1720}{%
+           family={Sebesta},
            familyi={S\bibinitperiod},
-           given={J.},
-           giveni={J\bibinitperiod}}}%
-        {{hash=fd430eae501f155d9616945b37130fc5}{%
-           family={Johnson},
-           familyi={J\bibinitperiod},
-           given={R.},
-           giveni={R\bibinitperiod}}}%
+           given={R.\bibnamedelimi W.},
+           giveni={R\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {english}%
       }
-      \strng{namehash}{1cbc4b87bb96ec4173b6f90e575dd37c}
-      \strng{fullhash}{1cbc4b87bb96ec4173b6f90e575dd37c}
-      \strng{fullhashraw}{1cbc4b87bb96ec4173b6f90e575dd37c}
-      \strng{bibnamehash}{1cbc4b87bb96ec4173b6f90e575dd37c}
-      \strng{authorbibnamehash}{1cbc4b87bb96ec4173b6f90e575dd37c}
-      \strng{authornamehash}{1cbc4b87bb96ec4173b6f90e575dd37c}
-      \strng{authorfullhash}{1cbc4b87bb96ec4173b6f90e575dd37c}
-      \strng{authorfullhashraw}{1cbc4b87bb96ec4173b6f90e575dd37c}
+      \list{location}{1}{%
+        {Hoboken, NJ}%
+      }
+      \list{publisher}{1}{%
+        {Pearson}%
+      }
+      \strng{namehash}{69b3d5439d5ffd98bbaf4794d2ff1720}
+      \strng{fullhash}{69b3d5439d5ffd98bbaf4794d2ff1720}
+      \strng{fullhashraw}{69b3d5439d5ffd98bbaf4794d2ff1720}
+      \strng{bibnamehash}{69b3d5439d5ffd98bbaf4794d2ff1720}
+      \strng{authorbibnamehash}{69b3d5439d5ffd98bbaf4794d2ff1720}
+      \strng{authornamehash}{69b3d5439d5ffd98bbaf4794d2ff1720}
+      \strng{authorfullhash}{69b3d5439d5ffd98bbaf4794d2ff1720}
+      \strng{authorfullhashraw}{69b3d5439d5ffd98bbaf4794d2ff1720}
       \field{sortinit}{S}
       \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{internalsortvolume}{22}
-      \field{journaltitle}{Journal of Real-Time Image Processing}
+      \field{edition}{12}
       \field{langid}{russian}
       \field{media}{text}
-      \field{title}{An Efficient Separating Axis Theorem Implementation for Arbitrary Oriented Bounding Boxes}
-      \field{year}{2025}
-      \field{number}{4}
-      \range{number}{1}
-      \field{pages}{412\bibrangedash 420}
-      \range{pages}{9}
-      \field{volume}{22}
-      \range{volume}{1}
+      \field{pagetotal}{816}
+      \field{title}{Concepts of Programming Languages}
+      \field{year}{2019}
       \keyw{,biblioexternal,bibliofull}
     \endentry
     \entry{tauri}{online}{}{}
@@ -1169,6 +1120,80 @@
       \endverb
       \verb{url}
       \verb https://vr.vex.com/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{vitest2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=dc155ffed9080ff5ca1be71007396a12}{%
+           family={{Vitest Contributors}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{dc155ffed9080ff5ca1be71007396a12}
+      \strng{fullhash}{dc155ffed9080ff5ca1be71007396a12}
+      \strng{fullhashraw}{dc155ffed9080ff5ca1be71007396a12}
+      \strng{bibnamehash}{dc155ffed9080ff5ca1be71007396a12}
+      \strng{authorbibnamehash}{dc155ffed9080ff5ca1be71007396a12}
+      \strng{authornamehash}{dc155ffed9080ff5ca1be71007396a12}
+      \strng{authorfullhash}{dc155ffed9080ff5ca1be71007396a12}
+      \strng{authorfullhashraw}{dc155ffed9080ff5ca1be71007396a12}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{russian}
+      \field{media}{eresource}
+      \field{title}{Vitest. A Vite-native Unit Testing Framework}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://vitest.dev/
+      \endverb
+      \verb{url}
+      \verb https://vitest.dev/
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{webgpu2023}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=e8717bddd8b668e671bf8b7305035e68}{%
+           family={{W3C GPU for the Web Community Group}},
+           familyi={W\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{e8717bddd8b668e671bf8b7305035e68}
+      \strng{fullhash}{e8717bddd8b668e671bf8b7305035e68}
+      \strng{fullhashraw}{e8717bddd8b668e671bf8b7305035e68}
+      \strng{bibnamehash}{e8717bddd8b668e671bf8b7305035e68}
+      \strng{authorbibnamehash}{e8717bddd8b668e671bf8b7305035e68}
+      \strng{authornamehash}{e8717bddd8b668e671bf8b7305035e68}
+      \strng{authorfullhash}{e8717bddd8b668e671bf8b7305035e68}
+      \strng{authorfullhashraw}{e8717bddd8b668e671bf8b7305035e68}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{russian}
+      \field{media}{eresource}
+      \field{title}{WebGPU Specification}
+      \field{urlday}{15}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2023}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.w3.org/TR/webgpu/
+      \endverb
+      \verb{url}
+      \verb https://www.w3.org/TR/webgpu/
       \endverb
       \keyw{,biblioexternal,bibliofull}
     \endentry
