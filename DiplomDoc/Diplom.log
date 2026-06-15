@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  15 JUN 2026 13:28
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  15 JUN 2026 18:11
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -3297,17 +3297,12 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [88.88]
+ [88.88])
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [89.89])
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
- [90.90]
+ [89.89]
 \openout2 = `Dissertation/appendix_b.aux'.
 
  (Dissertation/appendix_b.tex
@@ -3315,7 +3310,7 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [91.91
+ [90.90
 
 
 
@@ -3325,12 +3320,12 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [92.92]
+ [91.91]
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [93.93]
+ [92.92]
 Underfull \hbox (badness 1735) in paragraph at lines 114--115
 []\TU/TimesNewRoman(1)/m/n/14 Реализовать программу движения по линии с использованием П-
  []
@@ -3345,12 +3340,12 @@ Underfull \hbox (badness 1466) in paragraph at lines 114--115
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [94.94])
+ [93.93])
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [95.95]
+ [94.94]
 \openout2 = `Dissertation/appendix_c.aux'.
 
  (Dissertation/appendix_c.tex
@@ -3358,7 +3353,7 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [96.96
+ [95.95
 
 
 
@@ -3368,7 +3363,7 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [97.97]
+ [96.96]
 
 Class memoir Warning: The material used in the headers is too large
 (17.0pt) for the given head height (12.0pt), it is recommended to
@@ -3403,4 +3398,4 @@ Here is how much of TeX's memory you used:
  1348 hyphenation exceptions out of 8191
  94i,12n,98p,1720b,8184s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (97 pages, 2071272 bytes).
+Output written on Diplom.xdv (96 pages, 2069340 bytes).

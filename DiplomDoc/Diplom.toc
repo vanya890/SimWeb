@@ -146,5 +146,5 @@
 \xpg@aux {}{russian}
 \xpg@aux {babelshorthands=true}{russian}
 \contentsline {chapter}{ПРИЛОЖЕНИЕ А}{80}{chapter*.31}%
-\contentsline {chapter}{ПРИЛОЖЕНИЕ Б}{91}{chapter*.33}%
-\contentsline {chapter}{ПРИЛОЖЕНИЕ В}{96}{chapter*.35}%
+\contentsline {chapter}{ПРИЛОЖЕНИЕ Б}{90}{chapter*.33}%
+\contentsline {chapter}{ПРИЛОЖЕНИЕ В}{95}{chapter*.35}%

@@ -628,16 +628,12 @@ class Interpreter {
 \begin{lstlisting}[caption={gameStore.ts --- действия хранилища Zustand}, label={lst:A23}]
 // Действия глобального хранилища состояния
 interface GameStore {
-  // Состояние уровня
+  // Состояния
   currentLevel: Level | null;
   levels: Level[];
-
-  // Состояние симуляции
   isRunning: boolean;
   isPaused: boolean;
   isCompleted: boolean;
-
-  // Состояние робота
   robotPosition: [number, number, number];
   robotRotation: number;
   robotPitch: number;
