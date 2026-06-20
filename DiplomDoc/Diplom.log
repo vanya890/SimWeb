@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  20 JUN 2026 21:07
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  20 JUN 2026 22:41
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2570,22 +2570,42 @@ Underfull \hbox (badness 1436) in paragraph at lines 214--215
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [27.27]
+Underfull \hbox (badness 1454) in paragraph at lines 239--240
+[]\TU/TimesNewRoman(1)/m/it/14 Модельные типы \TU/TimesNewRoman(1)/m/n/14 описывают физическое состояние симуляции. Тип
+ []
+
+
+Underfull \hbox (badness 1436) in paragraph at lines 241--242
+\TU/TimesNewRoman(1)/m/n/14 вое значение и позицию (номер строки и столбца) в исходном коде для
+ []
+
+
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [28.28]
+Underfull \hbox (badness 1460) in paragraph at lines 249--250
+\TU/TimesNewRoman(1)/m/n/14 ремещаться на виртуальном полигоне, и пользователь должен видеть это
+ []
+
+
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [29.29]
-Underfull \hbox (badness 7081) in paragraph at lines 313--314
+
+
+Overfull \vbox (5.0pt too high) has occurred while \output is active []
+
+ [30.30]
+Underfull \hbox (badness 7081) in paragraph at lines 285--286
 []\TU/TimesNewRoman(1)/m/n/14 Для однозначной спецификации синтаксиса EduScript разработана
  []
 
 
-Underfull \hbox (badness 3138) in paragraph at lines 315--316
+Underfull \hbox (badness 3138) in paragraph at lines 287--288
 []\TU/TimesNewRoman(1)/m/n/14 Приоритеты операторов закодированы в иерархии правил: expr $\OMS/cmsy/m/n/14 !$
  []
 
@@ -2594,29 +2614,29 @@ Underfull \hbox (badness 3138) in paragraph at lines 315--316
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [30.30]
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
  [31.31]
+Underfull \hbox (badness 1742) in paragraph at lines 291--292
+\TU/TimesNewRoman(1)/m/n/14 реализованы два механизма защиты. Каждый вызов метода \TU/TimesNewRoman(1)/m/it/14 executeNode()
+ []
+
+
+Underfull \hbox (badness 4048) in paragraph at lines 291--292
+\TU/TimesNewRoman(1)/m/n/14 инкрементирует внутренний счётчик итераций; при превышении порога
+ []
+
+
+Underfull \hbox (badness 2065) in paragraph at lines 291--292
+\TU/TimesNewRoman(1)/m/n/14 нительно каждые 10 итераций виртуальная машина передаёт управление
+ []
+
+
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [32.32]
-Underfull \hbox (badness 10000) in paragraph at lines 378--379
-[]\TU/TimesNewRoman(1)/m/n/14 VM вызывает RobotAPI.setMotorSpeed(), записывая значения в
- []
-
-
-Underfull \hbox (badness 1939) in paragraph at lines 392--393
-\TU/TimesNewRoman(1)/m/n/14 комплекса: каждый раздел посвящён реализации определённого функцио-
- []
-
-
-Underfull \hbox (badness 2213) in paragraph at lines 392--393
-\TU/TimesNewRoman(1)/m/n/14 ориентированного языка и модуля визуального конструирования уровней.
+Underfull \hbox (badness 10000) in paragraph at lines 330--331
+[]\TU/TimesNewRoman(1)/m/n/14 Для управления состоянием приложения выбрана библиотека
  []
 
 
@@ -2625,20 +2645,18 @@ Underfull \hbox (badness 2213) in paragraph at lines 392--393
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [33.33]
-Underfull \hbox (badness 1515) in paragraph at lines 398--399
-\TU/TimesNewRoman(1)/m/n/14 переменной \TU/TimesNewRoman(1)/m/it/14 activeView\TU/TimesNewRoman(1)/m/n/14 : \TU/TimesNewRoman(1)/m/it/14 StartPage \TU/TimesNewRoman(1)/m/n/14 (стартовый экран с логотипом приложе-
+Underfull \hbox (badness 10000) in paragraph at lines 339--340
+[]\TU/TimesNewRoman(1)/m/n/14 VM вызывает RobotAPI.setMotorSpeed(), записывая значения в
  []
 
 
-Underfull \hbox (badness 6078) in paragraph at lines 400--401
-[]\TU/TimesNewRoman(1)/m/n/14 Переключение между экранами осуществляется вызовом действия
+Underfull \hbox (badness 1939) in paragraph at lines 353--354
+\TU/TimesNewRoman(1)/m/n/14 комплекса: каждый раздел посвящён реализации определённого функцио-
  []
 
-File: Dissertation/images/MainMenu.png Graphic file (type bmp)
-<Dissertation/images/MainMenu.png>
 
-Underfull \hbox (badness 1960) in paragraph at lines 413--414
-[]\TU/TimesNewRoman(1)/m/n/14 Экран главного меню \TU/TimesNewRoman(1)/m/it/14 MainMenu \TU/TimesNewRoman(1)/m/n/14 (файл \TU/TimesNewRoman(1)/m/it/14 src/components/MainMenu.tsx\TU/TimesNewRoman(1)/m/n/14 )
+Underfull \hbox (badness 2213) in paragraph at lines 353--354
+\TU/TimesNewRoman(1)/m/n/14 ориентированного языка и модуля визуального конструирования уровней.
  []
 
 
@@ -2647,30 +2665,52 @@ Underfull \hbox (badness 1960) in paragraph at lines 413--414
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [34.34]
+Underfull \hbox (badness 1515) in paragraph at lines 357--358
+\TU/TimesNewRoman(1)/m/n/14 переменной \TU/TimesNewRoman(1)/m/it/14 activeView\TU/TimesNewRoman(1)/m/n/14 : \TU/TimesNewRoman(1)/m/it/14 StartPage \TU/TimesNewRoman(1)/m/n/14 (стартовый экран с логотипом приложе-
+ []
+
+
+Underfull \hbox (badness 6078) in paragraph at lines 359--360
+[]\TU/TimesNewRoman(1)/m/n/14 Переключение между экранами осуществляется вызовом действия
+ []
+
+File: Dissertation/images/MainMenu.png Graphic file (type bmp)
+<Dissertation/images/MainMenu.png>
+
+Underfull \hbox (badness 1960) in paragraph at lines 370--371
+[]\TU/TimesNewRoman(1)/m/n/14 Экран главного меню \TU/TimesNewRoman(1)/m/it/14 MainMenu \TU/TimesNewRoman(1)/m/n/14 (файл \TU/TimesNewRoman(1)/m/it/14 src/components/MainMenu.tsx\TU/TimesNewRoman(1)/m/n/14 )
+ []
+
+
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [35.35]
+
+
+Overfull \vbox (5.0pt too high) has occurred while \output is active []
+
+ [36.36]
 File: Dissertation/images/LevelMenu.png Graphic file (type bmp)
 <Dissertation/images/LevelMenu.png>
 
-Underfull \hbox (badness 4441) in paragraph at lines 428--429
+Underfull \hbox (badness 4441) in paragraph at lines 381--382
 []\TU/TimesNewRoman(1)/m/n/14 Дополнительно главное меню предоставляет возможность импорта
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 432--433
+Underfull \hbox (badness 10000) in paragraph at lines 385--386
 []\TU/TimesNewRoman(1)/m/n/14 Основной экран симуляции \TU/TimesNewRoman(1)/m/it/14 SimulatorView \TU/TimesNewRoman(1)/m/n/14 (файл \TU/TimesNewRoman(1)/m/it/14 src/components/
  []
 
 
-Underfull \hbox (badness 2772) in paragraph at lines 432--433
+Underfull \hbox (badness 2772) in paragraph at lines 385--386
 \TU/TimesNewRoman(1)/m/it/14 SimulatorView.tsx\TU/TimesNewRoman(1)/m/n/14 ) является наиболее сложным компонентом пользователь-
  []
 
 
-Underfull \hbox (badness 1708) in paragraph at lines 432--433
+Underfull \hbox (badness 1708) in paragraph at lines 385--386
 \TU/TimesNewRoman(1)/m/n/14 ского интерфейса, объединяющим четыре функциональных блока: панель
  []
 
@@ -2679,7 +2719,7 @@ Underfull \hbox (badness 1708) in paragraph at lines 432--433
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [36.36]
+ [37.37]
 File: Dissertation/images/LevelScene.png Graphic file (type bmp)
 <Dissertation/images/LevelScene.png>
 
@@ -2687,13 +2727,13 @@ File: Dissertation/images/LevelScene.png Graphic file (type bmp)
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [37.37]
-Underfull \hbox (badness 7869) in paragraph at lines 458--459
+ [38.38]
+Underfull \hbox (badness 7869) in paragraph at lines 400--401
 []\TU/TimesNewRoman(1)/m/n/14 Для визуального конструирования пользовательских учебных про-
  []
 
 
-Underfull \hbox (badness 1721) in paragraph at lines 458--459
+Underfull \hbox (badness 1721) in paragraph at lines 400--401
 \TU/TimesNewRoman(1)/m/n/14 положена панель инструментов для быстрого добавления геометрических
  []
 
@@ -2704,39 +2744,39 @@ File: Dissertation/images/EditorMenu.png Graphic file (type bmp)
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [38.38]
-Underfull \hbox (badness 2042) in paragraph at lines 473--474
-\TU/TimesNewRoman(1)/m/n/14 тальных прогресс-баров. Ширина заливки пропорциональна абсолютному
- []
-
-
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
  [39.39]
-Underfull \hbox (badness 3690) in paragraph at lines 487--488
+Underfull \hbox (badness 3690) in paragraph at lines 415--416
 []\TU/TimesNewRoman(1)/m/n/14 Компонент \TU/TimesNewRoman(1)/m/it/14 Console \TU/TimesNewRoman(1)/m/n/14 (файл \TU/TimesNewRoman(1)/m/it/14 src/components/Console.tsx\TU/TimesNewRoman(1)/m/n/14 ) реализует тек-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 487--488
+Underfull \hbox (badness 10000) in paragraph at lines 415--416
 \TU/TimesNewRoman(1)/m/n/14 стовую консоль для вывода результатов работы программы на языке
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 487--488
+Underfull \hbox (badness 10000) in paragraph at lines 415--416
 \TU/TimesNewRoman(1)/m/n/14 EduScript. Консоль отображает строки, передаваемые через функцию
  []
 
 
-Underfull \hbox (badness 6141) in paragraph at lines 491--492
-[]\TU/TimesNewRoman(1)/m/n/14 Компонент \TU/TimesNewRoman(1)/m/it/14 InstructionsViewer \TU/TimesNewRoman(1)/m/n/14 (файл \TU/TimesNewRoman(1)/m/it/14 src/components/InstructionsViewer
+Underfull \hbox (badness 4595) in paragraph at lines 415--416
+\TU/TimesNewRoman(1)/m/n/14 Автоматическая прокрутка к последней строке реализована с использо-
  []
 
 
-Underfull \hbox (badness 2772) in paragraph at lines 497--498
-[]\TU/TimesNewRoman(1)/m/n/14 Компонент \TU/TimesNewRoman(1)/m/it/14 Scene3D \TU/TimesNewRoman(1)/m/n/14 (файл \TU/TimesNewRoman(1)/m/it/14 src/components/Scene3D.tsx\TU/TimesNewRoman(1)/m/n/14 ) является цен-
+Underfull \hbox (badness 5147) in paragraph at lines 415--416
+\TU/TimesNewRoman(1)/m/n/14 ванием ссылки \TU/TimesNewRoman(1)/m/it/14 useRef \TU/TimesNewRoman(1)/m/n/14 на скрытый элемент в конце списка и вызова
+ []
+
+
+Underfull \hbox (badness 2932) in paragraph at lines 415--416
+\TU/TimesNewRoman(1)/m/it/14 scrollIntoView \TU/TimesNewRoman(1)/m/n/14 при изменении количества строк. Кнопка «Очистить» поз-
+ []
+
+
+Underfull \hbox (badness 5711) in paragraph at lines 415--416
+\TU/TimesNewRoman(1)/m/n/14 воляет сбросить содержимое консоли. Визуальное оформление консоли
  []
 
 
@@ -2745,8 +2785,23 @@ Underfull \hbox (badness 2772) in paragraph at lines 497--498
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [40.40]
-Underfull \hbox (badness 1436) in paragraph at lines 510--511
-[]\TU/TimesNewRoman(1)/m/n/14 Рендеринг объектов уровня реализован через компонент \TU/TimesNewRoman(1)/m/it/14 LevelObject
+Underfull \hbox (badness 3601) in paragraph at lines 419--420
+[]\TU/TimesNewRoman(1)/m/n/14 Трёхмерная визуализация является ключевым компонентом симуля-
+ []
+
+
+Underfull \hbox (badness 6380) in paragraph at lines 419--420
+\TU/TimesNewRoman(1)/m/n/14 тора, обеспечивающим наглядное представление виртуального полигона
+ []
+
+
+Underfull \hbox (badness 1466) in paragraph at lines 421--422
+\TU/TimesNewRoman(1)/m/it/14 LineObject\TU/TimesNewRoman(1)/m/n/14 . Такой подход обеспечивает чистоту кода и возможность неза-
+ []
+
+
+Underfull \hbox (badness 1436) in paragraph at lines 421--422
+\TU/TimesNewRoman(1)/m/n/14 висимой модификации визуального представления каждого типа. Особого
  []
 
 
@@ -2765,17 +2820,17 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [43.43]
-Underfull \hbox (badness 10000) in paragraph at lines 559--560
+Underfull \hbox (badness 10000) in paragraph at lines 442--443
 []\TU/TimesNewRoman(1)/m/n/14 генерация треугольной сетки для рамп (функция \TU/TimesNewRoman(1)/m/it/14 generateRamp
  []
 
 
-Underfull \hbox (badness 3536) in paragraph at lines 564--565
+Underfull \hbox (badness 3536) in paragraph at lines 447--448
 []\TU/TimesNewRoman(1)/m/n/14 Функция \TU/TimesNewRoman(1)/m/it/14 resolveCollisions \TU/TimesNewRoman(1)/m/n/14 является основной функцией разрешения
  []
 
 
-Underfull \hbox (badness 1902) in paragraph at lines 566--567
+Underfull \hbox (badness 1902) in paragraph at lines 449--450
 []\TU/TimesNewRoman(1)/m/n/14 Алгоритм работает итеративно: за одну итерацию проверяются все
  []
 
@@ -2790,8 +2845,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [45.45]
-Underfull \hbox (badness 1769) in paragraph at lines 609--610
-[]\TU/TimesNewRoman(1)/m/n/14 Загрузчик уровней (файл \TU/TimesNewRoman(1)/m/it/14 src/core/levelLoader.ts\TU/TimesNewRoman(1)/m/n/14 ) обеспечивает разбор
+Underfull \hbox (badness 1448) in paragraph at lines 484--485
+\TU/TimesNewRoman(1)/m/it/14 ”gyro” \TU/TimesNewRoman(1)/m/n/14 (текущий угол поворота робота в градусах), \TU/TimesNewRoman(1)/m/it/14 ”line” \TU/TimesNewRoman(1)/m/n/14 и \TU/TimesNewRoman(1)/m/it/14 ”line_left” \TU/TimesNewRoman(1)/m/n/14 /
  []
 
 
@@ -2800,12 +2855,22 @@ Underfull \hbox (badness 1769) in paragraph at lines 609--610
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [46.46]
+Underfull \hbox (badness 1769) in paragraph at lines 490--491
+[]\TU/TimesNewRoman(1)/m/n/14 Загрузчик уровней (файл \TU/TimesNewRoman(1)/m/it/14 src/core/levelLoader.ts\TU/TimesNewRoman(1)/m/n/14 ) обеспечивает разбор
+ []
+
+
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [47.47]
-Underfull \hbox (badness 7613) in paragraph at lines 644--645
+
+
+Overfull \vbox (5.0pt too high) has occurred while \output is active []
+
+ [48.48]
+Underfull \hbox (badness 7613) in paragraph at lines 525--526
 []\TU/TimesNewRoman(1)/m/it/14 Разделители: LParen\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 RParen\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 LBrace\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 RBrace\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 Comma\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 Semicolon\TU/TimesNewRoman(1)/m/n/14 ,
  []
 
@@ -2814,18 +2879,18 @@ Underfull \hbox (badness 7613) in paragraph at lines 644--645
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [48.48]
+ [49.49]
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [49.49]
-Underfull \hbox (badness 2837) in paragraph at lines 686--687
+ [50.50]
+Underfull \hbox (badness 2837) in paragraph at lines 567--568
 []\TU/TimesNewRoman(1)/m/n/14 Основной метод \TU/TimesNewRoman(1)/m/it/14 parse() \TU/TimesNewRoman(1)/m/n/14 создаёт корневой узел \TU/TimesNewRoman(1)/m/it/14 ProgramNode \TU/TimesNewRoman(1)/m/n/14 и по-
  []
 
 
-Underfull \hbox (badness 5578) in paragraph at lines 686--687
+Underfull \hbox (badness 5578) in paragraph at lines 567--568
 \TU/TimesNewRoman(1)/m/n/14 следовательно вызывает \TU/TimesNewRoman(1)/m/it/14 parseStatement() \TU/TimesNewRoman(1)/m/n/14 для каждого оператора. Метод
  []
 
@@ -2834,32 +2899,17 @@ Underfull \hbox (badness 5578) in paragraph at lines 686--687
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [50.50]
-Underfull \hbox (badness 2050) in paragraph at lines 716--717
-[]\TU/TimesNewRoman(1)/m/n/14 Дополнительно, каждые 10 итераций виртуальная машина передаёт
- []
-
-
-Underfull \hbox (badness 1448) in paragraph at lines 716--717
-\TU/TimesNewRoman(1)/m/n/14 длительных циклов и позволяет физическому циклу обновлять состояние
- []
-
-
-Underfull \hbox (badness 1688) in paragraph at lines 718--719
+ [51.51]
+Underfull \hbox (badness 1688) in paragraph at lines 591--592
 []\TU/TimesNewRoman(1)/m/n/14 Прерывание выполнения программы пользователем (кнопка «Стоп»)
  []
 
 
-Underfull \hbox (badness 2894) in paragraph at lines 718--719
+Underfull \hbox (badness 2894) in paragraph at lines 591--592
 \TU/TimesNewRoman(1)/m/n/14 остановлена пользователем», а результат выполнения помечается флагом
  []
 
 
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
- [51.51]
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
@@ -2870,38 +2920,23 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [53.53]
-Underfull \hbox (badness 4569) in paragraph at lines 751--752
-[]\TU/TimesNewRoman(1)/m/n/14 Визуальный редактор карт (файлы \TU/TimesNewRoman(1)/m/it/14 src/components/MapEditorView.tsx\TU/TimesNewRoman(1)/m/n/14 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 751--752
-\TU/TimesNewRoman(1)/m/it/14 src/components/EditorScene3D.tsx\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 src/components/EditorSidebar.tsx\TU/TimesNewRoman(1)/m/n/14 ) предо-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 751--752
-\TU/TimesNewRoman(1)/m/n/14 ставляет преподавателю или учащемуся возможность конструирования
- []
-
-
-Underfull \hbox (badness 3623) in paragraph at lines 751--752
-\TU/TimesNewRoman(1)/m/n/14 является контейнерным компонентом, объединяющим 3D-сцену, боковую
- []
-
-
-Underfull \hbox (badness 4096) in paragraph at lines 751--752
-\TU/TimesNewRoman(1)/m/n/14 панель и панель инструментов. \TU/TimesNewRoman(1)/m/it/14 EditorScene3D \TU/TimesNewRoman(1)/m/n/14 реализует интерактивную
- []
-
-
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [54.54]
-Underfull \hbox (badness 1466) in paragraph at lines 765--766
-[]\TU/TimesNewRoman(1)/m/n/14 Глобальное состояние приложения управляется библиотекой Zustand
+Underfull \hbox (badness 4569) in paragraph at lines 614--615
+[]\TU/TimesNewRoman(1)/m/n/14 Визуальный редактор карт (файлы \TU/TimesNewRoman(1)/m/it/14 src/components/MapEditorView.tsx\TU/TimesNewRoman(1)/m/n/14 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 614--615
+\TU/TimesNewRoman(1)/m/it/14 src/components/EditorScene3D.tsx\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 src/components/EditorSidebar.tsx\TU/TimesNewRoman(1)/m/n/14 ) предо-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 614--615
+\TU/TimesNewRoman(1)/m/n/14 ставляет преподавателю или учащемуся возможность конструирования
  []
 
 
@@ -2910,23 +2945,8 @@ Underfull \hbox (badness 1466) in paragraph at lines 765--766
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [55.55]
-Underfull \hbox (badness 1742) in paragraph at lines 783--784
-[]\TU/TimesNewRoman(1)/m/n/14 Настольное приложение на базе Tauri конфигурируется файлом \TU/TimesNewRoman(1)/m/it/14 src-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 783--784
-\TU/TimesNewRoman(1)/m/it/14 tauri/tauri.conf.json\TU/TimesNewRoman(1)/m/n/14 . Основные параметры конфигурации: наименование
- []
-
-
-Underfull \hbox (badness 2486) in paragraph at lines 783--784
-\TU/TimesNewRoman(1)/m/n/14 размер окна по умолчанию $\OT1/cmr/m/n/14 1200 \OMS/cmsy/m/n/14 ^^B \OT1/cmr/m/n/14 800$ \TU/TimesNewRoman(1)/m/n/14 пикселей (минимальный размер
- []
-
-
-Underfull \hbox (badness 2020) in paragraph at lines 783--784
-\TU/TimesNewRoman(1)/m/it/14 default-src ’self’; style-src ’self’ ’unsafe-inline’; script-src ’self’ ’unsafe-eval’\TU/TimesNewRoman(1)/m/n/14 .
+Underfull \hbox (badness 1466) in paragraph at lines 622--623
+[]\TU/TimesNewRoman(1)/m/n/14 Глобальное состояние приложения управляется библиотекой Zustand
  []
 
 
@@ -2934,12 +2954,42 @@ Underfull \hbox (badness 2020) in paragraph at lines 783--784
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [56.56])
+ [56.56]
+Underfull \hbox (badness 1742) in paragraph at lines 636--637
+[]\TU/TimesNewRoman(1)/m/n/14 Настольное приложение на базе Tauri конфигурируется файлом \TU/TimesNewRoman(1)/m/it/14 src-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 636--637
+\TU/TimesNewRoman(1)/m/it/14 tauri/tauri.conf.json\TU/TimesNewRoman(1)/m/n/14 . Основные параметры конфигурации: наименование
+ []
+
+
+Underfull \hbox (badness 2486) in paragraph at lines 636--637
+\TU/TimesNewRoman(1)/m/n/14 размер окна по умолчанию $\OT1/cmr/m/n/14 1200 \OMS/cmsy/m/n/14 ^^B \OT1/cmr/m/n/14 800$ \TU/TimesNewRoman(1)/m/n/14 пикселей (минимальный размер
+ []
+
+
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [57.57]
+Underfull \hbox (badness 3623) in paragraph at lines 640--641
+\TU/TimesNewRoman(1)/m/n/14 JavaScript-бандл фронтенда, файлы стилей, шрифты, трёхмерные ассеты
+ []
+
+
+Underfull \hbox (badness 1478) in paragraph at lines 640--641
+\TU/TimesNewRoman(1)/m/n/14 и скрипты уровней. Системный WebView (Edge WebView2 на платформе
+ []
+
+)
+
+
+Overfull \vbox (5.0pt too high) has occurred while \output is active []
+
+ [58.58]
 \openout2 = `Dissertation/part3.aux'.
 
  (Dissertation/part3.tex
@@ -2949,23 +2999,23 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [58.58
+ [59.59
 
 
 
 
 ]
-Underfull \hbox (badness 5548) in paragraph at lines 27--28
+Underfull \hbox (badness 5548) in paragraph at lines 25--26
 []\TU/TimesNewRoman(1)/m/n/14 Модуль обнаружения столкновений (\TU/TimesNewRoman(1)/m/it/14 collision.ts\TU/TimesNewRoman(1)/m/n/14 ) является наиболее
  []
 
 
-Underfull \hbox (badness 6063) in paragraph at lines 27--28
+Underfull \hbox (badness 6063) in paragraph at lines 25--26
 \TU/TimesNewRoman(1)/m/n/14 критичным компонентом симулятора, от корректности работы которого
  []
 
 
-Underfull \hbox (badness 2277) in paragraph at lines 27--28
+Underfull \hbox (badness 2277) in paragraph at lines 25--26
 \TU/TimesNewRoman(1)/m/n/14 зависит достоверность физической модели. Тесты данного модуля (файл
  []
 
@@ -2976,8 +3026,8 @@ File: Dissertation/images/CollisionTest.png Graphic file (type bmp)
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [59.59]
-Underfull \hbox (badness 10000) in paragraph at lines 80--80
+ [60.60]
+Underfull \hbox (badness 10000) in paragraph at lines 78--78
 []|\TU/TimesNewRoman(1)/m/n/14 Вычисление расстояний до препятствий через
  []
 
@@ -2987,12 +3037,7 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 File: Dissertation/images/MonitiringAndSensorTest.png Graphic file (type bmp)
 <Dissertation/images/MonitiringAndSensorTest.png>
 
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
- [60.60]
-Underfull \hbox (badness 10000) in paragraph at lines 94--95
+Underfull \hbox (badness 10000) in paragraph at lines 92--93
 []\TU/TimesNewRoman(1)/m/n/14 Тестирование транслятора (файл \TU/TimesNewRoman(1)/m/it/14 src/interpreter/__tests__/interpreter.
  []
 
@@ -3002,7 +3047,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 94--95
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [61.61]
-Underfull \hbox (badness 3343) in paragraph at lines 102--103
+
+
+Overfull \vbox (5.0pt too high) has occurred while \output is active []
+
+ [62.62]
+Underfull \hbox (badness 3343) in paragraph at lines 100--101
 []\TU/TimesNewRoman(1)/m/n/14 В ходе негативного тестирования виртуальной машины запускался
  []
 
@@ -3011,9 +3061,14 @@ Underfull \hbox (badness 3343) in paragraph at lines 102--103
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [62.62]
-Underfull \hbox (badness 1888) in paragraph at lines 143--144
+ [63.63]
+Underfull \hbox (badness 1888) in paragraph at lines 139--140
 []\TU/TimesNewRoman(1)/m/n/14 Тестирование загрузчика уровней (файл \TU/TimesNewRoman(1)/m/it/14 src/core/__tests__/levelLoader.
+ []
+
+
+Underfull \hbox (badness 2057) in paragraph at lines 139--140
+\TU/TimesNewRoman(1)/m/n/14 с треугольником (попадание, промах, граничные случаи), генерацию тре-
  []
 
 
@@ -3021,15 +3076,10 @@ Underfull \hbox (badness 1888) in paragraph at lines 143--144
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [63.63]
+ [64.64]
 File: Dissertation/images/LevelCompleteTest.png Graphic file (type bmp)
 <Dissertation/images/LevelCompleteTest.png>
 
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
- [64.64]
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
@@ -3040,7 +3090,12 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [66.66]
-Underfull \hbox (badness 1442) in paragraph at lines 200--201
+
+
+Overfull \vbox (5.0pt too high) has occurred while \output is active []
+
+ [67.67]
+Underfull \hbox (badness 1442) in paragraph at lines 194--195
 \TU/TimesNewRoman(1)/m/n/14 выполнения JavaScript в браузере при одновременной отрисовке сложной
  []
 
@@ -3049,23 +3104,23 @@ Underfull \hbox (badness 1442) in paragraph at lines 200--201
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [67.67]
-Underfull \hbox (badness 1609) in paragraph at lines 222--222
+ [68.68]
+Underfull \hbox (badness 1609) in paragraph at lines 216--216
 []|\TU/TimesNewRoman(1)/m/n/14 55-60 кадр/с (возможны
  []
 
 
-Underfull \hbox (badness 3229) in paragraph at lines 222--222
+Underfull \hbox (badness 3229) in paragraph at lines 216--216
 []|\TU/TimesNewRoman(1)/m/n/14 Да (ресурсы упакованы
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 222--222
+Underfull \hbox (badness 10000) in paragraph at lines 216--216
 \TU/TimesNewRoman(1)/m/n/14 внутри исполняемого
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 222--222
+Underfull \hbox (badness 10000) in paragraph at lines 216--216
 \TU/TimesNewRoman(1)/m/n/14 чения или настройки
  []
 
@@ -3074,50 +3129,24 @@ Underfull \hbox (badness 10000) in paragraph at lines 222--222
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [68.68]
-Underfull \hbox (badness 6493) in paragraph at lines 231--232
+ [69.69]
+Underfull \hbox (badness 6493) in paragraph at lines 225--226
 []\TU/TimesNewRoman(1)/m/n/14 Профилирование производительности проводилось с использовани-
  []
 
 
-Underfull \hbox (badness 7558) in paragraph at lines 231--232
+Underfull \hbox (badness 7558) in paragraph at lines 225--226
 \TU/TimesNewRoman(1)/m/n/14 ем встроенных инструментов разработчика браузера Chrome (DevTools
  []
 
 
-Underfull \hbox (badness 1960) in paragraph at lines 257--257
+Underfull \hbox (badness 1960) in paragraph at lines 251--251
 []|\TU/TimesNewRoman(1)/m/n/14 Время вычисления одного кадра
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 257--257
+Underfull \hbox (badness 10000) in paragraph at lines 251--251
 []|\TU/TimesNewRoman(1)/m/n/14 Размер установочного файла
- []
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
- [69.69]
-Underfull \hbox (badness 10000) in paragraph at lines 291--292
-[]\TU/TimesNewRoman(1)/m/n/14 Разработанный трехмерный симулятор EduRoboSim обладает вы-
- []
-
-
-Underfull \hbox (badness 2547) in paragraph at lines 291--292
-\TU/TimesNewRoman(1)/m/n/14 соким дидактическим потенциалом [[][]5[][]; [][]22[][]] и ориентирован на широкую
- []
-
-
-Underfull \hbox (badness 2197) in paragraph at lines 291--292
-\TU/TimesNewRoman(1)/m/n/14 целевую аудиторию: от учащихся старших классов общеобразовательных
  []
 
 
@@ -3126,7 +3155,27 @@ Underfull \hbox (badness 2197) in paragraph at lines 291--292
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [70.70]
-Underfull \hbox (badness 1490) in paragraph at lines 295--296
+Underfull \hbox (badness 10000) in paragraph at lines 285--286
+[]\TU/TimesNewRoman(1)/m/n/14 Разработанный трехмерный симулятор EduRoboSim обладает вы-
+ []
+
+
+Underfull \hbox (badness 2547) in paragraph at lines 285--286
+\TU/TimesNewRoman(1)/m/n/14 соким дидактическим потенциалом [[][]5[][]; [][]22[][]] и ориентирован на широкую
+ []
+
+
+Underfull \hbox (badness 2197) in paragraph at lines 285--286
+\TU/TimesNewRoman(1)/m/n/14 целевую аудиторию: от учащихся старших классов общеобразовательных
+ []
+
+
+
+
+Overfull \vbox (5.0pt too high) has occurred while \output is active []
+
+ [71.71]
+Underfull \hbox (badness 1490) in paragraph at lines 289--290
 \TU/TimesNewRoman(1)/m/n/14 ки построения алгоритмов, включая работу с переменными, вложенными
  []
 
@@ -3135,12 +3184,17 @@ Underfull \hbox (badness 1490) in paragraph at lines 295--296
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [71.71])
+ [72.72])
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [72.72]
+ [73.73]
+
+
+Overfull \vbox (5.0pt too high) has occurred while \output is active []
+
+ [74.74]
 \openout2 = `Dissertation/conclusion.aux'.
 
  (Dissertation/conclusion.tex
@@ -3148,7 +3202,7 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [73.73
+ [75.75
 
 
 
@@ -3163,7 +3217,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 18--19
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [74.74]
+ [76.76]
 Underfull \hbox (badness 2277) in paragraph at lines 28--29
 []\TU/TimesNewRoman(1)/m/n/14 Практическая значимость работы заключается в возможности непо-
  []
@@ -3178,17 +3232,12 @@ Underfull \hbox (badness 3323) in paragraph at lines 28--29
 \TU/TimesNewRoman(1)/m/n/14 Московского Политеха в рамках дисциплин «Основы алгоритмизации и
  []
 
-
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
- [75.75])
+)
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [76.76]
+ [77.77]
 \openout2 = `Dissertation/references.aux'.
 
  (Dissertation/references.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
@@ -3216,7 +3265,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 52--52
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [77.77
+ [78.78
 
 
 
@@ -3246,7 +3295,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 52--52
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [78.78] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+ [79.79] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
 Underfull \hbox (badness 1590) in paragraph at lines 52--52
 []\TU/TimesNewRoman(1)/m/n/14 W3C GPU for the Web Community Group. WebGPU Specification
  []
@@ -3256,7 +3305,7 @@ Underfull \hbox (badness 1590) in paragraph at lines 52--52
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [79.79]
+ [80.80]
 \openout2 = `Dissertation/appendix_a.aux'.
 
  (Dissertation/appendix_a.tex
@@ -3270,17 +3319,12 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [80.80
+ [81.81
 
 
 
 
 ]
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
- [81.81]
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
@@ -3315,12 +3359,17 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [88.88])
+ [88.88]
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [89.89]
+ [89.89])
+
+
+Overfull \vbox (5.0pt too high) has occurred while \output is active []
+
+ [90.90]
 \openout2 = `Dissertation/appendix_b.aux'.
 
  (Dissertation/appendix_b.tex
@@ -3328,7 +3377,7 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [90.90
+ [91.91
 
 
 
@@ -3338,12 +3387,12 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [91.91]
+ [92.92]
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [92.92]
+ [93.93]
 Underfull \hbox (badness 1735) in paragraph at lines 107--108
 []\TU/TimesNewRoman(1)/m/n/14 Реализовать программу движения по линии с использованием П-
  []
@@ -3358,7 +3407,7 @@ Underfull \hbox (badness 1466) in paragraph at lines 107--108
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [93.93]
+ [94.94]
 \openout2 = `Dissertation/appendix_c.aux'.
 
  (Dissertation/appendix_c.tex
@@ -3366,7 +3415,7 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [94.94
+ [95.95
 
 
 
@@ -3376,7 +3425,7 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [95.95]
+ [96.96]
 
 Class memoir Warning: The material used in the headers is too large
 (17.0pt) for the given head height (12.0pt), it is recommended to
@@ -3403,12 +3452,12 @@ Package logreq Info: Writing requests to 'Diplom.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 84670 strings out of 403246
- 2044136 string characters out of 5466163
- 3911010 words of memory out of 5000000
- 111551 multiletter control sequences out of 15000+600000
+ 84664 strings out of 403246
+ 2043999 string characters out of 5466163
+ 3910676 words of memory out of 5000000
+ 111545 multiletter control sequences out of 15000+600000
  641877 words of font info for 147 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 94i,12n,98p,1720b,8180s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 94i,12n,98p,1810b,8180s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (95 pages, 2071772 bytes).
+Output written on Diplom.xdv (96 pages, 2162388 bytes).
