@@ -1,4 +1,6 @@
 \chapter*{\textbf{ПРИЛОЖЕНИЕ Б}}
+
+\vspace{1\baselineskip}
 \addcontentsline{toc}{chapter}{ПРИЛОЖЕНИЕ Б} 
 \label{app:labs}
 
@@ -28,18 +30,15 @@ motor(both, 0.5)
 wait(3)
 motor(both, 0)
 wait(0.5)
-
 motor(left, -0.5)
 motor(right, 0.5)
 wait(1.57)
 motor(both, 0)
 wait(0.5)
-
 motor(both, 0.5)
 wait(3)
 motor(both, 0)
 wait(0.5)
-
 motor(left, -0.5)
 motor(right, 0.5)
 wait(1.57)
@@ -74,19 +73,15 @@ function avoidObstacle()
         wait(0.1)
     end
     motor(both, 0)
-    
     motor(both, -0.3)
     wait(1)
     motor(both, 0)
-    
     motor(left, -0.5)
     motor(right, 0.5)
     wait(1.57)
     motor(both, 0)
-    
     motor(both, 0.5)
 end
-
 avoidObstacle()
 \end{verbatim}
 
@@ -102,13 +97,11 @@ avoidObstacle()
 \textit{Цель работы:} изучение принципов обратной связи и реализация пропорционального регулятора для движения по чёрной линии.
 
 \textit{Теоретическая часть.} Датчики линии возвращают значение яркости поверхности под роботом: 0~--- чёрный цвет (линия), 1~--- белый цвет (фон). Два датчика расположены симметрично относительно продольной оси робота на расстоянии $\pm 0{,}2$~м. П-регулятор (пропорциональный регулятор) вычисляет управляющий сигнал как разность показаний левого и правого датчиков, умноженную на коэффициент усиления $K_p$:
-
 \[
 \\error = leftSensor - rightSensor,\quad
 \\u_L = v_{base} - K_p \cdot error,\quad
 \\u_R = v_{base} + K_p \cdot error.
 \]
-
 \textit{Задание:}
 \begin{enumerate}
     \item Реализовать программу движения по линии с использованием П-регулятора. Подобрать коэффициент $K_p$ и базовую скорость $v_{base}$ экспериментально.
@@ -121,7 +114,6 @@ avoidObstacle()
 function followLine()
     v_base = 0.3
     Kp = 0.5
-    
     while true
         leftLine = sensor("line-left")
         rightLine = sensor("line-right")
@@ -135,7 +127,6 @@ function followLine()
         wait(0.05)
     end
 end
-
 followLine()
 \end{verbatim}
 
