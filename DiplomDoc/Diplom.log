@@ -1,10 +1,9 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  20 JUN 2026 22:41
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.10.8)  20 JUN 2026 23:29
 entering extended mode
  restricted \write18 enabled.
- file:line:error style messages enabled.
  %&-line parsing enabled.
-**s:/Work/SimWeb/DiplomDoc/Diplom.tex
-(s:/Work/SimWeb/DiplomDoc/Diplom.tex
+**./Diplom.tex
+(Diplom.tex
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-09-02>
 (G:\Programs\MikTeX\tex/latex/nag\nag.sty
@@ -12,26 +11,34 @@ Package: nag 2011/11/25 0.7 warning about old commands (ulmi)
 \c@nag@c=\count271
 \c@nag@sins=\count272
 Package nag Info: Loaded nag-l2tabu.cfg  on input line 552.
- (G:\Programs\MikTeX\tex/latex/nag\nag-l2tabu.cfg
+
+(G:\Programs\MikTeX\tex/latex/nag\nag-l2tabu.cfg
 File: nag-l2tabu.cfg 2010/05/17 v2.11 l2tabu rules for nag.sty (ulmi)
 )
 Package nag Info: Loaded nag-orthodox.cfg  on input line 552.
- (G:\Programs\MikTeX\tex/latex/nag\nag-orthodox.cfg
+
+(G:\Programs\MikTeX\tex/latex/nag\nag-orthodox.cfg
 File: nag-orthodox.cfg 2006/04/19 v1.8 strict rules for nag.sty (ulmi)
-)) (G:\Programs\MikTeX\tex/latex/memoir\memoir.cls
-Document Class: memoir 2025/11/04 v3.8.4b configurable book, report, article document class
-(G:\Programs\MikTeX\tex/latex/xpatch\xpatch.sty (G:\Programs\MikTeX\tex/latex/l3kernel\expl3.sty
+))
+(G:\Programs\MikTeX\tex/latex/memoir\memoir.cls
+Document Class: memoir 2025/11/04 v3.8.4b configurable book, report, article do
+cument class
+(G:\Programs\MikTeX\tex/latex/xpatch\xpatch.sty
+(G:\Programs\MikTeX\tex/latex/l3kernel\expl3.sty
 Package: expl3 2025-09-02 L3 programming layer (loader) 
- (G:\Programs\MikTeX\tex/latex/l3backend\l3backend-xetex.def
+
+(G:\Programs\MikTeX\tex/latex/l3backend\l3backend-xetex.def
 File: l3backend-xetex.def 2025-06-09 L3 backend support: XeTeX
 \g__graphics_track_int=\count273
 \g__pdfannot_backend_int=\count274
 \g__pdfannot_backend_link_int=\count275
 ))
 Package: xpatch 2020/03/25 v0.3a Extending etoolbox patching commands
- (G:\Programs\MikTeX\tex/latex/l3packages/xparse\xparse.sty
+
+(G:\Programs\MikTeX\tex/latex/l3packages/xparse\xparse.sty
 Package: xparse 2024-08-16 L3 Experimental document command parser
-) (G:\Programs\MikTeX\tex/latex/etoolbox\etoolbox.sty
+)
+(G:\Programs\MikTeX\tex/latex/etoolbox\etoolbox.sty
 Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count276
 ))
@@ -40,12 +47,14 @@ Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
 \xlvchars=\skip51
 \@memcnta=\count277
 \c@@memmarkcntra=\count278
- (G:\Programs\MikTeX\tex/generic/iftex\iftex.sty
+
+(G:\Programs\MikTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 )
 \trimtop=\skip52
 \trimedge=\skip53
- (G:\Programs\MikTeX\tex/latex/memoir\mem10.clo
+
+(G:\Programs\MikTeX\tex/latex/memoir\mem10.clo
 File: mem10.clo 2022/07/29 v0.5 memoir class 10pt size option
 )
 \binding=\skip54
@@ -135,7 +144,8 @@ File: mem10.clo 2022/07/29 v0.5 memoir class 10pt size option
 \beforePoemTitleskip=\skip114
 \midPoemTitleskip=\skip115
 \afterPoemTitleskip=\skip116
- (G:\Programs\MikTeX\tex/latex/tools\array.sty
+
+(G:\Programs\MikTeX\tex/latex/tools\array.sty
 Package: array 2025/06/08 v2.6j Tabular extension package (FMi)
 \col@sep=\dimen153
 \ar@mcellbox=\box53
@@ -144,11 +154,14 @@ Package: array 2025/06/08 v2.6j Tabular extension package (FMi)
 \extratabsurround=\skip117
 \backup@length=\skip118
 \ar@cellbox=\box54
-) (G:\Programs\MikTeX\tex/latex/tools\dcolumn.sty
+)
+(G:\Programs\MikTeX\tex/latex/tools\dcolumn.sty
 Package: dcolumn 2023/07/08 v1.06 decimal alignment package (DPC)
-) (G:\Programs\MikTeX\tex/latex/tools\delarray.sty
+)
+(G:\Programs\MikTeX\tex/latex/tools\delarray.sty
 Package: delarray 2014/10/28 v1.01 array delimiter package (DPC)
-) (G:\Programs\MikTeX\tex/latex/tools\tabularx.sty
+)
+(G:\Programs\MikTeX\tex/latex/tools\tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 \TX@col@width=\dimen155
 \TX@old@table=\dimen156
@@ -157,7 +170,8 @@ Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 \TX@delta=\dimen159
 \TX@cols=\count297
 \TX@ftn=\toks19
-) (G:\Programs\MikTeX\tex/latex/booktabs\booktabs.sty
+)
+(G:\Programs\MikTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen160
 \lightrulewidth=\dimen161
@@ -211,22 +225,30 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \afterepigraphskip=\skip131
 \epigraphwidth=\skip132
 \epigraphrule=\skip133
- (G:\Programs\MikTeX\tex/latex/hyperref\nameref.sty
+
+(G:\Programs\MikTeX\tex/latex/hyperref\nameref.sty
 Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
- (G:\Programs\MikTeX\tex/latex/refcount\refcount.sty
+
+(G:\Programs\MikTeX\tex/latex/refcount\refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
- (G:\Programs\MikTeX\tex/generic/ltxcmds\ltxcmds.sty
+
+(G:\Programs\MikTeX\tex/generic/ltxcmds\ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-) (G:\Programs\MikTeX\tex/generic/infwarerr\infwarerr.sty
+)
+(G:\Programs\MikTeX\tex/generic/infwarerr\infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-)) (G:\Programs\MikTeX\tex/generic/gettitlestring\gettitlestring.sty
+))
+(G:\Programs\MikTeX\tex/generic/gettitlestring\gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
- (G:\Programs\MikTeX\tex/latex/kvoptions\kvoptions.sty
+
+(G:\Programs\MikTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
- (G:\Programs\MikTeX\tex/latex/graphics\keyval.sty
+
+(G:\Programs\MikTeX\tex/latex/graphics\keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks21
-) (G:\Programs\MikTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+)
+(G:\Programs\MikTeX\tex/latex/kvsetkeys\kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 )))
 \c@section@level=\count308
@@ -299,7 +321,8 @@ LaTeX Info: Redefining \flushbottom on input line 8099.
 \c@pagenote=\count312
 \c@pagenoteshadow=\count313
 \mem@pn@lastkern=\skip181
- (G:\Programs\MikTeX\tex/latex/tools\verbatim.sty
+
+(G:\Programs\MikTeX\tex/latex/tools\verbatim.sty
 Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
 \every@verbatim=\toks23
 \verbatim@line=\toks24
@@ -307,8 +330,10 @@ Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
 )
 \verbatimindent=\skip182
 \verbatim@out=\write3
- (G:\Programs\MikTeX\tex/latex/base\shortvrb.sty
-Package: shortvrb 2024/12/25 v3.0q Standard LaTeX documentation package V3 (FMi)
+
+(G:\Programs\MikTeX\tex/latex/base\shortvrb.sty
+Package: shortvrb 2024/12/25 v3.0q Standard LaTeX documentation package V3 (FMi
+)
 )
 \bvboxsep=\skip183
 \c@memfbvline=\count314
@@ -370,139 +395,269 @@ Package tocbibind [2008/07/23] emulated by memoir.
 Package tocloft [2008/07/23] emulated by memoir.
 Package tocvsec2 [2008/07/23] emulated by memoir.
 Package verse [2008/07/23] emulated by memoir.
-) (G:\Programs\MikTeX\tex/latex/base\fix-cm.sty
+)
+(G:\Programs\MikTeX\tex/latex/base\fix-cm.sty
 Package: fix-cm 2020/11/24 v1.1t fixes to LaTeX
- (G:\Programs\MikTeX\tex/latex/base\ts1enc.def
+
+(G:\Programs\MikTeX\tex/latex/base\ts1enc.def
 File: ts1enc.def 2001/06/05 v3.0e (jk/car/fm) Standard LaTeX file
 LaTeX Font Info:    Redeclaring font encoding TS1 on input line 47.
-LaTeX Encoding Info:    Redeclaring text command \capitalcedilla (encoding TS1) on input line 49.
-LaTeX Encoding Info:    Redeclaring text command \capitalogonek (encoding TS1) on input line 52.
-LaTeX Encoding Info:    Redeclaring text command \capitalgrave (encoding TS1) on input line 55.
-LaTeX Encoding Info:    Redeclaring text command \capitalacute (encoding TS1) on input line 56.
-LaTeX Encoding Info:    Redeclaring text command \capitalcircumflex (encoding TS1) on input line 57.
-LaTeX Encoding Info:    Redeclaring text command \capitaltilde (encoding TS1) on input line 58.
-LaTeX Encoding Info:    Redeclaring text command \capitaldieresis (encoding TS1) on input line 59.
-LaTeX Encoding Info:    Redeclaring text command \capitalhungarumlaut (encoding TS1) on input line 60.
-LaTeX Encoding Info:    Redeclaring text command \capitalring (encoding TS1) on input line 61.
-LaTeX Encoding Info:    Redeclaring text command \capitalcaron (encoding TS1) on input line 62.
-LaTeX Encoding Info:    Redeclaring text command \capitalbreve (encoding TS1) on input line 63.
-LaTeX Encoding Info:    Redeclaring text command \capitalmacron (encoding TS1) on input line 64.
-LaTeX Encoding Info:    Redeclaring text command \capitaldotaccent (encoding TS1) on input line 65.
-LaTeX Encoding Info:    Redeclaring text command \t (encoding TS1) on input line 66.
-LaTeX Encoding Info:    Redeclaring text command \capitaltie (encoding TS1) on input line 67.
-LaTeX Encoding Info:    Redeclaring text command \newtie (encoding TS1) on input line 68.
-LaTeX Encoding Info:    Redeclaring text command \capitalnewtie (encoding TS1) on input line 69.
-LaTeX Encoding Info:    Redeclaring text symbol \textcapitalcompwordmark (encoding TS1) on input line 70.
-LaTeX Encoding Info:    Redeclaring text symbol \textascendercompwordmark (encoding TS1) on input line 71.
-LaTeX Encoding Info:    Redeclaring text symbol \textquotestraightbase (encoding TS1) on input line 72.
-LaTeX Encoding Info:    Redeclaring text symbol \textquotestraightdblbase (encoding TS1) on input line 73.
-LaTeX Encoding Info:    Redeclaring text symbol \texttwelveudash (encoding TS1) on input line 74.
-LaTeX Encoding Info:    Redeclaring text symbol \textthreequartersemdash (encoding TS1) on input line 75.
-LaTeX Encoding Info:    Redeclaring text symbol \textleftarrow (encoding TS1) on input line 76.
-LaTeX Encoding Info:    Redeclaring text symbol \textrightarrow (encoding TS1) on input line 77.
-LaTeX Encoding Info:    Redeclaring text symbol \textblank (encoding TS1) on input line 78.
-LaTeX Encoding Info:    Redeclaring text symbol \textdollar (encoding TS1) on input line 79.
-LaTeX Encoding Info:    Redeclaring text symbol \textquotesingle (encoding TS1) on input line 80.
-LaTeX Encoding Info:    Redeclaring text command \textasteriskcentered (encoding TS1) on input line 81.
-LaTeX Encoding Info:    Redeclaring text symbol \textdblhyphen (encoding TS1) on input line 92.
-LaTeX Encoding Info:    Redeclaring text symbol \textfractionsolidus (encoding TS1) on input line 93.
-LaTeX Encoding Info:    Redeclaring text symbol \textzerooldstyle (encoding TS1) on input line 94.
-LaTeX Encoding Info:    Redeclaring text symbol \textoneoldstyle (encoding TS1) on input line 95.
-LaTeX Encoding Info:    Redeclaring text symbol \texttwooldstyle (encoding TS1) on input line 96.
-LaTeX Encoding Info:    Redeclaring text symbol \textthreeoldstyle (encoding TS1) on input line 97.
-LaTeX Encoding Info:    Redeclaring text symbol \textfouroldstyle (encoding TS1) on input line 98.
-LaTeX Encoding Info:    Redeclaring text symbol \textfiveoldstyle (encoding TS1) on input line 99.
-LaTeX Encoding Info:    Redeclaring text symbol \textsixoldstyle (encoding TS1) on input line 100.
-LaTeX Encoding Info:    Redeclaring text symbol \textsevenoldstyle (encoding TS1) on input line 101.
-LaTeX Encoding Info:    Redeclaring text symbol \texteightoldstyle (encoding TS1) on input line 102.
-LaTeX Encoding Info:    Redeclaring text symbol \textnineoldstyle (encoding TS1) on input line 103.
-LaTeX Encoding Info:    Redeclaring text symbol \textlangle (encoding TS1) on input line 104.
-LaTeX Encoding Info:    Redeclaring text symbol \textminus (encoding TS1) on input line 105.
-LaTeX Encoding Info:    Redeclaring text symbol \textrangle (encoding TS1) on input line 106.
-LaTeX Encoding Info:    Redeclaring text symbol \textmho (encoding TS1) on input line 107.
-LaTeX Encoding Info:    Redeclaring text symbol \textbigcircle (encoding TS1) on input line 108.
-LaTeX Encoding Info:    Redeclaring text command \textcircled (encoding TS1) on input line 109.
-LaTeX Encoding Info:    Redeclaring text symbol \textohm (encoding TS1) on input line 115.
-LaTeX Encoding Info:    Redeclaring text symbol \textlbrackdbl (encoding TS1) on input line 116.
-LaTeX Encoding Info:    Redeclaring text symbol \textrbrackdbl (encoding TS1) on input line 117.
-LaTeX Encoding Info:    Redeclaring text symbol \textuparrow (encoding TS1) on input line 118.
-LaTeX Encoding Info:    Redeclaring text symbol \textdownarrow (encoding TS1) on input line 119.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciigrave (encoding TS1) on input line 120.
-LaTeX Encoding Info:    Redeclaring text symbol \textborn (encoding TS1) on input line 121.
-LaTeX Encoding Info:    Redeclaring text symbol \textdivorced (encoding TS1) on input line 122.
-LaTeX Encoding Info:    Redeclaring text symbol \textdied (encoding TS1) on input line 123.
-LaTeX Encoding Info:    Redeclaring text symbol \textleaf (encoding TS1) on input line 124.
-LaTeX Encoding Info:    Redeclaring text symbol \textmarried (encoding TS1) on input line 125.
-LaTeX Encoding Info:    Redeclaring text symbol \textmusicalnote (encoding TS1) on input line 126.
-LaTeX Encoding Info:    Redeclaring text symbol \texttildelow (encoding TS1) on input line 127.
-LaTeX Encoding Info:    Redeclaring text symbol \textdblhyphenchar (encoding TS1) on input line 128.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciibreve (encoding TS1) on input line 129.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciicaron (encoding TS1) on input line 130.
-LaTeX Encoding Info:    Redeclaring text symbol \textacutedbl (encoding TS1) on input line 131.
-LaTeX Encoding Info:    Redeclaring text symbol \textgravedbl (encoding TS1) on input line 132.
-LaTeX Encoding Info:    Redeclaring text symbol \textdagger (encoding TS1) on input line 133.
-LaTeX Encoding Info:    Redeclaring text symbol \textdaggerdbl (encoding TS1) on input line 134.
-LaTeX Encoding Info:    Redeclaring text symbol \textbardbl (encoding TS1) on input line 135.
-LaTeX Encoding Info:    Redeclaring text symbol \textperthousand (encoding TS1) on input line 136.
-LaTeX Encoding Info:    Redeclaring text symbol \textbullet (encoding TS1) on input line 137.
-LaTeX Encoding Info:    Redeclaring text symbol \textcelsius (encoding TS1) on input line 138.
-LaTeX Encoding Info:    Redeclaring text symbol \textdollaroldstyle (encoding TS1) on input line 139.
-LaTeX Encoding Info:    Redeclaring text symbol \textcentoldstyle (encoding TS1) on input line 140.
-LaTeX Encoding Info:    Redeclaring text symbol \textflorin (encoding TS1) on input line 141.
-LaTeX Encoding Info:    Redeclaring text symbol \textcolonmonetary (encoding TS1) on input line 142.
-LaTeX Encoding Info:    Redeclaring text symbol \textwon (encoding TS1) on input line 143.
-LaTeX Encoding Info:    Redeclaring text symbol \textnaira (encoding TS1) on input line 144.
-LaTeX Encoding Info:    Redeclaring text symbol \textguarani (encoding TS1) on input line 145.
-LaTeX Encoding Info:    Redeclaring text symbol \textpeso (encoding TS1) on input line 146.
-LaTeX Encoding Info:    Redeclaring text symbol \textlira (encoding TS1) on input line 147.
-LaTeX Encoding Info:    Redeclaring text symbol \textrecipe (encoding TS1) on input line 148.
-LaTeX Encoding Info:    Redeclaring text symbol \textinterrobang (encoding TS1) on input line 149.
-LaTeX Encoding Info:    Redeclaring text symbol \textinterrobangdown (encoding TS1) on input line 150.
-LaTeX Encoding Info:    Redeclaring text symbol \textdong (encoding TS1) on input line 151.
-LaTeX Encoding Info:    Redeclaring text symbol \texttrademark (encoding TS1) on input line 152.
-LaTeX Encoding Info:    Redeclaring text symbol \textpertenthousand (encoding TS1) on input line 153.
-LaTeX Encoding Info:    Redeclaring text symbol \textpilcrow (encoding TS1) on input line 154.
-LaTeX Encoding Info:    Redeclaring text symbol \textbaht (encoding TS1) on input line 155.
-LaTeX Encoding Info:    Redeclaring text symbol \textnumero (encoding TS1) on input line 156.
-LaTeX Encoding Info:    Redeclaring text symbol \textdiscount (encoding TS1) on input line 157.
-LaTeX Encoding Info:    Redeclaring text symbol \textestimated (encoding TS1) on input line 158.
-LaTeX Encoding Info:    Redeclaring text symbol \textopenbullet (encoding TS1) on input line 159.
-LaTeX Encoding Info:    Redeclaring text symbol \textservicemark (encoding TS1) on input line 160.
-LaTeX Encoding Info:    Redeclaring text symbol \textlquill (encoding TS1) on input line 161.
-LaTeX Encoding Info:    Redeclaring text symbol \textrquill (encoding TS1) on input line 162.
-LaTeX Encoding Info:    Redeclaring text symbol \textcent (encoding TS1) on input line 163.
-LaTeX Encoding Info:    Redeclaring text symbol \textsterling (encoding TS1) on input line 164.
-LaTeX Encoding Info:    Redeclaring text symbol \textcurrency (encoding TS1) on input line 165.
-LaTeX Encoding Info:    Redeclaring text symbol \textyen (encoding TS1) on input line 166.
-LaTeX Encoding Info:    Redeclaring text symbol \textbrokenbar (encoding TS1) on input line 167.
-LaTeX Encoding Info:    Redeclaring text symbol \textsection (encoding TS1) on input line 168.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciidieresis (encoding TS1) on input line 169.
-LaTeX Encoding Info:    Redeclaring text symbol \textcopyright (encoding TS1) on input line 170.
-LaTeX Encoding Info:    Redeclaring text symbol \textordfeminine (encoding TS1) on input line 171.
-LaTeX Encoding Info:    Redeclaring text symbol \textcopyleft (encoding TS1) on input line 172.
-LaTeX Encoding Info:    Redeclaring text symbol \textlnot (encoding TS1) on input line 173.
-LaTeX Encoding Info:    Redeclaring text symbol \textcircledP (encoding TS1) on input line 174.
-LaTeX Encoding Info:    Redeclaring text symbol \textregistered (encoding TS1) on input line 175.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciimacron (encoding TS1) on input line 176.
-LaTeX Encoding Info:    Redeclaring text symbol \textdegree (encoding TS1) on input line 177.
-LaTeX Encoding Info:    Redeclaring text symbol \textpm (encoding TS1) on input line 178.
-LaTeX Encoding Info:    Redeclaring text symbol \texttwosuperior (encoding TS1) on input line 179.
-LaTeX Encoding Info:    Redeclaring text symbol \textthreesuperior (encoding TS1) on input line 180.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciiacute (encoding TS1) on input line 181.
-LaTeX Encoding Info:    Redeclaring text symbol \textmu (encoding TS1) on input line 182.
-LaTeX Encoding Info:    Redeclaring text symbol \textparagraph (encoding TS1) on input line 183.
-LaTeX Encoding Info:    Redeclaring text symbol \textperiodcentered (encoding TS1) on input line 184.
-LaTeX Encoding Info:    Redeclaring text symbol \textreferencemark (encoding TS1) on input line 185.
-LaTeX Encoding Info:    Redeclaring text symbol \textonesuperior (encoding TS1) on input line 186.
-LaTeX Encoding Info:    Redeclaring text symbol \textordmasculine (encoding TS1) on input line 187.
-LaTeX Encoding Info:    Redeclaring text symbol \textsurd (encoding TS1) on input line 188.
-LaTeX Encoding Info:    Redeclaring text symbol \textonequarter (encoding TS1) on input line 189.
-LaTeX Encoding Info:    Redeclaring text symbol \textonehalf (encoding TS1) on input line 190.
-LaTeX Encoding Info:    Redeclaring text symbol \textthreequarters (encoding TS1) on input line 191.
-LaTeX Encoding Info:    Redeclaring text symbol \texteuro (encoding TS1) on input line 192.
-LaTeX Encoding Info:    Redeclaring text symbol \texttimes (encoding TS1) on input line 193.
-LaTeX Encoding Info:    Redeclaring text symbol \textdiv (encoding TS1) on input line 194.
-)) (G:\Programs\MikTeX\tex/latex/microtype\microtype.sty
+LaTeX Encoding Info:    Redeclaring text command \capitalcedilla (encoding TS1)
+ on input line 49.
+LaTeX Encoding Info:    Redeclaring text command \capitalogonek (encoding TS1) 
+on input line 52.
+LaTeX Encoding Info:    Redeclaring text command \capitalgrave (encoding TS1) o
+n input line 55.
+LaTeX Encoding Info:    Redeclaring text command \capitalacute (encoding TS1) o
+n input line 56.
+LaTeX Encoding Info:    Redeclaring text command \capitalcircumflex (encoding T
+S1) on input line 57.
+LaTeX Encoding Info:    Redeclaring text command \capitaltilde (encoding TS1) o
+n input line 58.
+LaTeX Encoding Info:    Redeclaring text command \capitaldieresis (encoding TS1
+) on input line 59.
+LaTeX Encoding Info:    Redeclaring text command \capitalhungarumlaut (encoding
+ TS1) on input line 60.
+LaTeX Encoding Info:    Redeclaring text command \capitalring (encoding TS1) on
+ input line 61.
+LaTeX Encoding Info:    Redeclaring text command \capitalcaron (encoding TS1) o
+n input line 62.
+LaTeX Encoding Info:    Redeclaring text command \capitalbreve (encoding TS1) o
+n input line 63.
+LaTeX Encoding Info:    Redeclaring text command \capitalmacron (encoding TS1) 
+on input line 64.
+LaTeX Encoding Info:    Redeclaring text command \capitaldotaccent (encoding TS
+1) on input line 65.
+LaTeX Encoding Info:    Redeclaring text command \t (encoding TS1) on input lin
+e 66.
+LaTeX Encoding Info:    Redeclaring text command \capitaltie (encoding TS1) on 
+input line 67.
+LaTeX Encoding Info:    Redeclaring text command \newtie (encoding TS1) on inpu
+t line 68.
+LaTeX Encoding Info:    Redeclaring text command \capitalnewtie (encoding TS1) 
+on input line 69.
+LaTeX Encoding Info:    Redeclaring text symbol \textcapitalcompwordmark (encod
+ing TS1) on input line 70.
+LaTeX Encoding Info:    Redeclaring text symbol \textascendercompwordmark (enco
+ding TS1) on input line 71.
+LaTeX Encoding Info:    Redeclaring text symbol \textquotestraightbase (encodin
+g TS1) on input line 72.
+LaTeX Encoding Info:    Redeclaring text symbol \textquotestraightdblbase (enco
+ding TS1) on input line 73.
+LaTeX Encoding Info:    Redeclaring text symbol \texttwelveudash (encoding TS1)
+ on input line 74.
+LaTeX Encoding Info:    Redeclaring text symbol \textthreequartersemdash (encod
+ing TS1) on input line 75.
+LaTeX Encoding Info:    Redeclaring text symbol \textleftarrow (encoding TS1) o
+n input line 76.
+LaTeX Encoding Info:    Redeclaring text symbol \textrightarrow (encoding TS1) 
+on input line 77.
+LaTeX Encoding Info:    Redeclaring text symbol \textblank (encoding TS1) on in
+put line 78.
+LaTeX Encoding Info:    Redeclaring text symbol \textdollar (encoding TS1) on i
+nput line 79.
+LaTeX Encoding Info:    Redeclaring text symbol \textquotesingle (encoding TS1)
+ on input line 80.
+LaTeX Encoding Info:    Redeclaring text command \textasteriskcentered (encodin
+g TS1) on input line 81.
+LaTeX Encoding Info:    Redeclaring text symbol \textdblhyphen (encoding TS1) o
+n input line 92.
+LaTeX Encoding Info:    Redeclaring text symbol \textfractionsolidus (encoding 
+TS1) on input line 93.
+LaTeX Encoding Info:    Redeclaring text symbol \textzerooldstyle (encoding TS1
+) on input line 94.
+LaTeX Encoding Info:    Redeclaring text symbol \textoneoldstyle (encoding TS1)
+ on input line 95.
+LaTeX Encoding Info:    Redeclaring text symbol \texttwooldstyle (encoding TS1)
+ on input line 96.
+LaTeX Encoding Info:    Redeclaring text symbol \textthreeoldstyle (encoding TS
+1) on input line 97.
+LaTeX Encoding Info:    Redeclaring text symbol \textfouroldstyle (encoding TS1
+) on input line 98.
+LaTeX Encoding Info:    Redeclaring text symbol \textfiveoldstyle (encoding TS1
+) on input line 99.
+LaTeX Encoding Info:    Redeclaring text symbol \textsixoldstyle (encoding TS1)
+ on input line 100.
+LaTeX Encoding Info:    Redeclaring text symbol \textsevenoldstyle (encoding TS
+1) on input line 101.
+LaTeX Encoding Info:    Redeclaring text symbol \texteightoldstyle (encoding TS
+1) on input line 102.
+LaTeX Encoding Info:    Redeclaring text symbol \textnineoldstyle (encoding TS1
+) on input line 103.
+LaTeX Encoding Info:    Redeclaring text symbol \textlangle (encoding TS1) on i
+nput line 104.
+LaTeX Encoding Info:    Redeclaring text symbol \textminus (encoding TS1) on in
+put line 105.
+LaTeX Encoding Info:    Redeclaring text symbol \textrangle (encoding TS1) on i
+nput line 106.
+LaTeX Encoding Info:    Redeclaring text symbol \textmho (encoding TS1) on inpu
+t line 107.
+LaTeX Encoding Info:    Redeclaring text symbol \textbigcircle (encoding TS1) o
+n input line 108.
+LaTeX Encoding Info:    Redeclaring text command \textcircled (encoding TS1) on
+ input line 109.
+LaTeX Encoding Info:    Redeclaring text symbol \textohm (encoding TS1) on inpu
+t line 115.
+LaTeX Encoding Info:    Redeclaring text symbol \textlbrackdbl (encoding TS1) o
+n input line 116.
+LaTeX Encoding Info:    Redeclaring text symbol \textrbrackdbl (encoding TS1) o
+n input line 117.
+LaTeX Encoding Info:    Redeclaring text symbol \textuparrow (encoding TS1) on 
+input line 118.
+LaTeX Encoding Info:    Redeclaring text symbol \textdownarrow (encoding TS1) o
+n input line 119.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciigrave (encoding TS1) 
+on input line 120.
+LaTeX Encoding Info:    Redeclaring text symbol \textborn (encoding TS1) on inp
+ut line 121.
+LaTeX Encoding Info:    Redeclaring text symbol \textdivorced (encoding TS1) on
+ input line 122.
+LaTeX Encoding Info:    Redeclaring text symbol \textdied (encoding TS1) on inp
+ut line 123.
+LaTeX Encoding Info:    Redeclaring text symbol \textleaf (encoding TS1) on inp
+ut line 124.
+LaTeX Encoding Info:    Redeclaring text symbol \textmarried (encoding TS1) on 
+input line 125.
+LaTeX Encoding Info:    Redeclaring text symbol \textmusicalnote (encoding TS1)
+ on input line 126.
+LaTeX Encoding Info:    Redeclaring text symbol \texttildelow (encoding TS1) on
+ input line 127.
+LaTeX Encoding Info:    Redeclaring text symbol \textdblhyphenchar (encoding TS
+1) on input line 128.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciibreve (encoding TS1) 
+on input line 129.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciicaron (encoding TS1) 
+on input line 130.
+LaTeX Encoding Info:    Redeclaring text symbol \textacutedbl (encoding TS1) on
+ input line 131.
+LaTeX Encoding Info:    Redeclaring text symbol \textgravedbl (encoding TS1) on
+ input line 132.
+LaTeX Encoding Info:    Redeclaring text symbol \textdagger (encoding TS1) on i
+nput line 133.
+LaTeX Encoding Info:    Redeclaring text symbol \textdaggerdbl (encoding TS1) o
+n input line 134.
+LaTeX Encoding Info:    Redeclaring text symbol \textbardbl (encoding TS1) on i
+nput line 135.
+LaTeX Encoding Info:    Redeclaring text symbol \textperthousand (encoding TS1)
+ on input line 136.
+LaTeX Encoding Info:    Redeclaring text symbol \textbullet (encoding TS1) on i
+nput line 137.
+LaTeX Encoding Info:    Redeclaring text symbol \textcelsius (encoding TS1) on 
+input line 138.
+LaTeX Encoding Info:    Redeclaring text symbol \textdollaroldstyle (encoding T
+S1) on input line 139.
+LaTeX Encoding Info:    Redeclaring text symbol \textcentoldstyle (encoding TS1
+) on input line 140.
+LaTeX Encoding Info:    Redeclaring text symbol \textflorin (encoding TS1) on i
+nput line 141.
+LaTeX Encoding Info:    Redeclaring text symbol \textcolonmonetary (encoding TS
+1) on input line 142.
+LaTeX Encoding Info:    Redeclaring text symbol \textwon (encoding TS1) on inpu
+t line 143.
+LaTeX Encoding Info:    Redeclaring text symbol \textnaira (encoding TS1) on in
+put line 144.
+LaTeX Encoding Info:    Redeclaring text symbol \textguarani (encoding TS1) on 
+input line 145.
+LaTeX Encoding Info:    Redeclaring text symbol \textpeso (encoding TS1) on inp
+ut line 146.
+LaTeX Encoding Info:    Redeclaring text symbol \textlira (encoding TS1) on inp
+ut line 147.
+LaTeX Encoding Info:    Redeclaring text symbol \textrecipe (encoding TS1) on i
+nput line 148.
+LaTeX Encoding Info:    Redeclaring text symbol \textinterrobang (encoding TS1)
+ on input line 149.
+LaTeX Encoding Info:    Redeclaring text symbol \textinterrobangdown (encoding 
+TS1) on input line 150.
+LaTeX Encoding Info:    Redeclaring text symbol \textdong (encoding TS1) on inp
+ut line 151.
+LaTeX Encoding Info:    Redeclaring text symbol \texttrademark (encoding TS1) o
+n input line 152.
+LaTeX Encoding Info:    Redeclaring text symbol \textpertenthousand (encoding T
+S1) on input line 153.
+LaTeX Encoding Info:    Redeclaring text symbol \textpilcrow (encoding TS1) on 
+input line 154.
+LaTeX Encoding Info:    Redeclaring text symbol \textbaht (encoding TS1) on inp
+ut line 155.
+LaTeX Encoding Info:    Redeclaring text symbol \textnumero (encoding TS1) on i
+nput line 156.
+LaTeX Encoding Info:    Redeclaring text symbol \textdiscount (encoding TS1) on
+ input line 157.
+LaTeX Encoding Info:    Redeclaring text symbol \textestimated (encoding TS1) o
+n input line 158.
+LaTeX Encoding Info:    Redeclaring text symbol \textopenbullet (encoding TS1) 
+on input line 159.
+LaTeX Encoding Info:    Redeclaring text symbol \textservicemark (encoding TS1)
+ on input line 160.
+LaTeX Encoding Info:    Redeclaring text symbol \textlquill (encoding TS1) on i
+nput line 161.
+LaTeX Encoding Info:    Redeclaring text symbol \textrquill (encoding TS1) on i
+nput line 162.
+LaTeX Encoding Info:    Redeclaring text symbol \textcent (encoding TS1) on inp
+ut line 163.
+LaTeX Encoding Info:    Redeclaring text symbol \textsterling (encoding TS1) on
+ input line 164.
+LaTeX Encoding Info:    Redeclaring text symbol \textcurrency (encoding TS1) on
+ input line 165.
+LaTeX Encoding Info:    Redeclaring text symbol \textyen (encoding TS1) on inpu
+t line 166.
+LaTeX Encoding Info:    Redeclaring text symbol \textbrokenbar (encoding TS1) o
+n input line 167.
+LaTeX Encoding Info:    Redeclaring text symbol \textsection (encoding TS1) on 
+input line 168.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciidieresis (encoding TS
+1) on input line 169.
+LaTeX Encoding Info:    Redeclaring text symbol \textcopyright (encoding TS1) o
+n input line 170.
+LaTeX Encoding Info:    Redeclaring text symbol \textordfeminine (encoding TS1)
+ on input line 171.
+LaTeX Encoding Info:    Redeclaring text symbol \textcopyleft (encoding TS1) on
+ input line 172.
+LaTeX Encoding Info:    Redeclaring text symbol \textlnot (encoding TS1) on inp
+ut line 173.
+LaTeX Encoding Info:    Redeclaring text symbol \textcircledP (encoding TS1) on
+ input line 174.
+LaTeX Encoding Info:    Redeclaring text symbol \textregistered (encoding TS1) 
+on input line 175.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciimacron (encoding TS1)
+ on input line 176.
+LaTeX Encoding Info:    Redeclaring text symbol \textdegree (encoding TS1) on i
+nput line 177.
+LaTeX Encoding Info:    Redeclaring text symbol \textpm (encoding TS1) on input
+ line 178.
+LaTeX Encoding Info:    Redeclaring text symbol \texttwosuperior (encoding TS1)
+ on input line 179.
+LaTeX Encoding Info:    Redeclaring text symbol \textthreesuperior (encoding TS
+1) on input line 180.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciiacute (encoding TS1) 
+on input line 181.
+LaTeX Encoding Info:    Redeclaring text symbol \textmu (encoding TS1) on input
+ line 182.
+LaTeX Encoding Info:    Redeclaring text symbol \textparagraph (encoding TS1) o
+n input line 183.
+LaTeX Encoding Info:    Redeclaring text symbol \textperiodcentered (encoding T
+S1) on input line 184.
+LaTeX Encoding Info:    Redeclaring text symbol \textreferencemark (encoding TS
+1) on input line 185.
+LaTeX Encoding Info:    Redeclaring text symbol \textonesuperior (encoding TS1)
+ on input line 186.
+LaTeX Encoding Info:    Redeclaring text symbol \textordmasculine (encoding TS1
+) on input line 187.
+LaTeX Encoding Info:    Redeclaring text symbol \textsurd (encoding TS1) on inp
+ut line 188.
+LaTeX Encoding Info:    Redeclaring text symbol \textonequarter (encoding TS1) 
+on input line 189.
+LaTeX Encoding Info:    Redeclaring text symbol \textonehalf (encoding TS1) on 
+input line 190.
+LaTeX Encoding Info:    Redeclaring text symbol \textthreequarters (encoding TS
+1) on input line 191.
+LaTeX Encoding Info:    Redeclaring text symbol \texteuro (encoding TS1) on inp
+ut line 192.
+LaTeX Encoding Info:    Redeclaring text symbol \texttimes (encoding TS1) on in
+put line 193.
+LaTeX Encoding Info:    Redeclaring text symbol \textdiv (encoding TS1) on inpu
+t line 194.
+))
+(G:\Programs\MikTeX\tex/latex/microtype\microtype.sty
 Package: microtype 2025/07/09 v3.2b Micro-typographical refinements (RS)
 \MT@toks=\toks25
 \MT@tempbox=\box58
@@ -516,14 +671,16 @@ LaTeX Info: Redefining \textls on input line 1449.
 LaTeX Info: Redefining \microtypecontext on input line 2053.
 LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
 \MT@listname@count=\count336
- (G:\Programs\MikTeX\tex/latex/microtype\microtype-xetex.def
+
+(G:\Programs\MikTeX\tex/latex/microtype\microtype-xetex.def
 File: microtype-xetex.def 2025/07/09 v3.2b Definitions specific to xetex (RS)
 LaTeX Info: Redefining \lsstyle on input line 443.
 LaTeX Info: Redefining \lslig on input line 451.
 \MT@outer@space=\skip191
 )
 Package microtype Info: Loading configuration file microtype.cfg.
- (G:\Programs\MikTeX\tex/latex/microtype\microtype.cfg
+
+(G:\Programs\MikTeX\tex/latex/microtype\microtype.cfg
 File: microtype.cfg 2025/07/09 v3.2b microtype main configuration file (RS)
 )
 LaTeX Info: Redefining \microtypesetup on input line 3065.
@@ -535,29 +692,42 @@ LaTeX Info: Redefining \microtypesetup on input line 3065.
 \c@bibliosel=\count341
 \c@mediadisplay=\count342
 \c@imgprecompile=\count343
-) (common/packages.tex (G:\Programs\MikTeX\tex/latex/comment\comment.sty
+)
+(common/packages.tex (G:\Programs\MikTeX\tex/latex/comment\comment.sty
 \CommentStream=\write4
- Excluding comment 'comment') (G:\Programs\MikTeX\tex/latex/pdflscape\pdflscape.sty
+
+Excluding comment 'comment')
+(G:\Programs\MikTeX\tex/latex/pdflscape\pdflscape.sty
 Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
- (G:\Programs\MikTeX\tex/latex/pdflscape\pdflscape-nometadata.sty
-Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PDF (HO)
- (G:\Programs\MikTeX\tex/latex/graphics\lscape.sty
+
+(G:\Programs\MikTeX\tex/latex/pdflscape\pdflscape-nometadata.sty
+Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PD
+F (HO)
+
+(G:\Programs\MikTeX\tex/latex/graphics\lscape.sty
 Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
- (G:\Programs\MikTeX\tex/latex/graphics\graphics.sty
+
+(G:\Programs\MikTeX\tex/latex/graphics\graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
- (G:\Programs\MikTeX\tex/latex/graphics\trig.sty
+
+(G:\Programs\MikTeX\tex/latex/graphics\trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-) (G:\Programs\MikTeX\tex/latex/graphics-cfg\graphics.cfg
+)
+(G:\Programs\MikTeX\tex/latex/graphics-cfg\graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: xetex.def on input line 106.
- (G:\Programs\MikTeX\tex/latex/graphics-def\xetex.def
+
+(G:\Programs\MikTeX\tex/latex/graphics-def\xetex.def
 File: xetex.def 2022/09/22 v5.0n Graphics/color driver for xetex
 )))
 Package pdflscape Info: Auto-detected driver: dvipdfm (xetex) on input line 98.
-)) (G:\Programs\MikTeX\tex/latex/geometry\geometry.sty
+
+))
+(G:\Programs\MikTeX\tex/latex/geometry\geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
- (G:\Programs\MikTeX\tex/generic/iftex\ifvtex.sty
+
+(G:\Programs\MikTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
 \Gm@cnth=\count344
@@ -572,7 +742,9 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 \Gm@layouthoffset=\dimen256
 \Gm@layoutvoffset=\dimen257
 \Gm@dimlist=\toks27
- (G:\Programs\MikTeX\tex/latex/geometry\geometry.cfg)) (G:\Programs\MikTeX\tex/latex/amscls\amsthm.sty
+
+(G:\Programs\MikTeX\tex/latex/geometry\geometry.cfg))
+(G:\Programs\MikTeX\tex/latex/amscls\amsthm.sty
 Package: amsthm 2020/05/29 v2.20.6
 \thm@style=\toks28
 \thm@bodyfont=\toks29
@@ -583,21 +755,25 @@ Package: amsthm 2020/05/29 v2.20.6
 \thm@postskip=\skip193
 \thm@headsep=\skip194
 \dth@everypar=\toks33
-) (G:\Programs\MikTeX\tex/latex/amsmath\amsmath.sty
+)
+(G:\Programs\MikTeX\tex/latex/amsmath\amsmath.sty
 Package: amsmath 2025/06/16 v2.17y AMS math features
 \@mathmargin=\skip195
 
 For additional information on amsmath, use the `?' option.
 (G:\Programs\MikTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
- (G:\Programs\MikTeX\tex/latex/amsmath\amsgen.sty
+
+(G:\Programs\MikTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks34
 \ex@=\dimen258
-)) (G:\Programs\MikTeX\tex/latex/amsmath\amsbsy.sty
+))
+(G:\Programs\MikTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen259
-) (G:\Programs\MikTeX\tex/latex/amsmath\amsopn.sty
+)
+(G:\Programs\MikTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count347
@@ -647,24 +823,29 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \mathdisplay@stack=\toks38
 LaTeX Info: Redefining \[ on input line 2949.
 LaTeX Info: Redefining \] on input line 2950.
-) (G:\Programs\MikTeX\tex/latex/amsmath\amscd.sty
+)
+(G:\Programs\MikTeX\tex/latex/amsmath\amscd.sty
 Package: amscd 2017/04/14 v2.1 AMS Commutative Diagrams
 \athelp@=\toks39
 \minaw@=\dimen267
 \bigaw@=\dimen268
 \minCDarrowwidth=\dimen269
-) (G:\Programs\MikTeX\tex/latex/amsfonts\amsfonts.sty
+)
+(G:\Programs\MikTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-) (G:\Programs\MikTeX\tex/latex/amsfonts\amssymb.sty
+)
+(G:\Programs\MikTeX\tex/latex/amsfonts\amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-) (G:\Programs\MikTeX\tex/latex/mathtools\mathtools.sty
+)
+(G:\Programs\MikTeX\tex/latex/mathtools\mathtools.sty
 Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
- (G:\Programs\MikTeX\tex/latex/tools\calc.sty
+
+(G:\Programs\MikTeX\tex/latex/tools\calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
 \calc@Acount=\count359
 \calc@Bcount=\count360
@@ -676,7 +857,8 @@ LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
 \calc@Ccount=\count361
 \calc@Cskip=\skip256
-) (G:\Programs\MikTeX\tex/latex/mathtools\mhsetup.sty
+)
+(G:\Programs\MikTeX\tex/latex/mathtools\mhsetup.sty
 Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 )
 \g_MT_multlinerow_int=\count362
@@ -690,7 +872,9 @@ Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 \l_MT_below_shortintertext_sep=\dimen278
 \xmathstrut@box=\box61
 \xmathstrut@dim=\dimen279
-) (G:\Programs\MikTeX\tex/latex/xfrac\xfrac.sty (G:\Programs\MikTeX\tex/latex/graphics\graphicx.sty
+)
+(G:\Programs\MikTeX\tex/latex/xfrac\xfrac.sty
+(G:\Programs\MikTeX\tex/latex/graphics\graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
 \Gin@req@height=\dimen280
 \Gin@req@width=\dimen281
@@ -718,12 +902,15 @@ LaTeX template Info: Declaring instance 'cmss' of type xfrac on line 392.
 
 LaTeX template Info: Declaring instance 'cmtt' of type xfrac on line 392.
 
-) (G:\Programs\MikTeX\tex/latex/siunitx\siunitx.sty
+)
+(G:\Programs\MikTeX\tex/latex/siunitx\siunitx.sty
 Rollback for package 'siunitx' requested -> version 'v2'.
          This corresponds to the release introduced on 2010-05-23.
- (G:\Programs\MikTeX\tex/latex/siunitx\siunitx-v2.sty
+
+(G:\Programs\MikTeX\tex/latex/siunitx\siunitx-v2.sty
 Package: siunitx 2021-04-17 v2.8e A comprehensive (SI) units package
- (G:\Programs\MikTeX\tex/latex/l3packages/l3keys2e\l3keys2e.sty
+
+(G:\Programs\MikTeX\tex/latex/l3packages/l3keys2e\l3keys2e.sty
 Package: l3keys2e 2024-08-16 LaTeX2e option processing using LaTeX3 keys
 )
 \l__siunitx_tmp_box=\box64
@@ -766,7 +953,8 @@ Package: l3keys2e 2024-08-16 LaTeX2e option processing using LaTeX3 keys
 \l__siunitx_table_result_box=\box70
 \l__siunitx_table_number_align_skip=\skip260
 \l__siunitx_table_text_align_skip=\skip261
- (G:\Programs\MikTeX\tex/latex/translator\translator.sty
+
+(G:\Programs\MikTeX\tex/latex/translator\translator.sty
 Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
 ) (siunitx.cfg
 File: siunitx.cfg 
@@ -775,11 +963,15 @@ subequations patched
 \curtextsize=\skip262
 \bigtextsize=\skip263
 (G:\Programs\MikTeX\tex/latex/polyglossia\polyglossia.sty
-Package: polyglossia 2025/09/11 v2.7 Modern multilingual typesetting with XeLaTeX and LuaLaTeX
- (G:\Programs\MikTeX\tex/latex/fontspec\fontspec.sty
+Package: polyglossia 2025/09/11 v2.7 Modern multilingual typesetting with XeLaT
+eX and LuaLaTeX
+
+(G:\Programs\MikTeX\tex/latex/fontspec\fontspec.sty
 Package: fontspec 2024/05/11 v2.9e Font selection for XeLaTeX and LuaLaTeX
- (G:\Programs\MikTeX\tex/latex/fontspec\fontspec-xetex.sty
-Package: fontspec-xetex 2024/05/11 v2.9e Font selection for XeLaTeX and LuaLaTeX
+
+(G:\Programs\MikTeX\tex/latex/fontspec\fontspec-xetex.sty
+Package: fontspec-xetex 2024/05/11 v2.9e Font selection for XeLaTeX and LuaLaTe
+X
 \l__fontspec_script_int=\count380
 \l__fontspec_language_int=\count381
 \l__fontspec_strnum_int=\count382
@@ -794,21 +986,28 @@ Package: fontspec-xetex 2024/05/11 v2.9e Font selection for XeLaTeX and LuaLaTeX
 \l__fontspec_tmpa_dim=\dimen299
 \l__fontspec_tmpb_dim=\dimen300
 \l__fontspec_tmpc_dim=\dimen301
- (G:\Programs\MikTeX\tex/latex/base\fontenc.sty
+
+(G:\Programs\MikTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2024/12/21 v2.1c Standard LaTeX package
-) (G:\Programs\MikTeX\tex/latex/fontspec\fontspec.cfg)))
+)
+(G:\Programs\MikTeX\tex/latex/fontspec\fontspec.cfg)))
 \l_xpg_alias_keyvals_int=\count391
- (G:\Programs\MikTeX\tex/latex/polyglossia\gloss-latex.ldf
+
+(G:\Programs\MikTeX\tex/latex/polyglossia\gloss-latex.ldf
 File: gloss-latex.ldf polyglossia: module for default language
-)) (G:\Programs\MikTeX\tex/latex/tools\indentfirst.sty
+))
+(G:\Programs\MikTeX\tex/latex/tools\indentfirst.sty
 Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
-) (G:\Programs\MikTeX\tex/latex/xcolor\xcolor.sty
+)
+(G:\Programs\MikTeX\tex/latex/xcolor\xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
- (G:\Programs\MikTeX\tex/latex/graphics-cfg\color.cfg
+
+(G:\Programs\MikTeX\tex/latex/graphics-cfg\color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 
-Package xcolor Warning: Package option `hyperref' is obsolete and ignored on input line 265.
+Package xcolor Warning: Package option `hyperref' is obsolete and ignored on in
+put line 265.
 
 Package xcolor Info: Driver file: xetex.def on input line 274.
 (G:\Programs\MikTeX\tex/latex/graphics\mathcolor.ltx)
@@ -820,14 +1019,17 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-) (G:\Programs\MikTeX\tex/latex/graphics\dvipsnam.def
+)
+(G:\Programs\MikTeX\tex/latex/graphics\dvipsnam.def
 File: dvipsnam.def 2016/06/17 v3.0m Driver-dependent file (DPC,SPQR)
-) (G:\Programs\MikTeX\tex/latex/colortbl\colortbl.sty
+)
+(G:\Programs\MikTeX\tex/latex/colortbl\colortbl.sty
 Package: colortbl 2024/10/29 v1.0k Color table columns (DPC)
 \everycr=\toks40
 \minrowclearance=\skip264
 \rownum=\count392
-) (G:\Programs\MikTeX\tex/latex/tools\longtable.sty
+)
+(G:\Programs\MikTeX\tex/latex/tools\longtable.sty
 Package: longtable 2024-12-18 v4.23 Multi-page Table package (DPC)
 \LTleft=\skip265
 \LTright=\skip266
@@ -845,27 +1047,32 @@ Package: longtable 2024-12-18 v4.23 Multi-page Table package (DPC)
 \c@LT@tables=\count396
 \c@LT@chunks=\count397
 \LT@p@ftn=\toks41
-) (G:\Programs\MikTeX\tex/latex/multirow\multirow.sty
+)
+(G:\Programs\MikTeX\tex/latex/multirow\multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip269
 \multirow@cntb=\count398
 \multirow@dima=\skip270
 \bigstrutjot=\dimen303
-) (G:\Programs\MikTeX\tex/latex/makecell\makecell.sty
+)
+(G:\Programs\MikTeX\tex/latex/makecell\makecell.sty
 Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
 \rotheadsize=\dimen304
 \c@nlinenum=\count399
 \TeXr@lab=\toks42
-) (G:\Programs\MikTeX\tex/latex/tabulary\tabulary.sty
+)
+(G:\Programs\MikTeX\tex/latex/tabulary\tabulary.sty
 Package: tabulary 2024/06/04 v0.11 tabulary package (DPC)
 \TY@count=\count400
 \TY@linewidth=\dimen305
 \tymin=\dimen306
 \tymax=\dimen307
 \TY@tablewidth=\dimen308
-) (G:\Programs\MikTeX\tex/latex/tabularray\tabularray.sty
+)
+(G:\Programs\MikTeX\tex/latex/tabularray\tabularray.sty
 Package: tabularray 2025-11-27 v2025C Typeset tabulars and arrays with LaTeX3
- (G:\Programs\MikTeX\tex/latex/ninecolors\ninecolors.sty
+
+(G:\Programs\MikTeX\tex/latex/ninecolors\ninecolors.sty
 Package: ninecolors 2022-02-13 v2022D Select colors with proper color contrast
 )
 \g__tblr_nohyper_int=\count401
@@ -992,32 +1199,49 @@ Package: ninecolors 2022-02-13 v2022D Select colors with proper color contrast
 \l__tblr_last_cell_table_dp_dim=\dimen365
 \l__tblr_last_vline_wd_dim=\dimen366
 \l__tblr_tikz_node_box=\box103
-) (G:\Programs\MikTeX\tex/latex/threeparttable\threeparttable.sty
+)
+(G:\Programs\MikTeX\tex/latex/threeparttable\threeparttable.sty
 Package: threeparttable 2003/06/13  v 3.0
 \@tempboxb=\box104
-) (G:\Programs\MikTeX\tex/latex/was\icomma.sty
+)
+(G:\Programs\MikTeX\tex/latex/was\icomma.sty
 Package: icomma 2002/03/10 v2.0 (WaS)
-) (G:\Programs\MikTeX\tex/latex/impnattypo\impnattypo.sty
-Package: impnattypo 2019/03/04 1.5 Typographic utilities inspired by the French Imprimerie Nationale
+)
+(G:\Programs\MikTeX\tex/latex/impnattypo\impnattypo.sty
+Package: impnattypo 2019/03/04 1.5 Typographic utilities inspired by the French
+ Imprimerie Nationale
 Package: impnattypo 
- (G:\Programs\MikTeX\tex/generic/iftex\ifluatex.sty
+
+(G:\Programs\MikTeX\tex/generic/iftex\ifluatex.sty
 Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
-)) (G:\Programs\MikTeX\tex/latex/pgf/frontendlayer\tikz.sty (G:\Programs\MikTeX\tex/latex/pgf/basiclayer\pgf.sty (G:\Programs\MikTeX\tex/latex/pgf/utilities\pgfrcs.sty (G:\Programs\MikTeX\tex/generic/pgf/utilities\pgfutil-common.tex
+))
+(G:\Programs\MikTeX\tex/latex/pgf/frontendlayer\tikz.sty
+(G:\Programs\MikTeX\tex/latex/pgf/basiclayer\pgf.sty
+(G:\Programs\MikTeX\tex/latex/pgf/utilities\pgfrcs.sty
+(G:\Programs\MikTeX\tex/generic/pgf/utilities\pgfutil-common.tex
 \pgfutil@everybye=\toks43
 \pgfutil@tempdima=\dimen367
 \pgfutil@tempdimb=\dimen368
-) (G:\Programs\MikTeX\tex/generic/pgf/utilities\pgfutil-latex.def
+)
+(G:\Programs\MikTeX\tex/generic/pgf/utilities\pgfutil-latex.def
 \pgfutil@abb=\box105
-) (G:\Programs\MikTeX\tex/generic/pgf/utilities\pgfrcs.code.tex (G:\Programs\MikTeX\tex/generic/pgf\pgf.revision.tex)
+)
+(G:\Programs\MikTeX\tex/generic/pgf/utilities\pgfrcs.code.tex
+(G:\Programs\MikTeX\tex/generic/pgf\pgf.revision.tex)
 Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
 ))
 Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/latex/pgf/basiclayer\pgfcore.sty (G:\Programs\MikTeX\tex/latex/pgf/systemlayer\pgfsys.sty (G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
+
+(G:\Programs\MikTeX\tex/latex/pgf/basiclayer\pgfcore.sty
+(G:\Programs\MikTeX\tex/latex/pgf/systemlayer\pgfsys.sty
+(G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
 Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
 \pgfkeys@pathtoks=\toks44
 \pgfkeys@temptoks=\toks45
- (G:\Programs\MikTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.tex
 \pgfkeys@tmptoks=\toks46
 ))
 \pgf@x=\dimen369
@@ -1040,36 +1264,58 @@ Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
 \t@pgf@tokb=\toks48
 \t@pgf@tokc=\toks49
 \pgf@sys@id@count=\count443
- (G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgf.cfg
+(G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgf.cfg
 File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
 )
 Driver file for pgf: pgfsys-xetex.def
- (G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgfsys-xetex.def
+
+(G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgfsys-xetex.def
 File: pgfsys-xetex.def 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgfsys-dvipdfmx.def
+
+(G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgfsys-dvipdfmx.def
 File: pgfsys-dvipdfmx.def 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
+
+(G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
 File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
 )
 \pgfsys@objnum=\count444
-))) (G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
+)))
+(G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfsyssoftpath@smallbuffer@items=\count445
 \pgfsyssoftpath@bigbuffer@items=\count446
-) (G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
+))
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
 Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmath.code.tex (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathutil.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathparser.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmath.code.tex
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathutil.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathparser.code.tex
 \pgfmath@dimen=\dimen379
 \pgfmath@count=\count447
 \pgfmath@box=\box106
 \pgfmath@toks=\toks50
 \pgfmath@stack@operand=\toks51
 \pgfmath@stack@operation=\toks52
-) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathcalc.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code.te
+x) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics.co
+de.tex) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathcalc.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
 \c@pgfmathroundto@lastzeros=\count448
-)) (G:\Programs\MikTeX\tex/generic/pgf/math\pgfint.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
+))
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfint.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@picminx=\dimen380
 \pgf@picmaxx=\dimen381
@@ -1085,75 +1331,102 @@ File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@yy=\dimen391
 \pgf@zx=\dimen392
 \pgf@zy=\dimen393
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@path@lastx=\dimen394
 \pgf@path@lasty=\dimen395
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
 File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@shorten@end@additional=\dimen396
 \pgf@shorten@start@additional=\dimen397
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
 File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfpic=\box107
 \pgf@hbox=\box108
 \pgf@layerbox@main=\box109
 \pgf@picture@serial@count=\count449
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgflinewidth=\dimen398
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.tex
 File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@pt@x=\dimen399
 \pgf@pt@y=\dimen400
 \pgf@pt@temp=\dimen401
 ) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorequick.code.tex
 File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
 File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.tex
 File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
 File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfarrowsep=\dimen402
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@max=\dimen403
 \pgf@sys@shading@range@num=\count450
 \pgf@shadingcount=\count451
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
 File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfexternal@startupbox=\box110
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
 File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
 File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorepatterns.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorepatterns.code.tex
 File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
 File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (G:\Programs\MikTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
+)))
+(G:\Programs\MikTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
 File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfnodeparttextbox=\box111
-) (G:\Programs\MikTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
 File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (G:\Programs\MikTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
+)
+(G:\Programs\MikTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
 Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@nodesepstart=\dimen404
 \pgf@nodesepend=\dimen405
-) (G:\Programs\MikTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
+)
+(G:\Programs\MikTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
 Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
-)) (G:\Programs\MikTeX\tex/latex/pgf/utilities\pgffor.sty (G:\Programs\MikTeX\tex/latex/pgf/utilities\pgfkeys.sty (G:\Programs\MikTeX\tex/generic/pgf/utilities\pgfkeys.code.tex)) (G:\Programs\MikTeX\tex/latex/pgf/math\pgfmath.sty (G:\Programs\MikTeX\tex/generic/pgf/math\pgfmath.code.tex)) (G:\Programs\MikTeX\tex/generic/pgf/utilities\pgffor.code.tex
+))
+(G:\Programs\MikTeX\tex/latex/pgf/utilities\pgffor.sty
+(G:\Programs\MikTeX\tex/latex/pgf/utilities\pgfkeys.sty
+(G:\Programs\MikTeX\tex/generic/pgf/utilities\pgfkeys.code.tex))
+(G:\Programs\MikTeX\tex/latex/pgf/math\pgfmath.sty
+(G:\Programs\MikTeX\tex/generic/pgf/math\pgfmath.code.tex))
+(G:\Programs\MikTeX\tex/generic/pgf/utilities\pgffor.code.tex
 Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
 \pgffor@iter=\dimen406
 \pgffor@skip=\dimen407
 \pgffor@stack=\toks53
 \pgffor@toks=\toks54
-)) (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
+))
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
 Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@plot@mark@count=\count452
 \pgfplotmarksize=\dimen408
@@ -1174,50 +1447,79 @@ File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \tikznumberofchildren=\count454
 \tikznumberofcurrentchild=\count455
 \tikz@fig@count=\count456
- (G:\Programs\MikTeX\tex/generic/pgf/modules\pgfmodulematrix.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/modules\pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfmatrixcurrentrow=\count457
 \pgfmatrixcurrentcolumn=\count458
 \pgf@matrix@numberofcolumns=\count459
 )
 \tikz@expandcount=\count460
- (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytop
+aths.code.tex
 File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarychains.code.tex
+)))
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarycha
+ins.code.tex
 File: tikzlibrarychains.code.tex 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarypositioning.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarypos
+itioning.code.tex
 File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)) (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.geometric.code.tex
+))
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarysha
+pes.geometric.code.tex
 File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geometric.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geometric
+.code.tex
 File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)) (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.symbols.code.tex
+))
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarysha
+pes.symbols.code.tex
 File: tikzlibraryshapes.symbols.code.tex 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.symbols.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.symbols.c
+ode.tex
 File: pgflibraryshapes.symbols.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)) (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryarrows.code.tex
+))
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryarr
+ows.code.tex
 File: tikzlibraryarrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/generic/pgf/libraries\pgflibraryarrows.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/libraries\pgflibraryarrows.code.tex
 File: pgflibraryarrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \arrowsize=\dimen417
-)) (G:\Programs\MikTeX\tex/latex/circuitikz\circuitikz.sty
-Package: circuitikz 2026/02/04{} The CircuiTikz circuit drawing package version 1.8.5
- (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarycalc.code.tex
+))
+(G:\Programs\MikTeX\tex/latex/circuitikz\circuitikz.sty
+Package: circuitikz 2026/02/04{} The CircuiTikz circuit drawing package version
+ 1.8.5
+
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarycal
+c.code.tex
 File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (G:\Programs\MikTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.tex
 File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfarrowinset=\dimen418
 \pgfarrowlength=\dimen419
 \pgfarrowwidth=\dimen420
 \pgfarrowlinewidth=\dimen421
-) (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarybending.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryben
+ding.code.tex
 File: tikzlibrarybending.code.tex 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/generic/pgf/modules\pgfmodulebending.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/modules\pgfmodulebending.code.tex
 File: pgfmodulebending.code.tex 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/generic/pgf/modules\pgfmodulenonlineartransformations.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/modules\pgfmodulenonlineartransformations.c
+ode.tex
 File: pgfmodulenonlineartransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgftransformnonlinearflatness=\dimen422
-) (G:\Programs\MikTeX\tex/generic/pgf/libraries\pgflibrarycurvilinear.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/libraries\pgflibrarycurvilinear.code.tex
 File: pgflibrarycurvilinear.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@curvilinear@time@a=\dimen423
 \pgf@curvilinear@length@a=\dimen424
@@ -1226,7 +1528,10 @@ File: pgflibrarycurvilinear.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@curvilinear@length@d=\dimen427
 )
 \pgf@arrows@the@rigidity=\dimen428
-)) (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryfpu.code.tex (G:\Programs\MikTeX\tex/generic/pgf/libraries\pgflibraryfpu.code.tex)) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcirc.defines.tex
+))
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryfpu
+.code.tex (G:\Programs\MikTeX\tex/generic/pgf/libraries\pgflibraryfpu.code.tex)
+) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcirc.defines.tex
 \pgf@circ@count@a=\count461
 \pgf@circ@count@b=\count462
 \pgf@circ@count@c=\count463
@@ -1241,38 +1546,92 @@ File: pgflibrarycurvilinear.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@circ@Rlen=\dimen437
 \pgf@circ@scaled@Rlen=\dimen438
 \pgfstartlinewidth=\dimen439
-) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircutils.tex
+)
+(G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircutils.tex
 \ctikz@scratchbox=\box116
-) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircpath.tex
+)
+(G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircpath.tex
 \ctikz@vif@count=\count464
-) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircshapes.tex) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircmonopoles.tex) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircbipoles.tex) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcirctripoles.tex
+)
+(G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircshapes.tex)
+(G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircmonopoles.tex)
+(G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircbipoles.tex)
+(G:\Programs\MikTeX\tex/generic/circuitikz\pgfcirctripoles.tex
 \pgf@circ@res@count=\count465
-) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircquadpoles.tex) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircmultipoles.tex) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcirclabel.tex) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircvoltage.tex
+)
+(G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircquadpoles.tex)
+(G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircmultipoles.tex)
+(G:\Programs\MikTeX\tex/generic/circuitikz\pgfcirclabel.tex)
+(G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircvoltage.tex
 \pgfcirc@labelshift=\dimen440
-) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcirccurrent.tex) (G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircflow.tex)) (G:\Programs\MikTeX\tex/latex/pgfplots\pgfplots.sty (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplots.revision.tex)
+)
+(G:\Programs\MikTeX\tex/generic/circuitikz\pgfcirccurrent.tex)
+(G:\Programs\MikTeX\tex/generic/circuitikz\pgfcircflow.tex))
+(G:\Programs\MikTeX\tex/latex/pgfplots\pgfplots.sty
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplots.revision.tex)
 Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
- (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplots.code.tex (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotscore.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplots.code.tex
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotscore.code.tex
 \t@pgfplots@toka=\toks55
 \t@pgfplots@tokb=\toks56
 \t@pgfplots@tokc=\toks57
 \pgfplots@tmpa=\dimen441
 \c@pgfplots@coordindex=\count466
 \c@pgfplots@scanlineindex=\count467
- (G:\Programs\MikTeX\tex/generic/pgfplots/sys\pgfplotssysgeneric.code.tex)) (G:\Programs\MikTeX\tex/generic/pgfplots/libs\pgfplotslibrary.code.tex) (G:\Programs\MikTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_loader.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgfplots/sys\pgfplotssysgeneric.code.tex))
+(G:\Programs\MikTeX\tex/generic/pgfplots/libs\pgfplotslibrary.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_load
+er.code.tex
 Package pgfplots: loading complementary utilities for your pgf version...
 \t@pgf@toka=\toks58
 \t@pgf@tokb=\toks59
 \t@pgf@tokc=\toks60
-(G:\Programs\MikTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_pgfutil-common-lists.tex)) (G:\Programs\MikTeX\tex/generic/pgfplots/util\pgfplotsutil.code.tex (G:\Programs\MikTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructure.code.tex) (G:\Programs\MikTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructureext.code.tex) (G:\Programs\MikTeX\tex/generic/pgfplots/liststructure\pgfplotsarray.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_pgfu
+til-common-lists.tex))
+(G:\Programs\MikTeX\tex/generic/pgfplots/util\pgfplotsutil.code.tex
+(G:\Programs\MikTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructure.co
+de.tex)
+(G:\Programs\MikTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructureext
+.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgfplots/liststructure\pgfplotsarray.code.tex
 \c@pgfplotsarray@tmp=\count468
-) (G:\Programs\MikTeX\tex/generic/pgfplots/liststructure\pgfplotsmatrix.code.tex) (G:\Programs\MikTeX\tex/generic/pgfplots/numtable\pgfplotstableshared.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgfplots/liststructure\pgfplotsmatrix.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgfplots/numtable\pgfplotstableshared.code.tex
 \c@pgfplotstable@counta=\count469
 \t@pgfplotstable@a=\toks61
-) (G:\Programs\MikTeX\tex/generic/pgfplots/liststructure\pgfplotsdeque.code.tex) (G:\Programs\MikTeX\tex/generic/pgfplots/util\pgfplotsbinary.code.tex (G:\Programs\MikTeX\tex/generic/pgfplots/util\pgfplotsbinary.data.code.tex)) (G:\Programs\MikTeX\tex/generic/pgfplots/util\pgfplotsutil.verb.code.tex) (G:\Programs\MikTeX\tex/generic/pgfplots/libs\pgflibrarypgfplots.surfshading.code.tex
+) (G:\Programs\MikTeX\tex/generic/pgfplots/liststructure\pgfplotsdeque.code.tex
+) (G:\Programs\MikTeX\tex/generic/pgfplots/util\pgfplotsbinary.code.tex
+(G:\Programs\MikTeX\tex/generic/pgfplots/util\pgfplotsbinary.data.code.tex))
+(G:\Programs\MikTeX\tex/generic/pgfplots/util\pgfplotsutil.verb.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgfplots/libs\pgflibrarypgfplots.surfshading.co
+de.tex
 \c@pgfplotslibrarysurf@no=\count470
- (G:\Programs\MikTeX\tex/generic/pgfplots/sys\pgflibrarypgfplots.surfshading.pgfsys-xetex.def (G:\Programs\MikTeX\tex/generic/pgfplots/sys\pgflibrarypgfplots.surfshading.pgfsys-dvipdfmx.def
+
+(G:\Programs\MikTeX\tex/generic/pgfplots/sys\pgflibrarypgfplots.surfshading.pgf
+sys-xetex.def
+(G:\Programs\MikTeX\tex/generic/pgfplots/sys\pgflibrarypgfplots.surfshading.pgf
+sys-dvipdfmx.def
 \c@pgfplotslibrarysurf@streamlen=\count471
-)))) (G:\Programs\MikTeX\tex/generic/pgfplots/util\pgfplotscolormap.code.tex (G:\Programs\MikTeX\tex/generic/pgfplots/util\pgfplotscolor.code.tex)) (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotsstackedplots.code.tex) (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotsplothandlers.code.tex (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotsmeshplothandler.code.tex (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotsmeshplotimage.code.tex))) (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplots.scaling.code.tex) (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotscoordprocessing.code.tex) (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplots.errorbars.code.tex) (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplots.markers.code.tex) (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotsticks.code.tex) (G:\Programs\MikTeX\tex/generic/pgfplots\pgfplots.paths.code.tex) (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.code.tex (G:\Programs\MikTeX\tex/generic/pgf/modules\pgfmoduledecorations.code.tex
+))))
+(G:\Programs\MikTeX\tex/generic/pgfplots/util\pgfplotscolormap.code.tex
+(G:\Programs\MikTeX\tex/generic/pgfplots/util\pgfplotscolor.code.tex))
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotsstackedplots.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotsplothandlers.code.tex
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotsmeshplothandler.code.tex
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotsmeshplotimage.code.tex)))
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplots.scaling.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotscoordprocessing.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplots.errorbars.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplots.markers.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplotsticks.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgfplots\pgfplots.paths.code.tex)
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydec
+orations.code.tex
+(G:\Programs\MikTeX\tex/generic/pgf/modules\pgfmoduledecorations.code.tex
 \pgfdecoratedcompleteddistance=\dimen442
 \pgfdecoratedremainingdistance=\dimen443
 \pgfdecoratedinputsegmentcompleteddistance=\dimen444
@@ -1283,7 +1642,17 @@ Package pgfplots: loading complementary utilities for your pgf version...
 \pgfdecorationsegmentlength=\dimen448
 )
 \tikz@lib@dec@box=\box117
-) (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.pathmorphing.code.tex (G:\Programs\MikTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.pathmorphing.code.tex)) (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.pathreplacing.code.tex (G:\Programs\MikTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.pathreplacing.code.tex)) (G:\Programs\MikTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.contourlua.code.tex)
+)
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydec
+orations.pathmorphing.code.tex
+(G:\Programs\MikTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations
+.pathmorphing.code.tex))
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydec
+orations.pathreplacing.code.tex
+(G:\Programs\MikTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations
+.pathreplacing.code.tex))
+(G:\Programs\MikTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.contourlua.co
+de.tex)
 \pgfplots@numplots=\count473
 \pgfplots@xmin@reg=\dimen449
 \pgfplots@xmax@reg=\dimen450
@@ -1291,40 +1660,57 @@ Package pgfplots: loading complementary utilities for your pgf version...
 \pgfplots@ymax@reg=\dimen452
 \pgfplots@zmin@reg=\dimen453
 \pgfplots@zmax@reg=\dimen454
-) (G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryplotmarks.code.tex
+)
+(G:\Programs\MikTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryplo
+tmarks.code.tex
 File: tikzlibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
- (G:\Programs\MikTeX\tex/generic/pgf/libraries\pgflibraryplotmarks.code.tex
+
+(G:\Programs\MikTeX\tex/generic/pgf/libraries\pgflibraryplotmarks.code.tex
 File: pgflibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (G:\Programs\MikTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.groupplots.code.tex
+)))
+(G:\Programs\MikTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.groupplots.co
+de.tex
 \pgfplots@group@current@plot=\count474
 \pgfplots@group@current@row=\count475
 \pgfplots@group@current@column=\count476
-) (G:\Programs\MikTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.units.code.tex) (G:\Programs\MikTeX\tex/latex/hyperref\hyperref.sty
+)
+(G:\Programs\MikTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.units.code.te
+x) (G:\Programs\MikTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
- (G:\Programs\MikTeX\tex/generic/kvdefinekeys\kvdefinekeys.sty
+
+(G:\Programs\MikTeX\tex/generic/kvdefinekeys\kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-) (G:\Programs\MikTeX\tex/generic/pdfescape\pdfescape.sty
+)
+(G:\Programs\MikTeX\tex/generic/pdfescape\pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
- (G:\Programs\MikTeX\tex/generic/pdftexcmds\pdftexcmds.sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+
+(G:\Programs\MikTeX\tex/generic/pdftexcmds\pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode not found.
-)) (G:\Programs\MikTeX\tex/latex/hycolor\hycolor.sty
+))
+(G:\Programs\MikTeX\tex/latex/hycolor\hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-) (G:\Programs\MikTeX\tex/generic/stringenc\stringenc.sty
-Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+(G:\Programs\MikTeX\tex/generic/stringenc\stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
 )
 \@linkdim=\dimen455
 \Hy@linkcounter=\count477
 \Hy@pagecounter=\count478
- (G:\Programs\MikTeX\tex/latex/hyperref\pd1enc.def
+
+(G:\Programs\MikTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
-) (G:\Programs\MikTeX\tex/generic/intcalc\intcalc.sty
+)
+(G:\Programs\MikTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count479
- (G:\Programs\MikTeX\tex/latex/hyperref\puenc.def
+
+(G:\Programs\MikTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
 )
 Package hyperref Info: Hyper figures OFF on input line 4195.
@@ -1335,16 +1721,20 @@ Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
 \c@Hy@tempcnt=\count480
- (G:\Programs\MikTeX\tex/latex/url\url.sty
+
+(G:\Programs\MikTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip20
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
 \XeTeXLinkMargin=\dimen456
- (G:\Programs\MikTeX\tex/generic/bitset\bitset.sty
+
+(G:\Programs\MikTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
- (G:\Programs\MikTeX\tex/generic/bigintcalc\bigintcalc.sty
-Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+
+(G:\Programs\MikTeX\tex/generic/bigintcalc\bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
 ))
 \Fld@menulength=\count481
 \Field@Width=\dimen457
@@ -1361,28 +1751,35 @@ Package hyperref Info: PDF/A mode OFF on input line 6108.
 \c@Hfootnote=\count484
 )
 Package hyperref Info: Driver (autodetected): hxetex.
- (G:\Programs\MikTeX\tex/latex/hyperref\hxetex.def
+
+(G:\Programs\MikTeX\tex/latex/hyperref\hxetex.def
 File: hxetex.def 2025-07-12 v7.01o Hyperref driver for XeTeX
 \pdfm@box=\box118
 \c@Hy@AnnotLevel=\count485
 \HyField@AnnotCount=\count486
 \Fld@listcount=\count487
 \c@bookmark@seq@number=\count488
- (G:\Programs\MikTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
+
+(G:\Programs\MikTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
- (G:\Programs\MikTeX\tex/generic/uniquecounter\uniquecounter.sty
+
+(G:\Programs\MikTeX\tex/generic/uniquecounter\uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
-Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
 )
 \Hy@SectionHShift=\skip271
-) (G:\Programs\MikTeX\tex/latex/memoir\memhfixc.sty
+)
+(G:\Programs\MikTeX\tex/latex/memoir\memhfixc.sty
 Package: memhfixc 2025/09/16 v1.24 hyperref package fixes for memoir class
 \c@memhycontfloat=\count489
 \c@mem@Hpagenote=\count490
-) (G:\Programs\MikTeX\tex/latex/caption\caption.sty
+)
+(G:\Programs\MikTeX\tex/latex/caption\caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
- (G:\Programs\MikTeX\tex/latex/caption\caption3.sty
+
+(G:\Programs\MikTeX\tex/latex/caption\caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@tempdima=\dimen459
 \captionmargin=\dimen460
@@ -1393,8 +1790,10 @@ Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@parindent=\dimen465
 \caption@hangindent=\dimen466
 Package caption Info: memoir document class detected.
- (G:\Programs\MikTeX\tex/latex/caption\caption-memoir.sto
-File: caption-memoir.sto 2023/09/08 v2.2c Adaption of the caption package to the memoir document class (AR)
+
+(G:\Programs\MikTeX\tex/latex/caption\caption-memoir.sto
+File: caption-memoir.sto 2023/09/08 v2.2c Adaption of the caption package to th
+e memoir document class (AR)
 ))
 \c@caption@flags=\count491
 \c@continuedfloat=\count492
@@ -1403,21 +1802,26 @@ Package caption Info: changepage package is loaded.
 \caption@adjustwidth@linewidth=\dimen468
 Package caption Info: hyperref package is loaded.
 Package caption Info: longtable package is loaded.
- (G:\Programs\MikTeX\tex/latex/caption\ltcaption.sty
+
+(G:\Programs\MikTeX\tex/latex/caption\ltcaption.sty
 Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 )
 Package caption Info: threeparttable package is loaded.
-) (G:\Programs\MikTeX\tex/latex/caption\subcaption.sty
+)
+(G:\Programs\MikTeX\tex/latex/caption\subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
 Package caption Info: New subtype `subfigure' on input line 238.
 \c@subfigure=\count493
 Package caption Info: New subtype `subtable' on input line 238.
 \c@subtable=\count494
-) (G:\Programs\MikTeX\tex/latex/pdfpages\pdfpages.sty
+)
+(G:\Programs\MikTeX\tex/latex/pdfpages\pdfpages.sty
 Package: pdfpages 2026/03/30 v0.6h Insert pages of external PDF documents (AM)
- (G:\Programs\MikTeX\tex/latex/base\ifthen.sty
+
+(G:\Programs\MikTeX\tex/latex/base\ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
-) (G:\Programs\MikTeX\tex/latex/eso-pic\eso-pic.sty
+)
+(G:\Programs\MikTeX\tex/latex/eso-pic\eso-pic.sty
 Package: eso-pic 2025/12/10 v3.0d eso-pic (RN)
 \ESO@tempdima=\dimen469
 \ESO@tempdimb=\dimen470
@@ -1425,7 +1829,8 @@ Package: eso-pic 2025/12/10 v3.0d eso-pic (RN)
 \AM@pagewidth=\dimen471
 \AM@pageheight=\dimen472
 \AM@fboxrule=\dimen473
- (G:\Programs\MikTeX\tex/latex/pdfpages\ppxetex.def
+
+(G:\Programs\MikTeX\tex/latex/pdfpages\ppxetex.def
 File: ppxetex.def 2026/03/30 v0.6h Pdfpages driver for XeTeX (AM)
 )
 \pdfpages@includegraphics@status=\count495
@@ -1436,19 +1841,26 @@ File: ppxetex.def 2026/03/30 v0.6h Pdfpages driver for XeTeX (AM)
 \AM@lof@heading=\toks64
 \c@AM@survey=\count497
 \AM@templatesizebox=\box120
-) (G:\Programs\MikTeX\tex/latex/oberdiek\aliascnt.sty
+)
+(G:\Programs\MikTeX\tex/latex/oberdiek\aliascnt.sty
 Package: aliascnt 2018/09/07 v1.5 Alias counters (HO)
-) (G:\Programs\MikTeX\tex/latex/totalcount\totalcount.sty
+)
+(G:\Programs\MikTeX\tex/latex/totalcount\totalcount.sty
 Package: totalcount 2018/01/21 v1.0a Total values of counters (AR)
 \c@totalcount@figure=\count498
 \c@totalcount@table=\count499
-) (G:\Programs\MikTeX\tex/latex/totcount\totcount.sty
-Package: totcount 2011/01/25 v1.2 package for gettingthe total value of LaTeX counters
-) (G:\Programs\MikTeX\tex/latex/totpages\totpages.sty
+)
+(G:\Programs\MikTeX\tex/latex/totcount\totcount.sty
+Package: totcount 2011/01/25 v1.2 package for gettingthe total value of LaTeX c
+ounters
+)
+(G:\Programs\MikTeX\tex/latex/totpages\totpages.sty
 Package: totpages 2005/09/19 v2.00 Totpages Package (muewi)
- (G:\Programs\MikTeX\tex/latex/everyshi\everyshi.sty
+
+(G:\Programs\MikTeX\tex/latex/everyshi\everyshi.sty
 Package: everyshi 2020/11/18 v4.00 EveryShipout Package
-)) (G:\Programs\MikTeX\tex/latex/cleveref\cleveref.sty
+))
+(G:\Programs\MikTeX\tex/latex/cleveref\cleveref.sty
 Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
 Package cleveref Info: `hyperref' support loaded on input line 2370.
 LaTeX Info: Redefining \cref on input line 2370.
@@ -1467,7 +1879,8 @@ Package cleveref Info: `aliascnt' support loaded on input line 3193.
 ==> First Aid for cleveref.sty applied!
 (G:\Programs\MikTeX\tex/latex/placeins\placeins.sty
 Package: placeins 2005/04/18  v 2.2
-)) (Dissertation/dispackages.tex (G:\Programs\MikTeX\tex/latex/tools\afterpage.sty
+))
+(Dissertation/dispackages.tex (G:\Programs\MikTeX\tex/latex/tools\afterpage.sty
 Package: afterpage 2023/07/04 v1.08 After-Page Package (DPC)
 \AP@output=\toks65
 \AP@partial=\box121
@@ -1480,11 +1893,15 @@ Package: enumitem 2025/02/06 v3.11 Customized lists
 \enit@inbox=\box123
 \enit@count@id=\count500
 \enitdp@description=\count501
-) (G:\Programs\MikTeX\tex/latex/nomencl\nomencl.sty
+)
+(G:\Programs\MikTeX\tex/latex/nomencl\nomencl.sty
 Package: nomencl 2021/11/10 v5.6 Nomenclature package
- (G:\Programs\MikTeX\tex/latex/xkeyval\xkeyval.sty
+
+(G:\Programs\MikTeX\tex/latex/xkeyval\xkeyval.sty
 Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
- (G:\Programs\MikTeX\tex/generic/xkeyval\xkeyval.tex (G:\Programs\MikTeX\tex/generic/xkeyval\xkvutils.tex
+
+(G:\Programs\MikTeX\tex/generic/xkeyval\xkeyval.tex
+(G:\Programs\MikTeX\tex/generic/xkeyval\xkvutils.tex
 \XKV@toks=\toks67
 \XKV@tempa@toks=\toks68
 )
@@ -1499,7 +1916,9 @@ File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 \openout6 = `Diplom.nlo'.
 
 Package nomencl Info: Writing nomenclature file Diplom.nlo on input line 13.
-) (Dissertation/userpackages.tex (G:\Programs\MikTeX\tex/latex/fancyvrb\fancyvrb.sty
+)
+(Dissertation/userpackages.tex
+(G:\Programs\MikTeX\tex/latex/fancyvrb\fancyvrb.sty
 Package: fancyvrb 2026/04/16 4.6a verbatim text (tvz,hv)
 \FV@CodeLineNo=\count503
 \FV@InFile=\read4
@@ -1507,7 +1926,8 @@ Package: fancyvrb 2026/04/16 4.6a verbatim text (tvz,hv)
 \c@FancyVerbLine=\count504
 \FV@StepNumber=\count505
 \FV@OutFile=\write7
-) (G:\Programs\MikTeX\tex/latex/listings\listings.sty
+)
+(G:\Programs\MikTeX\tex/latex/listings\listings.sty
 \lst@mode=\count506
 \lst@gtempboxa=\box125
 \lst@token=\toks69
@@ -1520,18 +1940,22 @@ Package: fancyvrb 2026/04/16 4.6a verbatim text (tvz,hv)
 \lst@newlines=\count510
 \lst@lineno=\count511
 \lst@maxwidth=\dimen480
- (G:\Programs\MikTeX\tex/latex/listings\lstpatch.sty
+
+(G:\Programs\MikTeX\tex/latex/listings\lstpatch.sty
 File: lstpatch.sty 2024/09/23 1.10c (Carsten Heinz)
-) (G:\Programs\MikTeX\tex/latex/listings\lstmisc.sty
+)
+(G:\Programs\MikTeX\tex/latex/listings\lstmisc.sty
 File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
 \c@lstnumber=\count512
 \lst@skipnumbers=\count513
 \lst@framebox=\box126
-) (G:\Programs\MikTeX\tex/latex/listings\listings.cfg
+)
+(G:\Programs\MikTeX\tex/latex/listings\listings.cfg
 File: listings.cfg 2024/09/23 1.10c listings configuration
 ))
 Package: listings 2024/09/23 1.10c (Carsten Heinz)
- (G:\Programs\MikTeX\tex/latex/was\upgreek.sty
+
+(G:\Programs\MikTeX\tex/latex/was\upgreek.sty
 Package: upgreek 2003/02/12 v2.0 (WaS)
 Package upgreek Info: Using Euler Roman for upright Greek on input line 31.
 \symugrf@m=\mathgroup6
@@ -1548,11 +1972,16 @@ LaTeX Font Info:    Overwriting symbol font `ugrf@m' in version `bold'
 \c@headingdelim=\count521
 \c@headingalign=\count522
 \c@headingsize=\count523
-) (common/newnames.tex) (common/data.tex) (common/fonts.tex (G:\Programs\MikTeX\tex/latex/polyglossia\gloss-russian.ldf
+)
+(common/newnames.tex) (common/data.tex) (common/fonts.tex
+(G:\Programs\MikTeX\tex/latex/polyglossia\gloss-russian.ldf
 File: gloss-russian.ldf polyglossia: module for Russian
- (G:\Programs\MikTeX\tex/latex/polyglossia\xpg-cyrillicnumbers.sty
-Package: xpg-cyrillicnumbers 2019/11/15 v0.2 Formatting of Cyrillic alphabetic numbers
-) (G:\Programs\MikTeX\tex/latex/polyglossia\babelsh.def
+
+(G:\Programs\MikTeX\tex/latex/polyglossia\xpg-cyrillicnumbers.sty
+Package: xpg-cyrillicnumbers 2019/11/15 v0.2 Formatting of Cyrillic alphabetic 
+numbers
+)
+(G:\Programs\MikTeX\tex/latex/polyglossia\babelsh.def
 File: babelsh.def 2022/06/21 Babel common definitions for shorthands
  Taken verbatim from babel files (2022/06/06 v3.76)
 )
@@ -1561,14 +1990,16 @@ Package babel Info: Making " an active character on input line 120.
 
 Package polyglossia Info: Default language is russian
 
- (G:\Programs\MikTeX\tex/latex/polyglossia\gloss-english.ldf
+
+(G:\Programs\MikTeX\tex/latex/polyglossia\gloss-english.ldf
 File: gloss-english.ldf polyglossia: module for English
 )
 
 Package fontspec Info: 
 (fontspec)             Font family 'CourierNew(0)' created for font 'Courier
 (fontspec)             New' with options
-(fontspec)             [WordSpace={1,0,0},HyphenChar=None,PunctuationSpace=WordSpace].
+(fontspec)             [WordSpace={1,0,0},HyphenChar=None,PunctuationSpace=Word
+Space].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
@@ -1610,22 +2041,27 @@ Package fontspec Info:
 (fontspec)             - 'normal' (m/n) with NFSS spec.: <->"Times New
 (fontspec)             Roman/OT:script=latn;language=dflt;mapping=tex-text;"
 (fontspec)             - 'small caps'  (m/sc) with NFSS spec.: <->"Times New
-(fontspec)             Roman/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             Roman/OT:script=latn;language=dflt;+smcp;mapping=tex-tex
+t;"
 (fontspec)             - 'bold' (b/n) with NFSS spec.: <->"Times New
 (fontspec)             Roman/B/OT:script=latn;language=dflt;mapping=tex-text;"
 (fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: <->"Times
 (fontspec)             New
-(fontspec)             Roman/B/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             Roman/B/OT:script=latn;language=dflt;+smcp;mapping=tex-t
+ext;"
 (fontspec)             - 'italic' (m/it) with NFSS spec.: <->"Times New
 (fontspec)             Roman/I/OT:script=latn;language=dflt;mapping=tex-text;"
 (fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
 (fontspec)             <->"Times New
-(fontspec)             Roman/I/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             Roman/I/OT:script=latn;language=dflt;+smcp;mapping=tex-t
+ext;"
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"Times New
 (fontspec)             Roman/BI/OT:script=latn;language=dflt;mapping=tex-text;"
+
 (fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
 (fontspec)             <->"Times New
-(fontspec)             Roman/BI/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             Roman/BI/OT:script=latn;language=dflt;+smcp;mapping=tex-
+text;"
 
 
 Package fontspec Info: 
@@ -1638,22 +2074,27 @@ Package fontspec Info:
 (fontspec)             - 'normal' (m/n) with NFSS spec.: <->"Times New
 (fontspec)             Roman/OT:script=latn;language=dflt;mapping=tex-text;"
 (fontspec)             - 'small caps'  (m/sc) with NFSS spec.: <->"Times New
-(fontspec)             Roman/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             Roman/OT:script=latn;language=dflt;+smcp;mapping=tex-tex
+t;"
 (fontspec)             - 'bold' (b/n) with NFSS spec.: <->"Times New
 (fontspec)             Roman/B/OT:script=latn;language=dflt;mapping=tex-text;"
 (fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: <->"Times
 (fontspec)             New
-(fontspec)             Roman/B/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             Roman/B/OT:script=latn;language=dflt;+smcp;mapping=tex-t
+ext;"
 (fontspec)             - 'italic' (m/it) with NFSS spec.: <->"Times New
 (fontspec)             Roman/I/OT:script=latn;language=dflt;mapping=tex-text;"
 (fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
 (fontspec)             <->"Times New
-(fontspec)             Roman/I/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             Roman/I/OT:script=latn;language=dflt;+smcp;mapping=tex-t
+ext;"
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"Times New
 (fontspec)             Roman/BI/OT:script=latn;language=dflt;mapping=tex-text;"
+
 (fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
 (fontspec)             <->"Times New
-(fontspec)             Roman/BI/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             Roman/BI/OT:script=latn;language=dflt;+smcp;mapping=tex-
+text;"
 
 
 Package fontspec Info: 
@@ -1664,21 +2105,29 @@ Package fontspec Info:
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->"Arial/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             <->"Arial/OT:script=latn;language=dflt;mapping=tex-text;
+"
 (fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
-(fontspec)             <->"Arial/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             <->"Arial/OT:script=latn;language=dflt;+smcp;mapping=tex
+-text;"
 (fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->"Arial/B/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             <->"Arial/B/OT:script=latn;language=dflt;mapping=tex-tex
+t;"
 (fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
-(fontspec)             <->"Arial/B/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             <->"Arial/B/OT:script=latn;language=dflt;+smcp;mapping=t
+ex-text;"
 (fontspec)             - 'italic' (m/it) with NFSS spec.:
-(fontspec)             <->"Arial/I/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             <->"Arial/I/OT:script=latn;language=dflt;mapping=tex-tex
+t;"
 (fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
-(fontspec)             <->"Arial/I/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             <->"Arial/I/OT:script=latn;language=dflt;+smcp;mapping=t
+ex-text;"
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.:
-(fontspec)             <->"Arial/BI/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             <->"Arial/BI/OT:script=latn;language=dflt;mapping=tex-te
+xt;"
 (fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
-(fontspec)             <->"Arial/BI/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             <->"Arial/BI/OT:script=latn;language=dflt;+smcp;mapping=
+tex-text;"
 
 
 Package fontspec Info: 
@@ -1689,23 +2138,32 @@ Package fontspec Info:
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->"Arial/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             <->"Arial/OT:script=latn;language=dflt;mapping=tex-text;
+"
 (fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
-(fontspec)             <->"Arial/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             <->"Arial/OT:script=latn;language=dflt;+smcp;mapping=tex
+-text;"
 (fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->"Arial/B/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             <->"Arial/B/OT:script=latn;language=dflt;mapping=tex-tex
+t;"
 (fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
-(fontspec)             <->"Arial/B/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             <->"Arial/B/OT:script=latn;language=dflt;+smcp;mapping=t
+ex-text;"
 (fontspec)             - 'italic' (m/it) with NFSS spec.:
-(fontspec)             <->"Arial/I/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             <->"Arial/I/OT:script=latn;language=dflt;mapping=tex-tex
+t;"
 (fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
-(fontspec)             <->"Arial/I/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             <->"Arial/I/OT:script=latn;language=dflt;+smcp;mapping=t
+ex-text;"
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.:
-(fontspec)             <->"Arial/BI/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             <->"Arial/BI/OT:script=latn;language=dflt;mapping=tex-te
+xt;"
 (fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
-(fontspec)             <->"Arial/BI/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             <->"Arial/BI/OT:script=latn;language=dflt;+smcp;mapping=
+tex-text;"
 
-) (common/styles.tex
+)
+(common/styles.tex
 Package caption Info: Modify subtype `subfigure' on input line 42.
 Package hyperref Info: Option `linktocpage' set `true' on input line 188.
 Package hyperref Info: Option `plainpages' set `false' on input line 188.
@@ -1717,7 +2175,8 @@ Package hyperref Info: Option `colorlinks' set `true' on input line 188.
 \lmarg=\skip276
 \c@ListingEnv=\count524
 \c@loldepth=\count525
-) (biblio/biblatex.tex (G:\Programs\MikTeX\tex/latex/csquotes\csquotes.sty
+) (biblio/biblatex.tex
+(G:\Programs\MikTeX\tex/latex/csquotes\csquotes.sty
 Package: csquotes 2024-04-04 v5.2o context-sensitive quotations (JAW)
 \csq@reset=\count526
 \csq@gtype=\count527
@@ -1726,19 +2185,24 @@ Package: csquotes 2024-04-04 v5.2o context-sensitive quotations (JAW)
 \csq@maxlvl=\count530
 \csq@tshold=\count531
 \csq@ltx@everypar=\toks70
- (G:\Programs\MikTeX\tex/latex/csquotes\csquotes.def
+
+(G:\Programs\MikTeX\tex/latex/csquotes\csquotes.def
 File: csquotes.def 2024-04-04 v5.2o csquotes generic definitions (JAW)
 )
 Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
 Package csquotes Info: ... configuration file loaded successfully.
- (G:\Programs\MikTeX\tex/latex/csquotes\csquotes.cfg
+
+(G:\Programs\MikTeX\tex/latex/csquotes\csquotes.cfg
 File: csquotes.cfg 
-)) (G:\Programs\MikTeX\tex/latex/biblatex\biblatex.sty
+))
+(G:\Programs\MikTeX\tex/latex/biblatex\biblatex.sty
 Package: biblatex 2025/07/10 v3.21 programmable bibliographies (PK/MW)
- (G:\Programs\MikTeX\tex/latex/logreq\logreq.sty
+
+(G:\Programs\MikTeX\tex/latex/logreq\logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
 \lrq@indent=\count532
- (G:\Programs\MikTeX\tex/latex/logreq\logreq.def
+
+(G:\Programs\MikTeX\tex/latex/logreq\logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
 ))
 \c@tabx@nest=\count533
@@ -1799,16 +2263,19 @@ File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
 \c@mincompwidth=\count578
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
- (G:\Programs\MikTeX\tex/latex/biblatex\blx-dm.def
+
+(G:\Programs\MikTeX\tex/latex/biblatex\blx-dm.def
 File: blx-dm.def 2025/07/10 v3.21 biblatex datamodel (PK/MW)
 )
 Package biblatex Info: Trying to load biblatex style data model...
 Package biblatex Info: ... file 'gost-numeric.dbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex-gost/dbx\gost-numeric.dbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex-gost/dbx\gost-numeric.dbx
 File: gost-numeric.dbx 2023/04/25 v1.24 biblatex-gost data model
 Package biblatex Info: Trying to load biblatex-gost data model...
 Package biblatex Info: ... file 'biblatex-gost.dbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex-gost/dbx\biblatex-gost.dbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex-gost/dbx\biblatex-gost.dbx
 File: biblatex-gost.dbx 2023/04/25 v1.24 biblatex-gost data model
 ))
 Package biblatex Info: Trying to load biblatex custom data model...
@@ -1919,15 +2386,18 @@ Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
 \localshorteditorwidth=\skip297
 Package biblatex Info: Trying to load enhanced support for Unicode engines...
 Package biblatex Info: ... file 'blx-unicode.def' found.
- (G:\Programs\MikTeX\tex/latex/biblatex\blx-unicode.def)
+
+(G:\Programs\MikTeX\tex/latex/biblatex\blx-unicode.def)
 Package biblatex Info: Trying to load compatibility code...
 Package biblatex Info: ... file 'blx-compat.def' found.
- (G:\Programs\MikTeX\tex/latex/biblatex\blx-compat.def
+
+(G:\Programs\MikTeX\tex/latex/biblatex\blx-compat.def
 File: blx-compat.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
 )
 Package biblatex Info: Trying to load generic definitions...
 Package biblatex Info: ... file 'biblatex.def' found.
- (G:\Programs\MikTeX\tex/latex/biblatex\biblatex.def
+
+(G:\Programs\MikTeX\tex/latex/biblatex\biblatex.def
 File: biblatex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
 \c@textcitecount=\count669
 \c@textcitetotal=\count670
@@ -1945,15 +2415,18 @@ File: biblatex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
 )
 Package biblatex Info: Trying to load bibliography style 'gost-numeric'...
 Package biblatex Info: ... file 'gost-numeric.bbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex-gost/bbx\gost-numeric.bbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex-gost/bbx\gost-numeric.bbx
 File: gost-numeric.bbx 2023/04/25 v1.24 biblatex-gost styles
 Package biblatex Info: Trying to load bibliography style 'gost-standard'...
 Package biblatex Info: ... file 'gost-standard.bbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex-gost/bbx\gost-standard.bbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex-gost/bbx\gost-standard.bbx
 File: gost-standard.bbx 2023/04/25 v1.24 biblatex-gost styles
 Package biblatex Info: Trying to load biblatex-gost generic definitions...
 Package biblatex Info: ... file 'biblatex-gost.def' found.
- (G:\Programs\MikTeX\tex/latex/biblatex-gost\biblatex-gost.def
+
+(G:\Programs\MikTeX\tex/latex/biblatex-gost\biblatex-gost.def
 File: biblatex-gost.def 2023/04/25 v1.24 biblatex-gost styles
 )
 \c@blx@gost@pointer=\count678
@@ -1964,11 +2437,13 @@ Package biblatex Info: Redefining autocite command 'superscript'.
 ))
 Package biblatex Info: Trying to load citation style 'gost-numeric'...
 Package biblatex Info: ... file 'gost-numeric.cbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex-gost/cbx\gost-numeric.cbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex-gost/cbx\gost-numeric.cbx
 File: gost-numeric.cbx 2023/04/25 v1.24 biblatex-gost styles
 Package biblatex Info: Trying to load citation style 'numeric-comp'...
 Package biblatex Info: ... file 'numeric-comp.cbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex/cbx\numeric-comp.cbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex/cbx\numeric-comp.cbx
 File: numeric-comp.cbx 2025/07/10 v3.21 biblatex citation style (PK/MW)
 \c@cbx@tempcnta=\count681
 \c@cbx@tempcntb=\count682
@@ -1988,7 +2463,8 @@ Package biblatex Info: Redefining '\smartcites'.
 ))
 Package biblatex Info: Trying to load configuration file...
 Package biblatex Info: ... file 'biblatex.cfg' found.
- (G:\Programs\MikTeX\tex/latex/biblatex\biblatex.cfg
+
+(G:\Programs\MikTeX\tex/latex/biblatex\biblatex.cfg
 File: biblatex.cfg 
 )
 Package biblatex Info: XeTeX detected.
@@ -1998,7 +2474,8 @@ Package biblatex Info: ... and expl3
 (biblatex)             2025-09-02 L3 programming layer (loader) 
 (biblatex)             is new enough (at least 2020/04/06),
 (biblatex)             setting 'casechanger=expl3'.
- (G:\Programs\MikTeX\tex/latex/biblatex\blx-case-expl3.sty
+
+(G:\Programs\MikTeX\tex/latex/biblatex\blx-case-expl3.sty
 Package: blx-case-expl3 2025/07/10 v3.21 expl3 case changing code for biblatex
 ))
 \c@citenum=\count685
@@ -2032,7 +2509,13 @@ Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'polyglossia' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'russian'.
- (Diplom.aux (Dissertation/title.aux) (Dissertation/annotation.aux) (Dissertation/contents.aux) (Dissertation/introduction.aux) (Dissertation/part1.aux) (Dissertation/part2.aux) (Dissertation/part3.aux) (Dissertation/conclusion.aux) (Dissertation/references.aux) (Dissertation/appendix_a.aux) (Dissertation/appendix_b.aux) (Dissertation/appendix_c.aux)
+ (Diplom.aux
+(Dissertation/title.aux) (Dissertation/annotation.aux)
+(Dissertation/contents.aux) (Dissertation/introduction.aux)
+(Dissertation/part1.aux) (Dissertation/part2.aux) (Dissertation/part3.aux)
+(Dissertation/conclusion.aux) (Dissertation/references.aux)
+(Dissertation/appendix_a.aux) (Dissertation/appendix_b.aux)
+(Dissertation/appendix_c.aux)
 \c@totalcount@figure@totc=\count711
 \c@totalcount@table@totc=\count712
 \c@TotPages@totc=\count713
@@ -2062,8 +2545,10 @@ LaTeX Font Info:    ... okay on input line 36.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 36.
 LaTeX Font Info:    ... okay on input line 36.
 Package nag Info: pgf.sty is broken: disabling dollar check on input line 36.
-Package nag Info: Command \RaggedLeft not defined, skipping amendment on input line 36.
-Package nag Info: Command \RaggedRight not defined, skipping amendment on input line 36.
+Package nag Info: Command \RaggedLeft not defined, skipping amendment on input 
+line 36.
+Package nag Info: Command \RaggedRight not defined, skipping amendment on input
+ line 36.
 LaTeX Info: Redefining \microtypecontext on input line 36.
 Package microtype Info: Applying patch `item' on input line 36.
 Package microtype Info: Applying patch `toc' on input line 36.
@@ -2117,10 +2602,13 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 (G:\Programs\MikTeX\tex/latex/siunitx\siunitx-abbreviations.cfg
 File: siunitx-abbreviations.cfg 2021-04-17 v2.8e siunitx: Abbreviated units
-) (G:\Programs\MikTeX\tex/latex/translator\translator-basic-dictionary-English.dict
+)
+(G:\Programs\MikTeX\tex/latex/translator\translator-basic-dictionary-English.di
+ct
 Dictionary: translator-basic-dictionary, Language: English 
 )
-Package pgfplots notification 'compat/show suggested version=true': document has been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
+Package pgfplots notification 'compat/show suggested version=true': document ha
+s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 Package hyperref Info: Link coloring ON on input line 36.
 (Diplom.out) (Diplom.out)
@@ -2132,47 +2620,58 @@ Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count716
 Package biblatex Info: Trying to load language 'american' -> 'american-gost'...
+
 Package biblatex Info: ... file 'american-gost.lbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex-gost/lbx\american-gost.lbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex-gost/lbx\american-gost.lbx
 File: american-gost.lbx 2023/04/25 v1.24 biblatex-gost styles
 Package biblatex Info: Trying to load language 'american'...
 Package biblatex Info: ... file 'american.lbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex/lbx\american.lbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex/lbx\american.lbx
 File: american.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 Package biblatex Info: Trying to load language 'english' -> 'english-gost'...
 Package biblatex Info: ... file 'english-gost.lbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex-gost/lbx\english-gost.lbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex-gost/lbx\english-gost.lbx
 File: english-gost.lbx 2023/04/25 v1.24 biblatex-gost styles
 Package biblatex Info: Trying to load language 'english'...
 Package biblatex Info: ... file 'english.lbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex/lbx\english.lbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex/lbx\english.lbx
 File: english.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 )))
 Package biblatex Info: Trying to load language 'american'...
 Package biblatex Info: ... file 'american.lbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex/lbx\american.lbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex/lbx\american.lbx
 File: american.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 Package biblatex Info: Trying to load language 'english' -> 'english-gost'...
 Package biblatex Info: ... file 'english-gost.lbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex-gost/lbx\english-gost.lbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex-gost/lbx\english-gost.lbx
 File: english-gost.lbx 2023/04/25 v1.24 biblatex-gost styles
 Package biblatex Info: Trying to load language 'english'...
 Package biblatex Info: ... file 'english.lbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex/lbx\english.lbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex/lbx\english.lbx
 File: english.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 ))))
 Package biblatex Info: Trying to load language 'russian' -> 'russian-gost'...
 Package biblatex Info: ... file 'russian-gost.lbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex-gost/lbx\russian-gost.lbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex-gost/lbx\russian-gost.lbx
 File: russian-gost.lbx 2023/04/25 v1.24 biblatex-gost styles
 Package biblatex Info: Trying to load language 'russian'...
 Package biblatex Info: ... file 'russian.lbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex/lbx\russian.lbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex/lbx\russian.lbx
 File: russian.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 )
 Package biblatex Info: Trying to load language 'russian'...
 Package biblatex Info: ... file 'russian.lbx' found.
- (G:\Programs\MikTeX\tex/latex/biblatex/lbx\russian.lbx
+
+(G:\Programs\MikTeX\tex/latex/biblatex/lbx\russian.lbx
 File: russian.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 ))
 Package biblatex Info: XeTeX detected.
@@ -2186,26 +2685,39 @@ Package biblatex Info: ... file 'Diplom.bbl' found.
  (Diplom.bbl)
 Package biblatex Info: Reference section=0 on input line 36.
 Package biblatex Info: Reference segment=0 on input line 36.
-Package nag Info: Command \captionabove not defined, skipping amendment on input line 36.
-Package nag Info: Command \captionbelow not defined, skipping amendment on input line 36.
-Package nag Info: Command \hc@caption not defined, skipping amendment on input line 36.
-Package nag Info: Command \topcaption not defined, skipping amendment on input line 36.
+Package nag Info: Command \captionabove not defined, skipping amendment on inpu
+t line 36.
+Package nag Info: Command \captionbelow not defined, skipping amendment on inpu
+t line 36.
+Package nag Info: Command \hc@caption not defined, skipping amendment on input 
+line 36.
+Package nag Info: Command \topcaption not defined, skipping amendment on input 
+line 36.
 LaTeX Font Info:    Calculating math sizes for size <14> on input line 36.
- (G:\Programs\MikTeX\tex/latex/microtype\mt-cmr.cfg
-File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
+
+(G:\Programs\MikTeX\tex/latex/microtype\mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
+(RS)
 )
 LaTeX Font Info:    Trying to load font information for U+msa on input line 36.
- (G:\Programs\MikTeX\tex/latex/amsfonts\umsa.fd
+
+
+(G:\Programs\MikTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-) (G:\Programs\MikTeX\tex/latex/microtype\mt-msa.cfg
+)
+(G:\Programs\MikTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
- (G:\Programs\MikTeX\tex/latex/amsfonts\umsb.fd
+
+
+(G:\Programs\MikTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) (G:\Programs\MikTeX\tex/latex/microtype\mt-msb.cfg
+)
+(G:\Programs\MikTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
-) (G:\Programs\MikTeX\tex/latex/microtype\mt-eur.cfg
+)
+(G:\Programs\MikTeX\tex/latex/microtype\mt-eur.cfg
 File: mt-eur.cfg 2006/07/31 v1.1 microtype config. file: AMS Euler Roman (RS)
 )
 Package microtype Info: Loading generic protrusion settings for font family
@@ -2218,7 +2730,8 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 \c@totalappendix=\count717
 \c@totalchapter=\count718
- (common/renames.tex) (Dissertation/renames.tex)
+ (common/renames.tex)
+(Dissertation/renames.tex)
 \openout2 = `Dissertation/title.aux'.
 
  (Dissertation/title.tex
@@ -2236,12 +2749,14 @@ Overfull \hbox (143.39084pt too wide) in paragraph at lines 26--38
 
  (Dissertation/annotation.tex
 Underfull \hbox (badness 10000) in paragraph at lines 9--10
-[]\TU/TimesNewRoman(1)/m/n/14 Цель работы: разработка производительного образовательного
+[]\TU/TimesNewRoman(1)/m/n/14 Цель работы: разработка производительного образов
+ательного
  []
 
 
 Underfull \hbox (badness 1616) in paragraph at lines 9--10
-\TU/TimesNewRoman(1)/m/n/14 3D-симулятора робототехники для изучения основ программирования, ал-
+\TU/TimesNewRoman(1)/m/n/14 3D-симулятора робототехники для изучения основ прог
+раммирования, ал-
  []
 
 \@c=\count719
@@ -2263,7 +2778,49 @@ Underfull \hbox (badness 1616) in paragraph at lines 9--10
 ]
 \openout2 = `Dissertation/contents.aux'.
 
- (Dissertation/contents.tex (Diplom.toc (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)))
+ (Dissertation/contents.tex (Diplom.toc (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex)))
 
 
 Class memoir Warning: The material used in the headers is too large
@@ -2281,7 +2838,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 ]
 \openout2 = `Dissertation/introduction.aux'.
 
- (Dissertation/introduction.tex
+
+(Dissertation/introduction.tex
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
@@ -2293,17 +2851,20 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 ]
 Overfull \hbox (0.46585pt too wide) in paragraph at lines 31--32
-[]\TU/TimesNewRoman(1)/m/it/14 Методы исследования\TU/TimesNewRoman(1)/m/n/14 : методы системного и объектно-ориентированного
+[]\TU/TimesNewRoman(1)/m/it/14 Методы исследования\TU/TimesNewRoman(1)/m/n/14 :
+ методы системного и объектно-ориентированного
  []
 
 )
 Underfull \hbox (badness 10000) in paragraph at lines 37--47
-[]\TU/TimesNewRoman(1)/m/it/14 База исследования\TU/TimesNewRoman(1)/m/n/14 . Исследование проводилось на базе кафед-
+[]\TU/TimesNewRoman(1)/m/it/14 База исследования\TU/TimesNewRoman(1)/m/n/14 . И
+сследование проводилось на базе кафед-
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 37--47
-\TU/TimesNewRoman(1)/m/n/14 ры «СМАРТ-технологии» Московского политехнического университета.
+\TU/TimesNewRoman(1)/m/n/14 ры «СМАРТ-технологии» Московского политехнического 
+университета.
  []
 
 
@@ -2314,7 +2875,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
  [5.5]
 \openout2 = `Dissertation/part1.aux'.
 
- (Dissertation/part1.tex
+
+(Dissertation/part1.tex
 Глава 1.
 
 
@@ -2328,12 +2890,14 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 ]
 Underfull \hbox (badness 10000) in paragraph at lines 19--20
-[]\TU/TimesNewRoman(1)/m/it/14 Традиционные среды текстового программирования \TU/TimesNewRoman(1)/m/n/14 (RobotC [[][]9[][]],
+[]\TU/TimesNewRoman(1)/m/it/14 Традиционные среды текстового программирования \
+TU/TimesNewRoman(1)/m/n/14 (RobotC [[][]9[][]],
  []
 
 
 Underfull \hbox (badness 1448) in paragraph at lines 19--20
-\TU/TimesNewRoman(1)/m/n/14 BricxCC) позволяют писать код, транслируемый непосредственно на мик-
+\TU/TimesNewRoman(1)/m/n/14 BricxCC) позволяют писать код, транслируемый непоср
+едственно на мик-
  []
 
 
@@ -2371,7 +2935,8 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 Underfull \hbox (badness 3343) in paragraph at lines 48--49
-[]\TU/TimesNewRoman(1)/m/n/14 Проведенный анализ показывает острую потребность в разработке
+[]\TU/TimesNewRoman(1)/m/n/14 Проведенный анализ показывает острую потребность 
+в разработке
  []
 
 
@@ -2381,17 +2946,20 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [8.8]
 Underfull \hbox (badness 6063) in paragraph at lines 55--56
-\TU/TimesNewRoman(1)/m/n/14 достигается за счет размещения однотипных компонентов в непрерыв-
+\TU/TimesNewRoman(1)/m/n/14 достигается за счет размещения однотипных компонент
+ов в непрерыв-
  []
 
 
 Underfull \hbox (badness 1817) in paragraph at lines 55--56
-\TU/TimesNewRoman(1)/m/n/14 няя SIMD-инструкции для векторизации вычислений. Анализ требований
+\TU/TimesNewRoman(1)/m/n/14 няя SIMD-инструкции для векторизации вычислений. Ан
+ализ требований
  []
 
 
 Underfull \hbox (badness 1424) in paragraph at lines 59--60
-\TU/TimesNewRoman(1)/m/n/14 ляется переменной величиной, зависящей от загруженности графического
+\TU/TimesNewRoman(1)/m/n/14 ляется переменной величиной, зависящей от загруженн
+ости графического
  []
 
 
@@ -2406,7 +2974,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [10.10]
 Underfull \hbox (badness 2495) in paragraph at lines 74--75
-[]\TU/TimesNewRoman(1)/m/n/14 Flux-архитектура с однонаправленным потоком данных (библиотека
+[]\TU/TimesNewRoman(1)/m/n/14 Flux-архитектура с однонаправленным потоком данны
+х (библиотека
  []
 
 
@@ -2431,12 +3000,14 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [14.14]
 Underfull \hbox (badness 2409) in paragraph at lines 135--136
-[]\TU/TimesNewRoman(1)/m/n/14 JSON (JavaScript Object Notation) компактен, обладает строгой спе-
+[]\TU/TimesNewRoman(1)/m/n/14 JSON (JavaScript Object Notation) компактен, обла
+дает строгой спе-
  []
 
 
 Underfull \hbox (badness 5245) in paragraph at lines 135--136
-\TU/TimesNewRoman(1)/m/n/14 цификацией и нативно поддерживается веб-технологиями со скоростью
+\TU/TimesNewRoman(1)/m/n/14 цификацией и нативно поддерживается веб-технологиям
+и со скоростью
  []
 
 
@@ -2446,7 +3017,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [15.15]
 Underfull \hbox (badness 1540) in paragraph at lines 148--149
-[]\TU/TimesNewRoman(1)/m/n/14 Кинематика дифференциального привода накладывает неголономные
+[]\TU/TimesNewRoman(1)/m/n/14 Кинематика дифференциального привода накладывает 
+неголономные
  []
 
 
@@ -2461,12 +3033,14 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [17.17]
 Underfull \hbox (badness 5771) in paragraph at lines 158--162
-\TU/TimesNewRoman(1)/m/n/14 выделяет следующие подходы: Ультразвуковые и лазерные дальномеры
+\TU/TimesNewRoman(1)/m/n/14 выделяет следующие подходы: Ультразвуковые и лазерн
+ые дальномеры
  []
 
 
 Underfull \hbox (badness 6559) in paragraph at lines 158--162
-\TU/TimesNewRoman(1)/m/n/14 (Lidar) моделируются с использованием алгоритмов трассировки лучей
+\TU/TimesNewRoman(1)/m/n/14 (Lidar) моделируются с использованием алгоритмов тр
+ассировки лучей
  []
 
 
@@ -2481,12 +3055,14 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [19.19]
 Underfull \hbox (badness 1478) in paragraph at lines 188--189
-[]\TU/TimesNewRoman(1)/m/n/14 Математически все трансформации описываются аффинными преоб-
+[]\TU/TimesNewRoman(1)/m/n/14 Математически все трансформации описываются аффин
+ными преоб-
  []
 
 
 Underfull \hbox (badness 2409) in paragraph at lines 188--189
-\TU/TimesNewRoman(1)/m/n/14 разованиями на основе четырехмерных однородных координат и матриц
+\TU/TimesNewRoman(1)/m/n/14 разованиями на основе четырехмерных однородных коор
+динат и матриц
  []
 
 
@@ -2502,7 +3078,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
  [21.21]
 \openout2 = `Dissertation/part2.aux'.
 
- (Dissertation/part2.tex
+
+(Dissertation/part2.tex
 Глава 2.
 
 
@@ -2516,17 +3093,20 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 ]
 Underfull \hbox (badness 5802) in paragraph at lines 94--95
-[]\TU/TimesNewRoman(1)/m/n/14 Ориентированный ограничивающий параллелепипед (OBB) выбран
+[]\TU/TimesNewRoman(1)/m/n/14 Ориентированный ограничивающий параллелепипед (OB
+B) выбран
  []
 
 
 Underfull \hbox (badness 1490) in paragraph at lines 94--95
-\TU/TimesNewRoman(1)/m/n/14 в качестве основной коллизионной формы. Объекты в сцене могут быть
+\TU/TimesNewRoman(1)/m/n/14 в качестве основной коллизионной формы. Объекты в с
+цене могут быть
  []
 
 
 Underfull \hbox (badness 2293) in paragraph at lines 94--95
-\TU/TimesNewRoman(1)/m/n/14 учитывает поворот, создавая «пустоты» вокруг повёрнутого объекта, что
+\TU/TimesNewRoman(1)/m/n/14 учитывает поворот, создавая «пустоты» вокруг повёрн
+утого объекта, что
  []
 
 
@@ -2536,12 +3116,14 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [23.23]
 Underfull \hbox (badness 3058) in paragraph at lines 96--98
-\TU/TimesNewRoman(1)/m/n/14 ников. Для каждого треугольника по алгоритму Мёллера—Трумбора [[][]4[][]]
+\TU/TimesNewRoman(1)/m/n/14 ников. Для каждого треугольника по алгоритму Мёллер
+а—Трумбора [[][]4[][]]
  []
 
 
 Underfull \hbox (badness 1515) in paragraph at lines 96--98
-\TU/TimesNewRoman(1)/m/n/14 проверяется пересечение с лучом. Высота поверхности в заданной точке
+\TU/TimesNewRoman(1)/m/n/14 проверяется пересечение с лучом. Высота поверхности
+ в заданной точке
  []
 
 
@@ -2561,7 +3143,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [26.26]
 Underfull \hbox (badness 1436) in paragraph at lines 214--215
-[]\TU/TimesNewRoman(1)/m/n/14 Архитектура симулятора спроектирована с использованием паттерна
+[]\TU/TimesNewRoman(1)/m/n/14 Архитектура симулятора спроектирована с использов
+анием паттерна
  []
 
 
@@ -2571,12 +3154,14 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [27.27]
 Underfull \hbox (badness 1454) in paragraph at lines 239--240
-[]\TU/TimesNewRoman(1)/m/it/14 Модельные типы \TU/TimesNewRoman(1)/m/n/14 описывают физическое состояние симуляции. Тип
+[]\TU/TimesNewRoman(1)/m/it/14 Модельные типы \TU/TimesNewRoman(1)/m/n/14 описы
+вают физическое состояние симуляции. Тип
  []
 
 
 Underfull \hbox (badness 1436) in paragraph at lines 241--242
-\TU/TimesNewRoman(1)/m/n/14 вое значение и позицию (номер строки и столбца) в исходном коде для
+\TU/TimesNewRoman(1)/m/n/14 вое значение и позицию (номер строки и столбца) в и
+сходном коде для
  []
 
 
@@ -2586,7 +3171,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [28.28]
 Underfull \hbox (badness 1460) in paragraph at lines 249--250
-\TU/TimesNewRoman(1)/m/n/14 ремещаться на виртуальном полигоне, и пользователь должен видеть это
+\TU/TimesNewRoman(1)/m/n/14 ремещаться на виртуальном полигоне, и пользователь 
+должен видеть это
  []
 
 
@@ -2601,12 +3187,14 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [30.30]
 Underfull \hbox (badness 7081) in paragraph at lines 285--286
-[]\TU/TimesNewRoman(1)/m/n/14 Для однозначной спецификации синтаксиса EduScript разработана
+[]\TU/TimesNewRoman(1)/m/n/14 Для однозначной спецификации синтаксиса EduScript
+ разработана
  []
 
 
 Underfull \hbox (badness 3138) in paragraph at lines 287--288
-[]\TU/TimesNewRoman(1)/m/n/14 Приоритеты операторов закодированы в иерархии правил: expr $\OMS/cmsy/m/n/14 !$
+[]\TU/TimesNewRoman(1)/m/n/14 Приоритеты операторов закодированы в иерархии пра
+вил: expr $\OMS/cmsy/m/n/14 !$
  []
 
 
@@ -2616,17 +3204,20 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [31.31]
 Underfull \hbox (badness 1742) in paragraph at lines 291--292
-\TU/TimesNewRoman(1)/m/n/14 реализованы два механизма защиты. Каждый вызов метода \TU/TimesNewRoman(1)/m/it/14 executeNode()
+\TU/TimesNewRoman(1)/m/n/14 реализованы два механизма защиты. Каждый вызов мето
+да \TU/TimesNewRoman(1)/m/it/14 executeNode()
  []
 
 
 Underfull \hbox (badness 4048) in paragraph at lines 291--292
-\TU/TimesNewRoman(1)/m/n/14 инкрементирует внутренний счётчик итераций; при превышении порога
+\TU/TimesNewRoman(1)/m/n/14 инкрементирует внутренний счётчик итераций; при пре
+вышении порога
  []
 
 
 Underfull \hbox (badness 2065) in paragraph at lines 291--292
-\TU/TimesNewRoman(1)/m/n/14 нительно каждые 10 итераций виртуальная машина передаёт управление
+\TU/TimesNewRoman(1)/m/n/14 нительно каждые 10 итераций виртуальная машина пере
+даёт управление
  []
 
 
@@ -2636,7 +3227,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [32.32]
 Underfull \hbox (badness 10000) in paragraph at lines 330--331
-[]\TU/TimesNewRoman(1)/m/n/14 Для управления состоянием приложения выбрана библиотека
+[]\TU/TimesNewRoman(1)/m/n/14 Для управления состоянием приложения выбрана библ
+иотека
  []
 
 
@@ -2646,17 +3238,20 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [33.33]
 Underfull \hbox (badness 10000) in paragraph at lines 339--340
-[]\TU/TimesNewRoman(1)/m/n/14 VM вызывает RobotAPI.setMotorSpeed(), записывая значения в
+[]\TU/TimesNewRoman(1)/m/n/14 VM вызывает RobotAPI.setMotorSpeed(), записывая з
+начения в
  []
 
 
 Underfull \hbox (badness 1939) in paragraph at lines 353--354
-\TU/TimesNewRoman(1)/m/n/14 комплекса: каждый раздел посвящён реализации определённого функцио-
+\TU/TimesNewRoman(1)/m/n/14 комплекса: каждый раздел посвящён реализации опреде
+лённого функцио-
  []
 
 
 Underfull \hbox (badness 2213) in paragraph at lines 353--354
-\TU/TimesNewRoman(1)/m/n/14 ориентированного языка и модуля визуального конструирования уровней.
+\TU/TimesNewRoman(1)/m/n/14 ориентированного языка и модуля визуального констру
+ирования уровней.
  []
 
 
@@ -2666,19 +3261,24 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [34.34]
 Underfull \hbox (badness 1515) in paragraph at lines 357--358
-\TU/TimesNewRoman(1)/m/n/14 переменной \TU/TimesNewRoman(1)/m/it/14 activeView\TU/TimesNewRoman(1)/m/n/14 : \TU/TimesNewRoman(1)/m/it/14 StartPage \TU/TimesNewRoman(1)/m/n/14 (стартовый экран с логотипом приложе-
+\TU/TimesNewRoman(1)/m/n/14 переменной \TU/TimesNewRoman(1)/m/it/14 activeView\
+TU/TimesNewRoman(1)/m/n/14 : \TU/TimesNewRoman(1)/m/it/14 StartPage \TU/TimesNe
+wRoman(1)/m/n/14 (стартовый экран с логотипом приложе-
  []
 
 
 Underfull \hbox (badness 6078) in paragraph at lines 359--360
-[]\TU/TimesNewRoman(1)/m/n/14 Переключение между экранами осуществляется вызовом действия
+[]\TU/TimesNewRoman(1)/m/n/14 Переключение между экранами осуществляется вызово
+м действия
  []
 
 File: Dissertation/images/MainMenu.png Graphic file (type bmp)
 <Dissertation/images/MainMenu.png>
 
 Underfull \hbox (badness 1960) in paragraph at lines 370--371
-[]\TU/TimesNewRoman(1)/m/n/14 Экран главного меню \TU/TimesNewRoman(1)/m/it/14 MainMenu \TU/TimesNewRoman(1)/m/n/14 (файл \TU/TimesNewRoman(1)/m/it/14 src/components/MainMenu.tsx\TU/TimesNewRoman(1)/m/n/14 )
+[]\TU/TimesNewRoman(1)/m/n/14 Экран главного меню \TU/TimesNewRoman(1)/m/it/14 
+MainMenu \TU/TimesNewRoman(1)/m/n/14 (файл \TU/TimesNewRoman(1)/m/it/14 src/com
+ponents/MainMenu.tsx\TU/TimesNewRoman(1)/m/n/14 )
  []
 
 
@@ -2696,22 +3296,27 @@ File: Dissertation/images/LevelMenu.png Graphic file (type bmp)
 <Dissertation/images/LevelMenu.png>
 
 Underfull \hbox (badness 4441) in paragraph at lines 381--382
-[]\TU/TimesNewRoman(1)/m/n/14 Дополнительно главное меню предоставляет возможность импорта
+[]\TU/TimesNewRoman(1)/m/n/14 Дополнительно главное меню предоставляет возможно
+сть импорта
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 385--386
-[]\TU/TimesNewRoman(1)/m/n/14 Основной экран симуляции \TU/TimesNewRoman(1)/m/it/14 SimulatorView \TU/TimesNewRoman(1)/m/n/14 (файл \TU/TimesNewRoman(1)/m/it/14 src/components/
+[]\TU/TimesNewRoman(1)/m/n/14 Основной экран симуляции \TU/TimesNewRoman(1)/m/i
+t/14 SimulatorView \TU/TimesNewRoman(1)/m/n/14 (файл \TU/TimesNewRoman(1)/m/it/
+14 src/components/
  []
 
 
 Underfull \hbox (badness 2772) in paragraph at lines 385--386
-\TU/TimesNewRoman(1)/m/it/14 SimulatorView.tsx\TU/TimesNewRoman(1)/m/n/14 ) является наиболее сложным компонентом пользователь-
+\TU/TimesNewRoman(1)/m/it/14 SimulatorView.tsx\TU/TimesNewRoman(1)/m/n/14 ) явл
+яется наиболее сложным компонентом пользователь-
  []
 
 
 Underfull \hbox (badness 1708) in paragraph at lines 385--386
-\TU/TimesNewRoman(1)/m/n/14 ского интерфейса, объединяющим четыре функциональных блока: панель
+\TU/TimesNewRoman(1)/m/n/14 ского интерфейса, объединяющим четыре функциональны
+х блока: панель
  []
 
 
@@ -2729,12 +3334,14 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [38.38]
 Underfull \hbox (badness 7869) in paragraph at lines 400--401
-[]\TU/TimesNewRoman(1)/m/n/14 Для визуального конструирования пользовательских учебных про-
+[]\TU/TimesNewRoman(1)/m/n/14 Для визуального конструирования пользовательских 
+учебных про-
  []
 
 
 Underfull \hbox (badness 1721) in paragraph at lines 400--401
-\TU/TimesNewRoman(1)/m/n/14 положена панель инструментов для быстрого добавления геометрических
+\TU/TimesNewRoman(1)/m/n/14 положена панель инструментов для быстрого добавлени
+я геометрических
  []
 
 File: Dissertation/images/EditorMenu.png Graphic file (type bmp)
@@ -2746,37 +3353,45 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [39.39]
 Underfull \hbox (badness 3690) in paragraph at lines 415--416
-[]\TU/TimesNewRoman(1)/m/n/14 Компонент \TU/TimesNewRoman(1)/m/it/14 Console \TU/TimesNewRoman(1)/m/n/14 (файл \TU/TimesNewRoman(1)/m/it/14 src/components/Console.tsx\TU/TimesNewRoman(1)/m/n/14 ) реализует тек-
+[]\TU/TimesNewRoman(1)/m/n/14 Компонент \TU/TimesNewRoman(1)/m/it/14 Console \T
+U/TimesNewRoman(1)/m/n/14 (файл \TU/TimesNewRoman(1)/m/it/14 src/components/Con
+sole.tsx\TU/TimesNewRoman(1)/m/n/14 ) реализует тек-
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 415--416
-\TU/TimesNewRoman(1)/m/n/14 стовую консоль для вывода результатов работы программы на языке
+\TU/TimesNewRoman(1)/m/n/14 стовую консоль для вывода результатов работы програ
+ммы на языке
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 415--416
-\TU/TimesNewRoman(1)/m/n/14 EduScript. Консоль отображает строки, передаваемые через функцию
+\TU/TimesNewRoman(1)/m/n/14 EduScript. Консоль отображает строки, передаваемые 
+через функцию
  []
 
 
 Underfull \hbox (badness 4595) in paragraph at lines 415--416
-\TU/TimesNewRoman(1)/m/n/14 Автоматическая прокрутка к последней строке реализована с использо-
+\TU/TimesNewRoman(1)/m/n/14 Автоматическая прокрутка к последней строке реализо
+вана с использо-
  []
 
 
 Underfull \hbox (badness 5147) in paragraph at lines 415--416
-\TU/TimesNewRoman(1)/m/n/14 ванием ссылки \TU/TimesNewRoman(1)/m/it/14 useRef \TU/TimesNewRoman(1)/m/n/14 на скрытый элемент в конце списка и вызова
+\TU/TimesNewRoman(1)/m/n/14 ванием ссылки \TU/TimesNewRoman(1)/m/it/14 useRef \
+TU/TimesNewRoman(1)/m/n/14 на скрытый элемент в конце списка и вызова
  []
 
 
 Underfull \hbox (badness 2932) in paragraph at lines 415--416
-\TU/TimesNewRoman(1)/m/it/14 scrollIntoView \TU/TimesNewRoman(1)/m/n/14 при изменении количества строк. Кнопка «Очистить» поз-
+\TU/TimesNewRoman(1)/m/it/14 scrollIntoView \TU/TimesNewRoman(1)/m/n/14 при изм
+енении количества строк. Кнопка «Очистить» поз-
  []
 
 
 Underfull \hbox (badness 5711) in paragraph at lines 415--416
-\TU/TimesNewRoman(1)/m/n/14 воляет сбросить содержимое консоли. Визуальное оформление консоли
+\TU/TimesNewRoman(1)/m/n/14 воляет сбросить содержимое консоли. Визуальное офор
+мление консоли
  []
 
 
@@ -2786,22 +3401,26 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [40.40]
 Underfull \hbox (badness 3601) in paragraph at lines 419--420
-[]\TU/TimesNewRoman(1)/m/n/14 Трёхмерная визуализация является ключевым компонентом симуля-
+[]\TU/TimesNewRoman(1)/m/n/14 Трёхмерная визуализация является ключевым компоне
+нтом симуля-
  []
 
 
 Underfull \hbox (badness 6380) in paragraph at lines 419--420
-\TU/TimesNewRoman(1)/m/n/14 тора, обеспечивающим наглядное представление виртуального полигона
+\TU/TimesNewRoman(1)/m/n/14 тора, обеспечивающим наглядное представление виртуа
+льного полигона
  []
 
 
 Underfull \hbox (badness 1466) in paragraph at lines 421--422
-\TU/TimesNewRoman(1)/m/it/14 LineObject\TU/TimesNewRoman(1)/m/n/14 . Такой подход обеспечивает чистоту кода и возможность неза-
+\TU/TimesNewRoman(1)/m/it/14 LineObject\TU/TimesNewRoman(1)/m/n/14 . Такой подх
+од обеспечивает чистоту кода и возможность неза-
  []
 
 
 Underfull \hbox (badness 1436) in paragraph at lines 421--422
-\TU/TimesNewRoman(1)/m/n/14 висимой модификации визуального представления каждого типа. Особого
+\TU/TimesNewRoman(1)/m/n/14 висимой модификации визуального представления каждо
+го типа. Особого
  []
 
 
@@ -2821,17 +3440,20 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [43.43]
 Underfull \hbox (badness 10000) in paragraph at lines 442--443
-[]\TU/TimesNewRoman(1)/m/n/14 генерация треугольной сетки для рамп (функция \TU/TimesNewRoman(1)/m/it/14 generateRamp
+[]\TU/TimesNewRoman(1)/m/n/14 генерация треугольной сетки для рамп (функция \TU
+/TimesNewRoman(1)/m/it/14 generateRamp
  []
 
 
 Underfull \hbox (badness 3536) in paragraph at lines 447--448
-[]\TU/TimesNewRoman(1)/m/n/14 Функция \TU/TimesNewRoman(1)/m/it/14 resolveCollisions \TU/TimesNewRoman(1)/m/n/14 является основной функцией разрешения
+[]\TU/TimesNewRoman(1)/m/n/14 Функция \TU/TimesNewRoman(1)/m/it/14 resolveColli
+sions \TU/TimesNewRoman(1)/m/n/14 является основной функцией разрешения
  []
 
 
 Underfull \hbox (badness 1902) in paragraph at lines 449--450
-[]\TU/TimesNewRoman(1)/m/n/14 Алгоритм работает итеративно: за одну итерацию проверяются все
+[]\TU/TimesNewRoman(1)/m/n/14 Алгоритм работает итеративно: за одну итерацию пр
+оверяются все
  []
 
 
@@ -2846,7 +3468,10 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [45.45]
 Underfull \hbox (badness 1448) in paragraph at lines 484--485
-\TU/TimesNewRoman(1)/m/it/14 ”gyro” \TU/TimesNewRoman(1)/m/n/14 (текущий угол поворота робота в градусах), \TU/TimesNewRoman(1)/m/it/14 ”line” \TU/TimesNewRoman(1)/m/n/14 и \TU/TimesNewRoman(1)/m/it/14 ”line_left” \TU/TimesNewRoman(1)/m/n/14 /
+\TU/TimesNewRoman(1)/m/it/14 ”gyro” \TU/TimesNewRoman(1)/m/n/14 (текущий угол п
+оворота робота в градусах), \TU/TimesNewRoman(1)/m/it/14 ”line” \TU/TimesNewRom
+an(1)/m/n/14 и \TU/TimesNewRoman(1)/m/it/14 ”line_left” \TU/TimesNewRoman(1)/m/
+n/14 /
  []
 
 
@@ -2856,7 +3481,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [46.46]
 Underfull \hbox (badness 1769) in paragraph at lines 490--491
-[]\TU/TimesNewRoman(1)/m/n/14 Загрузчик уровней (файл \TU/TimesNewRoman(1)/m/it/14 src/core/levelLoader.ts\TU/TimesNewRoman(1)/m/n/14 ) обеспечивает разбор
+[]\TU/TimesNewRoman(1)/m/n/14 Загрузчик уровней (файл \TU/TimesNewRoman(1)/m/it
+/14 src/core/levelLoader.ts\TU/TimesNewRoman(1)/m/n/14 ) обеспечивает разбор
  []
 
 
@@ -2871,7 +3497,12 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [48.48]
 Underfull \hbox (badness 7613) in paragraph at lines 525--526
-[]\TU/TimesNewRoman(1)/m/it/14 Разделители: LParen\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 RParen\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 LBrace\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 RBrace\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 Comma\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 Semicolon\TU/TimesNewRoman(1)/m/n/14 ,
+[]\TU/TimesNewRoman(1)/m/it/14 Разделители: LParen\TU/TimesNewRoman(1)/m/n/14 ,
+ \TU/TimesNewRoman(1)/m/it/14 RParen\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewR
+oman(1)/m/it/14 LBrace\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/1
+4 RBrace\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 Comma\TU/Tim
+esNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 Semicolon\TU/TimesNewRoman(
+1)/m/n/14 ,
  []
 
 
@@ -2886,12 +3517,15 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [50.50]
 Underfull \hbox (badness 2837) in paragraph at lines 567--568
-[]\TU/TimesNewRoman(1)/m/n/14 Основной метод \TU/TimesNewRoman(1)/m/it/14 parse() \TU/TimesNewRoman(1)/m/n/14 создаёт корневой узел \TU/TimesNewRoman(1)/m/it/14 ProgramNode \TU/TimesNewRoman(1)/m/n/14 и по-
+[]\TU/TimesNewRoman(1)/m/n/14 Основной метод \TU/TimesNewRoman(1)/m/it/14 parse
+() \TU/TimesNewRoman(1)/m/n/14 создаёт корневой узел \TU/TimesNewRoman(1)/m/it/
+14 ProgramNode \TU/TimesNewRoman(1)/m/n/14 и по-
  []
 
 
 Underfull \hbox (badness 5578) in paragraph at lines 567--568
-\TU/TimesNewRoman(1)/m/n/14 следовательно вызывает \TU/TimesNewRoman(1)/m/it/14 parseStatement() \TU/TimesNewRoman(1)/m/n/14 для каждого оператора. Метод
+\TU/TimesNewRoman(1)/m/n/14 следовательно вызывает \TU/TimesNewRoman(1)/m/it/14
+ parseStatement() \TU/TimesNewRoman(1)/m/n/14 для каждого оператора. Метод
  []
 
 
@@ -2901,12 +3535,14 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [51.51]
 Underfull \hbox (badness 1688) in paragraph at lines 591--592
-[]\TU/TimesNewRoman(1)/m/n/14 Прерывание выполнения программы пользователем (кнопка «Стоп»)
+[]\TU/TimesNewRoman(1)/m/n/14 Прерывание выполнения программы пользователем (кн
+опка «Стоп»)
  []
 
 
 Underfull \hbox (badness 2894) in paragraph at lines 591--592
-\TU/TimesNewRoman(1)/m/n/14 остановлена пользователем», а результат выполнения помечается флагом
+\TU/TimesNewRoman(1)/m/n/14 остановлена пользователем», а результат выполнения 
+помечается флагом
  []
 
 
@@ -2926,17 +3562,21 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [54.54]
 Underfull \hbox (badness 4569) in paragraph at lines 614--615
-[]\TU/TimesNewRoman(1)/m/n/14 Визуальный редактор карт (файлы \TU/TimesNewRoman(1)/m/it/14 src/components/MapEditorView.tsx\TU/TimesNewRoman(1)/m/n/14 ,
+[]\TU/TimesNewRoman(1)/m/n/14 Визуальный редактор карт (файлы \TU/TimesNewRoman
+(1)/m/it/14 src/components/MapEditorView.tsx\TU/TimesNewRoman(1)/m/n/14 ,
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 614--615
-\TU/TimesNewRoman(1)/m/it/14 src/components/EditorScene3D.tsx\TU/TimesNewRoman(1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 src/components/EditorSidebar.tsx\TU/TimesNewRoman(1)/m/n/14 ) предо-
+\TU/TimesNewRoman(1)/m/it/14 src/components/EditorScene3D.tsx\TU/TimesNewRoman(
+1)/m/n/14 , \TU/TimesNewRoman(1)/m/it/14 src/components/EditorSidebar.tsx\TU/Ti
+mesNewRoman(1)/m/n/14 ) предо-
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 614--615
-\TU/TimesNewRoman(1)/m/n/14 ставляет преподавателю или учащемуся возможность конструирования
+\TU/TimesNewRoman(1)/m/n/14 ставляет преподавателю или учащемуся возможность ко
+нструирования
  []
 
 
@@ -2946,7 +3586,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [55.55]
 Underfull \hbox (badness 1466) in paragraph at lines 622--623
-[]\TU/TimesNewRoman(1)/m/n/14 Глобальное состояние приложения управляется библиотекой Zustand
+[]\TU/TimesNewRoman(1)/m/n/14 Глобальное состояние приложения управляется библи
+отекой Zustand
  []
 
 
@@ -2956,17 +3597,21 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [56.56]
 Underfull \hbox (badness 1742) in paragraph at lines 636--637
-[]\TU/TimesNewRoman(1)/m/n/14 Настольное приложение на базе Tauri конфигурируется файлом \TU/TimesNewRoman(1)/m/it/14 src-
+[]\TU/TimesNewRoman(1)/m/n/14 Настольное приложение на базе Tauri конфигурирует
+ся файлом \TU/TimesNewRoman(1)/m/it/14 src-
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 636--637
-\TU/TimesNewRoman(1)/m/it/14 tauri/tauri.conf.json\TU/TimesNewRoman(1)/m/n/14 . Основные параметры конфигурации: наименование
+\TU/TimesNewRoman(1)/m/it/14 tauri/tauri.conf.json\TU/TimesNewRoman(1)/m/n/14 .
+ Основные параметры конфигурации: наименование
  []
 
 
 Underfull \hbox (badness 2486) in paragraph at lines 636--637
-\TU/TimesNewRoman(1)/m/n/14 размер окна по умолчанию $\OT1/cmr/m/n/14 1200 \OMS/cmsy/m/n/14 ^^B \OT1/cmr/m/n/14 800$ \TU/TimesNewRoman(1)/m/n/14 пикселей (минимальный размер
+\TU/TimesNewRoman(1)/m/n/14 размер окна по умолчанию $\OT1/cmr/m/n/14 1200 \OMS
+/cmsy/m/n/14 ^^B \OT1/cmr/m/n/14 800$ \TU/TimesNewRoman(1)/m/n/14 пикселей (мин
+имальный размер
  []
 
 
@@ -2976,12 +3621,14 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [57.57]
 Underfull \hbox (badness 3623) in paragraph at lines 640--641
-\TU/TimesNewRoman(1)/m/n/14 JavaScript-бандл фронтенда, файлы стилей, шрифты, трёхмерные ассеты
+\TU/TimesNewRoman(1)/m/n/14 JavaScript-бандл фронтенда, файлы стилей, шрифты, т
+рёхмерные ассеты
  []
 
 
 Underfull \hbox (badness 1478) in paragraph at lines 640--641
-\TU/TimesNewRoman(1)/m/n/14 и скрипты уровней. Системный WebView (Edge WebView2 на платформе
+\TU/TimesNewRoman(1)/m/n/14 и скрипты уровней. Системный WebView (Edge WebView2
+ на платформе
  []
 
 )
@@ -2992,7 +3639,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
  [58.58]
 \openout2 = `Dissertation/part3.aux'.
 
- (Dissertation/part3.tex
+
+(Dissertation/part3.tex
 Глава 3.
 
 
@@ -3006,17 +3654,20 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 ]
 Underfull \hbox (badness 5548) in paragraph at lines 25--26
-[]\TU/TimesNewRoman(1)/m/n/14 Модуль обнаружения столкновений (\TU/TimesNewRoman(1)/m/it/14 collision.ts\TU/TimesNewRoman(1)/m/n/14 ) является наиболее
+[]\TU/TimesNewRoman(1)/m/n/14 Модуль обнаружения столкновений (\TU/TimesNewRoma
+n(1)/m/it/14 collision.ts\TU/TimesNewRoman(1)/m/n/14 ) является наиболее
  []
 
 
 Underfull \hbox (badness 6063) in paragraph at lines 25--26
-\TU/TimesNewRoman(1)/m/n/14 критичным компонентом симулятора, от корректности работы которого
+\TU/TimesNewRoman(1)/m/n/14 критичным компонентом симулятора, от корректности р
+аботы которого
  []
 
 
 Underfull \hbox (badness 2277) in paragraph at lines 25--26
-\TU/TimesNewRoman(1)/m/n/14 зависит достоверность физической модели. Тесты данного модуля (файл
+\TU/TimesNewRoman(1)/m/n/14 зависит достоверность физической модели. Тесты данн
+ого модуля (файл
  []
 
 File: Dissertation/images/CollisionTest.png Graphic file (type bmp)
@@ -3038,7 +3689,8 @@ File: Dissertation/images/MonitiringAndSensorTest.png Graphic file (type bmp)
 <Dissertation/images/MonitiringAndSensorTest.png>
 
 Underfull \hbox (badness 10000) in paragraph at lines 92--93
-[]\TU/TimesNewRoman(1)/m/n/14 Тестирование транслятора (файл \TU/TimesNewRoman(1)/m/it/14 src/interpreter/__tests__/interpreter.
+[]\TU/TimesNewRoman(1)/m/n/14 Тестирование транслятора (файл \TU/TimesNewRoman(
+1)/m/it/14 src/interpreter/__tests__/interpreter.
  []
 
 
@@ -3053,7 +3705,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [62.62]
 Underfull \hbox (badness 3343) in paragraph at lines 100--101
-[]\TU/TimesNewRoman(1)/m/n/14 В ходе негативного тестирования виртуальной машины запускался
+[]\TU/TimesNewRoman(1)/m/n/14 В ходе негативного тестирования виртуальной машин
+ы запускался
  []
 
 
@@ -3063,12 +3716,14 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [63.63]
 Underfull \hbox (badness 1888) in paragraph at lines 139--140
-[]\TU/TimesNewRoman(1)/m/n/14 Тестирование загрузчика уровней (файл \TU/TimesNewRoman(1)/m/it/14 src/core/__tests__/levelLoader.
+[]\TU/TimesNewRoman(1)/m/n/14 Тестирование загрузчика уровней (файл \TU/TimesNe
+wRoman(1)/m/it/14 src/core/__tests__/levelLoader.
  []
 
 
 Underfull \hbox (badness 2057) in paragraph at lines 139--140
-\TU/TimesNewRoman(1)/m/n/14 с треугольником (попадание, промах, граничные случаи), генерацию тре-
+\TU/TimesNewRoman(1)/m/n/14 с треугольником (попадание, промах, граничные случа
+и), генерацию тре-
  []
 
 
@@ -3096,7 +3751,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [67.67]
 Underfull \hbox (badness 1442) in paragraph at lines 194--195
-\TU/TimesNewRoman(1)/m/n/14 выполнения JavaScript в браузере при одновременной отрисовке сложной
+\TU/TimesNewRoman(1)/m/n/14 выполнения JavaScript в браузере при одновременной 
+отрисовке сложной
  []
 
 
@@ -3131,12 +3787,14 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [69.69]
 Underfull \hbox (badness 6493) in paragraph at lines 225--226
-[]\TU/TimesNewRoman(1)/m/n/14 Профилирование производительности проводилось с использовани-
+[]\TU/TimesNewRoman(1)/m/n/14 Профилирование производительности проводилось с и
+спользовани-
  []
 
 
 Underfull \hbox (badness 7558) in paragraph at lines 225--226
-\TU/TimesNewRoman(1)/m/n/14 ем встроенных инструментов разработчика браузера Chrome (DevTools
+\TU/TimesNewRoman(1)/m/n/14 ем встроенных инструментов разработчика браузера Ch
+rome (DevTools
  []
 
 
@@ -3156,17 +3814,20 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [70.70]
 Underfull \hbox (badness 10000) in paragraph at lines 285--286
-[]\TU/TimesNewRoman(1)/m/n/14 Разработанный трехмерный симулятор EduRoboSim обладает вы-
+[]\TU/TimesNewRoman(1)/m/n/14 Разработанный трехмерный симулятор EduRoboSim обл
+адает вы-
  []
 
 
 Underfull \hbox (badness 2547) in paragraph at lines 285--286
-\TU/TimesNewRoman(1)/m/n/14 соким дидактическим потенциалом [[][]5[][]; [][]22[][]] и ориентирован на широкую
+\TU/TimesNewRoman(1)/m/n/14 соким дидактическим потенциалом [[][]5[][]; [][]22[
+][]] и ориентирован на широкую
  []
 
 
 Underfull \hbox (badness 2197) in paragraph at lines 285--286
-\TU/TimesNewRoman(1)/m/n/14 целевую аудиторию: от учащихся старших классов общеобразовательных
+\TU/TimesNewRoman(1)/m/n/14 целевую аудиторию: от учащихся старших классов обще
+образовательных
  []
 
 
@@ -3176,7 +3837,8 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [71.71]
 Underfull \hbox (badness 1490) in paragraph at lines 289--290
-\TU/TimesNewRoman(1)/m/n/14 ки построения алгоритмов, включая работу с переменными, вложенными
+\TU/TimesNewRoman(1)/m/n/14 ки построения алгоритмов, включая работу с переменн
+ыми, вложенными
  []
 
 
@@ -3190,26 +3852,23 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
  [73.73]
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
- [74.74]
 \openout2 = `Dissertation/conclusion.aux'.
 
- (Dissertation/conclusion.tex
+
+(Dissertation/conclusion.tex
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [75.75
+ [74.74
 
 
 
 
 ]
 Underfull \hbox (badness 10000) in paragraph at lines 18--19
-[]\TU/TimesNewRoman(1)/m/n/14 Разработан предметно-ориентированный язык программирования
+[]\TU/TimesNewRoman(1)/m/n/14 Разработан предметно-ориентированный язык програм
+мирования
  []
 
 
@@ -3217,19 +3876,22 @@ Underfull \hbox (badness 10000) in paragraph at lines 18--19
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [76.76]
+ [75.75]
 Underfull \hbox (badness 2277) in paragraph at lines 28--29
-[]\TU/TimesNewRoman(1)/m/n/14 Практическая значимость работы заключается в возможности непо-
+[]\TU/TimesNewRoman(1)/m/n/14 Практическая значимость работы заключается в возм
+ожности непо-
  []
 
 
 Underfull \hbox (badness 2608) in paragraph at lines 28--29
-\TU/TimesNewRoman(1)/m/n/14 средственной интеграции разработанного симулятора в учебный процесс
+\TU/TimesNewRoman(1)/m/n/14 средственной интеграции разработанного симулятора в
+ учебный процесс
  []
 
 
 Underfull \hbox (badness 3323) in paragraph at lines 28--29
-\TU/TimesNewRoman(1)/m/n/14 Московского Политеха в рамках дисциплин «Основы алгоритмизации и
+\TU/TimesNewRoman(1)/m/n/14 Московского Политеха в рамках дисциплин «Основы алг
+оритмизации и
  []
 
 )
@@ -3237,79 +3899,107 @@ Underfull \hbox (badness 3323) in paragraph at lines 28--29
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [77.77]
+ [76.76]
 \openout2 = `Dissertation/references.aux'.
 
- (Dissertation/references.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+
+(Dissertation/references.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex)
 Underfull \hbox (badness 1515) in paragraph at lines 52--52
-\TU/TimesNewRoman(1)/m/n/14 ных роботов [Текст] / В. А. Евстигнеев, Р. Ш. Мухаметьяров. [] СПб. :
+\TU/TimesNewRoman(1)/m/n/14 ных роботов [Текст] / В. А. Евстигнеев, Р. Ш. Мухам
+етьяров. [] СПб. :
  []
 
-(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex)
 Underfull \hbox (badness 2065) in paragraph at lines 52--52
-[]\TU/TimesNewRoman(1)/m/n/14 Костин, В. В. Компиляторы языков программирования [Текст] /
+[]\TU/TimesNewRoman(1)/m/n/14 Костин, В. В. Компиляторы языков программирования
+ [Текст] /
  []
 
-(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
-Underfull \hbox (badness 5954) in paragraph at lines 52--52
-\TU/TimesNewRoman(1)/m/n/14 language for robotics [Электронный ресурс] / Carnegie Mellon Robotics
- []
-
-(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
-Underfull \hbox (badness 10000) in paragraph at lines 52--52
-[]\TU/TimesNewRoman(1)/m/n/14 Cyberbotics. Webots. Robot Simulator [Электронный ресурс] /
- []
-
-(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex)
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [78.78
+ [77.77
 
 
 
 
-] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+]
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex)
 Underfull \hbox (badness 2495) in paragraph at lines 52--52
-[]\TU/TimesNewRoman(1)/m/n/14 Meta Platforms, Inc. React. A JavaScript library for building user
+[]\TU/TimesNewRoman(1)/m/n/14 Meta Platforms, Inc. React. A JavaScript library 
+for building user
  []
 
-(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
-Underfull \hbox (badness 7030) in paragraph at lines 52--52
-\TU/TimesNewRoman(1)/m/n/14 [Электронный ресурс] / Open Source Robotics Foundation. [] 2026. []
- []
-
-(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex)
 Underfull \hbox (badness 4403) in paragraph at lines 52--52
-[]\TU/TimesNewRoman(1)/m/n/14 Rust Core Team. Rust Programming Language: Fast, secure, and
+[]\TU/TimesNewRoman(1)/m/n/14 Rust Core Team. Rust Programming Language: Fast, 
+secure, and
  []
 
-(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+
+
+
+Overfull \vbox (5.0pt too high) has occurred while \output is active []
+
+ [78.78]
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex)
 Underfull \hbox (badness 10000) in paragraph at lines 52--52
-[]\TU/TimesNewRoman(1)/m/n/14 Sebesta, R. W. Concepts of Programming Languages [Текст] /
+[]\TU/TimesNewRoman(1)/m/n/14 Sebesta, R. W. Concepts of Programming Languages 
+[Текст] /
  []
 
-
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex)
+(Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
+(common/renames.tex) (Dissertation/renames.tex)
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [79.79] (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
-Underfull \hbox (badness 1590) in paragraph at lines 52--52
-[]\TU/TimesNewRoman(1)/m/n/14 W3C GPU for the Web Community Group. WebGPU Specification
- []
-
-(common/renames.tex) (Dissertation/renames.tex) (common/renames.tex) (Dissertation/renames.tex)
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
- [80.80]
+ [79.79]
 \openout2 = `Dissertation/appendix_a.aux'.
 
- (Dissertation/appendix_a.tex
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 38.
+
+(Dissertation/appendix_a.tex
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
+nput line 38.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `CourierNew' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
@@ -3319,12 +4009,17 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [81.81
+ [80.80
 
 
 
 
 ]
+
+
+Overfull \vbox (5.0pt too high) has occurred while \output is active []
+
+ [81.81]
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
@@ -3359,25 +4054,21 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [88.88]
+ [88.88])
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [89.89])
-
-
-Overfull \vbox (5.0pt too high) has occurred while \output is active []
-
- [90.90]
+ [89.89]
 \openout2 = `Dissertation/appendix_b.aux'.
 
- (Dissertation/appendix_b.tex
+
+(Dissertation/appendix_b.tex
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [91.91
+ [90.90
 
 
 
@@ -3387,19 +4078,21 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [92.92]
+ [91.91]
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [93.93]
+ [92.92]
 Underfull \hbox (badness 1735) in paragraph at lines 107--108
-[]\TU/TimesNewRoman(1)/m/n/14 Реализовать программу движения по линии с использованием П-
+[]\TU/TimesNewRoman(1)/m/n/14 Реализовать программу движения по линии с использ
+ованием П-
  []
 
 
 Underfull \hbox (badness 1466) in paragraph at lines 107--108
-\TU/TimesNewRoman(1)/m/n/14 регулятора. Подобрать коэффициент $\OML/cmm/m/it/14 K[]$ \TU/TimesNewRoman(1)/m/n/14 и базовую скорость $\OML/cmm/m/it/14 v[]$
+\TU/TimesNewRoman(1)/m/n/14 регулятора. Подобрать коэффициент $\OML/cmm/m/it/14
+ K[]$ \TU/TimesNewRoman(1)/m/n/14 и базовую скорость $\OML/cmm/m/it/14 v[]$
  []
 
 )
@@ -3407,15 +4100,16 @@ Underfull \hbox (badness 1466) in paragraph at lines 107--108
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [94.94]
+ [93.93]
 \openout2 = `Dissertation/appendix_c.aux'.
 
- (Dissertation/appendix_c.tex
+
+(Dissertation/appendix_c.tex
 
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [95.95
+ [94.94
 
 
 
@@ -3425,7 +4119,7 @@ Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
 Overfull \vbox (5.0pt too high) has occurred while \output is active []
 
- [96.96]
+ [95.95]
 
 Class memoir Warning: The material used in the headers is too large
 (17.0pt) for the given head height (12.0pt), it is recommended to
@@ -3440,24 +4134,29 @@ No complaints by nag.
 \tf@toc=\write10
 \openout10 = `Diplom.toc'.
 
-(Diplom.aux (Dissertation/title.aux) (Dissertation/annotation.aux) (Dissertation/contents.aux) (Dissertation/introduction.aux) (Dissertation/part1.aux) (Dissertation/part2.aux) (Dissertation/part3.aux) (Dissertation/conclusion.aux) (Dissertation/references.aux) (Dissertation/appendix_a.aux) (Dissertation/appendix_b.aux) (Dissertation/appendix_c.aux))
+(Diplom.aux (Dissertation/title.aux) (Dissertation/annotation.aux)
+(Dissertation/contents.aux) (Dissertation/introduction.aux)
+(Dissertation/part1.aux) (Dissertation/part2.aux) (Dissertation/part3.aux)
+(Dissertation/conclusion.aux) (Dissertation/references.aux)
+(Dissertation/appendix_a.aux) (Dissertation/appendix_b.aux)
+(Dissertation/appendix_c.aux))
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `Diplom.out' has not changed.
-(rerunfilecheck)             Checksum: 4EDAA7B636F8FB224224553C12253F33;9691.
+(rerunfilecheck)             Checksum: F0028F539A5E5D5787682F055FCEB71E;9509.
 Package logreq Info: Writing requests to 'Diplom.run.xml'.
 \openout1 = `Diplom.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
  84664 strings out of 403246
- 2043999 string characters out of 5466163
- 3910676 words of memory out of 5000000
- 111545 multiletter control sequences out of 15000+600000
+ 2043943 string characters out of 5466163
+ 3910561 words of memory out of 5000000
+ 111546 multiletter control sequences out of 15000+600000
  641877 words of font info for 147 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 94i,12n,98p,1810b,8180s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 94i,12n,98p,1787b,7762s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Diplom.xdv (96 pages, 2162388 bytes).
+Output written on Diplom.pdf (95 pages).

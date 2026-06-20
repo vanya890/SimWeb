@@ -37,13 +37,16 @@ sorting=ntvy,% настройка сортировки списка литера
 \DeclareFieldFormat{booktitle}{\normalfont{#1}}    % названия книг в сборниках — обычный шрифт
 \DeclareFieldFormat{url}{\normalfont{#1}}          % URL — обычный шрифт
 
-%--- Исправление даты обращения: "visited on" / "дата обр." → полное "дата обращения" ---
+%--- Исправление даты обращения: "visited on" / "дата обр." → полное "дата обращения:" ---
 \DefineBibliographyStrings{english}{%
     urlseen = {дата обращения}%
 }
 \DefineBibliographyStrings{russian}{%
     urlseen = {дата обращения}%
 }
+% Явно переопределяем формат urldate, чтобы гарантировать двоеточие после "дата обращения"
+\DeclareFieldFormat{urldate}{%
+  \mkbibparens{\bibstring{urlseen}\addcolon\addspace#1}}
 
 \providebool{blxmc} % biblatex version needs and has MakeCapital workaround
 \boolfalse{blxmc} % setting our new boolean flag to default false
@@ -301,6 +304,30 @@ sorting=ntvy,% настройка сортировки списка литера
 %--- Переопределение формата вывода типа носителя [Текст] и [Электронный ресурс] на русский ---
 \DeclareFieldFormat{mediastring}{%
   \ifstrequal{#1}{text}{[Текст]}{\ifstrequal{#1}{eresource}{[Электронный ресурс]}{#1}}}
+
+%%% Переопределение макроса media: для eresource выводим "офиц. сайт" вместо "[Электронный ресурс]" %%%
+\renewbibmacro*{media}{%
+  \iffieldundef{media}
+    {}
+    {\ifstrequal{\thefield{media}}{eresource}
+      {офиц.\ сайт}
+      {\ifstrequal{\thefield{media}}{text}
+        {\printtext[brackets]{\bibcpstring{mediatext}}}
+        {\printtext[brackets]{\bibcpstring{media\thefield{media}}}}}}}
+
+%%% Переопределяем строку mediaeresource %%%
+\DefineBibliographyStrings{russian}{%
+  mediaeresource  = {офиц.\ сайт}%
+}
+\DefineBibliographyStrings{english}{%
+  mediaeresource  = {офиц.\ сайт}%
+}
+
+%%% Переопределение макроса url: добавляем префикс "URL:" перед ссылкой %%%
+\renewbibmacro*{url}{%
+  \iffieldundef{url}
+    {}
+    {\printtext{URL:\addcolon\addspace\url{\thefield{url}}}}}
 
 \ifsynopsis
 \else
@@ -594,8 +621,9 @@ sorting=ntvy,% настройка сортировки списка литера
 \makeatother
 
 \defbibheading{nobibheading}{} % пустой заголовок, для подсчёта публикаций с помощью невидимой библиографии  
-\defbibheading{pubgroup}{\section*{#1}} % обычный стиль, заголовок-секция
+\defbibheading{pubgroup}{\section*{#1}\vspace{1\baselineskip}} % обычный стиль, заголовок-секция + пустая строка
 \defbibheading{pubsubgroup}{\noindent\textbf{#1}} % для подразделов "по типу источника"
+\defbibheading{bibliography}{\chapter*{#1}\markboth{#1}{#1}\vspace{1\baselineskip}} % пустая строка после заголовка списка литературы
 
 %%% Создание команд для вывода списка литературы %%%
 \newcommand*{\insertbibliofull}{
