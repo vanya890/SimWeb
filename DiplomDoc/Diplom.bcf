@@ -3663,27 +3663,28 @@
     <bcf:citekey order="18" intorder="1">dirksen2018threejs</bcf:citekey>
     <bcf:citekey order="19" intorder="1">w3cwebgl2</bcf:citekey>
     <bcf:citekey order="20" intorder="1">webgpu2023</bcf:citekey>
-    <bcf:citekey order="21" intorder="1">evstigneev2010mobile</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">rogers1997cg</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">collision_sat</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">unreal_arch</bcf:citekey>
-    <bcf:citekey order="25" intorder="1">dragon_book</bcf:citekey>
-    <bcf:citekey order="26" intorder="1">sebesta2019col</bcf:citekey>
-    <bcf:citekey order="27" intorder="1">kostin2008compiler</bcf:citekey>
-    <bcf:citekey order="28" intorder="1">react</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">vitest2026</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">evstigneev2010mobile</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">rogers1997cg</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">collision_sat</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">unreal_arch</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">dragon_book</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">sebesta2019col</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">kostin2008compiler</bcf:citekey>
     <bcf:citekey order="29" intorder="1">react</bcf:citekey>
-    <bcf:citekey order="30" intorder="1">threejs</bcf:citekey>
-    <bcf:citekey order="31" intorder="1">tauri</bcf:citekey>
-    <bcf:citekey order="32" intorder="1">threejs</bcf:citekey>
-    <bcf:citekey order="33" intorder="1">react</bcf:citekey>
-    <bcf:citekey order="34" intorder="1">rogers1997cg</bcf:citekey>
-    <bcf:citekey order="35" intorder="1">evstigneev2010mobile</bcf:citekey>
-    <bcf:citekey order="36" intorder="1">vitest2026</bcf:citekey>
-    <bcf:citekey order="37" intorder="1">astar</bcf:citekey>
-    <bcf:citekey order="38" intorder="1">tikhomirov2019edurobo</bcf:citekey>
-    <bcf:citekey order="38" intorder="2">miller2016robotics</bcf:citekey>
-    <bcf:citekey order="39" intorder="1">duboulay1986difficulties</bcf:citekey>
-    <bcf:citekey order="40" intorder="1">tikhomirov2019edurobo</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">react</bcf:citekey>
+    <bcf:citekey order="31" intorder="1">threejs</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">tauri</bcf:citekey>
+    <bcf:citekey order="33" intorder="1">threejs</bcf:citekey>
+    <bcf:citekey order="34" intorder="1">react</bcf:citekey>
+    <bcf:citekey order="35" intorder="1">rogers1997cg</bcf:citekey>
+    <bcf:citekey order="36" intorder="1">evstigneev2010mobile</bcf:citekey>
+    <bcf:citekey order="37" intorder="1">vitest2026</bcf:citekey>
+    <bcf:citekey order="38" intorder="1">astar</bcf:citekey>
+    <bcf:citekey order="39" intorder="1">tikhomirov2019edurobo</bcf:citekey>
+    <bcf:citekey order="39" intorder="2">miller2016robotics</bcf:citekey>
+    <bcf:citekey order="40" intorder="1">duboulay1986difficulties</bcf:citekey>
+    <bcf:citekey order="41" intorder="1">tikhomirov2019edurobo</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="ntvy">

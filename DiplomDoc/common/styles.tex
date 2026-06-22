@@ -214,6 +214,11 @@
 \setlist{nosep,%                                    % Единый стиль для всех списков (пакет enumitem), без дополнительных интервалов.
     labelindent=\parindent,leftmargin=*%            % Каждый пункт, подпункт и перечисление записывают с абзацного отступа (ГОСТ 2.105-95, 4.1.8)
 }
+% Оформление списков по ГОСТ: тире (—) вместо маркеров, висячий отступ 12,5 мм
+\setlist[itemize]{label={—}, leftmargin=0pt, itemindent=12.5mm, itemsep=0pt, parsep=0pt}
+\setlist[itemize,2]{label={—}, leftmargin=0pt, itemindent=12.5mm}
+\setlist[enumerate,1]{label={1.,}, leftmargin=0pt, itemindent=12.5mm}
+\setlist[enumerate,2]{label={\asbuk*)}, leftmargin=0pt, itemindent=12.5mm}
 
 %%% Правильная нумерация приложений, рисунков и формул %%%
 %% По ГОСТ 2.105, п. 4.3.8 Приложения обозначают заглавными буквами русского алфавита,
