@@ -3639,4 +3639,107 @@
   <!-- SECTION 0 -->
   <bcf:bibdata section="0">
     <bcf:datasource type="file" datatype="bibtex" glob="false">biblio/external.bib</bcf:datasource>
-    <bcf:datasource type="file" datatype="bibtex" gl
+    <bcf:datasource type="file" datatype="bibtex" glob="false">biblio/author.bib</bcf:datasource>
+    <bcf:datasource type="file" datatype="bibtex" glob="false">biblio/registered.bib</bcf:datasource>
+  </bcf:bibdata>
+  <bcf:section number="0">
+    <bcf:citekey order="1" intorder="1">evstigneev2010mobile</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">tikhomirov2019edurobo</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">ros</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">gazebo</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">webots</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">coppelia</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">robotc</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">trik</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">lego</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">vex</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">tinkercad</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">ericson2005rcd</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">eberly2010gp</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">rogers1997cg</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">gottschalk1996obbtree</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">tauri</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">rust2026app</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">dirksen2018threejs</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">w3cwebgl2</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">webgpu2023</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">vitest2026</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">evstigneev2010mobile</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">rogers1997cg</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">collision_sat</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">unreal_arch</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">dragon_book</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">sebesta2019col</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">kostin2008compiler</bcf:citekey>
+    <bcf:citekey order="29" intorder="1">react</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">react</bcf:citekey>
+    <bcf:citekey order="31" intorder="1">threejs</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">tauri</bcf:citekey>
+    <bcf:citekey order="33" intorder="1">threejs</bcf:citekey>
+    <bcf:citekey order="34" intorder="1">react</bcf:citekey>
+    <bcf:citekey order="35" intorder="1">rogers1997cg</bcf:citekey>
+    <bcf:citekey order="36" intorder="1">evstigneev2010mobile</bcf:citekey>
+    <bcf:citekey order="37" intorder="1">vitest2026</bcf:citekey>
+    <bcf:citekey order="38" intorder="1">astar</bcf:citekey>
+    <bcf:citekey order="39" intorder="1">tikhomirov2019edurobo</bcf:citekey>
+    <bcf:citekey order="39" intorder="2">miller2016robotics</bcf:citekey>
+    <bcf:citekey order="40" intorder="1">duboulay1986difficulties</bcf:citekey>
+    <bcf:citekey order="41" intorder="1">tikhomirov2019edurobo</bcf:citekey>
+  </bcf:section>
+  <!-- SORTING TEMPLATES -->
+  <bcf:sortingtemplate name="ntvy">
+    <bcf:sort order="1">
+      <bcf:sortitem order="1">presort</bcf:sortitem>
+    </bcf:sort>
+    <bcf:sort order="2" final="1">
+      <bcf:sortitem order="1">sortkey</bcf:sortitem>
+    </bcf:sort>
+    <bcf:sort order="3">
+      <bcf:sortitem order="1">heading</bcf:sortitem>
+      <bcf:sortitem order="2">sortname</bcf:sortitem>
+      <bcf:sortitem order="3">author</bcf:sortitem>
+      <bcf:sortitem order="4">editor</bcf:sortitem>
+      <bcf:sortitem order="5">translator</bcf:sortitem>
+      <bcf:sortitem order="6">sorttitle</bcf:sortitem>
+      <bcf:sortitem order="7">maintitle</bcf:sortitem>
+      <bcf:sortitem order="8">title</bcf:sortitem>
+    </bcf:sort>
+    <bcf:sort order="4">
+      <bcf:sortitem order="1">sorttitle</bcf:sortitem>
+      <bcf:sortitem order="2">maintitle</bcf:sortitem>
+      <bcf:sortitem order="3">title</bcf:sortitem>
+    </bcf:sort>
+    <bcf:sort order="5">
+      <bcf:sortitem order="1">sortvolume</bcf:sortitem>
+      <bcf:sortitem order="2" pad_side="left" pad_width="4" pad_char="0">internalsortvolume</bcf:sortitem>
+      <bcf:sortitem literal="1" order="3">0000</bcf:sortitem>
+    </bcf:sort>
+    <bcf:sort order="6">
+      <bcf:sortitem order="1" pad_side="left" pad_width="4" pad_char="0">internalsortbook</bcf:sortitem>
+      <bcf:sortitem literal="1" order="2">0000</bcf:sortitem>
+    </bcf:sort>
+    <bcf:sort order="7">
+      <bcf:sortitem order="1" pad_side="left" pad_width="4" pad_char="0">internalsortpart</bcf:sortitem>
+      <bcf:sortitem literal="1" order="2">0000</bcf:sortitem>
+    </bcf:sort>
+    <bcf:sort order="8">
+      <bcf:sortitem order="1" pad_side="left" pad_width="4" pad_char="0">internalsortissue</bcf:sortitem>
+      <bcf:sortitem literal="1" order="2">0000</bcf:sortitem>
+    </bcf:sort>
+    <bcf:sort order="9">
+      <bcf:sortitem order="1">sortyear</bcf:sortitem>
+      <bcf:sortitem order="2">year</bcf:sortitem>
+    </bcf:sort>
+  </bcf:sortingtemplate>
+  <!-- DATALISTS -->
+  <bcf:datalist section="0"
+                name="ntvy/global//global/global/global"
+                type="entry"
+                sortingtemplatename="ntvy"
+                sortingnamekeytemplatename="global"
+                labelprefix=""
+                uniquenametemplatename="global"
+                labelalphanametemplatename="global"
+                namehashtemplatename="global">
+  </bcf:datalist>
+</bcf:controlfile>
